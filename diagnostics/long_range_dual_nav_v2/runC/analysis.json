@@ -1,0 +1,315 @@
+{
+ "case": "long_range_dual_nav_v2",
+ "arrival": {
+  "arrived": false,
+  "arrival_event": null,
+  "final_step": 187,
+  "final_arc_mm": 82.8050811195436,
+  "final_goal_distance_mm": 14.19485389533673,
+  "final_tip_mm": [
+   82.27320101559718,
+   113.87533338497259,
+   40.835103154018014
+  ],
+  "final_cath_tip_mm": [
+   79.36178285936928,
+   111.5263786100448,
+   43.272137478085334
+  ],
+  "final_branch": {
+   "distances_mm": {
+    "b1": 7.5543,
+    "b155": 7.5543,
+    "b156": 7.5543,
+    "b154": 4.83,
+    "b96": 8.3831,
+    "b131": 0.2982,
+    "b141": 2.446,
+    "b126": 14.1948,
+    "b132": 14.1948
+   },
+   "nearest": "b131",
+   "margin_mm": 2.1478
+  },
+  "final_safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 0.01675269789432904,
+   "n_active": 935,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.20493225666386275,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null
+  },
+  "stop_reason": "wall_budget",
+  "reference_length_mm": 99.70422382597008,
+  "remaining_path_mm": 16.899142706426474
+ },
+ "crossings": [
+  {
+   "junction": "J1",
+   "arc_mm": 66.6819157380075,
+   "crossed": true,
+   "step": 119,
+   "arc_at_step_mm": 67.19202526441235,
+   "lateral_mm": 0.8046657399239991,
+   "tip_mm": [
+    79.48995896698521,
+    110.01356209618515,
+    35.91608150612294
+   ],
+   "branch_attribution": {
+    "distances_mm": {
+     "b1": 0.935,
+     "b155": 0.7908,
+     "b156": 0.935,
+     "b154": 4.4971,
+     "b96": 4.7293,
+     "b131": 6.6174,
+     "b141": 7.0017,
+     "b126": 20.281,
+     "b132": 20.281
+    },
+    "nearest": "b155",
+    "margin_mm": 0.1442
+   },
+   "min_gap_mm": 0.012281915831055479,
+   "safety_ok": true,
+   "exposure_material_mm": 5.145200400341409,
+   "cath_arc_mm": 62.849335829121486
+  },
+  {
+   "junction": "J2",
+   "arc_mm": 71.96803623199908,
+   "crossed": true,
+   "step": 127,
+   "arc_at_step_mm": 72.17728946759621,
+   "lateral_mm": 0.49854963734369523,
+   "tip_mm": [
+    75.85743312842594,
+    109.8642713725009,
+    38.74161688035541
+   ],
+   "branch_attribution": {
+    "distances_mm": {
+     "b1": 5.3444,
+     "b155": 0.6141,
+     "b156": 5.3444,
+     "b154": 0.5469,
+     "b96": 0.6141,
+     "b131": 5.3632,
+     "b141": 5.3317,
+     "b126": 20.6144,
+     "b132": 20.6144
+    },
+    "nearest": "b154",
+    "margin_mm": 0.0672
+   },
+   "min_gap_mm": 0.017441720209961098,
+   "safety_ok": true,
+   "exposure_material_mm": 4.836007282100567,
+   "cath_arc_mm": 67.38192994559853
+  },
+  {
+   "junction": "J3",
+   "arc_mm": 77.94823244753584,
+   "crossed": true,
+   "step": 147,
+   "arc_at_step_mm": 78.09012453418104,
+   "lateral_mm": 0.7182902969360406,
+   "tip_mm": [
+    78.74615340229198,
+    111.47963439104082,
+    43.445192943713735
+   ],
+   "branch_attribution": {
+    "distances_mm": {
+     "b1": 8.6227,
+     "b155": 6.2096,
+     "b156": 8.5531,
+     "b154": 0.7941,
+     "b96": 6.2096,
+     "b131": 0.7695,
+     "b141": 0.8385,
+     "b126": 16.8988,
+     "b132": 16.8988
+    },
+    "nearest": "b131",
+    "margin_mm": 0.0246
+   },
+   "min_gap_mm": 0.011532290252124211,
+   "safety_ok": true,
+   "exposure_material_mm": 4.806475738021319,
+   "cath_arc_mm": 73.78525566928938
+  },
+  {
+   "junction": "GOAL",
+   "arc_mm": 99.70422382597008,
+   "crossed": false
+  }
+ ],
+ "action_accounting": {
+  "wire_translation_forward_mm": 94.65719999999999,
+  "wire_translation_backward_mm": 1.32,
+  "cath_translation_forward_mm": 88.33162082824225,
+  "wire_roll_total_rad": 5.016,
+  "roll_by_stage_rad": {
+   "push": 3.5639999999999996,
+   "micro_retract": 0.0,
+   "hold": 0.0,
+   "realign": 1.188,
+   "retry_push": 0.0,
+   "cath_support": 0.0
+  },
+  "modes": {
+   "initial": 1,
+   "push": 160,
+   "recover_L1:hold": 1,
+   "recover_L1:micro_retract": 4,
+   "recover_L1:realign": 6,
+   "recover_L1:retry_push": 4,
+   "recover_L1_continue": 1,
+   "recover_L2:cath_support": 3,
+   "recover_L2:hold": 1,
+   "recover_L2:retry_push": 3,
+   "recover_L2_continue": 1,
+   "roll_probe": 1,
+   "stall_detected_L1": 1,
+   "stall_detected_L2": 1,
+   "switch_nav": 1
+  },
+  "recovery_modes": {
+   "recover_L1:hold": 1,
+   "recover_L1:micro_retract": 4,
+   "recover_L1:realign": 6,
+   "recover_L1:retry_push": 4,
+   "recover_L1_continue": 1,
+   "recover_L2:cath_support": 3,
+   "recover_L2:hold": 1,
+   "recover_L2:retry_push": 3,
+   "recover_L2_continue": 1
+  },
+  "abnormal_tip_jumps": []
+ },
+ "safety": {
+  "min_surface_gap_mm": 0.0001713779492932832,
+  "min_capsule_gap_mm": -0.35969275181490723,
+  "n_steps_below_tol": 0,
+  "n_substeps": 8228,
+  "n_refinement_substeps": 192,
+  "n_refinement_failed": 0,
+  "safety_stopped": false,
+  "n_lcp_nonconverged_logged": null
+ },
+ "stalls": [
+  {
+   "s_w": 55.65285306670242,
+   "gain_mm": -0.11864152194297617,
+   "lateral_mm": 1.1554727457288902,
+   "tip": [
+    77.2962985485774,
+    115.64329818873394,
+    26.349340129347965
+   ],
+   "min_gap": 0.018434663475491858
+  },
+  {
+   "s_w": 82.6408882588648,
+   "gain_mm": -0.2196736386700735,
+   "lateral_mm": 0.18185505778407937,
+   "tip": [
+    81.9987089797603,
+    114.03783389245957,
+    41.110098250943345
+   ],
+   "min_gap": 0.01485361358854942
+  }
+ ],
+ "recoveries": [
+  {
+   "level": 1,
+   "name": "eval1",
+   "s_start_mm": 55.65285306670242,
+   "s_end_mm": 54.725990213964664,
+   "gain_mm": -0.9268628527377558,
+   "lateral_mm": 1.2277460119266195,
+   "ok": false
+  },
+  {
+   "level": 2,
+   "name": "eval2",
+   "s_start_mm": 82.6408882588648,
+   "s_end_mm": 82.67776786016972,
+   "gain_mm": 0.03687960130491774,
+   "lateral_mm": 0.16415185562522885,
+   "ok": false
+  }
+ ],
+ "controller_events": [
+  {
+   "event": "roll_no_response",
+   "fail": 1,
+   "disabled": false
+  },
+  {
+   "event": "stall_detected",
+   "s_w": 55.65285306670242,
+   "level": 1,
+   "gain_mm": -0.11864152194297617
+  },
+  {
+   "event": "recovery_eval",
+   "level": 1,
+   "name": "eval1",
+   "gain_mm": -0.9268628527377558
+  },
+  {
+   "event": "roll_no_response",
+   "fail": 1,
+   "disabled": false
+  },
+  {
+   "event": "roll_no_response",
+   "fail": 1,
+   "disabled": false
+  },
+  {
+   "event": "stall_detected",
+   "s_w": 82.6408882588648,
+   "level": 2,
+   "gain_mm": -0.2196736386700735
+  },
+  {
+   "event": "recovery_eval",
+   "level": 2,
+   "name": "eval2",
+   "gain_mm": 0.03687960130491774
+  }
+ ],
+ "timing": {
+  "build_s": 7.946639537811279,
+  "replay_s": 0.0,
+  "run_s": 12023.953539848328,
+  "step_wall_s": {
+   "n": 187,
+   "mean": 64.2948580234446,
+   "p95": 80.54858796596527,
+   "max": 96.8032157421112
+  },
+  "sim_internal": {
+   "animate_s": 10107.267653289251,
+   "python_distribution_s": 122.02886131033301,
+   "safety_s": 1767.1991589870304,
+   "safety_sphere_s": 166.15737915039062,
+   "safety_capsule_s": 1582.9195439815521,
+   "safety_inactive_s": 14.854875802993774,
+   "tip_reconstruct_s": 4.21224351413548,
+   "n_substeps": 8228
+  }
+ },
+ "replay": null,
+ "n_env_steps": 188,
+ "max_arc_mm": 82.9467163575043
+}

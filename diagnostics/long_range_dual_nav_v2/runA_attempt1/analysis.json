@@ -1,0 +1,166 @@
+{
+ "case": "long_range_dual_nav_v1(partial)",
+ "arrival": {
+  "arrived": false,
+  "arrival_event": null,
+  "final_step": 100,
+  "final_arc_mm": 71.9935056246706,
+  "final_goal_distance_mm": 22.400483513069982,
+  "final_tip_mm": [
+   74.1530304438419,
+   108.86808273255151,
+   38.23664189440662
+  ],
+  "final_cath_tip_mm": [
+   77.98247914761264,
+   109.00616188826747,
+   36.654770106450236
+  ],
+  "final_branch": {
+   "distances_mm": {
+    "b1": 6.474,
+    "b155": 1.558,
+    "b156": 6.474,
+    "b154": 1.558,
+    "b96": 0.8665,
+    "b131": 7.1122,
+    "b141": 7.0689,
+    "b126": 22.4004,
+    "b132": 22.4004
+   },
+   "nearest": "b96",
+   "margin_mm": 0.6915
+  },
+  "final_safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 0.016332559546750114,
+   "n_active": 781,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.2159036418141032,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null
+  },
+  "stop_reason": null,
+  "reference_length_mm": 99.70422382597008,
+  "remaining_path_mm": 27.71071820129947
+ },
+ "crossings": [
+  {
+   "junction": "J1",
+   "arc_mm": 66.6819157380075,
+   "crossed": true,
+   "step": 77,
+   "arc_at_step_mm": 66.91395852175219,
+   "lateral_mm": 0.7751672927091939,
+   "tip_mm": [
+    79.66675398180229,
+    110.09318656218693,
+    35.74484295781215
+   ],
+   "branch_attribution": {
+    "distances_mm": {
+     "b1": 0.7812,
+     "b155": 0.7812,
+     "b156": 0.7812,
+     "b154": 4.7506,
+     "b96": 4.9808,
+     "b131": 6.6718,
+     "b141": 7.1727,
+     "b126": 20.2471,
+     "b132": 20.2471
+    },
+    "nearest": "b1",
+    "margin_mm": 0.0
+   },
+   "min_gap_mm": 0.016698767623203936,
+   "safety_ok": true,
+   "exposure_material_mm": 4.930009070662933,
+   "cath_arc_mm": 62.78823572155483
+  },
+  {
+   "junction": "J2",
+   "arc_mm": 71.96803623199908,
+   "crossed": true,
+   "step": 90,
+   "arc_at_step_mm": 72.0775066815443,
+   "lateral_mm": 0.8817500918691699,
+   "tip_mm": [
+    75.84429483363095,
+    108.48708890483442,
+    38.82759617658906
+   ],
+   "branch_attribution": {
+    "distances_mm": {
+     "b1": 5.5502,
+     "b155": 0.9377,
+     "b156": 5.504,
+     "b154": 0.8987,
+     "b96": 0.9377,
+     "b131": 5.7955,
+     "b141": 5.7331,
+     "b126": 21.7501,
+     "b132": 21.7501
+    },
+    "nearest": "b154",
+    "margin_mm": 0.039
+   },
+   "min_gap_mm": 0.017717484237549208,
+   "safety_ok": true,
+   "exposure_material_mm": 4.847339578006299,
+   "cath_arc_mm": 67.74315737285134
+  },
+  {
+   "junction": "J3",
+   "arc_mm": 77.94823244753584,
+   "crossed": false
+  },
+  {
+   "junction": "GOAL",
+   "arc_mm": 99.70422382597008,
+   "crossed": false
+  }
+ ],
+ "action_accounting": {
+  "wire_translation_forward_mm": 78.83832,
+  "wire_translation_backward_mm": 0.99,
+  "cath_translation_forward_mm": 74.09098042199514,
+  "wire_roll_total_rad": 4.422000000000001,
+  "roll_by_stage_rad": null,
+  "modes": {
+   "carina_align[J1]": 1,
+   "carina_align[J2]": 8,
+   "initial": 1,
+   "jr_backout[J2]": 3,
+   "push": 22,
+   "replay": 66,
+   "switch_nav": 1
+  },
+  "recovery_modes": {},
+  "abnormal_tip_jumps": [
+   {
+    "step": 20,
+    "d_tip_mm": 2.6276288224965425
+   }
+  ]
+ },
+ "safety": {
+  "min_surface_gap_mm": 0.008114324824687463,
+  "min_capsule_gap_mm": -0.01885891134399461,
+  "n_steps_below_tol": 0,
+  "n_substeps": 0,
+  "n_refinement_substeps": 0,
+  "n_refinement_failed": 0,
+  "safety_stopped": false,
+  "n_lcp_nonconverged_logged": null
+ },
+ "stalls": null,
+ "recoveries": null,
+ "controller_events": null,
+ "timing": {},
+ "replay": null,
+ "n_env_steps": 102,
+ "max_arc_mm": 72.11238538479161
+}

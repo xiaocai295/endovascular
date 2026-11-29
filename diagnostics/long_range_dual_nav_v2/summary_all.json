@@ -1,0 +1,172 @@
+{
+ "runC": {
+  "run": "runC",
+  "tip": "B",
+  "mode": "cold",
+  "stop_reason": "wall_budget",
+  "arrived": false,
+  "n_env_steps": 188,
+  "n_substeps": 8228,
+  "max_arc_mm": 82.9467163575043,
+  "final_arc_mm": 82.8050811195436,
+  "final_cath_arc_mm": 78.52740287312155,
+  "final_goal_distance_mm": 14.19485389533673,
+  "final_tip_mm": [
+   82.27320101559718,
+   113.87533338497259,
+   40.835103154018014
+  ],
+  "min_surface_gap_mm": -0.005439199224427732,
+  "n_substeps_below_tol": 0,
+  "n_capsule_below_tol": 192,
+  "n_refinement": 192,
+  "n_refinement_failed": 0,
+  "roll_total_rad": 4.752000000000001,
+  "timing": {
+   "build_s": 7.946639537811279,
+   "replay_s": 0.0,
+   "run_s": 12023.953539848328
+  },
+  "stall_events": [
+   {
+    "s_w": 55.65285306670242,
+    "gain_mm": -0.11864152194297617,
+    "lateral_mm": 1.1554727457288902,
+    "tip": [
+     77.2962985485774,
+     115.64329818873394,
+     26.349340129347965
+    ],
+    "min_gap": 0.018434663475491858
+   },
+   {
+    "s_w": 82.6408882588648,
+    "gain_mm": -0.2196736386700735,
+    "lateral_mm": 0.18185505778407937,
+    "tip": [
+     81.9987089797603,
+     114.03783389245957,
+     41.110098250943345
+    ],
+    "min_gap": 0.01485361358854942
+   }
+  ],
+  "junction_retry_events": [],
+  "controller_events": [
+   {
+    "event": "roll_no_response",
+    "fail": 1,
+    "disabled": false
+   },
+   {
+    "event": "stall_detected",
+    "s_w": 55.65285306670242,
+    "level": 1,
+    "gain_mm": -0.11864152194297617
+   },
+   {
+    "event": "recovery_eval",
+    "level": 1,
+    "name": "eval1",
+    "gain_mm": -0.9268628527377558
+   },
+   {
+    "event": "roll_no_response",
+    "fail": 1,
+    "disabled": false
+   },
+   {
+    "event": "roll_no_response",
+    "fail": 1,
+    "disabled": false
+   },
+   {
+    "event": "stall_detected",
+    "s_w": 82.6408882588648,
+    "level": 2,
+    "gain_mm": -0.2196736386700735
+   },
+   {
+    "event": "recovery_eval",
+    "level": 2,
+    "name": "eval2",
+    "gain_mm": 0.03687960130491774
+   }
+  ],
+  "probe": "B",
+  "crossings": {
+   "J1": 119,
+   "J2": 127,
+   "J3": 147,
+   "GOAL": null
+  },
+  "cross_step": {
+   "J1": 119,
+   "J2": 127,
+   "J3": 147,
+   "GOAL": null
+  },
+  "max_cath_arc_mm": 78.52740287312155,
+  "final_branch": "b131",
+  "modes": {
+   "switch_nav": 1,
+   "push": 160,
+   "roll_probe": 1,
+   "stall_detected_L1": 1,
+   "recover_L1:micro_retract": 4,
+   "recover_L1:hold": 1,
+   "recover_L1:realign": 6,
+   "recover_L1:retry_push": 4,
+   "recover_L1_continue": 1,
+   "stall_detected_L2": 1,
+   "recover_L2:cath_support": 3,
+   "recover_L2:hold": 1,
+   "recover_L2:retry_push": 3,
+   "recover_L2_continue": 1
+  }
+ },
+ "runB": {
+  "run": "runB",
+  "stop_reason": "killed",
+  "arrived": false,
+  "n_env_steps": 262,
+  "max_arc_mm": 68.81461844408047,
+  "final_arc_mm": 64.79972026190758,
+  "final_goal_distance_mm": 20.144713926290212,
+  "final_tip_mm": [
+   80.6577366972032,
+   111.06927278520148,
+   33.96394063663796
+  ],
+  "final_branch": "b1",
+  "cross_step": {
+   "J1": 126,
+   "J2": null,
+   "J3": null,
+   "GOAL": null
+  },
+  "max_cath_arc_mm": 68.75739373368249
+ },
+ "runB2": {
+  "run": "runB2",
+  "stop_reason": "killed",
+  "arrived": false,
+  "n_env_steps": 232,
+  "max_arc_mm": 69.70899043802208,
+  "final_arc_mm": 66.40312987448043,
+  "final_goal_distance_mm": 20.57637769278585,
+  "final_tip_mm": [
+   80.54383132548894,
+   109.82616969062953,
+   35.08524096931221
+  ],
+  "final_branch": "b156",
+  "cross_step": {
+   "J1": 126,
+   "J2": null,
+   "J3": null,
+   "GOAL": null
+  },
+  "max_cath_arc_mm": 68.66730050841564
+ }
+}

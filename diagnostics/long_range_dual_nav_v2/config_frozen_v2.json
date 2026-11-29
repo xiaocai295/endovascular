@@ -290,11 +290,13 @@
  },
  "code_sha256": {
   "j3_forensics.py": "07949a6c49cb67ef5d46b5b2ce960ec8bdf54ec4b091a3a27fc0049d941f3f31",
-  "controller_v3.py": "a3783dbdb5d1b2e68b7b2254ac94515c7bc8c5876322b8fb9fe6c8fb1cdd7cdf",
-  "runner_v3.py": "c4ad92d90cae3d1ccbd376ed29a687c963eab5abfc739eb0ea7181cfd24fe219",
+  "controller_v3.py": "c884d8625555e87a28d36bb9baca2a3d69a371a4bc734ec4e5e35b4e287291cd",
+  "runner_v3.py": "ded8f494474387cc670fbde3651f85bb55c3fdba33f2ad73e13cbda3d44ebe85",
   "tip_geometry_offline.json": "a4c6fcf44f8f382f6edade98b0a8f96d5bea24a69d26502c092577f59d4094b9",
   "v1_path_spec.json": "b7d3e820385aa7cfbb62f10c40a9d6666daecf4389537f7b8e087c36622956e4",
-  "v1_reference_path": "c22dc2424552ab659cc61faa952df51aa634421125ade98d99e8eb2b57eea4a5"
+  "v1_reference_path": "c22dc2424552ab659cc61faa952df51aa634421125ade98d99e8eb2b57eea4a5",
+  "analyze_run.py": "103a224fe6b416e334f81c538baaa5877714bac9685a1157121008d113541138",
+  "summary_all.py": "164370d3beb9cf0d3089a99e013e874387f50a5ec561c47a9e2f809a0ed542c4"
  },
  "attempt1_note": "attempt1（run1_attempt1/）在 J2 发夹弯误入 branch_96 并卡死；v2 修正曲率取原始高分位、增加分叉前对准与分叉重试状态机。",
  "round": "long_range_dual_nav_v2",
@@ -384,5 +386,37 @@
   "cath_lookahead_mm": 3.0,
   "min_spatial_mm": 0.75
  },
- "note_runA_code": "runA 启动时 controller_v3.py 的 v_open 触发条件为 s<=55 且 kappa<=0.30；之后改为 s<=52 且 kappa<=0.45 并新增 --v-open-* 参数。runA 从 64.4 mm 接管，该条件在 s>64.4 恒不触发，运行行为不受影响。"
+ "note_runA_code": "runA 启动时 controller_v3.py 的 v_open 触发条件为 s<=55 且 kappa<=0.30；之后改为 s<=52 且 kappa<=0.45 并新增 --v-open-* 参数。runA 从 64.4 mm 接管，该条件在 s>64.4 恒不触发，运行行为不受影响。",
+ "runs": {
+  "runC": {
+   "tip": "B",
+   "mode": "cold",
+   "args": "--carina-roll 0 --carina-v 1.5 --creep-v 1.2 --v-open 7.0 --v-open-max-s 57 --v-open-kappa 0.85 --max-wall-min 200",
+   "result": "max_arc 82.946 mm, stop wall_budget, J1/J2/J3 passed"
+  },
+  "runA": {
+   "tip": "A",
+   "mode": "replay",
+   "args": "--carina-roll 0",
+   "result": "stopped at J2 (entered b96), manual kill"
+  },
+  "runA_attempt1": {
+   "tip": "A",
+   "mode": "replay",
+   "args": "--carina-roll 2",
+   "result": "stopped at J2 (entered b96), manual kill"
+  },
+  "runB": {
+   "tip": "B",
+   "mode": "cold",
+   "args": "--carina-roll 0 (carina_v 0.6)",
+   "result": "J1 entered b156, manual kill"
+  },
+  "runB2": {
+   "tip": "B",
+   "mode": "cold",
+   "args": "--carina-roll 0 --carina-v 1.5 (old ladder)",
+   "result": "J1 entered b156, manual kill"
+  }
+ }
 }

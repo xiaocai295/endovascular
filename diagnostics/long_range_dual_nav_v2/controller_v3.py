@@ -372,13 +372,15 @@ class LongRangeController:
     def _build_level(self, level: int) -> List[Dict]:
         cfg = self.cfg
         if level == 1:
+            # v2 证据：55.6 mm 紧弯处 err 达 -2.3 rad（钩头朝反），2 步滚转不足以纠正；
+            # 改为 4 步回撤（1.32 mm，泄掉屈曲）+ 6 步长滚转（最多 1.58 rad 指令）+ 4 步推。
             return [
-                {"kind": "act", "n": 2, "v_w": -2.5, "w_w": 0.0, "v_c": 0.0,
+                {"kind": "act", "n": 4, "v_w": -2.5, "w_w": 0.0, "v_c": 0.0,
                  "name": "micro_retract"},
                 {"kind": "act", "n": 1, "v_w": 0.0, "w_w": 0.0, "v_c": 0.0, "name": "hold"},
-                {"kind": "act", "n": 2, "v_w": 0.0, "w_w": None, "v_c": 0.0,
+                {"kind": "act", "n": 6, "v_w": 0.0, "w_w": None, "v_c": 0.0,
                  "name": "realign"},
-                {"kind": "act", "n": 3, "v_w": 2.5, "w_w": 0.0, "v_c": None,
+                {"kind": "act", "n": 4, "v_w": 2.5, "w_w": 0.0, "v_c": None,
                  "name": "retry_push"},
                 {"kind": "eval", "name": "eval1"},
             ]
@@ -393,12 +395,12 @@ class LongRangeController:
             ]
         if level == 3:
             return [
-                {"kind": "act", "n": 3, "v_w": -3.0, "w_w": 0.0, "v_c": 0.0,
+                {"kind": "act", "n": 6, "v_w": -3.0, "w_w": 0.0, "v_c": 0.0,
                  "name": "deep_retract"},
                 {"kind": "act", "n": 1, "v_w": 0.0, "w_w": 0.0, "v_c": 0.0, "name": "hold"},
-                {"kind": "act", "n": 3, "v_w": 0.0, "w_w": None, "v_c": 0.0,
+                {"kind": "act", "n": 6, "v_w": 0.0, "w_w": None, "v_c": 0.0,
                  "name": "realign"},
-                {"kind": "act", "n": 4, "v_w": 2.2, "w_w": 0.0, "v_c": None,
+                {"kind": "act", "n": 5, "v_w": 2.2, "w_w": 0.0, "v_c": None,
                  "name": "retry_push_deep"},
                 {"kind": "eval", "name": "eval3"},
             ]
@@ -582,7 +584,7 @@ class LongRangeController:
             w_w = item["w_w"]
             if w_w is None:
                 step_rad = 0.0 if err is None else float(np.clip(
-                    err * cfg.roll_gain, -cfg.roll_step_max_rad, cfg.roll_step_max_rad))
+                    err * 0.8, -0.30, 0.30))
                 w_w = float(np.clip(step_rad / self.step_dt,
                                     -cfg.roll_omega_max, cfg.roll_omega_max)) * self.roll_sign
             v_c = item["v_c"]
@@ -615,7 +617,7 @@ class LongRangeController:
         near_j = False
         nj = self.next_junction(s_w)
         if nj is not None:
-            near_j = (0.0 <= nj[1] - s_w) <= cfg.prealign_mm
+            near_j = (0.0 <= (nj[1] - s_w) <= cfg.prealign_mm)
         trig = cfg.roll_err_trigger_near_j_rad if near_j else cfg.roll_err_trigger_rad
         roll_ok = self._roll_allowed()
         if (roll_ok and near_j and err is not None
