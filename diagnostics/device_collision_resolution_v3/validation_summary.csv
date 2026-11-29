@@ -1,0 +1,12 @@
+item,criterion,case,result,worst_gap_mm,detail
+continuous_collision,"spline/mesh solid gap >= -0.02 over all frames",d2_continuous_10epmm,FAIL,-0.021440,"insert_8 xtip=11.68; 5 spline samples below -0.02; mesh -0.021368"
+continuous_collision_dt_control,"same criterion; dt halved with same feed/observation time",d2_continuous_10epmm_dt00015,FAIL,-0.023856,"feeding frames pass (worst -0.00552); first hold after tip exits open end fails"
+actual_radius_single_source,"C++ listRadius is sole writer; xpl/id/radius diff = 0",all_runs,PASS,0.0,"n=601/602; max_abs_xpl_diff <= 5.7e-14; n_radius_mismatch=0"
+inactive_sphere_wall_contact,"no inactive coincident sphere penetrates vessel wall",all_runs,PASS,0.0,"n_outside_wall=0; guide signed gap positive"
+per_sphere_inactive_activation,"generic per-sphere deactivation mechanism",SphereCollisionModel,OPEN,n/a,"installed model has only whole-model active; guide isolation + audit used"
+r3_control_validity,"all SOFA Data identical except natural shape",r3_shape_jtip/r3_shape_straight,PASS,n/a,"length 300; straight 297.4867; keyPoints; r 0.1525/0.1015; E 83700/423600; tip turn 62.7 vs 0 deg"
+single_device_controllability,"J-tip and no-precurve enter through guide; no safety stop",r3_entrance_jtip_guide/r3_entrance_straight_guide,PASS,0.019733,"J-tip run-min +0.01973 (pulse_026), tip rho 0.679; straight +0.64707, rho 0"
+dual_device_controllability,"catheter entry, wire relative insertion, retraction; no safety stop",r3_dual_guide,PASS,0.018429,"24 records; run-min +0.01843 (hold_2); final +0.02000; guide min +0.01168; mapping 602/602"
+entrance_reclassification,"classify entrance_miss/external_buckling/wall_penetration on v2 NPZ",r2_entrance_jtip/r4_tight_s,OFFLINE_PASS,n/a,"R2 buckle pulse_010, miss pulse_012; R4 cat_2; wall_penetration none"
+real_brain_short_scenario,"conditional on continuous collision + basic controllability",none,NOT_EVALUATED,n/a,"D2 FAIL; not launched"
+local_bifurcation_readiness,"all prerequisites",overall,NO,n/a,"continuous collision not within tolerance; real brain not evaluated; per-sphere activation open"

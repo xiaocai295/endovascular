@@ -1,0 +1,156 @@
+{
+  "schema_version": "brain_geometry_baseline_v1",
+  "status": "offline_validated_2026-11-24",
+  "single_source_of_truth": true,
+  "raw": {
+    "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/raw/brain/brain_vascular.stl",
+    "sha256": "097f3d33ac4a0a1303d06c606adf838123e4c40dfc745ee8bbe9589b963d33fb",
+    "size_bytes": 181849684,
+    "role": "RAW",
+    "note": "181,849,684 bytes; 3,636,992 triangles; SHA256 matches scene_manifest"
+  },
+  "grid": {
+    "meta": {
+      "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/meta.yaml",
+      "sha256": "28f38c3c3b93c96ba046c651f0e7cfc93524ff0eb8de061c9cd8f616fef912a6",
+      "size_bytes": 1007
+    },
+    "origin_xyz_m": [
+      0.01266106228637695,
+      0.01530747799682617,
+      -0.002761593772888184
+    ],
+    "voxel_m": 0.0001388,
+    "shape_zyx": [
+      922,
+      1211,
+      1079
+    ],
+    "esdf": {
+      "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/esdf.npy",
+      "sha256": "1cacb10b80d81612896416894f1991d21c381ddd6658f2fd0e2176c67d132cfc",
+      "size_bytes": 4818995400,
+      "band_mm": 2.0,
+      "outside_trunc_m": 0.0005
+    },
+    "inside": {
+      "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/inside.npy",
+      "sha256": "52900ba3f7052689ebf2f3060a8445f3bb2905f17c1bacf83fda83ec6ab1a7de",
+      "size_bytes": 1204748946
+    },
+    "occupancy": {
+      "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/occupancy.npy",
+      "sha256": "2127e7fb109dbfc5a4479fd3f395f145d34a685e1bb2fd567b48d056fbd0f1d0",
+      "size_bytes": 1204748946
+    }
+  },
+  "centerline": {
+    "graph": {
+      "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/centerline_graph.json",
+      "sha256": "342929215fc7dd666fa5bddb8c01514196196cda7593fd184a463045f480fb3a",
+      "size_bytes": 2244049,
+      "n_points": 5983,
+      "n_branches": 157,
+      "units": "m"
+    },
+    "vtp": {
+      "path": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/centerline.vtp",
+      "sha256": "bb9658b66e5f69fb69f39fa79cfa1ca616d5940d0939c1ff1ac6f84cf0bb9cfc",
+      "size_bytes": 103974
+    }
+  },
+  "sofa_scene": {
+    "collision_mesh": {
+      "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+      "sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+      "size_bytes": 8711207,
+      "units": "mm",
+      "triangles": 181848,
+      "decimation": "quadric, keep 5%"
+    },
+    "visual_mesh": {
+      "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj",
+      "sha256": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+      "size_bytes": 1688478,
+      "units": "mm",
+      "triangles": 36368,
+      "role": "VISUAL_ONLY_NEVER_COLLISION"
+    },
+    "branches": {
+      "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+      "sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88",
+      "size_bytes": 873315,
+      "units": "mm",
+      "n_branches": 157
+    },
+    "loader": "repositories/stEVE_bench/eve_bench/cerebrovascular.py:149-168"
+  },
+  "reference_paths": {
+    "production_manifest": {
+      "path": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/manifest.json",
+      "sha256": "52d8051bcc1df31b5b0c3c7dba971417361406d474164ae289ac850e5ae588a0",
+      "size_bytes": 14919,
+      "units": "mm",
+      "n_entries": 44
+    },
+    "loader_rule": "ReferencePathSet resolves <out>_smoothed.npy; raises if missing",
+    "wire_only_train": {
+      "path": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_wire_only_train/manifest.json",
+      "sha256": "35f6beca15f434a014938d3bc0150d2d4163bf376f1df83746d7d17678cfc7f2",
+      "size_bytes": 6388
+    },
+    "wire_only_val": {
+      "path": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_wire_only_val/manifest.json",
+      "sha256": "1ae6aa779747730fcf141e83ef7bf2b492179c5ac0e5db29fe93503d3a95964d",
+      "size_bytes": 1997
+    }
+  },
+  "code_entrypoints": [
+    "endovascular/repositories/stEVE_training/training_scripts/MechanicalThrombectomy_train.py",
+    "endovascular/repositories/stEVE_bench/eve_bench/cerebrovascular.py",
+    "endovascular/repositories/stEVE_bench/eve_bench/pathfinder.py",
+    "endovascular/repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py",
+    "endovascular/convert_brain_scene.py"
+  ],
+  "baseline_config": {
+    "source": "cerebrovascular.py __init__ defaults + launch_rl_train.sh",
+    "dt_simulation_s": 0.003,
+    "lmd_contact_mm": 0.15,
+    "lmd_alarm_mm": 0.5,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "friction": 0.1,
+    "vessel_collision_both_side": false,
+    "insertion_point_mm": [
+      57.28,
+      86.3,
+      5.91
+    ],
+    "insertion_direction": [
+      -0.33,
+      0.41,
+      0.85
+    ],
+    "guidewire": "Mirage 0.008in: tip Ø0.203 / proximal Ø0.305 mm, J-tip 2.0 mm/72deg",
+    "catheter": "Marathon 1.5F: tip Ø0.50 / proximal Ø0.90 mm, J-tip 2.0 mm/72deg (engineering approximation)",
+    "device_collision_model": "BeamAdapter default Point/Line; SphereCollisionModel is NOT in production",
+    "production_path_manifest": "data/ica_paths/brain_stitched/manifest.json",
+    "wire_only_manifests": [
+      "data/ica_paths/brain_wire_only_train/manifest.json",
+      "data/ica_paths/brain_wire_only_val/manifest.json"
+    ]
+  },
+  "runtime_loading_verified": {
+    "training": "MechanicalThrombectomy_train.py -> eve_bench.cerebrovascular.MechanicalThrombectomy",
+    "eval": "evaluate_checkpoint.py / evaluate_official.py -> same class via agent factory",
+    "diagnostics": "branch37_* run_case scripts import eve_bench.cerebrovascular; frozen_baseline.json records collision sha256 14de5d49...",
+    "conclusion": "all production/eval/diagnostic entries load the same absolute mesh + branches.json"
+  },
+  "forbidden_loading_patterns": [
+    "glob('*collision*.obj') / sorted(glob)[-1]",
+    "searching by newest mtime",
+    "falling back from *_smoothed.npy to raw .npy",
+    "using cerebral_visual.obj as collision mesh",
+    "loading data/ica_paths/brain/*.npy directly in training"
+  ]
+}

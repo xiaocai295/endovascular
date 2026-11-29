@@ -136,10 +136,12 @@ class ConfigHandler:
     def _eve_obj_to_dict(self, eve_object, eve_classes_only: bool) -> dict:
         attributes_dict = {}
 
-        if eve_classes_only and not eve_object.__module__.startswith("eve."):
+        if eve_classes_only and not eve_object.__module__.startswith(
+            ("eve.", "eve_bench.")
+        ):
             parent = eve_object.__class__.__base__
-            while not parent.__module__.startswith("eve."):
-                parent = parent.__class__.__base__
+            while not parent.__module__.startswith(("eve.", "eve_bench.")):
+                parent = parent.__base__
             class_str = str(parent)[8:-2]
             init_attributes = self._get_init_attributes(parent.__init__)
 

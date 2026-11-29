@@ -1,0 +1,502 @@
+{
+ "junction_geometry": {
+  "J3_mm": [
+   79.07685852050781,
+   111.14888000488281,
+   42.834205627441406
+  ],
+  "incoming_from_154": [
+   0.9013740971986302,
+   0.3221274579197383,
+   0.289410845950047
+  ],
+  "into_131": [
+   0.22929940416228348,
+   0.9644840145120932,
+   -0.13111967434926747
+  ],
+  "into_141": [
+   0.7595953936699446,
+   -0.1881089650007161,
+   0.6225992733707303
+  ],
+  "turn_incoming_to_131_deg": 61.35221909607887,
+  "turn_incoming_to_141_deg": 36.460038319225156,
+  "angle_between_131_and_141_deg": 95.09965691058196,
+  "note": "方向均指向“离开 J3 进入该支”的正方向；转角 = 入射方向与该方向夹角，越小越顺"
+ },
+ "anomaly": {
+  "substep": 7694,
+  "n_substeps": 7695,
+  "reason": "sphere_solid_gap_below_tol",
+  "recorded_min_surface_gap_mm": -0.3410742395946661,
+  "n_substeps_below_tol": 1,
+  "n_outside_wall": 1,
+  "independent_check_at_tip": {
+   "signed_clearance_mm": 0.2689,
+   "sphere_gap_if_sphere_at_tip_mm": 0.1674
+  },
+  "tip_mm": [
+   80.456,
+   111.23,
+   43.078
+  ],
+  "tip_tangent": [
+   0.7051,
+   -0.6899,
+   -0.1639
+  ],
+  "final_arc_mm": 78.962,
+  "max_arc_mm": 79.367,
+  "max_arc_before_anomaly_mm": 79.367
+ },
+ "tip_gap_trajectory_last12": [
+  {
+   "step": 164,
+   "mode": "jr_backout[J3]",
+   "arc_mm": 79.186,
+   "tip_mm": [
+    81.82,
+    110.273,
+    43.206
+   ],
+   "signed_clearance_mm": 0.1215,
+   "sphere_gap_if_at_tip_mm": 0.02,
+   "recorded_min_gap_mm": 0.011073319267339898
+  },
+  {
+   "step": 165,
+   "mode": "jr_backout[J3]",
+   "arc_mm": 79.078,
+   "tip_mm": [
+    81.739,
+    110.266,
+    43.287
+   ],
+   "signed_clearance_mm": 0.1215,
+   "sphere_gap_if_at_tip_mm": 0.02,
+   "recorded_min_gap_mm": 0.014528099097892211
+  },
+  {
+   "step": 166,
+   "mode": "jr_backout[J3]",
+   "arc_mm": 78.999,
+   "tip_mm": [
+    81.648,
+    110.317,
+    43.363
+   ],
+   "signed_clearance_mm": 0.1745,
+   "sphere_gap_if_at_tip_mm": 0.073,
+   "recorded_min_gap_mm": 0.010240210956034113
+  },
+  {
+   "step": 167,
+   "mode": "jr_backout[J3]",
+   "arc_mm": 78.87,
+   "tip_mm": [
+    81.462,
+    110.353,
+    43.393
+   ],
+   "signed_clearance_mm": 0.2439,
+   "sphere_gap_if_at_tip_mm": 0.1424,
+   "recorded_min_gap_mm": 0.01372777818453036
+  },
+  {
+   "step": 168,
+   "mode": "jr_backout[J3]",
+   "arc_mm": 78.845,
+   "tip_mm": [
+    81.312,
+    110.439,
+    43.364
+   ],
+   "signed_clearance_mm": 0.3664,
+   "sphere_gap_if_at_tip_mm": 0.2649,
+   "recorded_min_gap_mm": 0.017751282647626487
+  },
+  {
+   "step": 169,
+   "mode": "jr_backout[J3]",
+   "arc_mm": 78.977,
+   "tip_mm": [
+    81.343,
+    110.508,
+    43.225
+   ],
+   "signed_clearance_mm": 0.468,
+   "sphere_gap_if_at_tip_mm": 0.3665,
+   "recorded_min_gap_mm": 0.013976689390678088
+  },
+  {
+   "step": 170,
+   "mode": "jr_backout_done",
+   "arc_mm": 79.069,
+   "tip_mm": [
+    81.318,
+    110.576,
+    43.122
+   ],
+   "signed_clearance_mm": 0.5467,
+   "sphere_gap_if_at_tip_mm": 0.4452,
+   "recorded_min_gap_mm": 0.01386184342501029
+  },
+  {
+   "step": 171,
+   "mode": "jr_roll[J3#0]",
+   "arc_mm": 79.072,
+   "tip_mm": [
+    81.293,
+    110.591,
+    43.095
+   ],
+   "signed_clearance_mm": 0.5564,
+   "sphere_gap_if_at_tip_mm": 0.4549,
+   "recorded_min_gap_mm": 0.015527157258515112
+  },
+  {
+   "step": 172,
+   "mode": "jr_roll[J3#0]",
+   "arc_mm": 78.955,
+   "tip_mm": [
+    81.05,
+    110.714,
+    43.154
+   ],
+   "signed_clearance_mm": 0.7309,
+   "sphere_gap_if_at_tip_mm": 0.6294,
+   "recorded_min_gap_mm": 0.014034330960861596
+  },
+  {
+   "step": 173,
+   "mode": "jr_roll[J3#0]",
+   "arc_mm": 78.899,
+   "tip_mm": [
+    80.85,
+    110.849,
+    43.175
+   ],
+   "signed_clearance_mm": 0.7101,
+   "sphere_gap_if_at_tip_mm": 0.6086,
+   "recorded_min_gap_mm": 0.014610138133443473
+  },
+  {
+   "step": 174,
+   "mode": "jr_push[J3#0]",
+   "arc_mm": 78.905,
+   "tip_mm": [
+    80.633,
+    111.04,
+    43.162
+   ],
+   "signed_clearance_mm": 0.4957,
+   "sphere_gap_if_at_tip_mm": 0.3942,
+   "recorded_min_gap_mm": 0.0153394806049999
+  },
+  {
+   "step": 175,
+   "mode": "jr_push[J3#0]",
+   "arc_mm": 78.962,
+   "tip_mm": [
+    80.456,
+    111.23,
+    43.078
+   ],
+   "signed_clearance_mm": 0.2689,
+   "sphere_gap_if_at_tip_mm": 0.1674,
+   "recorded_min_gap_mm": -0.3410742395946661
+  }
+ ],
+ "tip_backwards_profile_at_anomaly": [
+  {
+   "back_mm": 0.0,
+   "point": [
+    80.456,
+    111.23,
+    43.078
+   ],
+   "signed_clearance_mm": 0.2689,
+   "gap_mm": 0.1674
+  },
+  {
+   "back_mm": 0.1,
+   "point": [
+    80.386,
+    111.299,
+    43.095
+   ],
+   "signed_clearance_mm": 0.1986,
+   "gap_mm": 0.0971
+  },
+  {
+   "back_mm": 0.2,
+   "point": [
+    80.315,
+    111.368,
+    43.111
+   ],
+   "signed_clearance_mm": 0.1445,
+   "gap_mm": 0.043
+  },
+  {
+   "back_mm": 0.3,
+   "point": [
+    80.245,
+    111.437,
+    43.127
+   ],
+   "signed_clearance_mm": 0.099,
+   "gap_mm": -0.0025
+  },
+  {
+   "back_mm": 0.4,
+   "point": [
+    80.174,
+    111.506,
+    43.144
+   ],
+   "signed_clearance_mm": 0.0923,
+   "gap_mm": -0.0092
+  },
+  {
+   "back_mm": 0.5,
+   "point": [
+    80.104,
+    111.575,
+    43.16
+   ],
+   "signed_clearance_mm": -0.1471,
+   "gap_mm": -0.2486
+  },
+  {
+   "back_mm": 0.6,
+   "point": [
+    80.033,
+    111.644,
+    43.177
+   ],
+   "signed_clearance_mm": -0.2218,
+   "gap_mm": -0.3233
+  },
+  {
+   "back_mm": 0.7,
+   "point": [
+    79.963,
+    111.713,
+    43.193
+   ],
+   "signed_clearance_mm": 0.2779,
+   "gap_mm": 0.1764
+  },
+  {
+   "back_mm": 0.8,
+   "point": [
+    79.892,
+    111.782,
+    43.209
+   ],
+   "signed_clearance_mm": 0.3298,
+   "gap_mm": 0.2283
+  },
+  {
+   "back_mm": 0.9,
+   "point": [
+    79.822,
+    111.851,
+    43.226
+   ],
+   "signed_clearance_mm": 0.369,
+   "gap_mm": 0.2675
+  },
+  {
+   "back_mm": 1.0,
+   "point": [
+    79.751,
+    111.92,
+    43.242
+   ],
+   "signed_clearance_mm": 0.3954,
+   "gap_mm": 0.2939
+  },
+  {
+   "back_mm": 1.1,
+   "point": [
+    79.681,
+    111.989,
+    43.259
+   ],
+   "signed_clearance_mm": 0.3957,
+   "gap_mm": 0.2942
+  },
+  {
+   "back_mm": 1.2,
+   "point": [
+    79.61,
+    112.058,
+    43.275
+   ],
+   "signed_clearance_mm": 0.3795,
+   "gap_mm": 0.278
+  },
+  {
+   "back_mm": 1.3,
+   "point": [
+    79.54,
+    112.127,
+    43.291
+   ],
+   "signed_clearance_mm": 0.3531,
+   "gap_mm": 0.2516
+  },
+  {
+   "back_mm": 1.4,
+   "point": [
+    79.469,
+    112.196,
+    43.308
+   ],
+   "signed_clearance_mm": 0.3051,
+   "gap_mm": 0.2036
+  },
+  {
+   "back_mm": 1.5,
+   "point": [
+    79.399,
+    112.265,
+    43.324
+   ],
+   "signed_clearance_mm": 0.2489,
+   "gap_mm": 0.1474
+  }
+ ],
+ "wire_distal_shape_at_78mm": {
+  "checkpoint": "arc_78mm",
+  "n_wire_points": 910,
+  "tip_mm": [
+   79.131,
+   111.278,
+   43.071
+  ],
+  "shaft_axis": [
+   -0.0495,
+   0.3328,
+   0.9417
+  ],
+  "tip_lateral_offset_mm": 3.8086,
+  "prebend_2p5mm_max_lateral_dev_mm": 2.2489,
+  "hook_dir": [
+   0.9911,
+   0.133,
+   0.0051
+  ],
+  "min_sphere_gap_distal_mm": 0.0199,
+  "n_distal_points_below_tol": 0,
+  "distal_profile": [
+   {
+    "xpl": 297.58,
+    "gap_mm": 0.0326
+   },
+   {
+    "xpl": 297.68,
+    "gap_mm": 0.0241
+   },
+   {
+    "xpl": 297.78,
+    "gap_mm": 0.0199
+   },
+   {
+    "xpl": 297.87,
+    "gap_mm": 0.0201
+   },
+   {
+    "xpl": 297.97,
+    "gap_mm": 0.0226
+   },
+   {
+    "xpl": 298.07,
+    "gap_mm": 0.0292
+   },
+   {
+    "xpl": 298.16,
+    "gap_mm": 0.0402
+   },
+   {
+    "xpl": 298.26,
+    "gap_mm": 0.0554
+   },
+   {
+    "xpl": 298.36,
+    "gap_mm": 0.071
+   },
+   {
+    "xpl": 298.45,
+    "gap_mm": 0.0844
+   },
+   {
+    "xpl": 298.55,
+    "gap_mm": 0.0994
+   },
+   {
+    "xpl": 298.65,
+    "gap_mm": 0.1178
+   },
+   {
+    "xpl": 298.74,
+    "gap_mm": 0.1403
+   },
+   {
+    "xpl": 298.84,
+    "gap_mm": 0.1672
+   },
+   {
+    "xpl": 298.94,
+    "gap_mm": 0.1983
+   },
+   {
+    "xpl": 299.03,
+    "gap_mm": 0.2302
+   },
+   {
+    "xpl": 299.13,
+    "gap_mm": 0.2563
+   },
+   {
+    "xpl": 299.23,
+    "gap_mm": 0.2858
+   },
+   {
+    "xpl": 299.32,
+    "gap_mm": 0.3196
+   },
+   {
+    "xpl": 299.42,
+    "gap_mm": 0.3553
+   },
+   {
+    "xpl": 299.52,
+    "gap_mm": 0.3899
+   },
+   {
+    "xpl": 299.61,
+    "gap_mm": 0.4224
+   },
+   {
+    "xpl": 299.71,
+    "gap_mm": 0.4535
+   },
+   {
+    "xpl": 299.81,
+    "gap_mm": 0.4869
+   },
+   {
+    "xpl": 299.9,
+    "gap_mm": 0.5215
+   },
+   {
+    "xpl": 300.0,
+    "gap_mm": 0.5605
+   }
+  ]
+ }
+}

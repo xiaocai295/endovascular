@@ -1,0 +1,90 @@
+{
+  "schema_version": "reference_path_manifest_v2",
+  "path_kind": "postprocessed_feasible_centerline",
+  "ca_dfr_optimized": false,
+  "units": "mm",
+  "curvature_constraint": {
+    "kappa_p95_1_per_mm_max": 1.5,
+    "wall_clearance_min_mm": 0.2
+  },
+  "generated": "2026-11-24",
+  "n_paths": 2,
+  "paths": [
+    {
+      "branch": "brain_branch_156",
+      "goal_mm": [
+        81.63158784653886,
+        99.41337236383141,
+        39.439625745703495
+      ],
+      "out": "data/ica_paths/brain_feasible/brain_branch_156.npy",
+      "status": "ok",
+      "n_points": 784,
+      "length_mm": 78.2,
+      "exit_arc_mm": 67.2,
+      "min_radius_mm": 0.793,
+      "max_junction_turn_deg": 40.77,
+      "junction_turns_deg": [
+        40.8
+      ],
+      "natural_margin_min_deg": 9.6,
+      "natural_margins_deg": [
+        9.6
+      ],
+      "graph_turns_deg": [
+        45.5
+      ],
+      "kappa_p95": 0.3184,
+      "kappa_max": 0.7361,
+      "centerline_dev_max_mm": 0.374,
+      "wire_clearance_min_mm": 0.437,
+      "cath_clearance_min_mm": 0.289,
+      "cath_stop_arc_mm": 78.24,
+      "wire_ok": true,
+      "sha256": "a19f82dafe9bd6ca24a2624df6f512a9f501d5054f3f2e8a41197c17f6052325",
+      "units": "mm",
+      "path_kind": "postprocessed_feasible_centerline",
+      "ca_dfr_optimized": false
+    },
+    {
+      "branch": "brain_branch_48",
+      "goal_mm": [
+        87.75971007272226,
+        98.02373717425331,
+        36.78094363569055
+      ],
+      "out": "data/ica_paths/brain_feasible/brain_branch_48.npy",
+      "status": "ok",
+      "n_points": 859,
+      "length_mm": 85.6,
+      "exit_arc_mm": 67.2,
+      "min_radius_mm": 0.652,
+      "max_junction_turn_deg": 40.77,
+      "junction_turns_deg": [
+        40.8,
+        32.7
+      ],
+      "natural_margin_min_deg": 9.6,
+      "natural_margins_deg": [
+        9.6,
+        66.8
+      ],
+      "graph_turns_deg": [
+        45.5,
+        25.3
+      ],
+      "kappa_p95": 0.3477,
+      "kappa_max": 0.7361,
+      "centerline_dev_max_mm": 0.374,
+      "wire_clearance_min_mm": 0.386,
+      "cath_clearance_min_mm": 0.237,
+      "cath_stop_arc_mm": 85.65,
+      "wire_ok": true,
+      "sha256": "88b6d98d143450c64200793b6e844a5a0545718e670a72f64ace00416844c863",
+      "units": "mm",
+      "path_kind": "postprocessed_feasible_centerline",
+      "ca_dfr_optimized": false
+    }
+  ],
+  "provenance_note": "plan_feasible_paths.py post-processing; not CA-DFR/LTTO."
+}

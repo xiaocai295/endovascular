@@ -1,0 +1,4 @@
+mesh,role,n_faces,n_vertices,median_edge_mm,p95_edge_mm,p99_edge_mm,max_edge_mm,p95_aspect,p99_aspect,p95_dihedral_deg,p99_dihedral_deg,max_dihedral_deg,boundary_edges,nonmanifold_edges,components,signed_volume_mm3
+raw_stl,truth,3636992,1818498,0.1292,0.1738,0.2511,4.1402,2.62,2.78,7.49,7.68,143.78,0,0,1,-6163.88
+cerebral_collision.obj,SOFA collision,181848,90926,0.6479,1.7878,2.7120,6.3293,15.42,30.92,26.26,36.72,178.01,0,0,1,-6134.51
+cerebral_visual.obj,SOFA visual (not collision),36368,18186,1.4790,3.8256,5.3127,10.7984,15.72,34.87,61.38,91.42,179.89,0,0,1,-5928.31

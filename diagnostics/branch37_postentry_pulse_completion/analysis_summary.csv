@@ -1,0 +1,3 @@
+case,steps,stopped_by,pulses_done,marker,stop_reason,sustained_116,arc51_max,arc116_max,arc116_final,d116_min,d116_final,margin_final,signed_min,path_s_max,path_s_final,prefix_diff,lcp_total,offroute
+pc_a_3mm,228,max_steps,4,True,,False,10.918,0.275,0.275,0.415,0.415,0.16,0.148,104.696,104.696,0.0,2,
+pc_b_3mm,226,max_steps,4,True,,False,10.918,0.903,0.903,0.39,0.39,0.658,0.148,105.295,105.295,0.0,2,

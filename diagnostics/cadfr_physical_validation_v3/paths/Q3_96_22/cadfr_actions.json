@@ -1,0 +1,263 @@
+{
+ "action_trace": [
+  {
+   "step": 0,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.0005157169071026146,
+   "reward": null,
+   "win_i0": 0,
+   "win_i1": 69,
+   "scene_type": 0.0,
+   "policy_prob": [
+    0.22460856699036708,
+    0.30632587810865225,
+    0.28940885827826174,
+    0.06570746651727756,
+    0.11394923010544136
+   ],
+   "adjusted_score": [
+    -1.4933960940821376,
+    -1000000000000.0,
+    -1000000000000.0,
+    -1000000000000.0,
+    -1000000000000.0
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=0,wall_ratio=4.07,obs_ratio=0,kappa_p90_ratio=0.0282,kappa_viol=0,junction=0.00346/0",
+   "scene_kappa_p90_1_per_mm": 0.313092678293345,
+   "scene_turn_angle_deg": 52.52279286697267,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 1,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.12586155533790588,
+   "reward": null,
+   "win_i0": 28,
+   "win_i1": 98,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22842576078657384,
+    0.29609929191622325,
+    0.2805245393280146,
+    0.06997828617789062,
+    0.12497212179129771
+   ],
+   "adjusted_score": [
+    -1.476544019528089,
+    -1000000000000.1152,
+    -1000000000000.1152,
+    -1000000000000.1152,
+    -2.194935792335311
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0375,kappa_viol=0,junction=0.845/1",
+   "scene_kappa_p90_1_per_mm": 0.6552417402432446,
+   "scene_turn_angle_deg": 58.410130561251634,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 2,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.11187693476676941,
+   "reward": null,
+   "win_i0": 56,
+   "win_i1": 126,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22735927864070407,
+    0.29547013613403655,
+    0.2792315649528244,
+    0.07129227049900713,
+    0.12664674977342782
+   ],
+   "adjusted_score": [
+    -1.481223787400941,
+    -1000000000000.1224,
+    -1000000000000.1224,
+    -1000000000000.1224,
+    -2.1888168566153134
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0515,kappa_viol=0,junction=0.751/1",
+   "scene_kappa_p90_1_per_mm": 0.6390453079170392,
+   "scene_turn_angle_deg": 40.146875878644416,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 3,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.11347517371177673,
+   "reward": null,
+   "win_i0": 85,
+   "win_i1": 154,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22840609806170914,
+    0.2931122736169059,
+    0.27891581834978135,
+    0.07173614097034721,
+    0.1278296690012564
+   ],
+   "adjusted_score": [
+    -1.4766301025124342,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -2.1786979514061895
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.44,obs_ratio=0,kappa_p90_ratio=0.0297,kappa_viol=0,junction=0.762/1",
+   "scene_kappa_p90_1_per_mm": 0.5631653582618016,
+   "scene_turn_angle_deg": 26.385363902756588,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 4,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.11347517371177673,
+   "reward": null,
+   "win_i0": 113,
+   "win_i1": 182,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22965719782582228,
+    0.29251071156909964,
+    0.27967008323214765,
+    0.07048424175789413,
+    0.12767776561503635
+   ],
+   "adjusted_score": [
+    -1.471167526111378,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -2.179886984549941
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.42,obs_ratio=0,kappa_p90_ratio=0.0505,kappa_viol=0,junction=0.762/1",
+   "scene_kappa_p90_1_per_mm": 0.4178062623918872,
+   "scene_turn_angle_deg": 44.92959597580997,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 5,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.0008332236902788281,
+   "reward": null,
+   "win_i0": 141,
+   "win_i1": 210,
+   "scene_type": 0.0,
+   "policy_prob": [
+    0.22996163368225098,
+    0.3029773235321045,
+    0.28865692019462585,
+    0.06423015147447586,
+    0.11417397111654282
+   ],
+   "adjusted_score": [
+    -1.4698427940504597,
+    -1000000000000.1796,
+    -1000000000000.1796,
+    -1000000000000.1796,
+    -1000000000000.1796
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=0,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0188,kappa_viol=0,junction=0.00559/1",
+   "scene_kappa_p90_1_per_mm": 0.2066563124309102,
+   "scene_turn_angle_deg": 37.24025240082366,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 6,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 5.639526716549881e-05,
+   "reward": null,
+   "win_i0": 169,
+   "win_i1": 220,
+   "scene_type": 0.0,
+   "policy_prob": [
+    0.22001289159078735,
+    0.3084458158678683,
+    0.2846915764315661,
+    0.07159998374581313,
+    0.1152497323639651
+   ],
+   "adjusted_score": [
+    -1.514069136206637,
+    -1000000000000.1799,
+    -1000000000000.1799,
+    -1000000000000.1799,
+    -1000000000000.1799
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=0,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0216,kappa_viol=0,junction=0.000379/0",
+   "scene_kappa_p90_1_per_mm": 0.23899528479897028,
+   "scene_turn_angle_deg": 22.162047228133755,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  }
+ ]
+}

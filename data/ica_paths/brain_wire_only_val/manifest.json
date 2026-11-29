@@ -1,0 +1,121 @@
+{
+  "schema_version": "reference_path_manifest_v2",
+  "path_kind": "centerline_stitched_unsmoothed",
+  "ca_dfr_optimized": false,
+  "units": "mm",
+  "curvature_constraint": {
+    "kappa_p95_1_per_mm_max": 1.5,
+    "wall_clearance_min_mm": 0.2
+  },
+  "generated": "2026-11-24",
+  "n_paths": 5,
+  "paths": [
+    {
+      "branch": "brain_branch_155",
+      "goal_mm": [
+        75.60686492919922,
+        109.34447479248047,
+        38.53140640258789
+      ],
+      "out": "data/ica_paths/brain_stitched/brain_branch_155.npy",
+      "status": "ok",
+      "n_points": 84,
+      "length_mm": 72.7,
+      "exit_arc_mm": 67.2,
+      "wire_only_rmin20_mm": 0.8014875054359436,
+      "wire_only_rmin_mm": 0.693996787071228,
+      "sha256": "92ac31047da551a2be299dfbb1b12e6be02156a76894e38318539c9c09fef257",
+      "units": "mm",
+      "path_kind": "centerline_stitched_unsmoothed",
+      "ca_dfr_optimized": false,
+      "smoothed_duplicate": "data/ica_paths/brain_stitched/brain_branch_155_smoothed.npy",
+      "smoothed_duplicate_is_identity": true
+    },
+    {
+      "branch": "brain_branch_37",
+      "goal_mm": [
+        110.1958236694336,
+        117.67247772216797,
+        36.72700881958008
+      ],
+      "out": "data/ica_paths/brain_stitched/brain_branch_37.npy",
+      "status": "ok",
+      "n_points": 152,
+      "length_mm": 129.0,
+      "exit_arc_mm": 67.2,
+      "wire_only_rmin20_mm": 0.5551984906196594,
+      "wire_only_rmin_mm": 0.5551984906196594,
+      "sha256": "ca080080cbf2772f504facff89acfcffc8f8a85b86d5a2c7a8d54b89a0e1603f",
+      "units": "mm",
+      "path_kind": "centerline_stitched_unsmoothed",
+      "ca_dfr_optimized": false,
+      "smoothed_duplicate": "data/ica_paths/brain_stitched/brain_branch_37_smoothed.npy",
+      "smoothed_duplicate_is_identity": true
+    },
+    {
+      "branch": "brain_branch_47",
+      "goal_mm": [
+        86.57205963134766,
+        87.96927642822266,
+        14.935406684875488
+      ],
+      "out": "data/ica_paths/brain_stitched/brain_branch_47.npy",
+      "status": "ok",
+      "n_points": 130,
+      "length_mm": 111.4,
+      "exit_arc_mm": 67.2,
+      "wire_only_rmin20_mm": 0.8327999114990234,
+      "wire_only_rmin_mm": 0.7846458554267883,
+      "sha256": "7e09ec606c037700f279591d67bff0cc07d467ccc2013ed456b24048c2addc06",
+      "units": "mm",
+      "path_kind": "centerline_stitched_unsmoothed",
+      "ca_dfr_optimized": false,
+      "smoothed_duplicate": "data/ica_paths/brain_stitched/brain_branch_47_smoothed.npy",
+      "smoothed_duplicate_is_identity": true
+    },
+    {
+      "branch": "brain_branch_49",
+      "goal_mm": [
+        93.23445892333984,
+        99.21207427978516,
+        38.94780731201172
+      ],
+      "out": "data/ica_paths/brain_stitched/brain_branch_49.npy",
+      "status": "ok",
+      "n_points": 110,
+      "length_mm": 93.4,
+      "exit_arc_mm": 67.2,
+      "wire_only_rmin20_mm": 0.7846458554267883,
+      "wire_only_rmin_mm": 0.6779770851135254,
+      "sha256": "86f185997812cf491bc57fce4e32f2a83a5d464fb1e830609aaa561ec0e0f0c5",
+      "units": "mm",
+      "path_kind": "centerline_stitched_unsmoothed",
+      "ca_dfr_optimized": false,
+      "smoothed_duplicate": "data/ica_paths/brain_stitched/brain_branch_49_smoothed.npy",
+      "smoothed_duplicate_is_identity": true
+    },
+    {
+      "branch": "brain_branch_75",
+      "goal_mm": [
+        52.3487434387207,
+        120.23116302490234,
+        37.9762077331543
+      ],
+      "out": "data/ica_paths/brain_stitched/brain_branch_75.npy",
+      "status": "ok",
+      "n_points": 117,
+      "length_mm": 100.6,
+      "exit_arc_mm": 67.2,
+      "wire_only_rmin20_mm": 0.7792989611625671,
+      "wire_only_rmin_mm": 0.6744159460067749,
+      "sha256": "2a49ebf92763774e0e75b498cced50c73f79db7893fe9050e7405d76567e4614",
+      "units": "mm",
+      "path_kind": "centerline_stitched_unsmoothed",
+      "ca_dfr_optimized": false,
+      "smoothed_duplicate": "data/ica_paths/brain_stitched/brain_branch_75_smoothed.npy",
+      "smoothed_duplicate_is_identity": true
+    }
+  ],
+  "benchmark": "wire_only",
+  "split": "val"
+}

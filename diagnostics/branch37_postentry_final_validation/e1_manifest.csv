@@ -1,0 +1,7 @@
+case_id,ref,mode,split,pulse_mm,steps_run,stopped_by,wall_s,status,rc,json
+e1_a_1mm,er_a87,hold,82,,103,max_steps,1857.4,ok,0,diagnostics/branch37_postentry_final_validation/e1_trajectories/e1_a_1mm.json
+e1_a_3mm,er_a87,hold,83,,104,max_steps,2001.9,ok,0,diagnostics/branch37_postentry_final_validation/e1_trajectories/e1_a_3mm.json
+e1_a_41mm,er_a87,hold,84,,105,max_steps,2054.9,ok,0,diagnostics/branch37_postentry_final_validation/e1_trajectories/e1_a_41mm.json
+e1_b_1mm,er_b87,hold,80,,101,max_steps,1703.8,ok,0,diagnostics/branch37_postentry_final_validation/e1_trajectories/e1_b_1mm.json
+e1_b_3mm,er_b87,hold,81,,102,max_steps,2009.3,ok,0,diagnostics/branch37_postentry_final_validation/e1_trajectories/e1_b_3mm.json
+e1_b_41mm,er_b87,hold,82,,103,max_steps,2020.4,ok,0,diagnostics/branch37_postentry_final_validation/e1_trajectories/e1_b_41mm.json

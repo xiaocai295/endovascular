@@ -1,0 +1,2027 @@
+{
+ "mode": "mp",
+ "steps": 55,
+ "junctions": [
+  {
+   "s": 66.79238891601562,
+   "s_end": 67.18477630615234,
+   "from": "brain_branch_1",
+   "to": "brain_branch_156"
+  },
+  {
+   "s": 79.14148712158203,
+   "s_end": 79.14148712158203,
+   "from": "brain_branch_156",
+   "to": "brain_branch_48"
+  },
+  {
+   "s": 85.63382720947266,
+   "s_end": 86.77323913574219,
+   "from": "brain_branch_48",
+   "to": "brain_branch_49"
+  },
+  {
+   "s": 92.8775863647461,
+   "s_end": 93.40377807617188,
+   "from": "brain_branch_49",
+   "to": "brain_branch_51"
+  },
+  {
+   "s": 104.32173156738281,
+   "s_end": 104.32173156738281,
+   "from": "brain_branch_51",
+   "to": "brain_branch_116"
+  },
+  {
+   "s": 109.43094635009766,
+   "s_end": 109.43094635009766,
+   "from": "brain_branch_116",
+   "to": "brain_branch_65"
+  },
+  {
+   "s": 114.74930572509766,
+   "s_end": 114.74930572509766,
+   "from": "brain_branch_65",
+   "to": "brain_branch_37"
+  }
+ ],
+ "stopped_by": "terminal",
+ "records": [
+  {
+   "step": -1,
+   "kind": "initial",
+   "pos0_head": [
+    [
+     57.28,
+     86.3,
+     5.91
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "ins": [
+    0.0,
+    0.0
+   ],
+   "rot0": null,
+   "tip_v": [
+    57.28,
+    86.3,
+    5.91
+   ]
+  },
+  {
+   "step": 0,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    57.15135955810547,
+    86.50927734375,
+    6.177802562713623
+   ],
+   "s": 0.0,
+   "arc": 0.0,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "in",
+   "actual_d": 0.36070152334289857,
+   "actual_align": 0.925486240519367,
+   "local_r": 2.0819966793060303,
+   "ins": [
+    1.320000000000001,
+    1.0560000000000005
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 1,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    56.839744567871094,
+    87.18341064453125,
+    6.612394332885742
+   ],
+   "s": 0.8857518851072299,
+   "arc": 0.006868423426699984,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.5259032142089807,
+   "actual_align": 0.7331574825964939,
+   "local_r": 1.9642798900604248,
+   "ins": [
+    2.6399999999999975,
+    2.1120000000000014
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 2,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    56.48907470703125,
+    88.14152526855469,
+    6.878788948059082
+   ],
+   "s": 1.7395907707809948,
+   "arc": 0.013489382527768259,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.1625349004280823,
+   "actual_align": 0.0,
+   "local_r": 1.943199872970581,
+   "ins": [
+    3.959999999999989,
+    3.1680000000000024
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 3,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    56.08858108520508,
+    88.95067596435547,
+    7.418065071105957
+   ],
+   "s": 2.607151420076447,
+   "arc": 0.02021674488272679,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6510933295862336,
+   "actual_align": 0.0,
+   "local_r": 1.9395995140075684,
+   "ins": [
+    5.279999999999999,
+    4.224000000000003
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 4,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    55.649173736572266,
+    89.53813934326172,
+    8.516640663146973
+   ],
+   "s": 4.350348572824118,
+   "arc": 0.033734092531204386,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.7712355836623137,
+   "actual_align": 0.0,
+   "local_r": 1.8912320137023926,
+   "ins": [
+    6.60000000000001,
+    5.280000000000004
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 5,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    55.198638916015625,
+    90.01428985595703,
+    9.675128936767578
+   ],
+   "s": 5.205989993818759,
+   "arc": 0.04036902910839608,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.7746354542854035,
+   "actual_align": 0.0,
+   "local_r": 1.9319286346435547,
+   "ins": [
+    7.920000000000021,
+    6.336000000000005
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 6,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    54.8326530456543,
+    90.49134063720703,
+    10.868531227111816
+   ],
+   "s": 6.99578925017654,
+   "arc": 0.05424774542630691,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.8026579427613012,
+   "actual_align": 0.0,
+   "local_r": 1.8504307270050049,
+   "ins": [
+    9.239999999999995,
+    7.392000000000006
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 7,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    54.5921745300293,
+    90.99490356445312,
+    12.09192943572998
+   ],
+   "s": 7.8957343798217,
+   "arc": 0.06122622813137174,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.720052536489975,
+   "actual_align": 0.0,
+   "local_r": 1.804399847984314,
+   "ins": [
+    10.559999999999967,
+    8.44799999999999
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 8,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    54.537818908691406,
+    91.53138732910156,
+    13.336575508117676
+   ],
+   "s": 8.783999180725127,
+   "arc": 0.06811413756765762,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.766833127085988,
+   "actual_align": 0.0,
+   "local_r": 1.804399847984314,
+   "ins": [
+    11.879999999999939,
+    9.503999999999952
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 9,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    54.842830657958984,
+    92.13910675048828,
+    14.567781448364258
+   ],
+   "s": 10.583398289225329,
+   "arc": 0.08206729442637506,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.799061007814312,
+   "actual_align": 0.0,
+   "local_r": 2.0535595417022705,
+   "ins": [
+    13.19999999999991,
+    10.559999999999913
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 10,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    55.616981506347656,
+    92.87523651123047,
+    15.725520133972168
+   ],
+   "s": 11.504221142214002,
+   "arc": 0.08920767014744108,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.810155539817922,
+   "actual_align": 0.0,
+   "local_r": 2.0327296257019043,
+   "ins": [
+    14.519999999999882,
+    11.615999999999875
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 11,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    56.633331298828125,
+    93.52944946289062,
+    16.562267303466797
+   ],
+   "s": 13.472864137153524,
+   "arc": 0.10447320205609122,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.9185717618310998,
+   "actual_align": 0.0,
+   "local_r": 1.804399847984314,
+   "ins": [
+    15.839999999999854,
+    12.671999999999837
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 12,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    57.67750930786133,
+    94.20552825927734,
+    16.812973022460938
+   ],
+   "s": 14.262618394921727,
+   "arc": 0.11059722700776772,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.7573766494569545,
+   "actual_align": 0.0,
+   "local_r": 1.759229302406311,
+   "ins": [
+    17.159999999999894,
+    13.727999999999799
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 13,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    58.479576110839844,
+    94.73377990722656,
+    16.785411834716797
+   ],
+   "s": 14.262618394921727,
+   "arc": 0.11059722700776772,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.7453070764206358,
+   "actual_align": 0.0,
+   "local_r": 1.759229302406311,
+   "ins": [
+    18.479999999999944,
+    14.78399999999976
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 14,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    60.18437576293945,
+    95.76448059082031,
+    16.257680892944336
+   ],
+   "s": 16.123564896414504,
+   "arc": 0.1250276434275318,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.7037175923446097,
+   "actual_align": 0.0,
+   "local_r": 1.7574865818023682,
+   "ins": [
+    19.799999999999994,
+    15.839999999999723
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 15,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    61.821468353271484,
+    96.5863265991211,
+    15.737513542175293
+   ],
+   "s": 18.636578445924073,
+   "arc": 0.14451441102608617,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6955617515420616,
+   "actual_align": 0.0,
+   "local_r": 1.7890959978103638,
+   "ins": [
+    21.120000000000044,
+    16.895999999999752
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 16,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    63.429229736328125,
+    97.37379455566406,
+    14.926210403442383
+   ],
+   "s": 20.467714478683707,
+   "arc": 0.15871366686324215,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6589322648882594,
+   "actual_align": 0.0,
+   "local_r": 1.803940773010254,
+   "ins": [
+    22.440000000000094,
+    17.951999999999792
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 17,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    64.92521667480469,
+    98.10466003417969,
+    13.945426940917969
+   ],
+   "s": 22.084569528086316,
+   "arc": 0.17125131457883308,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6611089814400568,
+   "actual_align": 0.0,
+   "local_r": 1.8037068843841553,
+   "ins": [
+    23.760000000000144,
+    19.007999999999832
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 18,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    65.9723129272461,
+    98.58968353271484,
+    13.13642692565918
+   ],
+   "s": 23.82757498897221,
+   "arc": 0.18476717578297308,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.619749017514278,
+   "actual_align": 0.0,
+   "local_r": 1.801792860031128,
+   "ins": [
+    25.080000000000194,
+    20.063999999999872
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 19,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    67.03894805908203,
+    99.00611114501953,
+    12.32656192779541
+   ],
+   "s": 24.784792592354194,
+   "arc": 0.19218976886130731,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.5875031474895311,
+   "actual_align": 0.0,
+   "local_r": 1.758000135421753,
+   "ins": [
+    26.400000000000244,
+    21.119999999999912
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 20,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    68.20946502685547,
+    99.39598083496094,
+    11.61301040649414
+   ],
+   "s": 26.369092450744116,
+   "arc": 0.20447497247785448,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.5595067343480913,
+   "actual_align": 0.0,
+   "local_r": 1.6655998229980469,
+   "ins": [
+    27.720000000000294,
+    22.175999999999952
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 21,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    69.57439422607422,
+    99.81707000732422,
+    11.07997989654541
+   ],
+   "s": 27.331919663732865,
+   "arc": 0.21194106438998808,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.587383676542004,
+   "actual_align": 0.0,
+   "local_r": 1.6259994506835938,
+   "ins": [
+    29.040000000000344,
+    23.231999999999992
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 22,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    71.02131652832031,
+    100.35685729980469,
+    10.918073654174805
+   ],
+   "s": 29.18774484533643,
+   "arc": 0.22633176834162863,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6073101776095722,
+   "actual_align": 0.0,
+   "local_r": 1.663213849067688,
+   "ins": [
+    30.360000000000394,
+    24.288000000000032
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 23,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    72.34294128417969,
+    100.78657531738281,
+    11.09367561340332
+   ],
+   "s": 29.78574334404244,
+   "arc": 0.23096885347427448,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.5217559693028544,
+   "actual_align": 0.0,
+   "local_r": 1.6579340696334839,
+   "ins": [
+    31.680000000000444,
+    25.344000000000072
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 24,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    73.59423828125,
+    101.30699920654297,
+    11.66750717163086
+   ],
+   "s": 30.792743610034627,
+   "arc": 0.2387774783656531,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6728150235906152,
+   "actual_align": 0.0,
+   "local_r": 1.6503673791885376,
+   "ins": [
+    33.00000000000049,
+    26.400000000000112
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 25,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    74.64501953125,
+    101.6885757446289,
+    12.425446510314941
+   ],
+   "s": 32.495127562659626,
+   "arc": 0.25197834648464346,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.6060453957995255,
+   "actual_align": 0.0,
+   "local_r": 1.6417657136917114,
+   "ins": [
+    34.32000000000054,
+    27.456000000000152
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 26,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    75.68987274169922,
+    101.84339904785156,
+    13.48910903930664
+   ],
+   "s": 33.50008120807784,
+   "arc": 0.2597711011792636,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.5631973192697892,
+   "actual_align": 0.0,
+   "local_r": 1.643336296081543,
+   "ins": [
+    35.64000000000059,
+    28.512000000000192
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 27,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.49339294433594,
+    101.73338317871094,
+    14.889242172241211
+   ],
+   "s": 34.162396618018185,
+   "arc": 0.26490692166577373,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.443599584384679,
+   "actual_align": 0.0,
+   "local_r": 1.5999650955200195,
+   "ins": [
+    36.96000000000064,
+    29.568000000000232
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 28,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.74322509765625,
+    102.06261444091797,
+    16.598417282104492
+   ],
+   "s": 35.89825511963969,
+   "arc": 0.27836736290043185,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.1692699335834231,
+   "actual_align": 0.0,
+   "local_r": 1.5268000364303589,
+   "ins": [
+    38.28000000000069,
+    30.624000000000272
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 29,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    77.00979614257812,
+    102.2764892578125,
+    17.665794372558594
+   ],
+   "s": 36.772072457786756,
+   "arc": 0.28514324176323474,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.2457539103795083,
+   "actual_align": 0.0,
+   "local_r": 1.4998970031738281,
+   "ins": [
+    39.60000000000074,
+    31.680000000000312
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 30,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.84381103515625,
+    102.4591293334961,
+    18.61603546142578
+   ],
+   "s": 37.67407326806901,
+   "arc": 0.29213766491988996,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.9855452880365722,
+   "actual_align": 0.674229111708602,
+   "local_r": 1.5103482007980347,
+   "ins": [
+    40.92000000000079,
+    32.73600000000035
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 31,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.5639877319336,
+    102.15364074707031,
+    19.513486862182617
+   ],
+   "s": 38.58894509012497,
+   "arc": 0.2992318943092817,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.5050948072653495,
+   "actual_align": 0.6506949248307022,
+   "local_r": 1.4712932109832764,
+   "ins": [
+    42.24000000000084,
+    33.79200000000039
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 32,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.74777221679688,
+    102.2625961303711,
+    20.234893798828125
+   ],
+   "s": 39.54682455496005,
+   "arc": 0.3066596196879656,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.5813784811869696,
+   "actual_align": 0.5708546104710854,
+   "local_r": 1.4724955558776855,
+   "ins": [
+    43.56000000000089,
+    34.84800000000043
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 33,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.55548095703125,
+    102.47492218017578,
+    21.422142028808594
+   ],
+   "s": 40.46435908188206,
+   "arc": 0.3137744966026834,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.5190472777925736,
+   "actual_align": 0.3447978414998643,
+   "local_r": 1.5155029296875,
+   "ins": [
+    44.88000000000094,
+    35.90400000000047
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 34,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.17703247070312,
+    102.80695343017578,
+    22.76316261291504
+   ],
+   "s": 42.262577521104255,
+   "arc": 0.3277184981475206,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.34020279940789666,
+   "actual_align": 0.23008592052401597,
+   "local_r": 1.3880000114440918,
+   "ins": [
+    46.20000000000099,
+    36.96000000000051
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 35,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    75.35952758789062,
+    102.91213989257812,
+    23.955799102783203
+   ],
+   "s": 43.10170340072434,
+   "arc": 0.334225367561448,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.131588936857922,
+   "actual_align": 0.0,
+   "local_r": 1.3880000114440918,
+   "ins": [
+    47.52000000000104,
+    38.01600000000055
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 36,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    75.23863220214844,
+    103.21003723144531,
+    25.067466735839844
+   ],
+   "s": 43.9622568064656,
+   "arc": 0.3408983933503846,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.5448494765877139,
+   "actual_align": 0.0,
+   "local_r": 1.376693844795227,
+   "ins": [
+    48.84000000000109,
+    39.07200000000059
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 37,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    75.95907592773438,
+    104.13941955566406,
+    26.51805305480957
+   ],
+   "s": 45.76439682248193,
+   "arc": 0.35487280414455585,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.676180667297714,
+   "actual_align": 0.0,
+   "local_r": 1.3853999376296997,
+   "ins": [
+    50.16000000000114,
+    40.12800000000063
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 38,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    76.7951431274414,
+    106.28620147705078,
+    27.54915428161621
+   ],
+   "s": 47.60995647572656,
+   "arc": 0.3691839056740583,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.4853728581260837,
+   "actual_align": 0.0,
+   "local_r": 1.3558616638183594,
+   "ins": [
+    51.48000000000119,
+    41.18400000000067
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 39,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    77.20210266113281,
+    108.92652893066406,
+    27.5581111907959
+   ],
+   "s": 49.41353465755163,
+   "arc": 0.3831694684983842,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.3571149347003029,
+   "actual_align": 0.0,
+   "local_r": 1.2491999864578247,
+   "ins": [
+    52.80000000000124,
+    42.24000000000071
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 40,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    77.16553497314453,
+    111.45978546142578,
+    26.87019920349121
+   ],
+   "s": 51.838121991022525,
+   "arc": 0.40197054893782974,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.3455010216650756,
+   "actual_align": 0.0,
+   "local_r": 1.2449504137039185,
+   "ins": [
+    54.12000000000129,
+    43.29600000000075
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 41,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    77.21961212158203,
+    113.96051788330078,
+    27.599443435668945
+   ],
+   "s": 56.49135896450472,
+   "arc": 0.4380533418463455,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.0960224684933413,
+   "actual_align": 0.0,
+   "local_r": 1.0751641988754272,
+   "ins": [
+    55.44000000000134,
+    44.35200000000079
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 42,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    78.6107177734375,
+    115.48764038085938,
+    27.825515747070312
+   ],
+   "s": 57.43411670714923,
+   "arc": 0.4453638082130058,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.0641632974117845,
+   "actual_align": 0.0,
+   "local_r": 1.108715534210205,
+   "ins": [
+    56.76000000000139,
+    45.40800000000083
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 43,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    78.71975708007812,
+    115.49016571044922,
+    27.75692367553711
+   ],
+   "s": 57.43411670714923,
+   "arc": 0.4453638082130058,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.070840513470534,
+   "actual_align": 0.0,
+   "local_r": 1.108715534210205,
+   "ins": [
+    58.08000000000144,
+    46.46400000000087
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 44,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    78.75106048583984,
+    115.34628295898438,
+    28.194042205810547
+   ],
+   "s": 57.43411670714923,
+   "arc": 0.4453638082130058,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.1344921476913392,
+   "actual_align": 0.0,
+   "local_r": 1.108715534210205,
+   "ins": [
+    59.40000000000149,
+    47.52000000000091
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 45,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    79.00717163085938,
+    114.69994354248047,
+    29.106422424316406
+   ],
+   "s": 58.31441532834417,
+   "arc": 0.4521899451639591,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.0915047976433114,
+   "actual_align": 0.0,
+   "local_r": 1.0731884241104126,
+   "ins": [
+    60.72000000000154,
+    48.57600000000095
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 46,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    79.65897369384766,
+    113.82923889160156,
+    30.180444717407227
+   ],
+   "s": 60.151052249953146,
+   "arc": 0.46643185677693194,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.0020926045097354,
+   "actual_align": 0.0,
+   "local_r": 1.0742815732955933,
+   "ins": [
+    62.04000000000159,
+    49.63200000000099
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 47,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    79.93235778808594,
+    113.04075622558594,
+    31.264326095581055
+   ],
+   "s": 61.75133024492107,
+   "arc": 0.4788409603359264,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.8297043557368762,
+   "actual_align": 0.7878926095441241,
+   "local_r": 0.9636773467063904,
+   "ins": [
+    63.36000000000164,
+    50.68800000000103
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 48,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    79.6948471069336,
+    111.99755096435547,
+    32.445430755615234
+   ],
+   "s": 63.55372585008643,
+   "arc": 0.4928173530558811,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.8030813274811963,
+   "actual_align": 0.89044165765608,
+   "local_r": 0.9161632657051086,
+   "ins": [
+    64.68000000000168,
+    51.74400000000107
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 49,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    79.9105453491211,
+    111.35399627685547,
+    33.46253967285156
+   ],
+   "s": 65.2427390569299,
+   "arc": 0.5059145398335135,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.4587567045810222,
+   "actual_align": 0.9305650632614104,
+   "local_r": 0.9349426031112671,
+   "ins": [
+    66.00000000000173,
+    52.80000000000111
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 50,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    80.25887298583984,
+    111.15128326416016,
+    34.387752532958984
+   ],
+   "s": 65.2427390569299,
+   "arc": 0.5059145398335135,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.7456595983027021,
+   "actual_align": 0.8674183352099183,
+   "local_r": 0.9349426031112671,
+   "ins": [
+    67.32000000000178,
+    53.85600000000115
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 51,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    80.21340942382812,
+    111.0015869140625,
+    35.102745056152344
+   ],
+   "s": 66.08564155233421,
+   "arc": 0.512450694419465,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.0082512504498151,
+   "actual_align": 0.0,
+   "local_r": 0.8088477253913879,
+   "ins": [
+    68.64000000000183,
+    54.91200000000119
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 52,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    80.37814331054688,
+    111.09320068359375,
+    34.894657135009766
+   ],
+   "s": 66.08564155233421,
+   "arc": 0.512450694419465,
+   "expected": "brain_branch_1",
+   "actual": "brain_branch_1",
+   "state": "out",
+   "actual_d": 1.0066198102995942,
+   "actual_align": 0.0,
+   "local_r": 0.8088477253913879,
+   "ins": [
+    69.96000000000188,
+    55.96800000000123
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 53,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    79.94802856445312,
+    110.73587036132812,
+    35.45830535888672
+   ],
+   "s": 66.79354719988793,
+   "arc": 0.5179400372199746,
+   "expected": "brain_branch_156",
+   "actual": "brain_branch_1",
+   "state": "junction",
+   "actual_d": 0.98163036585239,
+   "actual_align": 0.43606486075512424,
+   "local_r": 0.9715999364852905,
+   "ins": [
+    71.28000000000193,
+    57.02400000000127
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": false
+  },
+  {
+   "step": 54,
+   "kind": "step",
+   "action": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ]
+   ],
+   "tip_v": [
+    80.2295150756836,
+    109.92729187011719,
+    36.01110076904297
+   ],
+   "s": 67.6508695010138,
+   "arc": 0.5245880079172907,
+   "expected": "brain_branch_156",
+   "actual": "brain_branch_156",
+   "state": "out",
+   "actual_d": 1.0024412288586646,
+   "actual_align": 0.0,
+   "local_r": 0.9322445392608643,
+   "ins": [
+    72.60000000000198,
+    58.08000000000131
+   ],
+   "contacts_point": -1,
+   "contacts_line": -1,
+   "terminal": false,
+   "truncated": true
+  }
+ ],
+ "final_s": 67.6508695010138,
+ "final_ins": [
+  72.60000000000198,
+  58.08000000000131
+ ]
+}

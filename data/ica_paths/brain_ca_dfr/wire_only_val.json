@@ -1,0 +1,88 @@
+{
+  "schema_version": "reference_path_manifest_v2",
+  "path_kind": "ltto_ca_dfr_smoothed",
+  "ca_dfr_optimized": true,
+  "units": "m",
+  "benchmark": "wire_only",
+  "curvature_constraint": {
+    "kappa_p95_1_per_mm_max": 1.5,
+    "wall_clearance_min_mm": 0.2
+  },
+  "generated": "2026-11-24T20:54:33",
+  "n_paths": 3,
+  "paths": [
+    {
+      "branch": "brain_branch_37",
+      "out": "data/ica_paths/brain_ca_dfr/brain_branch_37_smoothed.npy",
+      "raw_ltto": "data/ica_paths/brain_ca_dfr/brain_branch_37.npy",
+      "units": "m",
+      "path_kind": "ltto_ca_dfr_smoothed",
+      "ca_dfr_optimized": true,
+      "status": "ok",
+      "n_points": 1289,
+      "length_mm": 127.7,
+      "goal_mm": [
+        110.1958,
+        117.6725,
+        36.727
+      ],
+      "kappa_p95_1_per_mm": 0.5661,
+      "kappa_max_1_per_mm": 1.5835,
+      "wall_min_esdf_mm": 0.5207,
+      "wall_min_collision_mm": 0.5955,
+      "sha256": "05c89fb005de99b0a89d8a28e54a11fc1d8dd83b85eaeba0a6a0e0952ffedcb2",
+      "physical_feasible": true,
+      "provenance": "vascular_navigation LTTO/CA-DFR inference (summary.json physical_validation), then 10x Laplacian smooth (alpha=0.5); copied byte-identical into endovascular",
+      "benchmark": "wire_only"
+    },
+    {
+      "branch": "brain_branch_49",
+      "out": "data/ica_paths/brain_ca_dfr/brain_branch_49_smoothed.npy",
+      "raw_ltto": "data/ica_paths/brain_ca_dfr/brain_branch_49.npy",
+      "units": "m",
+      "path_kind": "ltto_ca_dfr_smoothed",
+      "ca_dfr_optimized": true,
+      "status": "ok",
+      "n_points": 934,
+      "length_mm": 92.62,
+      "goal_mm": [
+        93.2345,
+        99.2121,
+        38.9478
+      ],
+      "kappa_p95_1_per_mm": 0.5601,
+      "kappa_max_1_per_mm": 1.9105,
+      "wall_min_esdf_mm": 0.6715,
+      "wall_min_collision_mm": 0.7288,
+      "sha256": "1b56b02edc8d800233762501e4536853581cd20dcde1fad513f247e91208e513",
+      "physical_feasible": true,
+      "provenance": "vascular_navigation LTTO/CA-DFR inference (summary.json physical_validation), then 10x Laplacian smooth (alpha=0.5); copied byte-identical into endovascular",
+      "benchmark": "wire_only"
+    },
+    {
+      "branch": "brain_branch_75",
+      "out": "data/ica_paths/brain_ca_dfr/brain_branch_75_smoothed.npy",
+      "raw_ltto": "data/ica_paths/brain_ca_dfr/brain_branch_75.npy",
+      "units": "m",
+      "path_kind": "ltto_ca_dfr_smoothed",
+      "ca_dfr_optimized": true,
+      "status": "ok",
+      "n_points": 1008,
+      "length_mm": 101.46,
+      "goal_mm": [
+        52.3487,
+        120.2312,
+        37.9762
+      ],
+      "kappa_p95_1_per_mm": 1.3318,
+      "kappa_max_1_per_mm": 2.1105,
+      "wall_min_esdf_mm": 0.6812,
+      "wall_min_collision_mm": 0.6615,
+      "sha256": "a07861c67ddf3c7f71330bcc11970b3c28760b46eb7a686690799b28152e3e1f",
+      "physical_feasible": true,
+      "provenance": "vascular_navigation LTTO/CA-DFR inference (summary.json physical_validation), then 10x Laplacian smooth (alpha=0.5); copied byte-identical into endovascular",
+      "benchmark": "wire_only"
+    }
+  ],
+  "coverage_note": "derived from brain_wire_only_val restricted to branches with validated CA-DFR paths; dropped ['brain_branch_155', 'brain_branch_47']"
+}

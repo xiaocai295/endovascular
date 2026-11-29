@@ -23,6 +23,7 @@ class BenchAgentSingle(eve_rl.agent.Single):
         consecutive_action_steps,
         stochastic_eval: bool = False,
         ff_only: bool = False,
+        exploration_action_noise: float = 0.25,
     ):
 
         obs_dict = env_train.observation_space.sample()
@@ -102,6 +103,7 @@ class BenchAgentSingle(eve_rl.agent.Single):
             gamma=gamma,
             reward_scaling=reward_scaling,
             stochastic_eval=stochastic_eval,
+            exploration_action_noise=exploration_action_noise,
         )
 
         replay_buffer = eve_rl.replaybuffer.VanillaEpisodeShared(
@@ -140,6 +142,8 @@ class BenchAgentSynchron(eve_rl.agent.Synchron):
         n_worker,
         stochastic_eval: bool = False,
         ff_only: bool = False,
+        worker_finish_timeout: float = 180,
+        exploration_action_noise: float = 0.25,
     ):
 
         obs_dict = env_train.observation_space.sample()
@@ -219,6 +223,7 @@ class BenchAgentSynchron(eve_rl.agent.Synchron):
             gamma=gamma,
             reward_scaling=reward_scaling,
             stochastic_eval=stochastic_eval,
+            exploration_action_noise=exploration_action_noise,
         )
 
         replay_buffer = eve_rl.replaybuffer.VanillaEpisodeShared(
@@ -235,7 +240,7 @@ class BenchAgentSynchron(eve_rl.agent.Synchron):
             worker_device=worker_device,
             n_worker=n_worker,
             normalize_actions=True,
-            timeout_worker_after_reaching_limit=180,
+            timeout_worker_after_reaching_limit=worker_finish_timeout,
         )
 
 
@@ -259,6 +264,7 @@ def create_bench_agent(
     stochastic_eval: bool = False,
     single: bool = False,
     ff_only: bool = False,
+    exploration_action_noise: float = 0.25,
 ):
     obs_dict = train_env.observation_space.sample()
     obs_list = [obs.flatten() for obs in obs_dict.values()]
@@ -337,6 +343,7 @@ def create_bench_agent(
         gamma=gamma,
         reward_scaling=reward_scaling,
         stochastic_eval=stochastic_eval,
+        exploration_action_noise=exploration_action_noise,
     )
 
     replay_buffer = eve_rl.replaybuffer.VanillaEpisodeShared(

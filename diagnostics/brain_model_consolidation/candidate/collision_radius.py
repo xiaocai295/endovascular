@@ -1,0 +1,170 @@
+"""器械截面 profile 与 BeamAdapter 碰撞点分布重建。
+
+本模块只做几何/材料坐标计算，不修改 SOFA/BeamAdapter 源码。
+
+关键点：
+- 生产 `WireRestShape::getCollisionSampling()` 在 key point 区间内使用
+  `(x_{i+1}-x_i)/numEdgesCollis_i` 作为碰撞点步长；
+- `InterventionalRadiologyController::interventionalRadiologyCollisionControls()`
+  从组合器械最远端向近端按该步长逐个放置碰撞点，并在器械边界处切换；
+- 本模块按同一算法重建每个碰撞点的全局材料坐标、局部材料坐标、所属器械，
+  并额外给出“有效外包络半径” = 所有覆盖该点器械的截面半径最大值。
+
+这不是按数组索引猜半径：所有量都由 xtip、器械 key_points、num_edges_collis 和
+同一套步进规则计算，并会在运行脚本里用实际碰撞点空间弧长做交叉校验。
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, List, Sequence, Tuple
+
+import numpy as np
+
+EPS = 1e-6
+
+
+@dataclass(frozen=True)
+class DeviceProfile:
+    name: str
+    length: float
+    straight_length: float
+    radius: float
+    radius_extremity: float
+    key_points: Tuple[float, ...]
+    num_edges_collis: Tuple[int, ...]
+
+    @property
+    def num_collision_segments(self) -> int:
+        return int(sum(self.num_edges_collis))
+
+
+def profile_from_device(device) -> DeviceProfile:
+    """从 stEVE Device / SOFADevice 构建 profile。
+
+    仅支持可在解析上确定截面半径的 procedural shape；非 procedural
+    （mesh-based）器械没有可用的 straight_length/radiusExtremity 语义，
+    必须显式报错，不能按数组索引猜半径。
+    """
+    sd = device.sofa_device
+    if not getattr(sd, "is_a_procedural_shape", True):
+        raise ValueError(
+            "collision_radius: non-procedural (mesh-based) device is not supported; "
+            "provide an explicit section-radius profile before enabling sphere collision"
+        )
+    num = sd.num_edges_collis
+    if isinstance(num, (int, np.integer)):
+        num = (int(num),)
+    else:
+        num = tuple(int(x) for x in num)
+    return DeviceProfile(
+        name=str(device.name),
+        length=float(sd.length),
+        straight_length=float(sd.straight_length),
+        radius=float(sd.radius),
+        radius_extremity=float(sd.radius_extremity),
+        key_points=tuple(float(x) for x in sd.key_points),
+        num_edges_collis=num,
+    )
+
+
+def get_collision_sampling(profile: DeviceProfile, x_local: float) -> float:
+    """复现 WireRestShape::getCollisionSampling() 的步长。"""
+    x_used = min(max(float(x_local) - EPS, 0.0), profile.length)
+    if len(profile.num_edges_collis) != len(profile.key_points) - 1:
+        # 与 C++ 一致：尺寸不匹配时回退到 length / n0
+        n0 = profile.num_edges_collis[0] if profile.num_edges_collis else 20
+        return profile.length / max(int(n0), 1)
+    for i in range(1, len(profile.key_points)):
+        if x_used < profile.key_points[i]:
+            n = int(profile.num_edges_collis[i - 1])
+            if n <= 0:
+                return profile.length / 20.0
+            return (profile.key_points[i] - profile.key_points[i - 1]) / n
+    # 理论上不会到这里（x_used <= length）；与 C++ 的错误回退一致
+    return profile.length / 20.0
+
+
+def section_radius(profile: DeviceProfile, x_local: float) -> float:
+    """局部材料坐标处的真实外半径。"""
+    x = min(max(float(x_local), 0.0), profile.length)
+    if x > profile.straight_length:
+        return float(profile.radius_extremity)
+    return float(profile.radius)
+
+
+def _covering(profiles: Sequence[DeviceProfile], xtips: np.ndarray, x_abs: float):
+    cover = []
+    for j, p in enumerate(profiles):
+        xb = xtips[j] - p.length
+        if xb - 1e-9 <= x_abs <= xtips[j] + 1e-9:
+            cover.append(j)
+    return cover
+
+
+def compute_collision_distribution(
+    profiles: Sequence[DeviceProfile],
+    xtips: Sequence[float],
+) -> Dict[str, np.ndarray]:
+    """重建 MultiAdaptiveBeamMapping 的碰撞点分布（诊断/半径更新用）。
+
+    返回数组均为 proximal -> distal 顺序，与 CollisionDOFs 顺序一致。
+    """
+    xtips = np.asarray(xtips, dtype=float)
+    n_inst = len(profiles)
+    if n_inst == 0:
+        raise ValueError("no profiles")
+    num_seg = max(p.num_collision_segments for p in profiles)
+    n_pts = num_seg + 1
+
+    x_global = np.zeros(n_pts)
+    x_local = np.zeros(n_pts)
+    inst = np.full(n_pts, -1, dtype=int)
+    r_local = np.zeros(n_pts)
+    r_env = np.zeros(n_pts)
+
+    x_abs = float(np.max(xtips))
+    for k in range(n_pts - 1, -1, -1):
+        cover = _covering(profiles, xtips, x_abs)
+        if cover:
+            step_j = int(min(cover))  # 与 C++ m_idInstrumentCurvAbsTable[node][0] 一致
+        else:
+            step_j = int(np.argmax(xtips))
+        lx = x_abs - (xtips[step_j] - profiles[step_j].length)
+        env = [section_radius(profiles[j], x_abs - (xtips[j] - profiles[j].length))
+               for j in cover]
+        if not env:
+            env = [section_radius(profiles[step_j], lx)]
+        dx = get_collision_sampling(profiles[step_j], lx)
+
+        x_global[k] = x_abs
+        x_local[k] = lx
+        inst[k] = step_j
+        r_local[k] = section_radius(profiles[step_j], lx)
+        r_env[k] = float(max(env))
+
+        x_abs = max(0.0, x_abs - dx)
+
+    # 原数组已经是 proximal -> distal：索引 0 是近端（x_abs 最小），
+    # 索引 n_pts-1 是远端尖端（x_abs = max xtip）。
+    out = {
+        "x_global": x_global,
+        "x_local": x_local,
+        "instrument": inst,
+        "radius_local": r_local,
+        "radius_envelope": r_env,
+        "active": (x_global > 1e-9).astype(bool),
+        "n_points": np.array([n_pts], dtype=int),
+        "num_seg": np.array([num_seg], dtype=int),
+    }
+    return out
+
+
+def envelope_radius_at(profiles: Sequence[DeviceProfile], xtips: Sequence[float],
+                       x_abs: float) -> float:
+    xs = np.asarray(xtips, dtype=float)
+    cover = _covering(profiles, xs, x_abs)
+    if not cover:
+        j = int(np.argmax(xs))
+        return section_radius(profiles[j], x_abs - (xs[j] - profiles[j].length))
+    return float(max(section_radius(profiles[j], x_abs - (xs[j] - profiles[j].length))
+                     for j in cover))

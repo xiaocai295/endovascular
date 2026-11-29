@@ -1,0 +1,123 @@
+{
+ "definition": {
+  "sagitta": "自由预弯末端相对直轴线的横向偏移 R(1-cosθ)",
+  "rest_curvature": "1/R",
+  "lumen_radius": "参考路径点到碰撞网格的实测净空",
+  "note": "sagitta/lumen>1 表示自由形态在该处放不下，必须由壁面强制变形"
+ },
+ "candidates": {
+  "A": {
+   "sagitta_mm": 1.382,
+   "rest_curv_1_per_mm": 0.5,
+   "per_segment": {
+    "branch_1": {
+     "sagitta_over_lumen_mean": 0.937,
+     "sagitta_over_lumen_p95": 1.399,
+     "frac_sagitta_gt_lumen": 0.354,
+     "curv_mismatch_mean": 0.312,
+     "curv_mismatch_p95": 0.457
+    },
+    "155": {
+     "sagitta_over_lumen_mean": 1.641,
+     "sagitta_over_lumen_p95": 1.705,
+     "frac_sagitta_gt_lumen": 1.0,
+     "curv_mismatch_mean": 0.274,
+     "curv_mismatch_p95": 0.465
+    },
+    "154": {
+     "sagitta_over_lumen_mean": 1.658,
+     "sagitta_over_lumen_p95": 1.743,
+     "frac_sagitta_gt_lumen": 1.0,
+     "curv_mismatch_mean": 0.158,
+     "curv_mismatch_p95": 0.351
+    },
+    "131": {
+     "sagitta_over_lumen_mean": 2.081,
+     "sagitta_over_lumen_p95": 2.707,
+     "frac_sagitta_gt_lumen": 1.0,
+     "curv_mismatch_mean": 0.223,
+     "curv_mismatch_p95": 0.453
+    }
+   }
+  },
+  "B": {
+   "sagitta_mm": 0.691,
+   "rest_curv_1_per_mm": 1.0,
+   "per_segment": {
+    "branch_1": {
+     "sagitta_over_lumen_mean": 0.468,
+     "sagitta_over_lumen_p95": 0.7,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.801,
+     "curv_mismatch_p95": 0.956
+    },
+    "155": {
+     "sagitta_over_lumen_mean": 0.821,
+     "sagitta_over_lumen_p95": 0.852,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.685,
+     "curv_mismatch_p95": 0.965
+    },
+    "154": {
+     "sagitta_over_lumen_mean": 0.829,
+     "sagitta_over_lumen_p95": 0.871,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.612,
+     "curv_mismatch_p95": 0.824
+    },
+    "131": {
+     "sagitta_over_lumen_mean": 1.041,
+     "sagitta_over_lumen_p95": 1.354,
+     "frac_sagitta_gt_lumen": 0.456,
+     "curv_mismatch_mean": 0.657,
+     "curv_mismatch_p95": 0.941
+    }
+   }
+  },
+  "C": {
+   "sagitta_mm": 0.0122,
+   "rest_curv_1_per_mm": 0.05,
+   "per_segment": {
+    "branch_1": {
+     "sagitta_over_lumen_mean": 0.008,
+     "sagitta_over_lumen_p95": 0.012,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.151,
+     "curv_mismatch_p95": 0.41
+    },
+    "155": {
+     "sagitta_over_lumen_mean": 0.014,
+     "sagitta_over_lumen_p95": 0.015,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.268,
+     "curv_mismatch_p95": 0.779
+    },
+    "154": {
+     "sagitta_over_lumen_mean": 0.015,
+     "sagitta_over_lumen_p95": 0.015,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.338,
+     "curv_mismatch_p95": 0.622
+    },
+    "131": {
+     "sagitta_over_lumen_mean": 0.018,
+     "sagitta_over_lumen_p95": 0.024,
+     "frac_sagitta_gt_lumen": 0.0,
+     "curv_mismatch_mean": 0.295,
+     "curv_mismatch_p95": 0.67
+    }
+   }
+  }
+ },
+ "lumen_radius_mm": {
+  "min": 0.489,
+  "at_s": 98.4,
+  "131_min": 0.489,
+  "j3_local": 0.796
+ },
+ "path_curvature": {
+  "max": 1.048,
+  "p95": 0.582,
+  "131_max": 1.023
+ }
+}

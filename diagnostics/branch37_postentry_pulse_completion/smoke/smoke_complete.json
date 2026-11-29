@@ -1,0 +1,891 @@
+{
+ "case_id": "smoke_complete",
+ "impl": "nonmp",
+ "seed": 2,
+ "policy": "multi_stage",
+ "args": {
+  "case_id": "smoke_complete",
+  "impl": "nonmp",
+  "seed": 2,
+  "steps": 8,
+  "policy": "multi_stage",
+  "steer_v_push": 15.0,
+  "hold_steps": 5,
+  "stages": "[]",
+  "v_w": 10.0,
+  "v_c": 0.0,
+  "phase_deg": 0.0,
+  "phase_at": "start",
+  "pre_s_mm": 60.0,
+  "phase_v_w": 0.0,
+  "phase_v_c": 0.0,
+  "omega": 3.14,
+  "lookahead_mm": 10.0,
+  "recover": false,
+  "replay": "",
+  "stop_s_mm": 120.0,
+  "stop_on_branch": "",
+  "step_timeout": 600.0,
+  "wall_min": 20.0,
+  "out_dir": "diagnostics/branch37_postentry_pulse_completion/smoke",
+  "no_internals": false,
+  "markers": true
+ },
+ "steps_requested": 8,
+ "steps_run": 8,
+ "stopped_by": "max_steps",
+ "sim_error": false,
+ "error_reason": null,
+ "wall_s": 59.60054278373718,
+ "initial": {
+  "kind": "initial",
+  "step": -1,
+  "impl": "nonmp",
+  "seed": 2,
+  "rot0": [
+   0.9778143650911051,
+   6.217702777960881
+  ],
+  "ins0": [
+   0.1,
+   0.0
+  ],
+  "tip": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "dir": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bend_deg": 90.0,
+  "bend_phase_rad": NaN,
+  "path_s": 0.0,
+  "path_dist": 0.00726970962846768,
+  "actual": "brain_branch_1",
+  "branch_state": "wall",
+  "lcp": {
+   "tolerance": 0.0001,
+   "maxIt": 3000,
+   "build_lcp": 0,
+   "mu": 0.1,
+   "f_graph_available": false
+  },
+  "substeps_per_env_step": 44,
+  "index_first_node": 0,
+  "reset_wall_s": 0.7713160514831543
+ },
+ "path_length_mm": 128.95774707368338,
+ "branch_intervals": [
+  [
+   "brain_branch_1",
+   0.0,
+   66.7923875005279
+  ],
+  [
+   "brain_branch_155",
+   67.18477463262305,
+   67.18477463262305
+  ],
+  [
+   "brain_branch_156",
+   67.6496875068034,
+   79.1414834815574
+  ],
+  [
+   "brain_branch_48",
+   79.61676896110542,
+   85.6338209340188
+  ],
+  [
+   "brain_branch_47",
+   86.77323097141839,
+   86.77323097141839
+  ],
+  [
+   "brain_branch_49",
+   87.7392780442631,
+   92.87757487752884
+  ],
+  [
+   "brain_branch_50",
+   93.40377302279114,
+   93.40377302279114
+  ],
+  [
+   "brain_branch_51",
+   94.30098572411218,
+   104.32172372840544
+  ],
+  [
+   "brain_branch_116",
+   105.36260736612458,
+   109.43093136622676
+  ],
+  [
+   "brain_branch_65",
+   110.20551981581531,
+   114.74927954921547
+  ],
+  [
+   "brain_branch_37",
+   115.43657307451771,
+   128.95774707368338
+  ]
+ ],
+ "lcp": {
+  "tolerance": 0.0001,
+  "maxIt": 3000,
+  "build_lcp": 0,
+  "mu": 0.1,
+  "f_graph_available": false
+ },
+ "records": [
+  {
+   "kind": "step",
+   "step": 0,
+   "action_req": [
+    [
+     8.0,
+     1.8
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     8.0,
+     1.8
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.1560000000000006,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    1.0560000000000005,
+    0.0
+   ],
+   "rot_delta": [
+    0.2376000000000027,
+    0.0
+   ],
+   "tip": [
+    57.16764826037813,
+    86.49869448067706,
+    6.162181501952002
+   ],
+   "dir": [
+    -0.3280998998145966,
+    0.6119899042226533,
+    0.7195962846424373
+   ],
+   "move_vec": [
+    -0.11235173962187162,
+    0.1986944806770623,
+    0.25218150195200195
+   ],
+   "move_dist": 0.3401439694810947,
+   "bend_deg": 8.530685918194495,
+   "bend_phase_rad": 1.0487013642004395,
+   "path_s": 0.3315722491970657,
+   "path_frac": 0.0025711696793804346,
+   "path_dist": 0.0617465314874198,
+   "path_idx": 0,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.33727257609881156,
+   "actual_align": 0.9756236587273489,
+   "local_r": 2.0819966793060303,
+   "d_branches": {
+    "brain_branch_155": 43.030448235287786,
+    "brain_branch_156": 42.8307820009636,
+    "brain_branch_48": 43.2924442944858,
+    "brain_branch_49": 44.79274570898983,
+    "brain_branch_51": 50.3720370550125,
+    "brain_branch_116": 51.37882819713845,
+    "brain_branch_65": 56.377779084623285,
+    "brain_branch_37": 59.837467618257094
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_replay",
+    "ref_case": "er_a87",
+    "ref_step": 0
+   }
+  },
+  {
+   "kind": "step",
+   "step": 1,
+   "action_req": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.1560000000000006,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.0,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    57.03299019684952,
+    86.75975479929973,
+    6.418841354261997
+   ],
+   "dir": [
+    -0.3353350636437767,
+    0.7000141582261614,
+    0.6305002564424086
+   ],
+   "move_vec": [
+    -0.13465806352861165,
+    0.2610603186226683,
+    0.256659852309995
+   ],
+   "move_dist": 0.3900763563976073,
+   "bend_deg": 13.701915652244764,
+   "bend_phase_rad": 1.1271175890192275,
+   "path_s": 0.7036588802887784,
+   "path_frac": 0.005456507237884084,
+   "path_dist": 0.17881314042746177,
+   "path_idx": 1,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.2552001293436185,
+   "actual_align": 0.9517220315425559,
+   "local_r": 1.9642798900604248,
+   "d_branches": {
+    "brain_branch_155": 42.7809807287034,
+    "brain_branch_156": 42.62233808384811,
+    "brain_branch_48": 43.09518376500255,
+    "brain_branch_49": 44.64427043468502,
+    "brain_branch_51": 50.23684130874048,
+    "brain_branch_116": 51.22118609937631,
+    "brain_branch_65": 56.20858286939871,
+    "brain_branch_37": 59.68274308509811
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_pre_hold",
+    "post_step": 0,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 51.3788,
+    "signed": 1.8974,
+    "pulses": 0
+   }
+  },
+  {
+   "kind": "step",
+   "step": 2,
+   "action_req": [
+    [
+     1.5151515151515151,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     1.5151515151515151,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.3560000000000043,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.20000000000000373,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    56.94697504022178,
+    86.93811819761176,
+    6.572457915491099
+   ],
+   "dir": [
+    -0.3350337026254806,
+    0.7411502152913048,
+    0.581763505626396
+   ],
+   "move_vec": [
+    -0.08601515662773807,
+    0.17836339831202963,
+    0.15361656122910183
+   ],
+   "move_dist": 0.25061954614707216,
+   "bend_deg": 23.96712379533442,
+   "bend_phase_rad": 1.0681586856699912,
+   "path_s": 0.9563772915068134,
+   "path_frac": 0.007416206573152695,
+   "path_dist": 0.26436604007869036,
+   "path_idx": 1,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.27364073197011374,
+   "actual_align": 0.9302725765388214,
+   "local_r": 1.9642798900604248,
+   "d_branches": {
+    "brain_branch_155": 42.623751429774444,
+    "brain_branch_156": 42.4945868963526,
+    "brain_branch_48": 42.9751134022991,
+    "brain_branch_49": 44.55505774361499,
+    "brain_branch_51": 50.15570489008666,
+    "brain_branch_116": 51.12241405323715,
+    "brain_branch_65": 56.10274549988045,
+    "brain_branch_37": 59.586586108112776
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_pulse",
+    "post_step": 1,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 51.2212,
+    "signed": 1.7934,
+    "pulses": 1,
+    "pulse_idx": 1,
+    "pulse_mm_cmd": 0.2
+   }
+  },
+  {
+   "kind": "step",
+   "step": 3,
+   "action_req": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.3560000000000043,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.0,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    56.88910963095485,
+    87.06662630921726,
+    6.66884844155157
+   ],
+   "dir": [
+    -0.33296980947123184,
+    0.7703432889023833,
+    0.5437851811365869
+   ],
+   "move_vec": [
+    -0.05786540926693107,
+    0.12850811160549824,
+    0.09639052606047116
+   ],
+   "move_dist": 0.17074505513265967,
+   "bend_deg": 26.097669786293554,
+   "bend_phase_rad": 1.0790559066910441,
+   "path_s": 1.1161497861896819,
+   "path_frac": 0.008655158852549902,
+   "path_dist": 0.3245163745675089,
+   "path_idx": 1,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.3979953075729056,
+   "actual_align": 0.9116330722772444,
+   "local_r": 1.9642798900604248,
+   "d_branches": {
+    "brain_branch_155": 42.51880813303691,
+    "brain_branch_156": 42.411776239998645,
+    "brain_branch_48": 42.897850090860324,
+    "brain_branch_49": 44.49833264066364,
+    "brain_branch_51": 50.10416656678465,
+    "brain_branch_116": 51.05667529056639,
+    "brain_branch_65": 56.03250473819996,
+    "brain_branch_37": 59.52318589075575
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_hold",
+    "post_step": 2,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 51.1224,
+    "signed": 1.7063,
+    "pulses": 1
+   }
+  },
+  {
+   "kind": "step",
+   "step": 4,
+   "action_req": [
+    [
+     1.5151515151515151,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     1.5151515151515151,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.556000000000008,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.20000000000000373,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    56.84207548977277,
+    87.18227016175422,
+    6.737885797821025
+   ],
+   "dir": [
+    -0.32935025498692155,
+    0.7992551706421196,
+    0.50271222557432
+   ],
+   "move_vec": [
+    -0.04703414118208116,
+    0.1156438525369623,
+    0.06903735626945462
+   ],
+   "move_dist": 0.14265997205594227,
+   "bend_deg": 27.451146524372344,
+   "bend_phase_rad": 1.0988843717964691,
+   "path_s": 1.2439675227993183,
+   "path_frac": 0.009646318666598177,
+   "path_dist": 0.3878330162523454,
+   "path_idx": 1,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.5279607208474926,
+   "actual_align": 0.8897916774578717,
+   "local_r": 1.9642798900604248,
+   "d_branches": {
+    "brain_branch_155": 42.43438880140734,
+    "brain_branch_156": 42.34831237014933,
+    "brain_branch_48": 42.839382668066776,
+    "brain_branch_49": 44.45620451536936,
+    "brain_branch_51": 50.06596451726748,
+    "brain_branch_116": 51.003871032790386,
+    "brain_branch_65": 55.97642453664638,
+    "brain_branch_37": 59.4731046235144
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_pulse",
+    "post_step": 3,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 51.0567,
+    "signed": 1.6371,
+    "pulses": 2,
+    "pulse_idx": 2,
+    "pulse_mm_cmd": 0.2
+   }
+  },
+  {
+   "kind": "step",
+   "step": 5,
+   "action_req": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.556000000000008,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.0,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    56.80505658908144,
+    87.27989295336509,
+    6.786653771305219
+   ],
+   "dir": [
+    -0.3251179752868138,
+    0.8238899532491076,
+    0.4642237037039212
+   ],
+   "move_vec": [
+    -0.03701890069132929,
+    0.09762279161087406,
+    0.04876797348419437
+   ],
+   "move_dist": 0.11523421231582974,
+   "bend_deg": 29.071236534502805,
+   "bend_phase_rad": 1.1108622580754575,
+   "path_s": 1.343299876335723,
+   "path_frac": 0.010416589207069456,
+   "path_dist": 0.4462197074907862,
+   "path_idx": 2,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.596770136551185,
+   "actual_align": 0.869599731147722,
+   "local_r": 1.943199872970581,
+   "d_branches": {
+    "brain_branch_155": 42.368559811631414,
+    "brain_branch_156": 42.300742668090066,
+    "brain_branch_48": 42.796033867635266,
+    "brain_branch_49": 44.425496098996376,
+    "brain_branch_51": 50.03816646028047,
+    "brain_branch_116": 50.962761045441695,
+    "brain_branch_65": 55.9329623143038,
+    "brain_branch_37": 59.434621655262156
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_hold",
+    "post_step": 4,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 51.0039,
+    "signed": 1.5665,
+    "pulses": 2
+   }
+  },
+  {
+   "kind": "step",
+   "step": 6,
+   "action_req": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.556000000000008,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.0,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    56.786049655991775,
+    87.33006348751469,
+    6.811652916419479
+   ],
+   "dir": [
+    -0.3227356166990725,
+    0.835592435511989,
+    0.4445525879229721
+   ],
+   "move_vec": [
+    -0.01900693308966339,
+    0.0501705341496006,
+    0.02499914511425949
+   ],
+   "move_dist": 0.05918870887910113,
+   "bend_deg": 30.114560345403937,
+   "bend_phase_rad": 1.11412187603434,
+   "path_s": 1.394291557070725,
+   "path_frac": 0.010812003068524919,
+   "path_dist": 0.47626144636221474,
+   "path_idx": 2,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.588247978109882,
+   "actual_align": 0.8580111430674052,
+   "local_r": 1.943199872970581,
+   "d_branches": {
+    "brain_branch_155": 42.33484589868554,
+    "brain_branch_156": 42.27643521273011,
+    "brain_branch_48": 42.77389790874204,
+    "brain_branch_49": 44.40985285252667,
+    "brain_branch_51": 50.024005616554525,
+    "brain_branch_116": 50.941743710397176,
+    "brain_branch_65": 55.91072982953331,
+    "brain_branch_37": 59.41494559005207
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_done",
+    "post_step": 5,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 50.9628,
+    "signed": 1.5027,
+    "pulses": 2
+   }
+  },
+  {
+   "kind": "step",
+   "step": 7,
+   "action_req": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "action_exec": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "ins": [
+    1.556000000000008,
+    0.0
+   ],
+   "rot": [
+    1.2154143650911078,
+    6.217702777960881
+   ],
+   "ins_delta": [
+    0.0,
+    0.0
+   ],
+   "rot_delta": [
+    0.0,
+    0.0
+   ],
+   "tip": [
+    56.77623056331242,
+    87.35597851475153,
+    6.8245728316177
+   ],
+   "dir": [
+    -0.3214551179742439,
+    0.8413845627444567,
+    0.4344405882321361
+   ],
+   "move_vec": [
+    -0.009819092679357766,
+    0.025915027236834476,
+    0.012919915198221332
+   ],
+   "move_dist": 0.030576582975553702,
+   "bend_deg": 30.675845953597438,
+   "bend_phase_rad": 1.1154364043417515,
+   "path_s": 1.4206367080174103,
+   "path_frac": 0.011016295959371036,
+   "path_dist": 0.4917760734667511,
+   "path_idx": 2,
+   "actual": "brain_branch_1",
+   "branch_state": "junction",
+   "actual_d": 0.5861366404459629,
+   "actual_align": 0.8519324588365361,
+   "local_r": 1.943199872970581,
+   "d_branches": {
+    "brain_branch_155": 42.31744916341095,
+    "brain_branch_156": 42.26328906798963,
+    "brain_branch_48": 42.762486913351026,
+    "brain_branch_49": 44.401797509625844,
+    "brain_branch_51": 50.016713360875,
+    "brain_branch_116": 50.9309081877884,
+    "brain_branch_65": 55.89926387171177,
+    "brain_branch_37": 59.404799625386
+   },
+   "contacts_point": 0,
+   "contacts_line": 0,
+   "catheter_tip": null,
+   "catheter_dir": null,
+   "catheter_nearest_branch": null,
+   "catheter_nearest_d": null,
+   "catheter_local_r": null,
+   "policy_tag": {
+    "policy_stage": "complete_done",
+    "post_step": 6,
+    "arc51": 0.0,
+    "arc116": 0.0,
+    "d116": 50.9417,
+    "signed": 1.4694,
+    "pulses": 2
+   }
+  }
+ ]
+}

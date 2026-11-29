@@ -49,6 +49,14 @@ class SingleEvalOnly(AgentEvalOnly):
         step_limit, episode_limit = self._log_and_convert_limits(
             "evaluation", steps, step_limit, episodes, episode_limit, seeds, options
         )
+        # Synchron._split 在 eval seeds 少于 worker 数时会分到空 list；
+        # 空 list 不能进入 seeds.pop(-1) 循环，直接返回空结果。
+        if (
+            seeds is not None
+            and len(seeds) == 0
+            and (options is None or len(options) == 0)
+        ):
+            return []
         seeds = deepcopy(seeds)
         options = deepcopy(options)
         episodes_data = []

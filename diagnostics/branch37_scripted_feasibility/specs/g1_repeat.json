@@ -1,0 +1,8 @@
+[
+  {"case_id": "g1_steer_s2_r1", "group": "G1-repeat", "impl": "nonmp", "seed": 2,
+   "policy": "steer", "v_w": 15.0, "v_c": 12.0, "steps": 70, "stop_s_mm": 80.0,
+   "note": "cold-start repeat 1 of the successful seed-2 no-recovery steering run"},
+  {"case_id": "g1_steer_s2_r2", "group": "G1-repeat", "impl": "nonmp", "seed": 2,
+   "policy": "steer", "v_w": 15.0, "v_c": 12.0, "steps": 70, "stop_s_mm": 80.0,
+   "note": "cold-start repeat 2 of the successful seed-2 no-recovery steering run"}
+]

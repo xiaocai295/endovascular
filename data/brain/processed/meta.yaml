@@ -1,0 +1,41 @@
+origin_xyz:
+- 0.01266106228637695
+- 0.01530747799682617
+- -0.002761593772888184
+voxel: 0.0001388
+spacing_zyx:
+- 0.0001388
+- 0.0001388
+- 0.0001388
+shape_zyx:
+- 922
+- 1211
+- 1079
+axis_order: ZYX for arrays
+esdf_semantics: 'BAND-ESDF: wall=0; inside within band is >0; outside/unknown is constant
+  negative truncation'
+esdf_band_mm: 2.0
+esdf_outside_trunc_m: 0.0005
+esdf_wall_offset_vox: 0.0
+pad_vox: 40.0
+pad_m: 0.0055520000000000005
+occupancy_semantic: wall
+arrays:
+  occupancy.npy: uint8[Z,Y,X] 1=壁薄壳
+  inside.npy: uint8[Z,Y,X] 1=内腔
+  outside.npy: uint8[Z,Y,X] 1=外部
+  labels.npy: uint8[Z,Y,X] 0/1/2=外/壁/内
+  esdf.npy: 'float32[Z,Y,X] band-esdf (m): inside-band>0, wall=0, outside/unknown=-trunc'
+esdf_fix_stats:
+  band_mm: 2.0
+  band_vox: 15
+  n_band: 1610546
+  n_inside: 1610552
+  n_wall: 1468302
+  outside_trunc_m: 0.0005
+  wall_offset_vox: 0.0
+  fix_bad_inside: 0
+  fix_bad_outside: 0
+  fix_band_zeroed: 2036273
+  fix_zero_band_m: 2.7760000000000005e-05
+  fix_zero_band_vox_used: 0.2

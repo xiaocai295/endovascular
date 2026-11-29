@@ -14,11 +14,23 @@ class SofaBeamAdapter(Simulation):
         self,
         friction: float = 0.1,
         dt_simulation: float = 0.006,
+        lmd_contact: float = 0.3,
+        lmd_alarm: float = 0.8,
+        lcp_build: bool = True,
+        lcp_max_iterations: int = 3000,
+        vessel_both_side: bool = False,
     ) -> None:
         self.logger = logging.getLogger(self.__module__)
 
         self.friction = friction
         self.dt_simulation = dt_simulation
+        self.lmd_contact = lmd_contact
+        self.lmd_alarm = lmd_alarm
+        self.lcp_build = lcp_build
+        self.lcp_max_iterations = lcp_max_iterations
+        self.vessel_both_side = vessel_both_side
+        self.tip_guide_max = 3.0  # mm/s，速度级 tip 引导的上限
+        self._tip_guide = np.zeros(3, dtype=float)
 
         self.root = None
         self.camera = None
@@ -75,7 +87,6 @@ class SofaBeamAdapter(Simulation):
         n_steps = int(duration / self.dt_simulation)
         for _ in range(n_steps):
             inserted_lengths = self.inserted_lengths
-
             if len(inserted_lengths) > 1:
                 max_id = np.argmax(inserted_lengths)
                 new_length = inserted_lengths + action[:, 0] * self.dt_simulation
@@ -85,24 +96,71 @@ class SofaBeamAdapter(Simulation):
                         action[new_max_id, 0] = 0.0
                     else:
                         action[max_id, 0] = 0.0
-
             x_tip = self._instruments_combined.m_ircontroller.xtip
             tip_rot = self._instruments_combined.m_ircontroller.rotationInstrument
             for i in range(action.shape[0]):
-                x_tip[i] += float(action[i][0] * self.root.dt.value)
-                tip_rot[i] += float(action[i][1] * self.root.dt.value)
+                x_tip[i] += float(action[i][0] * self.dt_simulation)
+                tip_rot[i] += float(action[i][1] * self.dt_simulation)
             self._instruments_combined.m_ircontroller.xtip = x_tip
             self._instruments_combined.m_ircontroller.rotationInstrument = tip_rot
-            self._sofa.Simulation.animate(self.root, self.root.dt.value)
+            self._apply_tip_guide()
+            self._sofa.Simulation.animate(self.root, self.dt_simulation)
         self._update_properties()
 
+    def set_tip_guide(self, vec) -> None:
+        """设置 tip 速度级引导（vessel 坐标系，mm/s）。
+
+        这是控制辅助层（虚拟导轨），不改变路径、器械直径和接触模型；
+        用于在分叉处给尖端一个有限幅的侧向速度，帮助其进入目标支。
+        """
+        self._tip_guide = np.asarray(vec, dtype=float).reshape(3)
+
+    def _apply_tip_guide(self) -> None:
+        g = self._tip_guide
+        gn = float(np.linalg.norm(g))
+        if gn < 1e-12 or self._instruments_combined is None:
+            return
+        if gn > self.tip_guide_max:
+            g = g * (self.tip_guide_max / gn)
+        mstate = self._instruments_combined.DOFs
+        pos = np.asarray(mstate.position.value, dtype=float)
+        vel = np.asarray(mstate.velocity.value, dtype=float).copy()
+        n = len(pos)
+        if n < 2:
+            return
+        cum = np.concatenate(
+            [[0.0], np.cumsum(np.linalg.norm(np.diff(pos[:, :3], axis=0), axis=1))]
+        )
+        ins = float(self.inserted_lengths[0]) if len(self.inserted_lengths) else 0.0
+        idx = int(np.argmin(np.abs(cum - ins)))
+        m = min(3, idx + 1)
+        for i in range(idx + 1 - m, idx + 1):
+            vel[i, 0:3] += g
+        mstate.velocity.value = vel.tolist()
+
+    def _initial_xtip_rotations(self, n_devices: int):
+        """器械初始状态的唯一定义：首次建场景/episode reset/NaN 恢复共用。"""
+        xtip = np.zeros(n_devices, dtype=float)
+        if n_devices:
+            # 与历史首次建场景一致：导丝初始插入 0.1mm，其余器械 0。
+            xtip[0] = 0.1
+        rotations = np.array(
+            [self._rng.random() * math.pi * 2 for _ in range(n_devices)],
+            dtype=float,
+        )
+        return xtip, rotations
+
+    def _apply_initial_device_state(self) -> None:
+        ctrl = self._instruments_combined.m_ircontroller
+        n_devices = len(ctrl.xtip.value)
+        xtip, rotations = self._initial_xtip_rotations(n_devices)
+        ctrl.xtip.value = xtip.tolist()
+        ctrl.rotationInstrument.value = rotations.tolist()
+        ctrl.indexFirstNode.value = 0
+
     def reset_devices(self):
-        x = self._instruments_combined.m_ircontroller.xtip.value
-        self._instruments_combined.m_ircontroller.xtip.value = x * 0.0
-        ri = self._instruments_combined.m_ircontroller.rotationInstrument.value
-        ri = self._rng.random(ri.shape) * 2 * np.pi
-        self._instruments_combined.m_ircontroller.rotationInstrument.value = ri
-        self._instruments_combined.m_ircontroller.indexFirstNode.value = 0
+        self._tip_guide = np.zeros(3, dtype=float)
+        self._apply_initial_device_state()
         self._sofa.Simulation.reset(self.root)
         self._update_properties()
 
@@ -143,7 +201,7 @@ class SofaBeamAdapter(Simulation):
             self.root.dt = self.dt_simulation
             self._load_plugins()
             self._basic_setup(self.friction)
-            self._add_vessel_tree(mesh_path=mesh_path)
+            self._vessel_object = self._add_vessel_tree(mesh_path=mesh_path)
             self._add_devices(
                 devices=devices,
                 insertion_point=insertion_point,
@@ -169,6 +227,11 @@ class SofaBeamAdapter(Simulation):
             self._vessel_visual_path = vessel_visual_path
             self.simulation_error = False
             self.logger.debug("Sofa Initialized")
+        else:
+            # 几何不变也必须重置器械：仅重播种 RNG 不等于重新初始化器械状态。
+            self._apply_initial_device_state()
+            self._sofa.Simulation.reset(self.root)
+            self.simulation_error = False
         self._update_properties()
 
     def _update_properties(self) -> None:
@@ -186,14 +249,16 @@ class SofaBeamAdapter(Simulation):
             self._instruments_combined.m_ircontroller.rotationInstrument.value
         )
 
-    def _load_plugins(self):
-        self.root.addObject(
+    def _load_plugins(self, root=None):
+        root = self.root if root is None else root
+        root.addObject(
             "RequiredPlugin",
             pluginName="\
             BeamAdapter\
             Sofa.Component.AnimationLoop\
             Sofa.Component.Collision.Detection.Algorithm\
             Sofa.Component.Collision.Detection.Intersection\
+            Sofa.Component.Collision.Response.Contact\
             Sofa.Component.LinearSolver.Direct\
             Sofa.Component.IO.Mesh\
             Sofa.Component.ODESolver.Backward\
@@ -201,32 +266,34 @@ class SofaBeamAdapter(Simulation):
             Sofa.Component.Topology.Mapping",
         )
 
-    def _basic_setup(self, friction: float):
-        self.root.addObject("FreeMotionAnimationLoop")
-        self.root.addObject("DefaultPipeline", draw="0", depth="6", verbose="1")
-        self.root.addObject("BruteForceBroadPhase")
-        self.root.addObject("BVHNarrowPhase")
-        self.root.addObject(
+    def _basic_setup(self, friction: float, root=None):
+        root = self.root if root is None else root
+        root.addObject("FreeMotionAnimationLoop")
+        root.addObject("DefaultPipeline", draw="0", depth="6", verbose="1")
+        root.addObject("BruteForceBroadPhase")
+        root.addObject("BVHNarrowPhase")
+        root.addObject(
             "LocalMinDistance",
-            contactDistance=0.3,
-            alarmDistance=0.5,
+            contactDistance=self.lmd_contact,
+            alarmDistance=self.lmd_alarm,
             angleCone=0.02,
             name="localmindistance",
         )
-        self.root.addObject(
+        root.addObject(
             "DefaultContactManager", response="FrictionContactConstraint"
         )
-        self.root.addObject(
+        root.addObject(
             "LCPConstraintSolver",
             mu=friction,
             tolerance=1e-4,
-            maxIt=2000,
+            maxIt=self.lcp_max_iterations,
             name="LCP",
-            build_lcp=False,
+            build_lcp=self.lcp_build,
         )
 
-    def _add_vessel_tree(self, mesh_path):
-        vessel_object = self.root.addChild("vesselTree")
+    def _add_vessel_tree(self, mesh_path, root=None):
+        root = self.root if root is None else root
+        vessel_object = root.addChild("vesselTree")
         vessel_object.addObject(
             "MeshObjLoader",
             filename=mesh_path,
@@ -239,11 +306,26 @@ class SofaBeamAdapter(Simulation):
             triangles="@meshLoader.triangles",
         )
         vessel_object.addObject("MechanicalObject", name="dofs", src="@meshLoader")
-        vessel_object.addObject("TriangleCollisionModel", moving=False, simulated=False)
+        vessel_object.addObject(
+            "TriangleCollisionModel",
+            moving=False,
+            simulated=False,
+            bothSide=self.vessel_both_side,
+            name="vessel_triangles",
+        )
         vessel_object.addObject("LineCollisionModel", moving=False, simulated=False)
+        # 注意：原始 stEVE 只有 Triangle + Line；这里不再额外加 PointCollisionModel，
+        # 避免 vessel point 与 instrument point 产生非物理点-点接触。
         self._vessel_object = vessel_object
+        return vessel_object
 
     def _add_devices(self, devices: List[Device], insertion_point, insertion_direction):
+        return self._add_devices_combined(devices, insertion_point, insertion_direction)
+
+    def _add_devices_combined(
+        self, devices: List[Device], insertion_point, insertion_direction
+    ):
+        """所有器械共用一根 BeamAdapter 梁（一个 DOF 链，stEVE 原始设计）。"""
         for device in devices:
             sofa_device = device.sofa_device
             topo_lines = self.root.addChild("topolines_" + device.name)
@@ -317,8 +399,7 @@ class SofaBeamAdapter(Simulation):
             name="DOFs",
             template="Rigid3d",
         )
-        x_tip = []
-        rotations = []
+        x_tip, rotations = self._initial_xtip_rotations(len(devices))
         interpolations = ""
 
         for device in devices:
@@ -338,10 +419,7 @@ class SofaBeamAdapter(Simulation):
                 massDensity=device.sofa_device.mass_density,
                 interpolation="@Interpol_" + device.name,
             )
-            x_tip.append(0.0)
-            rotations.append(self._rng.random() * math.pi * 2)
             interpolations += "Interpol_" + device.name + " "
-        x_tip[0] += 0.1
         interpolations = interpolations[:-1]
 
         insertion_pose = self._calculate_insertion_pose(
@@ -354,9 +432,9 @@ class SofaBeamAdapter(Simulation):
             template="Rigid3d",
             instruments=interpolations,
             startingPos=insertion_pose,
-            xtip=x_tip,
+            xtip=x_tip.tolist(),
             printLog=True,
-            rotationInstrument=rotations,
+            rotationInstrument=rotations.tolist(),
             speed=0.0,
             listening=True,
             controlledInstrument=0,
@@ -390,8 +468,24 @@ class SofaBeamAdapter(Simulation):
             printLog=False,
             name="collisMap",
         )
-        beam_collis.addObject("LineCollisionModel", proximity=0.0)
-        beam_collis.addObject("PointCollisionModel", proximity=0.0)
+        beam_collis.addObject(
+            "LineCollisionModel", proximity=0.0, group=1, name="instrument_lines"
+        )
+        beam_collis.addObject(
+            "PointCollisionModel", proximity=0.0, group=1, name="instrument_points"
+        )
+        self._contact_listener = self.root.addObject(
+            "ContactListener",
+            name="vessel_contact_listener",
+            collisionModel1=self._vessel_object.vessel_triangles.getLinkPath(),
+            collisionModel2=beam_collis.instrument_points.getLinkPath(),
+        )
+        self._line_contact_listener = self.root.addObject(
+            "ContactListener",
+            name="vessel_line_contact_listener",
+            collisionModel1=self._vessel_object.vessel_triangles.getLinkPath(),
+            collisionModel2=beam_collis.instrument_lines.getLinkPath(),
+        )
 
     def _add_visual(
         self,

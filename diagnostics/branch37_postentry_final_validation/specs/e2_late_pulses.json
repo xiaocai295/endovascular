@@ -1,0 +1,21 @@
+[
+  {"case_id": "e2_pulse_a_01_late", "seed": 2, "steps": 185, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "pulse", "PROBE_SPLIT": 83,
+   "PROBE_PRE_HOLD": 60, "PROBE_PULSE_MM": 0.1, "PROBE_HOLD_AFTER": 40,
+   "note": "A: 60-step coast, then one 0.1 mm push near the 51 distal plateau"},
+
+  {"case_id": "e2_pulse_b_01_late", "seed": 2, "steps": 183, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "pulse", "PROBE_SPLIT": 81,
+   "PROBE_PRE_HOLD": 60, "PROBE_PULSE_MM": 0.1, "PROBE_HOLD_AFTER": 40,
+   "note": "B: 60-step coast, then one 0.1 mm push near the 51 distal plateau"},
+
+  {"case_id": "e2_pulse_a_02_late", "seed": 2, "steps": 185, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "pulse", "PROBE_SPLIT": 83,
+   "PROBE_PRE_HOLD": 60, "PROBE_PULSE_MM": 0.2, "PROBE_HOLD_AFTER": 40,
+   "note": "A: 60-step coast, then one 0.2 mm push near the 51 distal plateau"},
+
+  {"case_id": "e2_pulse_b_02_late", "seed": 2, "steps": 183, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "pulse", "PROBE_SPLIT": 81,
+   "PROBE_PRE_HOLD": 60, "PROBE_PULSE_MM": 0.2, "PROBE_HOLD_AFTER": 40,
+   "note": "B: 60-step coast, then one 0.2 mm push near the 51 distal plateau"}
+]

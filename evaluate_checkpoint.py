@@ -44,11 +44,19 @@ def _worker(checkpoint, device_str, seeds):
     agent = SingleEvalOnly.from_checkpoint(checkpoint, device=device)
     print(f"[worker] checkpoint loaded, {len(seeds)} seeds", flush=True)
     results = []
-    for ep in agent.evaluate(seeds=list(seeds)):
+    for seed in seeds:
+        eps = agent.evaluate(seeds=[seed])
+        if not eps:
+            continue
+        ep = eps[0]
         info = ep.infos[-1]
+        target = getattr(agent.env_eval, "intervention", None)
+        target = getattr(target, "target", None)
+        branch = getattr(target, "active_branch", None)
         results.append(
             {
                 "seed": ep.seed,
+                "branch": branch,
                 "success": bool(info.get("success")),
                 "reward": float(ep.episode_reward),
                 "steps": info.get("steps", 0),
@@ -58,7 +66,8 @@ def _worker(checkpoint, device_str, seeds):
             }
         )
         print(
-            f"[worker] seed {ep.seed:>4}  success={int(info.get('success'))}"
+            f"[worker] seed {ep.seed:>4}  branch={branch}"
+            f"  success={int(info.get('success'))}"
             f"  reward={ep.episode_reward:+.3f}  steps={info.get('steps')}",
             flush=True,
         )
@@ -81,7 +90,7 @@ def _aggregate(results):
     print("\n--- per-episode ---")
     for r in results:
         print(
-            f"seed {r['seed']:>4}  success={int(r['success'])}"
+            f"seed {r['seed']:>4}  branch={r['branch']}  success={int(r['success'])}"
             f"  reward={r['reward']:+.3f}  steps={r['steps']}"
         )
 
@@ -94,6 +103,20 @@ def _aggregate(results):
         vals = [r[k] for r in results if r[k] is not None]
         if vals:
             print(f"mean {k:<22}: {sum(vals) / len(vals):.3f}")
+
+    print("\n--- per-branch ---")
+    by_branch = {}
+    for r in results:
+        b = r["branch"] or "<none>"
+        by_branch.setdefault(b, []).append(r)
+    for b in sorted(by_branch.keys()):
+        rs = by_branch[b]
+        ok = sum(r["success"] for r in rs)
+        m_steps = sum(r["steps"] for r in rs) / len(rs)
+        print(
+            f"{b:<24} success={ok}/{len(rs)} = {ok / len(rs):.3f}"
+            f"  mean_steps={m_steps:.1f}"
+        )
 
 
 def main():

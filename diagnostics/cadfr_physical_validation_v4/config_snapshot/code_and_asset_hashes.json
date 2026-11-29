@@ -1,0 +1,54 @@
+{
+ "/data1/wangtao/lerobot_training/vascular_navigation/runs/formal/LOAO_test_brain_validation_carotid_seed11_formal_attempt03/best_model.zip": {
+  "sha256": "84873704e38b5878b212c30ef19fe3b0e07161270714354b626f6ee15b15bcbd",
+  "bytes": 1699779
+ },
+ "/data1/wangtao/lerobot_training/vascular_navigation/runs/formal/LOAO_test_brain_validation_carotid_seed11_formal_attempt03/validation_audit_seed1245_ep90/audit_summary.json": {
+  "sha256": "ed9561a3470ef3ba09b88ad9935682929c193eb9a48f5813ab54838e016d491b",
+  "bytes": 13822
+ },
+ "/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/executable_refinement.py": {
+  "sha256": "f108568c40e9f048e5bcc4f5e703efe5d080e956b632e5e0282edc8b18c50542",
+  "bytes": 27843
+ },
+ "/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py": {
+  "sha256": "11cb953040540da7ce4016f64ec010167be59379d90503a2f516d25ce35a96ae",
+  "bytes": 50573
+ },
+ "/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/profile_map_optimizer.py": {
+  "sha256": "2e238869878d480162f2136d07189cefb9cc58261aabd989e5145d4727253b89",
+  "bytes": 19510
+ },
+ "/data1/wangtao/lerobot_training/vascular_navigation/experiments/diagnostics/policy_ablation/rule_based/rule_policy.py": {
+  "sha256": "3122cce2cf081a3f6b413bc75aef000bf90495f42675be39411c1c0bec47cdd8",
+  "bytes": 14515
+ },
+ "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj": {
+  "sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+  "bytes": 8711207
+ },
+ "/data1/wangtao/lerobot_training/endovascular/config/device_profile.json": {
+  "sha256": "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb",
+  "bytes": 9966
+ },
+ "/data1/wangtao/lerobot_training/endovascular/diagnostics/cadfr_physical_validation_v3/scripts/run_physics.py": {
+  "sha256": "b8d63948334db756c4f8de9f9692f8844798e34bedd65b428174c26480096a70",
+  "bytes": 20661
+ },
+ "/data1/wangtao/lerobot_training/endovascular/diagnostics/cadfr_physical_validation_v4/scripts/v4_select.py": {
+  "sha256": "193c487d08a74ace2d97c37a55868d7becd91b5f7826ef44721e7ee9c60ae734",
+  "bytes": 8433
+ },
+ "/data1/wangtao/lerobot_training/endovascular/diagnostics/cadfr_physical_validation_v4/scripts/v4_build_arms.py": {
+  "sha256": "a5e3151a15c59d3ee8867b6688c61fef0a695520f4b3b975cc3bcef482185a08",
+  "bytes": 10375
+ },
+ "/data1/wangtao/lerobot_training/endovascular/diagnostics/cadfr_physical_validation_v4/scripts/v4_eval_geometry.py": {
+  "sha256": "2893ab0d939e14fa0cd14c3241c055b6c9f15d66fbd1bdb2beb760896ba38cb4",
+  "bytes": 3572
+ },
+ "/data1/wangtao/lerobot_training/endovascular/diagnostics/cadfr_physical_validation_v4/scripts/v4_summarize.py": {
+  "sha256": "0e04a9ccab5c0406c191beed67d05e59bb7b101cb7c8cea04552488f87659e70",
+  "bytes": 9444
+ }
+}

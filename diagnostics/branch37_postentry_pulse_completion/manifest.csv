@@ -1,0 +1,3 @@
+case_id,ref,split,pulse_mm,steps_run,stopped_by,wall_s,status,rc,pulses_done,pulses_planned,marker_hit,stop_reason,success,json
+pc_a_3mm,er_a87,83,0.2,228,max_steps,2429.1,ok,0,4,4,True,,False,diagnostics/branch37_postentry_pulse_completion/trajectories/pc_a_3mm.json
+pc_b_3mm,er_b87,81,0.2,226,max_steps,2387.1,ok,0,4,4,True,,False,diagnostics/branch37_postentry_pulse_completion/trajectories/pc_b_3mm.json

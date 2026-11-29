@@ -1,0 +1,9 @@
+case_id,ref,mode,split,pulse_mm,steps_run,stopped_by,wall_s,status,rc,json
+e2_coast_a_3mm,er_a87,hold,83,,144,max_steps,1659.9,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_coast_a_3mm.json
+e2_coast_b_3mm,er_b87,hold,81,,142,max_steps,1631.1,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_coast_b_3mm.json
+e2_pulse_a_01,er_a87,pulse,83,0.1,145,max_steps,1676.5,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_pulse_a_01.json
+e2_pulse_b_01,er_b87,pulse,81,0.1,143,max_steps,1627.6,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_pulse_b_01.json
+e2_pulse_a_01_late,er_a87,pulse,83,0.1,185,max_steps,1947.3,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_pulse_a_01_late.json
+e2_pulse_a_02_late,er_a87,pulse,83,0.2,185,max_steps,1971.0,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_pulse_a_02_late.json
+e2_pulse_b_01_late,er_b87,pulse,81,0.1,183,max_steps,1933.6,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_pulse_b_01_late.json
+e2_pulse_b_02_late,er_b87,pulse,81,0.2,183,max_steps,1922.5,ok,0,diagnostics/branch37_postentry_final_validation/e2_trajectories/e2_pulse_b_02_late.json

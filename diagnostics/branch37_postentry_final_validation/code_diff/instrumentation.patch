@@ -1,0 +1,52 @@
+--- a/diagnostics/branch37_scripted_feasibility/diag_lib.py
++++ b/diagnostics/branch37_postentry_final_validation/instrumented.py
+@@
+ def read_state(inter, with_internals: bool = True) -> Dict[str, Any]:
+     sim = inter.simulation
+     dof = np.asarray(sim.dof_positions, dtype=np.float64)
+     out: Dict[str, Any] = {
+         "dof": dof,
+         "ins": np.asarray(sim.inserted_lengths, dtype=np.float64),
+         "rot": np.asarray(sim.rotations, dtype=np.float64),
+         "sim_error": bool(sim.simulation_error),
+         "error_reason": getattr(sim, "_error_reason", None),
+         "vel": None,
+         "index_first_node": None,
+     }
+     if with_internals:
+         try:
+-            out["vel"] = np.asarray(
+-                sim._instruments_combined.DOFs.velocity.value, dtype=np.float64
+-            )
++            raw = np.array(
++                sim._instruments_combined.DOFs.velocity.value,
++                dtype=np.float64, copy=True)
++            out["vel_raw"] = raw
++            # _update_properties() 对 position 做了 [::-1]；velocity 必须同序。
++            out["vel"] = raw[::-1].copy()
+         except Exception:
+             pass
+         try:
+             out["index_first_node"] = int(
+                 sim._instruments_combined.m_ircontroller.indexFirstNode.value
+             )
+         except Exception:
+             pass
++    # 关键：dof/ins/rot/vel 都是独立副本；run_case 的列表追加不再共享缓冲区。
++    out["dof"] = np.array(dof, dtype=np.float64, copy=True)
++    out["ins"] = np.array(out["ins"], dtype=np.float64, copy=True)
++    out["rot"] = np.array(out["rot"], dtype=np.float64, copy=True)
+     return out
+
+--- a/diagnostics/branch37_scripted_feasibility/run_case.py
++++ b/diagnostics/branch37_postentry_final_validation/run_validated.py
+@@
+-    policy = build_policy(args)
++    # 只读包装：速度 copy + 反转；接触/梁形态逐 step 侧车记录。
++    R.L.read_state = INS.read_state_validated
++    R.L.contact_counts = INS.contact_counts_instrumented
++    if os.environ.get("PROBE_MODE"):
++        R.build_policy = lambda args: ReplayThenProbePolicy(args)
++    R.main()
++    # 运行结束后保存独立侧车，不覆盖旧 NPZ。
++    INS.save_sidecar(os.path.join(out_dir, f"{case_id}.mechanics.npz"))

@@ -1,0 +1,18 @@
+--- /tmp/sofabeamadapter_v3.py	2026-11-24 17:37:34.072809705 +0800
++++ /tmp/gb_patch/repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py	2026-11-24 17:37:34.092809820 +0800
+@@ -220,6 +220,15 @@
+         seed: int = None,
+         guide_mesh_path: Optional[str] = None,
+     ):
++        # v3.1 修复：安全停止标志是每 episode 状态，必须在 reset 时清除。
++        # 否则同一 Simulation 对象在上一个 episode 触发 safety stop 后，
++        # 后续 episode 的每个 step 都会在第一个 substep 立即中止（锁存漏洞）。
++        self._safety_stopped = False
++        self._safety_info = None
++        self._safety_failure = None
++        self._safety_trace = []
++        self._substep_index = 0
++        self._prev_substep_snapshot = None
+         if seed is not None:
+             self._rng = np.random.default_rng(seed)
+         if self._sofa is None:

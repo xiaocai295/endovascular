@@ -1,0 +1,242 @@
+{
+ "date": "2026-11-22",
+ "note": "本轮只改第二段滚转时机；基线代码与物理配置在此冻结，不再修改。",
+ "files": {
+  "baseline_run_case.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/run_case.py",
+   "sha256": "b63da271eed381514045fb13553c3a57d27f67754f07e9fc9aa84eeff15a1bc1"
+  },
+  "baseline_diag_lib.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/diag_lib.py",
+   "sha256": "8347ed60f9bfde07f397ee01576533aecd042c6f5894e2edf2aab336fe5c35b2"
+  },
+  "baseline_monoplanestatic.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/monoplanestatic.py",
+   "sha256": "19eb6b4a92d0ebd7b7fdf2ea2fc9375d8cd27822b9b06a41b8b3ef5ec8f754bf"
+  },
+  "baseline_simulationmp.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/simulationmp.py",
+   "sha256": "f02da79c3c9f2eb971b90081fb2b9f2215eea47af34b94a07c29cdc981a763ca"
+  },
+  "baseline_sofabeamadapter.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/sofabeamadapter.py",
+   "sha256": "bab7a01fda4ee4e0c67678ee091ee9d2bc30918fca9c3b9fa2f9803485bde5da"
+  },
+  "baseline_cerebrovascular.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/cerebrovascular.py",
+   "sha256": "90514a3019d1f0e42bc901d0109580d7ca583cfc7226fa055bbdf7d40817823a"
+  },
+  "baseline_config_frozen.json": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/baseline_code/config_frozen.json",
+   "sha256": "193ae96a784e12af3c4fa34e9d850a283eeade8c857d5ab8b8b9e8364619a027"
+  },
+  "collision_mesh": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+   "sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7"
+  },
+  "branches_json": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+   "sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88"
+  },
+  "reference_path": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_37_smoothed.npy",
+   "sha256": "ca080080cbf2772f504facff89acfcffc8f8a85b86d5a2c7a8d54b89a0e1603f"
+  }
+ },
+ "frozen_physics": {
+  "created": "2026-11-22",
+  "environment": {
+   "python": "3.8.20",
+   "platform": "Linux-5.15.0-113-generic-x86_64-with-glibc2.17",
+   "sofa_root": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux"
+  },
+  "physics": {
+   "friction_mu": 0.1,
+   "dt_simulation": 0.003,
+   "lmd_contact_mm": 0.15,
+   "lmd_alarm_mm": 0.5,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "lcp_tolerance": 0.0001,
+   "vessel_both_side": false,
+   "substeps_per_env_step": 44,
+   "effective_env_step_s": 0.132,
+   "image_frequency_hz": 7.5,
+   "fluoroscopy_image_rot_zx": [
+    20,
+    5
+   ]
+  },
+  "devices": {
+   "micro_guidewire": {
+    "velocity_limit": [
+     40.0,
+     3.14
+    ],
+    "color": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sofa_device": {
+     "length": 300,
+     "straight_length": 297.48672587712815,
+     "spire_diameter": 4.0,
+     "spire_height": 0.0,
+     "poisson_ratio": 0.49,
+     "young_modulus": 83700.0,
+     "young_modulus_extremity": 423600.0,
+     "radius": 0.1525,
+     "radius_extremity": 0.1015,
+     "inner_radius": 0.0,
+     "inner_radius_extremity": 0.0,
+     "mass_density": 6.45e-06,
+     "mass_density_extremity": 6.45e-06,
+     "num_edges": 150,
+     "num_edges_collis": [
+      595,
+      6
+     ],
+     "density_of_beams": [
+      179,
+      4
+     ],
+     "key_points": [
+      0.0,
+      297.48672587712815,
+      300
+     ],
+     "color": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "is_a_procedural_shape": true,
+     "mesh_path": null
+    }
+   },
+   "micro_catheter": {
+    "velocity_limit": [
+     40,
+     3.14
+    ],
+    "color": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "sofa_device": {
+     "length": 300,
+     "straight_length": 297.48672587712815,
+     "spire_diameter": 4.0,
+     "spire_height": 0.0,
+     "poisson_ratio": 0.49,
+     "young_modulus": 79400.0,
+     "young_modulus_extremity": 79400.0,
+     "radius": 0.45,
+     "radius_extremity": 0.25,
+     "inner_radius": 0.1905,
+     "inner_radius_extremity": 0.165,
+     "mass_density": 2e-06,
+     "mass_density_extremity": 2e-06,
+     "num_edges": 150,
+     "num_edges_collis": [
+      595,
+      6
+     ],
+     "density_of_beams": [
+      179,
+      4
+     ],
+     "key_points": [
+      0.0,
+      297.48672587712815,
+      300
+     ],
+     "color": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "is_a_procedural_shape": true,
+     "mesh_path": null
+    }
+   }
+  },
+  "action_limits": [
+   [
+    40.0,
+    3.14
+   ],
+   [
+    40.0,
+    3.14
+   ]
+  ],
+  "vessel": {
+   "mesh_path": "/tmp/Test_3290600-76655355297.obj",
+   "visu_mesh_path": "/tmp/Test_3290600-76655372778.obj",
+   "insertion_position": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "insertion_direction": [
+    -0.33,
+    0.41,
+    0.85
+   ],
+   "collision_model_primitives": {
+    "vessel": [
+     "TriangleCollisionModel(moving=False, simulated=False)",
+     "LineCollisionModel(moving=False, simulated=False)"
+    ],
+    "instrument": [
+     "LineCollisionModel(proximity=0)",
+     "PointCollisionModel(proximity=0)"
+    ],
+    "contact_listener_1": "vessel_triangles x instrument_points",
+    "contact_listener_2": "vessel_triangles x instrument_lines (unsupported primitive)"
+   },
+   "runtime_temp_mesh": {
+    "path": "/tmp/Test_3290600-76655355297.obj",
+    "source_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+    "temp_sha256": "dff01e97c1d19632df50068e0751fd2849f7124bea337d0cbf941dc2f44dfc1d",
+    "source_points": 90926,
+    "temp_points": 90926,
+    "source_cells": 181848,
+    "temp_cells": 181848,
+    "bbox_max_abs_diff_mm": 0.0,
+    "sampled_vertex_max_dist_mm": 0.0
+   }
+  },
+  "reference_path": {
+   "file": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_37_smoothed.npy",
+   "provenance": "gen_stitched_paths.py: 在 branches.json 中心线图上，以 ≤0.3mm 跨支点对和 ≤1.5mm 端点间隙建图，从 brain_branch_1 起点做 Dijkstra 最短路，再平滑得到 brain_branch_37_smoothed.npy。不是 CA-DFR / GVE 优化路径。",
+   "sha256": "ca080080cbf2772f504facff89acfcffc8f8a85b86d5a2c7a8d54b89a0e1603f",
+   "n_points": 152,
+   "length_mm": 128.95774707368332,
+   "target_sequence": [
+    "brain_branch_1",
+    "brain_branch_156",
+    "brain_branch_48",
+    "brain_branch_49",
+    "brain_branch_51",
+    "brain_branch_116",
+    "brain_branch_65",
+    "brain_branch_37"
+   ]
+  },
+  "files_sha256": {
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE/eve/intervention/monoplanestatic.py": "19eb6b4a92d0ebd7b7fdf2ea2fc9375d8cd27822b9b06a41b8b3ef5ec8f754bf",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE/eve/intervention/simulation/simulationmp.py": "f02da79c3c9f2eb971b90081fb2b9f2215eea47af34b94a07c29cdc981a763ca",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py": "bab7a01fda4ee4e0c67678ee091ee9d2bc30918fca9c3b9fa2f9803485bde5da",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/eve_bench/cerebrovascular.py": "90514a3019d1f0e42bc901d0109580d7ca583cfc7226fa055bbdf7d40817823a",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/eve_bench/pathfollowing.py": "afa44d7aa9fb441e3fa27098bae3cb42ed060fb382de756006aed4b698ed1fa7",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+   "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_37_smoothed.npy": "ca080080cbf2772f504facff89acfcffc8f8a85b86d5a2c7a8d54b89a0e1603f"
+  }
+ }
+}

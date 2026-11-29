@@ -1,0 +1,13 @@
+[
+  {"case_id": "val_train_b_3mm", "seed": 2, "steps": 226, "stop_s_mm": 120.0,
+   "TRAIN_REF": "er_b87", "TRAIN_SPLIT": 81, "TRAIN_PRE_HOLD": 60,
+   "TRAIN_PULSE_MM": 0.2, "TRAIN_HOLD": 20, "TRAIN_MAX_PULSES": 4,
+   "TRAIN_ARC_GOAL": 10.4, "TRAIN_EXIT_DROP": 0.2,
+   "note": "B continuous validation: 60-step coast, then up to four 0.2 mm pulses"},
+
+  {"case_id": "val_train_a_3mm", "seed": 2, "steps": 228, "stop_s_mm": 120.0,
+   "TRAIN_REF": "er_a87", "TRAIN_SPLIT": 83, "TRAIN_PRE_HOLD": 60,
+   "TRAIN_PULSE_MM": 0.2, "TRAIN_HOLD": 20, "TRAIN_MAX_PULSES": 4,
+   "TRAIN_ARC_GOAL": 10.4, "TRAIN_EXIT_DROP": 0.2,
+   "note": "A continuous validation: 60-step coast, then up to four 0.2 mm pulses"}
+]

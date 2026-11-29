@@ -1,0 +1,14 @@
+[
+  {"case_id": "g1_purephase_p000", "group": "G1-purepush-phase", "impl": "nonmp", "seed": 0,
+   "policy": "phase", "phase_deg": 0, "phase_at": "start", "v_w": 10.0, "v_c": 8.0,
+   "steps": 60, "stop_s_mm": 80.0, "note": "pure push, no steering, delta roll 0deg"},
+  {"case_id": "g1_purephase_p090", "group": "G1-purepush-phase", "impl": "nonmp", "seed": 0,
+   "policy": "phase", "phase_deg": 90, "phase_at": "start", "v_w": 10.0, "v_c": 8.0,
+   "steps": 64, "stop_s_mm": 80.0, "note": "pure push, no steering, delta roll +90deg"},
+  {"case_id": "g1_purephase_p180", "group": "G1-purepush-phase", "impl": "nonmp", "seed": 0,
+   "policy": "phase", "phase_deg": 180, "phase_at": "start", "v_w": 10.0, "v_c": 8.0,
+   "steps": 68, "stop_s_mm": 80.0, "note": "pure push, no steering, delta roll +180deg"},
+  {"case_id": "g1_purephase_p270", "group": "G1-purepush-phase", "impl": "nonmp", "seed": 0,
+   "policy": "phase", "phase_deg": 270, "phase_at": "start", "v_w": 10.0, "v_c": 8.0,
+   "steps": 72, "stop_s_mm": 80.0, "note": "pure push, no steering, delta roll +270deg"}
+]

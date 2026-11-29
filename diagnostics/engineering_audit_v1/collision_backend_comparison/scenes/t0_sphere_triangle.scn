@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<Node name="root" dt="0.003" gravity="0 0 0">
+  <RequiredPlugin name="Sofa.Component.AnimationLoop"/>
+  <RequiredPlugin name="Sofa.Component.Collision.Detection.Algorithm"/>
+  <RequiredPlugin name="Sofa.Component.Collision.Detection.Intersection"/>
+  <RequiredPlugin name="Sofa.Component.Collision.Geometry"/>
+  <RequiredPlugin name="Sofa.Component.Collision.Response.Contact"/>
+  <RequiredPlugin name="Sofa.Component.Constraint.Lagrangian.Correction"/>
+  <RequiredPlugin name="Sofa.Component.Constraint.Lagrangian.Solver"/>
+  <RequiredPlugin name="Sofa.Component.IO.Mesh"/>
+  <RequiredPlugin name="Sofa.Component.LinearSolver.Direct"/>
+  <RequiredPlugin name="Sofa.Component.Mass"/>
+  <RequiredPlugin name="Sofa.Component.ODESolver.Backward"/>
+  <RequiredPlugin name="Sofa.Component.SolidMechanics.Spring"/>
+  <RequiredPlugin name="Sofa.Component.StateContainer"/>
+  <RequiredPlugin name="Sofa.Component.Topology.Container.Constant"/>
+
+  <FreeMotionAnimationLoop/>
+  <CollisionPipeline name="pipeline" depth="6" verbose="1" draw="1"/>
+  <BruteForceBroadPhase/>
+  <BVHNarrowPhase/>
+  <LocalMinDistance name="lmd" contactDistance="0.2" alarmDistance="1.0" angleCone="0.02"/>
+  <DefaultContactManager name="response" response="FrictionContactConstraint"/>
+  <LCPConstraintSolver name="LCP" mu="0.1" tolerance="1e-4" maxIt="3000" build_lcp="0"/>
+
+  <Node name="vessel">
+    <MeshObjLoader name="loader" filename="t0_plane_quad.obj" flipNormals="0"/>
+    <MeshTopology src="@loader"/>
+    <MechanicalObject name="dofs" src="@loader"/>
+    <TriangleCollisionModel name="tri" moving="0" simulated="0"/>
+  </Node>
+
+  <Node name="sphere">
+    <EulerImplicitSolver name="ode"/>
+    <SparseLDLSolver name="ldl" template="CompressedRowSparseMatrixd"/>
+    <MechanicalObject name="dofs" template="Vec3d" position="0 0 0.0515" velocity="0 0 0"/>
+    <UniformMass totalMass="1.0"/>
+    <RestShapeSpringsForceField points="0" stiffness="1.0" angularStiffness="0.0"/>
+    <SphereCollisionModel name="ball" listRadius="0.1015" group="1" proximity="0.0"/>
+    <LinearSolverConstraintCorrection name="cc"/>
+  </Node>
+  <ContactListener name="cl" collisionModel1="@/vessel/tri" collisionModel2="@/sphere/ball"/>
+</Node>

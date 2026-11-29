@@ -1,0 +1,25 @@
+[
+  {"case_id": "e1_a_1mm", "seed": 2, "steps": 103, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "hold", "PROBE_SPLIT": 82,
+   "PROBE_PRE_HOLD": 20, "note": "A, stop at 51 arc 1.57 mm (t=82), hold 20 steps"},
+
+  {"case_id": "e1_a_3mm", "seed": 2, "steps": 104, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "hold", "PROBE_SPLIT": 83,
+   "PROBE_PRE_HOLD": 20, "note": "A, stop at 51 arc 3.10 mm (t=83), hold 20 steps"},
+
+  {"case_id": "e1_a_41mm", "seed": 2, "steps": 105, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "hold", "PROBE_SPLIT": 84,
+   "PROBE_PRE_HOLD": 20, "note": "A, stop at 51 arc 4.10 mm (t=84), hold 20 steps"},
+
+  {"case_id": "e1_b_1mm", "seed": 2, "steps": 101, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "hold", "PROBE_SPLIT": 80,
+   "PROBE_PRE_HOLD": 20, "note": "B, stop at 51 arc 0.93 mm (t=80), hold 20 steps"},
+
+  {"case_id": "e1_b_3mm", "seed": 2, "steps": 102, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "hold", "PROBE_SPLIT": 81,
+   "PROBE_PRE_HOLD": 20, "note": "B, stop at 51 arc 2.99 mm (t=81), hold 20 steps"},
+
+  {"case_id": "e1_b_41mm", "seed": 2, "steps": 103, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "hold", "PROBE_SPLIT": 82,
+   "PROBE_PRE_HOLD": 20, "note": "B, stop at 51 arc 4.20 mm (t=82), hold 20 steps"}
+]

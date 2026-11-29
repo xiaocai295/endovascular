@@ -1,0 +1,37 @@
+{
+ "action_trace": [
+  {
+   "step": 0,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.0005234060226939619,
+   "win_i0": 0,
+   "win_i1": 69,
+   "scene_type": 0.0,
+   "rule_reason": "stay_default",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 1,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.12765957415103912,
+   "win_i0": 28,
+   "win_i1": 97,
+   "scene_type": 3.0,
+   "rule_reason": "activate_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 2,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.12220403552055359,
+   "win_i0": 56,
+   "win_i1": 120,
+   "scene_type": 3.0,
+   "rule_reason": "hold_junction",
+   "profile_source": "rule_based"
+  }
+ ]
+}

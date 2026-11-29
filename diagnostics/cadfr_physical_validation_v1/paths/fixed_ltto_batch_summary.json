@@ -1,0 +1,265 @@
+{
+ "generated": "2026-11-26T15:57:19",
+ "rows": [
+  {
+   "branch": "brain_branch_0",
+   "n_points": 1810,
+   "coarse_len_mm": 180.7711,
+   "fixed_len_mm": 182.5283,
+   "endpoint_fixed": true,
+   "n_windows": 64,
+   "elapsed_s": 9.273,
+   "file": "paths/brain_branch_0_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_1",
+   "n_points": 673,
+   "coarse_len_mm": 67.1612,
+   "fixed_len_mm": 68.5313,
+   "endpoint_fixed": true,
+   "n_windows": 23,
+   "elapsed_s": 4.772,
+   "file": "paths/brain_branch_1_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_109",
+   "n_points": 1729,
+   "coarse_len_mm": 172.6675,
+   "fixed_len_mm": 173.215,
+   "endpoint_fixed": true,
+   "n_windows": 61,
+   "elapsed_s": 13.505,
+   "file": "paths/brain_branch_109_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_116",
+   "n_points": 1104,
+   "coarse_len_mm": 110.1088,
+   "fixed_len_mm": 111.808,
+   "endpoint_fixed": true,
+   "n_windows": 38,
+   "elapsed_s": 2.974,
+   "file": "paths/brain_branch_116_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_119",
+   "n_points": 2001,
+   "coarse_len_mm": 199.7632,
+   "fixed_len_mm": 200.7663,
+   "endpoint_fixed": true,
+   "n_windows": 70,
+   "elapsed_s": 17.311,
+   "file": "paths/brain_branch_119_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_12",
+   "n_points": 1464,
+   "coarse_len_mm": 146.1246,
+   "fixed_len_mm": 147.8614,
+   "endpoint_fixed": true,
+   "n_windows": 51,
+   "elapsed_s": 13.2,
+   "file": "paths/brain_branch_12_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_120",
+   "n_points": 2129,
+   "coarse_len_mm": 212.6328,
+   "fixed_len_mm": 212.9295,
+   "endpoint_fixed": true,
+   "n_windows": 75,
+   "elapsed_s": 16.511,
+   "file": "paths/brain_branch_120_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_123",
+   "n_points": 2492,
+   "coarse_len_mm": 248.9126,
+   "fixed_len_mm": 249.7929,
+   "endpoint_fixed": true,
+   "n_windows": 88,
+   "elapsed_s": 18.949,
+   "file": "paths/brain_branch_123_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_126",
+   "n_points": 1262,
+   "coarse_len_mm": 125.9561,
+   "fixed_len_mm": 126.5775,
+   "endpoint_fixed": true,
+   "n_windows": 44,
+   "elapsed_s": 10.338,
+   "file": "paths/brain_branch_126_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_131",
+   "n_points": 1010,
+   "coarse_len_mm": 100.7383,
+   "fixed_len_mm": 101.0516,
+   "endpoint_fixed": true,
+   "n_windows": 35,
+   "elapsed_s": 9.393,
+   "file": "paths/brain_branch_131_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_137",
+   "n_points": 1204,
+   "coarse_len_mm": 120.0974,
+   "fixed_len_mm": 120.3515,
+   "endpoint_fixed": true,
+   "n_windows": 42,
+   "elapsed_s": 11.323,
+   "file": "paths/brain_branch_137_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_17",
+   "n_points": 1344,
+   "coarse_len_mm": 134.102,
+   "fixed_len_mm": 134.8717,
+   "endpoint_fixed": true,
+   "n_windows": 47,
+   "elapsed_s": 13.123,
+   "file": "paths/brain_branch_17_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_22",
+   "n_points": 950,
+   "coarse_len_mm": 94.8342,
+   "fixed_len_mm": 103.549,
+   "endpoint_fixed": true,
+   "n_windows": 33,
+   "elapsed_s": 8.016,
+   "file": "paths/brain_branch_22_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_23",
+   "n_points": 1751,
+   "coarse_len_mm": 174.8625,
+   "fixed_len_mm": 175.5129,
+   "endpoint_fixed": true,
+   "n_windows": 61,
+   "elapsed_s": 13.119,
+   "file": "paths/brain_branch_23_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_32",
+   "n_points": 1476,
+   "coarse_len_mm": 147.3088,
+   "fixed_len_mm": 148.2616,
+   "endpoint_fixed": true,
+   "n_windows": 52,
+   "elapsed_s": 12.676,
+   "file": "paths/brain_branch_32_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_33",
+   "n_points": 1391,
+   "coarse_len_mm": 138.7076,
+   "fixed_len_mm": 139.8517,
+   "endpoint_fixed": true,
+   "n_windows": 49,
+   "elapsed_s": 12.704,
+   "file": "paths/brain_branch_33_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_37",
+   "n_points": 1291,
+   "coarse_len_mm": 128.8712,
+   "fixed_len_mm": 129.919,
+   "endpoint_fixed": true,
+   "n_windows": 45,
+   "elapsed_s": 12.738,
+   "file": "paths/brain_branch_37_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_4",
+   "n_points": 1431,
+   "coarse_len_mm": 142.8141,
+   "fixed_len_mm": 143.6549,
+   "endpoint_fixed": true,
+   "n_windows": 50,
+   "elapsed_s": 13.299,
+   "file": "paths/brain_branch_4_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_48",
+   "n_points": 869,
+   "coarse_len_mm": 86.7339,
+   "fixed_len_mm": 90.185,
+   "endpoint_fixed": true,
+   "n_windows": 30,
+   "elapsed_s": 2.566,
+   "file": "paths/brain_branch_48_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_49",
+   "n_points": 936,
+   "coarse_len_mm": 93.3238,
+   "fixed_len_mm": 97.0931,
+   "endpoint_fixed": true,
+   "n_windows": 32,
+   "elapsed_s": 4.263,
+   "file": "paths/brain_branch_49_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_5",
+   "n_points": 2251,
+   "coarse_len_mm": 224.7573,
+   "fixed_len_mm": 226.0553,
+   "endpoint_fixed": true,
+   "n_windows": 79,
+   "elapsed_s": 18.804,
+   "file": "paths/brain_branch_5_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_51",
+   "n_points": 1047,
+   "coarse_len_mm": 104.3979,
+   "fixed_len_mm": 106.9918,
+   "endpoint_fixed": true,
+   "n_windows": 36,
+   "elapsed_s": 3.293,
+   "file": "paths/brain_branch_51_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_65",
+   "n_points": 1149,
+   "coarse_len_mm": 114.6584,
+   "fixed_len_mm": 116.2365,
+   "endpoint_fixed": true,
+   "n_windows": 40,
+   "elapsed_s": 2.763,
+   "file": "paths/brain_branch_65_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_74",
+   "n_points": 1369,
+   "coarse_len_mm": 136.643,
+   "fixed_len_mm": 137.5097,
+   "endpoint_fixed": true,
+   "n_windows": 48,
+   "elapsed_s": 11.143,
+   "file": "paths/brain_branch_74_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_75",
+   "n_points": 1010,
+   "coarse_len_mm": 100.7067,
+   "fixed_len_mm": 105.7328,
+   "endpoint_fixed": true,
+   "n_windows": 35,
+   "elapsed_s": 4.789,
+   "file": "paths/brain_branch_75_fixed_ltto.npy"
+  },
+  {
+   "branch": "brain_branch_77",
+   "n_points": 1398,
+   "coarse_len_mm": 139.5969,
+   "fixed_len_mm": 140.1663,
+   "endpoint_fixed": true,
+   "n_windows": 49,
+   "elapsed_s": 11.084,
+   "file": "paths/brain_branch_77_fixed_ltto.npy"
+  }
+ ]
+}

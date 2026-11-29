@@ -15,13 +15,19 @@ class Target(EveObject, ABC):
     reached: bool
     threshold: float
     fluoroscopy: Fluoroscopy
+    # False = legacy behavior: distal-most DOF of the combined instrument.
+    # True = guidewire tip (device_trackings3d[0][0]).
+    use_wire_tip: bool = False
 
     @abstractmethod
     def reset(self, episode_nr: int = 0, seed: Optional[int] = None) -> None:
         ...
 
     def step(self) -> None:
-        position = self.fluoroscopy.tracking3d[0]
+        if self.use_wire_tip:
+            position = self.fluoroscopy.device_trackings3d[0][0]
+        else:
+            position = self.fluoroscopy.tracking3d[0]
         position_to_target = self.coordinates3d - position
 
         self.reached = (

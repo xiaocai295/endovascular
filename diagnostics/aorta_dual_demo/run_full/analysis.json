@@ -1,0 +1,24 @@
+{
+ "meta": {
+  "case": "full",
+  "seed": 0,
+  "steps_requested": 320,
+  "steps_run": 320,
+  "stopped_by": "max_steps",
+  "path_len_mm": 273.36511263667643,
+  "wall_s": 3261.3,
+  "v_w": 15.0,
+  "lag_mm": 40.0
+ },
+ "path_len": 273.36511263667643,
+ "final_arc": 206.12859240752402,
+ "max_arc": 211.06874239338723,
+ "final_ins": [
+  443.3559999999853,
+  402.29999999998546
+ ],
+ "dev_mean": 79.5596869109234,
+ "dev_max": 227.0455096818274,
+ "inside_frac": 1.0,
+ "dist_to_goal": 257.42916227310104
+}

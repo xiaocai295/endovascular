@@ -1,0 +1,21 @@
+{
+ "generated": "2026-11-26T18:36:27",
+ "rows": [
+  {
+   "branch": "brain_branch_75",
+   "n_points": 1010,
+   "coarse_len_mm": 99.6525,
+   "rule_len_mm": 203.7933,
+   "n_windows": 36,
+   "endpoint_fixed": true,
+   "action_counts": {
+    "2": 26,
+    "4": 9,
+    "0": 1
+   },
+   "non_default_window_fraction": 0.9722222222222222,
+   "elapsed_s": 8.685,
+   "file": "paths/brain_branch_75_rule_ltto.npy"
+  }
+ ]
+}

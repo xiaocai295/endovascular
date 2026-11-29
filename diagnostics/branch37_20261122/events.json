@@ -1,0 +1,272 @@
+{
+  "a0_note": "A0 is a scripted privileged controller, NOT SAC. Do not merge with SAC results.",
+  "a0_first_junction": {
+    "clustered_junction_s_mm": 66.8,
+    "from": "brain_branch_1",
+    "to": "brain_branch_156",
+    "frames": [
+      {
+        "t": 54,
+        "s_mm": 66.79,
+        "tip_v": [
+          80.273,
+          110.632,
+          35.421
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_1",
+        "state": "out",
+        "ins_w": 68.87,
+        "dist_mm": 30.77,
+        "contacts_point": 44
+      },
+      {
+        "t": 55,
+        "s_mm": 67.19,
+        "tip_v": [
+          79.337,
+          110.145,
+          35.817
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_1",
+        "state": "junction",
+        "ins_w": 69.93,
+        "dist_mm": 31.78,
+        "contacts_point": 48
+      },
+      {
+        "t": 56,
+        "s_mm": 67.65,
+        "tip_v": [
+          78.577,
+          109.292,
+          36.378
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "wall",
+        "ins_w": 70.99,
+        "dist_mm": 32.71,
+        "contacts_point": 43
+      },
+      {
+        "t": 57,
+        "s_mm": 67.65,
+        "tip_v": [
+          77.169,
+          108.648,
+          36.659
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "junction",
+        "ins_w": 72.04,
+        "dist_mm": 34.24,
+        "contacts_point": 45
+      },
+      {
+        "t": 58,
+        "s_mm": 67.65,
+        "tip_v": [
+          76.64,
+          108.527,
+          36.952
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "junction",
+        "ins_w": 73.1,
+        "dist_mm": 34.78,
+        "contacts_point": 58
+      },
+      {
+        "t": 59,
+        "s_mm": 67.65,
+        "tip_v": [
+          76.316,
+          108.477,
+          37.331
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "out",
+        "ins_w": 74.15,
+        "dist_mm": 35.11,
+        "contacts_point": 55
+      },
+      {
+        "t": 60,
+        "s_mm": 67.65,
+        "tip_v": [
+          76.171,
+          108.444,
+          37.567
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "junction",
+        "ins_w": 75.21,
+        "dist_mm": 35.26,
+        "contacts_point": 44
+      },
+      {
+        "t": 61,
+        "s_mm": 67.65,
+        "tip_v": [
+          76.099,
+          108.429,
+          37.763
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "junction",
+        "ins_w": 76.27,
+        "dist_mm": 35.34,
+        "contacts_point": 55
+      },
+      {
+        "t": 62,
+        "s_mm": 67.65,
+        "tip_v": [
+          75.969,
+          108.429,
+          38.072
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "junction",
+        "ins_w": 77.32,
+        "dist_mm": 35.48,
+        "contacts_point": 51
+      },
+      {
+        "t": 63,
+        "s_mm": 67.65,
+        "tip_v": [
+          75.802,
+          108.475,
+          38.402
+        ],
+        "expected": "brain_branch_156",
+        "actual": "brain_branch_155",
+        "state": "junction",
+        "ins_w": 78.38,
+        "dist_mm": 35.64,
+        "contacts_point": 62
+      }
+    ],
+    "candidate_entry_156": false,
+    "evidence": "tip is 0.57-1.01mm from branch_155 centerline and 1.77-5.27mm from the path; branch_155 is zero-length on the path (only a shared junction point).",
+    "d155_mm_t56_63": [
+      0.57,
+      0.83,
+      0.9,
+      1.01,
+      0.95,
+      0.93,
+      0.98,
+      0.9
+    ],
+    "d156_mm_t56_63": [
+      1.77,
+      3.18,
+      3.8,
+      4.27,
+      4.51,
+      4.68,
+      4.96,
+      5.27
+    ]
+  },
+  "a0_lcp": {
+    "nonconvergence_count": 4,
+    "step_range": "after step 135, before step 139",
+    "errors": [
+      0.0175964,
+      0.0172171,
+      0.0156512,
+      0.017028
+    ],
+    "max_iterations": 3000,
+    "substep": "not available in the SOFA log",
+    "before_first_stall": false
+  },
+  "a0_stall": {
+    "stall_steps_lt_0.3mm": 81,
+    "reversal_steps_lt_-0.3mm": 6,
+    "max_backward_mm": -2.34,
+    "max_slack_mm": 45.6,
+    "final_slack_mm": 42.7,
+    "max_tip_jump_mm_per_step": 2.74,
+    "contacts_point_max": 148,
+    "centerline_clearance_min_mm": -0.32,
+    "collision_mesh_signed_min_mm": 0.14,
+    "outside_mesh_steps": 0
+  },
+  "seed_audit": {
+    "code_path": "eve/intervention/monoplanestatic.py: MonoPlaneStatic.reset calls self.simulation.reset(...) without seed=seed",
+    "effect": "SofaBeamAdapter keeps its unseeded default_rng(); initial J-tip roll is random every run",
+    "mp_repeats_rot": [
+      [
+        3.9668,
+        0.6921
+      ],
+      [
+        6.0375,
+        5.5831
+      ]
+    ],
+    "non_mp_repeats_rot": [
+      [
+        1.7683,
+        4.6741
+      ],
+      [
+        4.3242,
+        0.2003
+      ]
+    ],
+    "initial_tip_same": [
+      57.28,
+      86.3,
+      5.91
+    ],
+    "initial_ins_same": [
+      0.0,
+      0.0
+    ],
+    "conclusion": "same implementation is not reproducible in the initial roll"
+  },
+  "mp_nonmp_paired": {
+    "initial_tip_same": true,
+    "initial_ins_same": true,
+    "initial_head_same": true,
+    "actions_identical": true,
+    "mp_initial_roll_in_paired_run": null,
+    "non_mp_initial_roll_in_paired_run": [
+      2.3486,
+      5.4319
+    ],
+    "step10_tip_diff_mm": 3.36,
+    "step10_s_mm": [
+      10.58,
+      10.58
+    ],
+    "step55_s_mm": [
+      67.65,
+      65.24
+    ],
+    "step55_actual": [
+      "brain_branch_156",
+      "brain_branch_1"
+    ],
+    "interpretation": "initial roll is not controlled; implementation difference is not isolated"
+  },
+  "decision": {
+    "A1_passed": false,
+    "A2_executed": false,
+    "B_executed": false,
+    "reason": "A1 reproducibility failed: initial roll differs across repeats of the same implementation"
+  }
+}

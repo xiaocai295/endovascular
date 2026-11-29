@@ -1,0 +1,21 @@
+[
+  {"case_id": "pe_a_hold", "seed": 2, "steps": 94, "stop_s_mm": 120.0, "markers": true,
+   "POST_REF": "er_a87", "POST_MODE": "hold", "POST_SPLIT": 84,
+   "POST_VW": 0.0, "POST_HOLD": 10, "POST_ARC_GOAL": 10.4, "POST_EXIT_DROP": 0.2,
+   "note": "A: replay successful prefix through max 51 arc (t=84), then stop roll and hold"},
+
+  {"case_id": "pe_b_hold", "seed": 2, "steps": 92, "stop_s_mm": 120.0, "markers": true,
+   "POST_REF": "er_b87", "POST_MODE": "hold", "POST_SPLIT": 82,
+   "POST_VW": 0.0, "POST_HOLD": 10, "POST_ARC_GOAL": 10.4, "POST_EXIT_DROP": 0.2,
+   "note": "B: replay successful prefix through max 51 arc (t=82), then stop roll and hold"},
+
+  {"case_id": "pe_a_slow5", "seed": 2, "steps": 106, "stop_s_mm": 120.0, "markers": true,
+   "POST_REF": "er_a87", "POST_MODE": "slow", "POST_SPLIT": 84,
+   "POST_VW": 5.0, "POST_HOLD": 0, "POST_ARC_GOAL": 10.4, "POST_EXIT_DROP": 0.2,
+   "note": "A: replay successful prefix through t=84, then omega=0, v_w=5 mm/s, v_c=0"},
+
+  {"case_id": "pe_b_slow5", "seed": 2, "steps": 104, "stop_s_mm": 120.0, "markers": true,
+   "POST_REF": "er_b87", "POST_MODE": "slow", "POST_SPLIT": 82,
+   "POST_VW": 5.0, "POST_HOLD": 0, "POST_ARC_GOAL": 10.4, "POST_EXIT_DROP": 0.2,
+   "note": "B: replay successful prefix through t=82, then omega=0, v_w=5 mm/s, v_c=0"}
+]

@@ -1,0 +1,132 @@
+{
+ "n_devices": 2,
+ "initial_xtips_mm": [
+  0.1,
+  0.0
+ ],
+ "initial_rotations_rad": [
+  4.002148315014479,
+  1.6951199159934145
+ ],
+ "initial_tips": [
+  {
+   "device": "micro_guidewire",
+   "inserted_length_mm": 0.1,
+   "rest_tip_coordinate_mm": 300.0,
+   "tip_pos_mm": [
+    57.279503251111635,
+    86.3005724819998,
+    5.911269016890829
+   ],
+   "tip_tangent": [
+    -0.3302623009025053,
+    0.40943207185142555,
+    0.8504658671234445
+   ],
+   "beam": 0,
+   "bary": 1.0,
+   "beam_rest_length_mm": 0.10000000000002274,
+   "zero_insertion": false,
+   "tip_definition": "beam_interpolation",
+   "material_protrusion_vs_1_mm": 0.1,
+   "tip_spatial_distance_mm": 0.0014781403747254466
+  },
+  {
+   "device": "micro_catheter",
+   "inserted_length_mm": 0.0,
+   "rest_tip_coordinate_mm": 300.0,
+   "tip_pos_mm": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "tip_tangent": [
+    -0.3300825309503963,
+    0.4101025384535226,
+    0.8502125797207176
+   ],
+   "beam": -1,
+   "bary": 0.0,
+   "beam_rest_length_mm": 0.0,
+   "zero_insertion": true,
+   "tip_definition": "insertion_point",
+   "material_protrusion_vs_0_mm": -0.1,
+   "tip_spatial_distance_mm": 0.0014781403747254466
+  }
+ ],
+ "n_collision_points": 3002,
+ "n_active": 2,
+ "mapping_consistency": {
+  "max_abs_radius_diff": 0.0,
+  "n_radius_mismatch": 0,
+  "max_abs_xpl_diff_vs_python_reconstruction": 0.0,
+  "n_id_mismatch_vs_python": 0,
+  "n_active": 2,
+  "n_inactive": 3000
+ },
+ "reference_path_length_mm": 99.70422382597008,
+ "goal_mm": [
+  85.1841,
+  126.9721,
+  45.4714
+ ],
+ "junctions": [
+  {
+   "name": "J1",
+   "arc_mm": 66.6819157380075
+  },
+  {
+   "name": "J2",
+   "arc_mm": 71.96803623199908
+  },
+  {
+   "name": "J3",
+   "arc_mm": 77.94823244753584
+  },
+  {
+   "name": "GOAL",
+   "arc_mm": 99.70422382597008
+  }
+ ],
+ "path_clearance_mm": {
+  "min": 0.48816449080645874,
+  "at_arc_mm": 98.42044449614012,
+  "at_goal_mm": 0.5444734957692104
+ },
+ "arrival_criteria": {
+  "radius_mm": 2.0,
+  "arc_back_mm": 2.0,
+  "lateral_max_mm": 1.0,
+  "definition": "导丝真实尖端到 manifest goal 的欧氏距离 <= 2.0 mm，同时参考路径弧长 >= length-2.0 mm 且横向偏差 <= 1.0 mm，且当步安全检查通过、无安全锁存；到达前不得更换目标点。"
+ },
+ "physics": {
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_simulation_s": 0.003,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "vessel_both_side": false
+ },
+ "effective_tip_geometry": {
+  "configured_tip_length_mm": 2.5132741228718487,
+  "straight_length_mm": 297.48672587712815,
+  "key_points": [
+   0.0,
+   297.48672587712815,
+   300.0
+  ],
+  "n_tip_collision_points": 3002,
+  "n_active_at_init": 2,
+  "measured_tip_arc_mm": 0.10000000000002274,
+  "tip_chord_mm": 0.0014781403747353278,
+  "tip_max_deviation_mm": 7.529488635206098e-05,
+  "tip_endpoint_offset_mm": 0.0,
+  "tip_point_spacing_mm": 0.0
+ },
+ "tip_variant": "A",
+ "tip_variant_cfg": null,
+ "round4_initial_rotation_rad": 4.002148315014479,
+ "initial_rotation_matches_round4": true
+}

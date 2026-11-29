@@ -1,0 +1,18 @@
+[
+  {"case_id": "g2_full_a", "group": "G2-full", "impl": "nonmp", "seed": 2,
+   "policy": "steer_phase", "phase_deg": -90, "pre_s_mm": 76.0,
+   "v_w": 15.0, "v_c": 12.0, "steps": 170, "stop_s_mm": 130.0,
+   "note": "full run: steer->76mm, roll -90, then pure push (no more steering)"},
+  {"case_id": "g2_full_b", "group": "G2-full", "impl": "nonmp", "seed": 2,
+   "policy": "steer_phase", "phase_deg": -135, "pre_s_mm": 76.0,
+   "v_w": 15.0, "v_c": 12.0, "steps": 170, "stop_s_mm": 130.0,
+   "note": "full run: steer->76mm, roll -135, then pure push"},
+  {"case_id": "g2_full_c", "group": "G2-full", "impl": "nonmp", "seed": 2,
+   "policy": "phase_steer", "phase_deg": -90, "pre_s_mm": 76.0, "hold_steps": 6,
+   "v_w": 15.0, "v_c": 12.0, "steps": 170, "stop_s_mm": 130.0,
+   "note": "full run: roll -90 at 76mm, push 6 steps, resume steering"},
+  {"case_id": "g2_full_d", "group": "G2-full", "impl": "nonmp", "seed": 2,
+   "policy": "phase_steer", "phase_deg": -135, "pre_s_mm": 76.0, "hold_steps": 6,
+   "v_w": 15.0, "v_c": 12.0, "steps": 170, "stop_s_mm": 130.0,
+   "note": "full run: roll -135 at 76mm, push 6 steps, resume steering"}
+]

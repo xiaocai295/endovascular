@@ -1,0 +1,22 @@
+{
+  "data/brain/processed/inside.npy": {
+    "size": 1204748946,
+    "mtime_ns": 1795524464983961178,
+    "sha256": "52900ba3f7052689ebf2f3060a8445f3bb2905f17c1bacf83fda83ec6ab1a7de"
+  },
+  "data/brain/processed/occupancy.npy": {
+    "size": 1204748946,
+    "mtime_ns": 1795524467995984036,
+    "sha256": "2127e7fb109dbfc5a4479fd3f395f145d34a685e1bb2fd567b48d056fbd0f1d0"
+  },
+  "data/brain/processed/esdf.npy": {
+    "size": 4818995400,
+    "mtime_ns": 1795524476664049749,
+    "sha256": "1cacb10b80d81612896416894f1991d21c381ddd6658f2fd0e2176c67d132cfc"
+  },
+  "repositories/stEVE_bench/data/cerebrovascular/branches.json": {
+    "size": 873315,
+    "mtime_ns": 1792402649481698132,
+    "sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88"
+  }
+}

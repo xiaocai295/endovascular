@@ -1,0 +1,14 @@
+[
+  {"case_id": "g0a_r0", "group": "G0-A", "impl": "nonmp", "seed": 0, "policy": "fixed",
+   "v_w": 10.0, "v_c": 8.0, "steps": 55, "stop_s_mm": 80.0,
+   "note": "same implementation, cold start repeat 0"},
+  {"case_id": "g0a_r1", "group": "G0-A", "impl": "nonmp", "seed": 0, "policy": "fixed",
+   "v_w": 10.0, "v_c": 8.0, "steps": 55, "stop_s_mm": 80.0,
+   "note": "same implementation, cold start repeat 1"},
+  {"case_id": "g0a_r2", "group": "G0-A", "impl": "nonmp", "seed": 0, "policy": "fixed",
+   "v_w": 10.0, "v_c": 8.0, "steps": 55, "stop_s_mm": 80.0,
+   "note": "same implementation, cold start repeat 2"},
+  {"case_id": "g0b_mp", "group": "G0-B", "impl": "mp", "seed": 0, "policy": "fixed",
+   "v_w": 10.0, "v_c": 8.0, "steps": 55, "stop_s_mm": 80.0,
+   "note": "MP vs non-MP with identical seed/actions"}
+]

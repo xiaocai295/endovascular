@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-24",
+  "prototype": "diagnostics/device_collision_resolution_v1/src/radius_aware_sofabeamadapter.py",
+  "overall": {
+    "collision_radius_prototype": "PASS",
+    "dual_device_physical_fidelity": "PARTIAL",
+    "branch37_navigation": "NOT_EVALUATED",
+    "integration_patch": "GENERATED_NOT_APPLIED"
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "name": "真实器械型号和尺寸已定案，未知力学参数已标注",
+      "status": "PASS",
+      "evidence": "device_specification.md / device_model_baseline.json / parameter_source_matrix.csv；Mirage 103-0608 与 Marathon 105-5056 的厂家尺寸已固定；EI/GJ 标注为未标定。"
+    },
+    {
+      "id": 2,
+      "name": "器械截面半径确实进入壁面接触约束",
+      "status": "PASS",
+      "evidence": "D1 四种半径：0.1016/0.1524/0.25/0.45 mm；实测稳定中心线间隙 0.121819/0.169045/0.269585/0.468845 mm；与 r+0.02 的最大误差 0.003355 mm。"
+    },
+    {
+      "id": 3,
+      "name": "导丝与微导管具有对应各自尺寸的有效碰撞包络",
+      "status": "PASS",
+      "evidence": "D1 单器械四截面 + D3 双器械：overlap radii={0.25,0.45}，exposed radii={0.1015,0.1525}；未出现交叉污染。"
+    },
+    {
+      "id": 4,
+      "name": "导管覆盖区及裸露导丝区的半径归属正确",
+      "status": "PASS",
+      "evidence": "D3 dual_s_curve_v2：overlap_has_wire_radius=false，exposed_has_cath_radius=false；包络按材料坐标覆盖器械取 max。"
+    },
+    {
+      "id": 5,
+      "name": "动态梁节点激活不破坏碰撞半径映射",
+      "status": "PASS",
+      "evidence": "D4 100x0.2 mm：60 mm 器械 radius length 121（生产 300 mm 对应 602），n_radius_mismatch=0，n_active_beam=14，无 NaN；material-spatial 差 0.303 mm 与旧模型一致，无异常跳变。"
+    },
+    {
+      "id": 6,
+      "name": "已证实有效的 Line-Line 通道未丢失",
+      "status": "PASS",
+      "evidence": "D1/D2/D3 运行中 vessel-line ↔ instrument-line 通道持续活动；E1 短探针：最后一步 21 Triangle-Sphere + 9 Line-Sphere + 6 Line-Line = 36 接触，LCP 108 = 3x36 约束。"
+    },
+    {
+      "id": 7,
+      "name": "未发现超过数值容差的连续梁段实体穿壁",
+      "status": "PASS_WITH_SCOPE_LIMIT",
+      "evidence": "D2 粗网格：球中心最小间隙 +0.01881 mm，完整折线最小弦间隙 +0.00594 mm，0 个采样低于 -0.02 mm。仅覆盖本几何；分叉薄隔/更薄管腔未穷尽。"
+    },
+    {
+      "id": 8,
+      "name": "碰撞约束能够传回对应机械自由度",
+      "status": "PASS",
+      "evidence": "D1/D3 的稳定间隙由球约束维持；LCP 约束数=3x检测接触数；梁位置随接触变化，无手动尖端修正；AdaptiveBeamMapping::applyJT 链路未改。"
+    },
+    {
+      "id": 9,
+      "name": "未出现严重求解异常、NaN/Inf 或非物理跳变",
+      "status": "PASS",
+      "evidence": "8 条正式短实验均无 NaN/Inf；D4 无跳变；debug 的 J-tip 入口卡住与紧 S 弯失败单独记录，不作为正式验收通过。"
+    },
+    {
+      "id": 10,
+      "name": "新评测逻辑通过历史轨迹离线回归验证",
+      "status": "PASS",
+      "evidence": "E2/E3：pc_a 228 步、pc_b 226 步；旧 fwd116 实际是方向余弦（pc_b 步 190：fwd116≈0.971 而真实位移 0.0063 mm/step）；旧滞回在 pc_b 保持 51，而 116 更近；新逻辑 24 处标签/状态修正；原 2 mm 持续进入标准未降低，pc_b 最大持续 arc116 增益仍仅 0.088 mm。"
+    }
+  ],
+  "blocking_issues_for_full_dual_device_fidelity": [
+    "共享同轴 BEAM DOF：导丝与微导管没有独立自由度/内部接触，轴向滑移、相对滚转、内腔间隙、内壁摩擦均未建模。",
+    "Mirage/Marathon 的真实 EI(s)/GJ(s) 与 taper 数据缺失，当前 E 值来自其他器械 E*d^4 推算。",
+    "连续碰撞仍依赖球 + Line/Line 对网格边/面的离散覆盖；分叉薄隔/三角面内部没有数学完备保证。",
+    "真实 Marathon 为 flow-directed，当前 J-tip 2 mm/72 deg 是工程近似；真实 Mirage 的 100 mm coil 未建模。",
+    "debug 中真实 J-tip 在 0.8 mm 半径直管入口出现卡住（20.1 mm 材料进给仅 3.44 mm 实际尖端位移），这是自然形状/入口几何问题，本轮未修复。",
+    "integration.patch 未应用到生产源码；生产 sofabeamadapter.py / cerebrovascular.py 未被修改。"
+  ]
+}

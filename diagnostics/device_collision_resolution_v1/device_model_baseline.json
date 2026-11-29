@@ -1,0 +1,136 @@
+{
+  "schema": "device_collision_resolution_v1/device_model_baseline",
+  "created": "2026-11-24",
+  "units": {
+    "length": "mm",
+    "young_modulus": "kPa (numeric value = MPa * 1e3; e.g. 423600 = 423.6 MPa)",
+    "mass_density": "kg/mm^3 (6.45e-6 = 6450 kg/m^3, 2.0e-6 = 2000 kg/m^3)",
+    "force": "mN (SOFA mm-kg-s)",
+    "time": "s"
+  },
+  "devices": {
+    "micro_guidewire": {
+      "real_product": {
+        "manufacturer": "Medtronic",
+        "name": "Mirage 0.008\" Hydrophilic Guidewire",
+        "model": "103-0608",
+        "source": "https://www.medtronic.com/en-sg/healthcare-professionals/products/neurological/neurovascular/guidewires/mirage-hydrophilic-guidewire.html"
+      },
+      "nominal_geometry": {
+        "distal_outer_diameter_mm": 0.2032,
+        "proximal_outer_diameter_mm": 0.3048,
+        "coil_length_mm": 100.0,
+        "usable_length_mm": 2000.0,
+        "inner_diameter_mm": 0.0,
+        "source_class": "manufacturer",
+        "notes": "0.008 in distal / 0.012 in proximal; solid wire; 100 mm coil is a flexible distal feature, not a J-tip pre-shape."
+      },
+      "simulation_geometry": {
+        "length_mm": 300.0,
+        "straight_length_mm": 297.48672587712815,
+        "tip_length_mm": 2.5132741228718345,
+        "tip_outer_diameter_mm": 0.203,
+        "straight_outer_diameter_mm": 0.305,
+        "tip_inner_diameter_mm": 0.0,
+        "straight_inner_diameter_mm": 0.0,
+        "tip_radius_mm": 2.0,
+        "tip_angle_rad": 1.2566370614359172,
+        "tip_angle_deg": 72.0,
+        "taper_position": "one step at local x = straight_length (2.513 mm from distal tip); real taper profile/length not published",
+        "source_class": "engineering_assumption",
+        "notes": "300 mm is a simulation truncation, not the real 2000 mm usable length. The 2.513 mm J-tip is an engineering pre-shape; it is not the 100 mm coil length."
+      },
+      "legacy_mechanics": {
+        "young_modulus_tip_kpa": 423600.0,
+        "young_modulus_tip_mpa": 423.6,
+        "young_modulus_straight_kpa": 83700.0,
+        "young_modulus_straight_mpa": 83.7,
+        "poisson_ratio": 0.49,
+        "mass_density_kg_mm3": 6.45e-6,
+        "mass_density_kg_m3": 6450.0,
+        "source_class": "literature_other_device + physics_derived",
+        "notes": "Derived from Synchro 14 (0.36 mm, 43 MPa, Robertshaw 2025) by E*d^4 scaling: 43*(0.36/0.2032)^4 = 423.6 MPa; 43*(0.36/0.3048)^4 = 83.7 MPa. This is NOT a Mirage measured modulus."
+      },
+      "unverified_parameters": [
+        "actual Mirage taper length/profile",
+        "actual Mirage EI(s) and GJ(s) along length",
+        "actual Mirage tip pre-shape (J radius/angle); 2 mm/72 deg is a controllable engineering assumption",
+        "100 mm coil flexibility not represented; only a 2.513 mm tip section has E_tip",
+        "solid-section assumption (inner radius 0) is reasonable for a guidewire but not independently measured here"
+      ]
+    },
+    "micro_catheter": {
+      "real_product": {
+        "manufacturer": "Medtronic",
+        "name": "Marathon Flow-Directed Micro Catheter",
+        "model": "105-5056",
+        "source": "https://www.medtronic.com/en-sg/healthcare-professionals/products/neurological/neurovascular/catheters/micro-catheters/marathon-flow-directed-micro-catheter.html"
+      },
+      "nominal_geometry": {
+        "distal_outer_diameter_mm": 0.500,
+        "proximal_outer_diameter_mm": 0.900,
+        "distal_inner_diameter_mm": 0.3302,
+        "proximal_inner_diameter_mm": 0.3810,
+        "usable_length_mm": 1650.0,
+        "distal_coating_length_mm": 250.0,
+        "source_class": "manufacturer",
+        "notes": "1.5 Fr distal / 2.7 Fr proximal; 0.013 in distal ID / 0.015 in proximal ID; the 250 mm coating is not necessarily a mechanical soft-segment length."
+      },
+      "simulation_geometry": {
+        "length_mm": 300.0,
+        "straight_length_mm": 297.48672587712815,
+        "tip_length_mm": 2.5132741228718345,
+        "tip_outer_diameter_mm": 0.50,
+        "straight_outer_diameter_mm": 0.90,
+        "tip_inner_diameter_mm": 0.33,
+        "straight_inner_diameter_mm": 0.381,
+        "tip_radius_mm": 2.0,
+        "tip_angle_rad": 1.2566370614359172,
+        "tip_angle_deg": 72.0,
+        "taper_position": "one step at local x = straight_length (2.513 mm from distal tip); real taper profile/length not published",
+        "source_class": "engineering_assumption",
+        "notes": "300 mm is a simulation truncation, not the real 1650 mm usable length. The J-tip is an engineering approximation; the real Marathon is flow-directed and is not a J-tip."
+      },
+      "legacy_mechanics": {
+        "young_modulus_tip_kpa": 79400.0,
+        "young_modulus_tip_mpa": 79.4,
+        "young_modulus_straight_kpa": 79400.0,
+        "young_modulus_straight_mpa": 79.4,
+        "poisson_ratio": 0.49,
+        "mass_density_kg_mm3": 2.0e-6,
+        "mass_density_kg_m3": 2000.0,
+        "source_class": "literature_other_device + physics_derived",
+        "notes": "Derived from Echelon 10 (0.57 mm, 47 MPa, Robertshaw 2025) by E*d^4 scaling: 47*(0.57/0.50)^4 = 79.4 MPa. Proximal modulus is assumed equal to distal; NOT a Marathon measured modulus."
+      },
+      "unverified_parameters": [
+        "actual Marathon EI(s) and GJ(s) along length",
+        "actual Marathon taper length/profile",
+        "proximal modulus (assumed equal to distal)",
+        "250 mm coating length treated as neither a soft segment nor a thickness",
+        "inner lumen not passed to WireRestShape; mechanical section is solid (inner radius = 0)",
+        "J-tip 2 mm/72 deg is an engineering support approximation, not the real flow-directed shape"
+      ]
+    }
+  },
+  "numerical_parameters": {
+    "dt_simulation_s": 0.003,
+    "lcp_tolerance": 1e-4,
+    "lcp_max_iterations": 3000,
+    "lcp_build": false,
+    "friction": 0.1,
+    "lmd_alarm_mm": 0.5,
+    "legacy_lmd_contact_mm": 0.15,
+    "radius_aware_margin_mm": 0.02,
+    "collision_edges_per_mm_tip": 2.0,
+    "collision_edges_per_mm_straight": 2.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6,
+    "source_class": "numerical",
+    "notes": "0.15 mm is the legacy global contact skin, not a device radius. 0.02 mm is a numerical margin candidate, not a measured material property."
+  },
+  "radius_ownership_policy": {
+    "model": "coaxial shared-DOF equivalent",
+    "rule": "for each collision point, use the maximum outer radius among all instruments covering its global material coordinate (outer envelope); the point position is still generated by the existing MultiAdaptiveBeamMapping",
+    "notes": "This is not a physically independent wire-inside-catheter contact model. It assumes coaxial overlap. Wire axial slip/relative roll/lumen clearance/friction are not modeled."
+  }
+}

@@ -1,0 +1,33 @@
+===== branch=23 dual hi-rot =====
+step | Wire arc | Cath arc |  sep mm | tip->tgt |   minTP | term
+   0 |    0.0% |    0.0% |     0.0 |    68.8mm |    68.8mm | False
+   1 |    1.0% |    1.0% |     0.0 |    68.3mm |    68.3mm | False
+  10 |   35.3% |   31.0% |     6.0 |    38.0mm |    38.0mm | False
+  20 |   43.1% |   43.6% |    10.8 |    60.5mm |    33.7mm | False
+  30 |   44.7% |   44.7% |     2.1 |    63.3mm |    33.7mm | False
+  40 |   44.0% |   44.0% |     0.7 |    83.4mm |    33.7mm | False
+  50 |   43.8% |   43.8% |     0.0 |    99.8mm |    33.7mm | False
+  60 |   44.7% |   44.4% |    12.0 |   126.8mm |    33.7mm | False
+  70 |   44.0% |   44.1% |    24.6 |   185.1mm |    33.7mm | False
+  80 |   43.7% |   43.9% |    28.0 |   228.0mm |    33.7mm | False
+  -> 过冲/卡住：连续 30 步无进展且 tip->tgt 从 33.7mm 回退 @ step 85
+—— brain_branch_23 (175.0mm) 结束：85 步 ——
+Wire 最终 arc = 44.1% | Cath 最终 arc = 44.2%
+wire tip 到目标最接近 = 33.70mm | 最终尖端间距 = 10.2mm | terminal=False
+===== branch=123 dual hi-rot =====
+step | Wire arc | Cath arc |  sep mm | tip->tgt |   minTP | term
+   0 |    0.0% |    0.0% |     0.0 |    50.5mm |    50.5mm | False
+   1 |    1.4% |    1.4% |     0.0 |    49.9mm |    49.9mm | False
+  10 |   35.9% |   33.9% |     7.9 |    35.9mm |    24.3mm | False
+  20 |   59.5% |   40.2% |    18.4 |    49.5mm |    24.3mm | False
+  30 |   65.7% |   39.7% |    31.0 |    93.4mm |    24.3mm | False
+  40 |   62.0% |   37.5% |    34.5 |   143.1mm |    24.3mm | False
+  50 |   63.4% |   38.3% |    31.1 |   168.1mm |    24.3mm | False
+  60 |   65.5% |   40.1% |    44.2 |   214.8mm |    24.3mm | False
+  70 |   64.2% |   37.9% |    16.9 |   243.1mm |    24.3mm | False
+  80 |   64.1% |   38.3% |     1.3 |   256.6mm |    24.3mm | False
+  -> 过冲/卡住：连续 30 步无进展且 tip->tgt 从 24.3mm 回退 @ step 85
+—— brain_branch_123 (249.6mm) 结束：85 步 ——
+Wire 最终 arc = 64.3% | Cath 最终 arc = 40.1%
+wire tip 到目标最接近 = 24.28mm | 最终尖端间距 = 1.3mm | terminal=False
+ALL DONE

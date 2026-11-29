@@ -1,0 +1,337 @@
+{
+ "action_trace": [
+  {
+   "step": 0,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.0005303306388668716,
+   "reward": null,
+   "win_i0": 0,
+   "win_i1": 69,
+   "scene_type": 0.0,
+   "policy_prob": [
+    0.22461656389323756,
+    0.3062997942306178,
+    0.28937371487268376,
+    0.06572240346214163,
+    0.11398752354131923
+   ],
+   "adjusted_score": [
+    -1.4933604909855094,
+    -1000000000000.0,
+    -1000000000000.0,
+    -1000000000000.0,
+    -1000000000000.0
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=0,wall_ratio=4.06,obs_ratio=0,kappa_p90_ratio=0.0284,kappa_viol=0,junction=0.00356/0",
+   "scene_kappa_p90_1_per_mm": 0.3113424945298697,
+   "scene_turn_angle_deg": 52.27684935509495,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 1,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.1418439745903015,
+   "reward": null,
+   "win_i0": 28,
+   "win_i1": 97,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22834605999347835,
+    0.2959095967967628,
+    0.2801473563975404,
+    0.07021832780025875,
+    0.1253786590119597
+   ],
+   "adjusted_score": [
+    -1.476892993743566,
+    -1000000000000.107,
+    -1000000000000.107,
+    -1000000000000.107,
+    -2.183468518794549
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0256,kappa_viol=0,junction=0.952/1",
+   "scene_kappa_p90_1_per_mm": 0.6824213480702465,
+   "scene_turn_angle_deg": 58.33744125059087,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 2,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.11347517371177673,
+   "reward": null,
+   "win_i0": 56,
+   "win_i1": 125,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22725923020751432,
+    0.2954293743456993,
+    0.2790247160341633,
+    0.07145747435901352,
+    0.12682920505360953
+   ],
+   "adjusted_score": [
+    -1.4816639297746352,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -2.186555278966765
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0696,kappa_viol=0,junction=0.762/1",
+   "scene_kappa_p90_1_per_mm": 0.6910366451906227,
+   "scene_turn_angle_deg": 40.46751527990307,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 3,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.22968651354312897,
+   "reward": null,
+   "win_i0": 84,
+   "win_i1": 153,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22806936711589748,
+    0.2932591954811808,
+    0.2783903686993099,
+    0.07211115003460274,
+    0.12816991866900912
+   ],
+   "adjusted_score": [
+    -1.4781054545634358,
+    -1000000000000.0619,
+    -1000000000000.0619,
+    -1000000000000.0619,
+    -2.1162739131168795
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0316,kappa_viol=0.0143,junction=0.952/1",
+   "scene_kappa_p90_1_per_mm": 0.9963833780828865,
+   "scene_turn_angle_deg": 65.26173317159177,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 4,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.12765957415103912,
+   "reward": null,
+   "win_i0": 112,
+   "win_i1": 181,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22927573835721027,
+    0.2928705280915766,
+    0.27913851169806375,
+    0.07085640141792003,
+    0.1278588204352294
+   ],
+   "adjusted_score": [
+    -1.4728299021423135,
+    -1000000000000.1144,
+    -1000000000000.1144,
+    -1000000000000.1144,
+    -2.1711750938485292
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.46,obs_ratio=0,kappa_p90_ratio=0.101,kappa_viol=0,junction=0.857/1",
+   "scene_kappa_p90_1_per_mm": 0.5755104867426553,
+   "scene_turn_angle_deg": 90.95531366477418,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 5,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.11347517371177673,
+   "reward": null,
+   "win_i0": 140,
+   "win_i1": 209,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.2288741843747765,
+    0.293488265459631,
+    0.2793736783276661,
+    0.07070779860614701,
+    0.1275560732317794
+   ],
+   "adjusted_score": [
+    -1.4745828396212222,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -2.1808405602437286
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.4,obs_ratio=0,kappa_p90_ratio=0.0414,kappa_viol=0,junction=0.762/1",
+   "scene_kappa_p90_1_per_mm": 0.43122627544981434,
+   "scene_turn_angle_deg": 81.57514617928258,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 6,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.11347517371177673,
+   "reward": null,
+   "win_i0": 168,
+   "win_i1": 237,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.22875607184138946,
+    0.2937811336948062,
+    0.2793572267842086,
+    0.07059852086453527,
+    0.12750704681506042
+   ],
+   "adjusted_score": [
+    -1.4750990316098647,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -1000000000000.1216,
+    -2.1812249860071535
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.44,obs_ratio=0,kappa_p90_ratio=0.0663,kappa_viol=0,junction=0.762/1",
+   "scene_kappa_p90_1_per_mm": 0.5854849464081395,
+   "scene_turn_angle_deg": 75.26097828133163,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 7,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.1489361673593521,
+   "reward": null,
+   "win_i0": 196,
+   "win_i1": 243,
+   "scene_type": 3.0,
+   "policy_prob": [
+    0.229355462510721,
+    0.2931120606329423,
+    0.2780336356749047,
+    0.0710511484428898,
+    0.12844769273854217
+   ],
+   "adjusted_score": [
+    -1.4724822408660512,
+    -1000000000000.1034,
+    -1000000000000.1034,
+    -1000000000000.1034,
+    -2.155637774705506
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=3,wall_ratio=3.45,obs_ratio=0,kappa_p90_ratio=0.0532,kappa_viol=0,junction=1/1",
+   "scene_kappa_p90_1_per_mm": 0.4637185556007831,
+   "scene_turn_angle_deg": 25.787542838162516,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  },
+  {
+   "step": 8,
+   "action": 0,
+   "policy_argmax": 1,
+   "risk_score": 0.0003286609426140785,
+   "reward": null,
+   "win_i0": 215,
+   "win_i1": 259,
+   "scene_type": 0.0,
+   "policy_prob": [
+    0.2187937663405669,
+    0.308741869842573,
+    0.28182998509578394,
+    0.07352035547435548,
+    0.1171140232467206
+   ],
+   "adjusted_score": [
+    -1.5196256990569523,
+    -1000000000000.1798,
+    -1000000000000.1798,
+    -1000000000000.1798,
+    -1000000000000.1798
+   ],
+   "semantic_mask": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "semantic_mask_enabled": true,
+   "semantic_reason": "scene=0,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0268,kappa_viol=0,junction=0.00221/1",
+   "scene_kappa_p90_1_per_mm": 0.2855856296346768,
+   "scene_turn_angle_deg": 11.101793096295031,
+   "scene_sharp_turn": false,
+   "profile_source": "policy_dry_scan"
+  }
+ ]
+}

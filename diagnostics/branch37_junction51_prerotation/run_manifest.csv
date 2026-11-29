@@ -1,0 +1,13 @@
+case_id,delta_ref,steps_run,stopped_by,max_s_mm,final_s_mm,overfeed_mm,wall_s,status,trajectory_json
+er_a87,10.0,125,max_steps,97.5,79.62,75.55,1754.3,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_a87.json
+er_a88,10.0,125,max_steps,97.5,79.62,75.55,1760.6,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_a88.json
+er_a91,10.0,125,max_steps,93.83,80.94,74.24,1674.5,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_a91.json
+er_b87,10.0,125,max_steps,97.61,80.25,76.46,1782.4,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_b87.json
+er_b88,10.0,125,max_steps,97.61,80.25,76.46,1818.8,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_b88.json
+er_b91,10.0,125,max_steps,93.83,80.94,77.04,1735.0,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_b91.json
+er_a87_r1,10.0,125,max_steps,97.5,79.62,75.55,1756.6,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_a87_r1.json
+er_a87_r2,10.0,125,max_steps,97.5,79.62,75.55,1763.2,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_a87_r2.json
+er_a87_r3,10.0,125,max_steps,97.5,79.62,75.55,1760.1,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_a87_r3.json
+er_b87_r1,10.0,125,max_steps,97.61,80.25,76.46,1789.0,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_b87_r1.json
+er_b87_r2,10.0,125,max_steps,97.61,80.25,76.46,1795.9,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_b87_r2.json
+er_b87_r3,10.0,125,max_steps,97.61,80.25,76.46,1792.9,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/trajectories/er_b87_r3.json

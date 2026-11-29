@@ -1,0 +1,34 @@
+batch,case_id,reason,path
+invalid_v2,d2_c0_a,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c0_a.json
+invalid_v2,d2_c0_b,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c0_b.json
+invalid_v2,d2_c0_c,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c0_c.json
+invalid_v2,d2_c1_a,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c1_a.json
+invalid_v2,d2_c1_b,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c1_b.json
+invalid_v2,d2_c1_c,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c1_c.json
+invalid_v2,d2_c2_a,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c2_a.json
+invalid_v2,d2_c2_b,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c2_b.json
+invalid_v2,d2_c2_c,missing catheter-follow law in first v2 runner; C0 stalled at s~78,invalid_v2/d2_c2_c.json
+invalid_forward_bug,d2_c1_a,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d2_c1_a.json
+invalid_forward_bug,d2_c1_b,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d2_c1_b.json
+invalid_forward_bug,d2_c1_c,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d2_c1_c.json
+invalid_forward_bug,d2_c2_a,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d2_c2_a.json
+invalid_forward_bug,d2_c2_b,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d2_c2_b.json
+invalid_forward_bug,d2_c2_c,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d2_c2_c.json
+invalid_forward_bug,d3_a_m90,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d3_a_m90.json
+invalid_forward_bug,d3_a_p90,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d3_a_p90.json
+invalid_forward_bug,d3_b_m90,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d3_b_m90.json
+invalid_forward_bug,d3_b_p90,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d3_b_p90.json
+invalid_forward_bug,d3_c_m90,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d3_c_m90.json
+invalid_forward_bug,d3_c_p90,"move_dir update order bug; forward=0, guard/recovery inactive",invalid_forward_bug/d3_c_p90.json
+invalid_global_guard,d2_c1_a,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d2_c1_a.json
+invalid_global_guard,d2_c1_b,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d2_c1_b.json
+invalid_global_guard,d2_c1_c,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d2_c1_c.json
+invalid_global_guard,d2_c2_a,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d2_c2_a.json
+invalid_global_guard,d2_c2_b,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d2_c2_b.json
+invalid_global_guard,d2_c2_c,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d2_c2_c.json
+invalid_global_guard,d3_a_m90,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d3_a_m90.json
+invalid_global_guard,d3_a_p90,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d3_a_p90.json
+invalid_global_guard,d3_b_m90,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d3_b_m90.json
+invalid_global_guard,d3_b_p90,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d3_b_p90.json
+invalid_global_guard,d3_c_m90,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d3_c_m90.json
+invalid_global_guard,d3_c_p90,guard active from s=0; diverted at first junction into 154/141,invalid_global_guard/d3_c_p90.json

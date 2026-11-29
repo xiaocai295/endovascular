@@ -1,0 +1,107 @@
+{
+ "enabled": true,
+ "mode": "spatial_profile_map_full_path_ltto",
+ "profile_names": [
+  "default",
+  "wall",
+  "obs",
+  "kappa",
+  "junction"
+ ],
+ "base_lambdas": {
+  "lambda_len": 5.0,
+  "lambda_clr": 120.0,
+  "lambda_smooth": 0.15,
+  "lambda_kappa": 0.5,
+  "lambda_obs": 1.0
+ },
+ "map_summary": {
+  "n_points": 260,
+  "n_windows": 9,
+  "action_counts": {
+   "0": 2,
+   "4": 7
+  },
+  "dominant_point_counts": {
+   "0": 78,
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 182
+  },
+  "non_default_window_fraction": 0.7777777777777778,
+  "non_default_point_fraction": 0.7
+ },
+ "lambda_profile_stats": {
+  "profile_multipliers": [
+   [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    2.8,
+    1.2,
+    1.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.8,
+    1.1,
+    1.0,
+    4.0
+   ],
+   [
+    1.0,
+    1.15,
+    2.2,
+    4.0,
+    1.0
+   ],
+   [
+    1.0,
+    1.4,
+    2.8,
+    1.8,
+    1.2
+   ]
+  ],
+  "lambda_len": {
+   "min": 4.999999999999999,
+   "mean": 5.0,
+   "max": 5.000000000000001
+  },
+  "lambda_clr": {
+   "min": 120.0,
+   "mean": 153.5983744259396,
+   "max": 168.0
+  },
+  "lambda_smooth": {
+   "min": 0.15,
+   "mean": 0.33899085614591007,
+   "max": 0.42
+  },
+  "lambda_kappa": {
+   "min": 0.5,
+   "mean": 0.7799864535494965,
+   "max": 0.9
+  },
+  "lambda_obs": {
+   "min": 1.0,
+   "mean": 1.139993226774748,
+   "max": 1.2
+  }
+ },
+ "ltto_iters": 300,
+ "ltto_step": 0.05,
+ "freeze_outside_window": false,
+ "uses_windowed_stitched_path_as_final": false,
+ "full_ltto_n_points": 260,
+ "executable_refinement": {
+  "enabled": false
+ }
+}

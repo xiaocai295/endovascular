@@ -1,0 +1,11 @@
+[
+  {"case_id": "g1_steer_s0", "group": "G1-baseline", "impl": "nonmp", "seed": 0,
+   "policy": "steer", "v_w": 15.0, "v_c": 12.0, "steps": 100, "stop_s_mm": 80.0,
+   "note": "no-recovery steering baseline, seed 0"},
+  {"case_id": "g1_steer_s1", "group": "G1-baseline", "impl": "nonmp", "seed": 1,
+   "policy": "steer", "v_w": 15.0, "v_c": 12.0, "steps": 100, "stop_s_mm": 80.0,
+   "note": "no-recovery steering baseline, seed 1"},
+  {"case_id": "g1_steer_s2", "group": "G1-baseline", "impl": "nonmp", "seed": 2,
+   "policy": "steer", "v_w": 15.0, "v_c": 12.0, "steps": 100, "stop_s_mm": 80.0,
+   "note": "no-recovery steering baseline, seed 2"}
+]

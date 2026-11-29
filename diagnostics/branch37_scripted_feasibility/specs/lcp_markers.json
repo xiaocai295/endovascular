@@ -1,0 +1,12 @@
+[
+  {"case_id": "lcp_g0_fixed", "group": "LCP", "impl": "nonmp", "seed": 0,
+   "policy": "fixed", "v_w": 10.0, "v_c": 8.0, "steps": 55, "stop_s_mm": 80.0,
+   "markers": true, "note": "fixed action; locate LCP warnings to outer steps"},
+  {"case_id": "lcp_g1_s2", "group": "LCP", "impl": "nonmp", "seed": 2,
+   "policy": "steer", "v_w": 15.0, "v_c": 12.0, "steps": 70, "stop_s_mm": 80.0,
+   "markers": true, "note": "successful 156 entry; locate LCP warnings"},
+  {"case_id": "lcp_g2_j2_m180", "group": "LCP", "impl": "nonmp", "seed": 2,
+   "policy": "steer_phase", "phase_deg": -180, "pre_s_mm": 76.0,
+   "v_w": 15.0, "v_c": 12.0, "steps": 95, "stop_s_mm": 90.0,
+   "markers": true, "note": "2nd-junction wrong phase; locate LCP warnings"}
+]

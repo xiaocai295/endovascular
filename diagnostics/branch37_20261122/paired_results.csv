@@ -1,0 +1,8 @@
+run_id,implementation,controller,seed,initial_roll_wire,initial_roll_cath,steps,final_s_mm,final_dist_mm,target_entry,contacts_max,lcp_nonconvergence,notes
+A0_script,non_mp,scripted,0,unknown,unknown,140,66.09,26.12,no(155),148,4,scripted, NOT SAC; no seed control
+S_mp_fixed,mp,fixed_script_action,0,unknown,unknown,55,67.65,30.96,act=156@end,-1,unknown,fixed open-loop action; no SAC
+S_nonmp_fixed,non_mp,fixed_script_action,0,unknown,unknown,55,65.24,30.8,act=1/junction@end,56,unknown,fixed open-loop action; no SAC
+P_mp_rep0,mp,none(reset only),0,[3.9668,0.6921],-,0,0.0,NA,NA,-1,0,initial-state probe
+P_mp_rep1,mp,none(reset only),0,[6.0375,5.5831],-,0,0.0,NA,NA,-1,0,initial-state probe
+P_nonmp_rep0,non_mp,none(reset only),0,[1.7683,4.6741],-,0,0.0,NA,NA,-1,0,initial-state probe
+P_nonmp_rep1,non_mp,none(reset only),0,[4.3242,0.2003],-,0,0.0,NA,NA,-1,0,initial-state probe

@@ -1,0 +1,21 @@
+[
+  {"case_id": "e2_coast_a_3mm", "seed": 2, "steps": 144, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "hold", "PROBE_SPLIT": 83,
+   "PROBE_PRE_HOLD": 60,
+   "note": "A: stop at arc 3.10 mm and continue zero-action hold to see if coast reaches 116"},
+
+  {"case_id": "e2_coast_b_3mm", "seed": 2, "steps": 142, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "hold", "PROBE_SPLIT": 81,
+   "PROBE_PRE_HOLD": 60,
+   "note": "B: stop at arc 2.99 mm and continue zero-action hold to see if coast reaches 116"},
+
+  {"case_id": "e2_pulse_a_01", "seed": 2, "steps": 145, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "pulse", "PROBE_SPLIT": 83,
+   "PROBE_PRE_HOLD": 20, "PROBE_PULSE_MM": 0.1, "PROBE_HOLD_AFTER": 40,
+   "note": "A: 20-step hold then one 0.1 mm wire push, then hold"},
+
+  {"case_id": "e2_pulse_b_01", "seed": 2, "steps": 143, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "pulse", "PROBE_SPLIT": 81,
+   "PROBE_PRE_HOLD": 20, "PROBE_PULSE_MM": 0.1, "PROBE_HOLD_AFTER": 40,
+   "note": "B: 20-step hold then one 0.1 mm wire push, then hold"}
+]

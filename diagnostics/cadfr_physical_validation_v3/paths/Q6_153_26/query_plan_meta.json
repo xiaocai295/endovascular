@@ -1,0 +1,115 @@
+{
+ "query_id": "Q6_153_26",
+ "arms": {
+  "cadfr": {
+   "scan_s": 0.025,
+   "elapsed_s": 2.167,
+   "status": "ok",
+   "length_mm": 30.815,
+   "n_points": 261,
+   "endpoint_delta_mm": 0.0,
+   "profile_summary": {
+    "n_points": 261,
+    "n_windows": 9,
+    "action_counts": {
+     "0": 9
+    },
+    "dominant_point_counts": {
+     "0": 261,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "non_default_window_fraction": 0.0,
+    "non_default_point_fraction": 0.0
+   },
+   "executable_refinement": {
+    "enabled": false
+   },
+   "ltto_iters": 300,
+   "ltto_step": 0.05,
+   "sha256": "50199883e9e4d5fd"
+  },
+  "rule": {
+   "scan_s": 0.018,
+   "elapsed_s": 1.989,
+   "status": "ok",
+   "length_mm": 29.785,
+   "n_points": 261,
+   "endpoint_delta_mm": 0.0,
+   "profile_summary": {
+    "n_points": 261,
+    "n_windows": 9,
+    "action_counts": {
+     "0": 5,
+     "4": 4
+    },
+    "dominant_point_counts": {
+     "0": 153,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 108
+    },
+    "non_default_window_fraction": 0.4444444444444444,
+    "non_default_point_fraction": 0.41379310344827586
+   },
+   "executable_refinement": {
+    "enabled": false
+   },
+   "ltto_iters": 300,
+   "ltto_step": 0.05,
+   "sha256": "db161a21b37af186"
+  },
+  "fixed": {
+   "elapsed_s": 2.162,
+   "status": "ok",
+   "length_mm": 30.815,
+   "n_points": 261,
+   "endpoint_delta_mm": 0.0,
+   "profile_summary": {
+    "n_points": 261,
+    "n_windows": 9,
+    "action_counts": {
+     "0": 9
+    },
+    "dominant_point_counts": {
+     "0": 261,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "non_default_window_fraction": 0.0,
+    "non_default_point_fraction": 0.0
+   },
+   "executable_refinement": {
+    "enabled": false
+   },
+   "ltto_iters": 300,
+   "ltto_step": 0.05,
+   "sha256": "50199883e9e4d5fd"
+  }
+ },
+ "start_mm": [
+  79.5087,
+  113.7948,
+  28.7195
+ ],
+ "goal_mm": [
+  77.2678,
+  95.9469,
+  37.6992
+ ],
+ "build_s": 6.83,
+ "reset_s": 2.74,
+ "coarse_equals_work": false,
+ "n_points": 261,
+ "n_windows": 9,
+ "coarse_length_mm": 25.977,
+ "coarse_sha256": "b47dcc169b64c2c2",
+ "model_sha256": "84873704e38b5878b212c30ef19fe3b0e07161270714354b626f6ee15b15bcbd",
+ "config_path": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/.batch_config_noobs.json",
+ "config_sha256": "0910f60fefe4aa838017b3735843e43b86b9225b5ef3b561b998dc5a2f877233"
+}

@@ -1,0 +1,230 @@
+{
+ "g0a": {
+  "dof": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "ins": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "rot": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "tip": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "actions_requested": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "actions_executed": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "path_s": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "path_dist": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "vel": {
+   "r1_maxdiff": 0.0,
+   "r2_maxdiff": 0.0,
+   "first_diff_r1": -1,
+   "first_diff_r2": -1
+  },
+  "initial": {
+   "g0a_r0": {
+    "rot0": [
+     2.7058211435299104,
+     2.86007090069875
+    ],
+    "ins0": [
+     0.1,
+     0.0
+    ],
+    "tip": [
+     57.28,
+     86.3,
+     5.91
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bend_deg": 90.0,
+    "bend_phase_rad": NaN,
+    "path_s": 0.0
+   },
+   "g0a_r1": {
+    "rot0": [
+     2.7058211435299104,
+     2.86007090069875
+    ],
+    "ins0": [
+     0.1,
+     0.0
+    ],
+    "tip": [
+     57.28,
+     86.3,
+     5.91
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bend_deg": 90.0,
+    "bend_phase_rad": NaN,
+    "path_s": 0.0
+   },
+   "g0a_r2": {
+    "rot0": [
+     2.7058211435299104,
+     2.86007090069875
+    ],
+    "ins0": [
+     0.1,
+     0.0
+    ],
+    "tip": [
+     57.28,
+     86.3,
+     5.91
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bend_deg": 90.0,
+    "bend_phase_rad": NaN,
+    "path_s": 0.0
+   },
+   "g0b_mp": {
+    "rot0": [
+     2.7058211435299104,
+     2.86007090069875
+    ],
+    "ins0": [
+     0.1,
+     0.0
+    ],
+    "tip": [
+     57.28,
+     86.3,
+     5.91
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bend_deg": 90.0,
+    "bend_phase_rad": NaN,
+    "path_s": 0.0
+   }
+  },
+  "substeps_per_env_step": 44,
+  "lcp": {
+   "tolerance": 0.0001,
+   "maxIt": 3000,
+   "build_lcp": 0,
+   "mu": 0.1,
+   "f_graph_available": false
+  }
+ },
+ "g0b": {
+  "dof": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "ins": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "rot": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "tip": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "actions_requested": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "actions_executed": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "path_s": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "path_dist": {
+   "maxdiff": 0.0,
+   "first_diff_step": -1
+  },
+  "vel": {
+   "maxdiff": null,
+   "first_diff_step": null,
+   "note": "MP 代理不暴露该字段（不可观测，不是差异）"
+  },
+  "contacts_point": {
+   "nonmp_first": 0.0,
+   "nonmp_max": 35.0,
+   "mp_unique": [
+    -1.0
+   ],
+   "note": "MP 代理不暴露 ContactListener；-1 表示不可观测，不是物理差异"
+  },
+  "nonmp_ref": "g0a_r0"
+ },
+ "g0c": {
+  "sign_self_check_initial_mm": 1.9288030153081588,
+  "sign_convention": "腔内为正；用入口点校准",
+  "collision_mesh_signed_tip_min_mm": 0.1359571009879642,
+  "collision_mesh_signed_shaft_min_mm": 0.14257681715281806,
+  "raw_stl_unsigned_tip_min_mm": 0.1372209552173989,
+  "collision_vs_raw_tip_max_abs_diff_mm": 0.0012638542294347022,
+  "centerline_proxy_min_mm": -0.31707061411160575,
+  "tip_radius_mm": 0.1015,
+  "shaft_radius_mm": 0.1525,
+  "tip_margin_mm": 0.0344571009879642,
+  "shaft_margin_conservative_mm": -0.009923182847181938,
+  "triangle_point_contacts_max": 35,
+  "triangle_line_contacts_max": 0,
+  "line_listener_note": "LMD 无 Triangle–Line 重载；vessel_triangles x instrument_lines 恒为 0，不代表轴体无接触。有效通道是 Triangle–Point。",
+  "criteria": {
+   "tip_signed_collision_mesh": "tip center 到碰撞网格有符号距离",
+   "shaft_signed_collision_mesh": "active 链 8 点采样，取最小",
+   "raw_stl": "到原始 1.8M 顶点 STL 的无符号表面距离（上界口径）",
+   "centerline_proxy": "最近中心线半径 - 距离（历史代理口径，非物理）"
+  }
+ }
+}

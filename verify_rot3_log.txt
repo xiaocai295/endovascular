@@ -1,0 +1,41 @@
+===== branch=37 mode=hi-rot =====
+step | Wire arc | Cath arc |  sep mm | tip->tgt |   minTP | term
+   0 |    0.0% |    0.0% |     0.0 |    43.5mm |    43.5mm | False
+   1 |    1.6% |    1.6% |     0.0 |    42.8mm |    42.8mm | False
+  10 |   59.6% |   52.0% |     6.1 |    15.3mm |    15.3mm | False
+  20 |   40.4% |   42.4% |    18.4 |    74.0mm |     5.9mm | False
+  30 |   75.3% |   47.7% |    31.1 |   105.7mm |     5.9mm | False
+  40 |   78.3% |   44.7% |    44.2 |   143.4mm |     5.9mm | False
+  50 |   72.7% |   44.4% |    47.6 |   195.3mm |     5.9mm | False
+  60 |   75.1% |   46.3% |    49.2 |   231.8mm |     5.9mm | False
+  70 |   76.9% |   47.7% |    16.9 |   248.5mm |     5.9mm | False
+  80 |   75.4% |   44.6% |     1.3 |   267.3mm |     5.9mm | False
+  90 |   75.4% |   44.7% |     1.3 |   266.0mm |     5.9mm | False
+  -> 过冲/卡住：连续 30 步无进展且 tip->tgt 从 5.9mm 回退 @ step 94
+—— brain_branch_37 (128.4mm) 结束：94 步 ——
+Wire 最终 arc = 75.5% | Cath 最终 arc = 47.7%
+wire tip 到目标最接近 = 5.86mm | 最终尖端间距 = 1.3mm | terminal=False
+===== branch=37 mode=hi-rot-slow =====
+step | Wire arc | Cath arc |  sep mm | tip->tgt |   minTP | term
+   0 |    0.0% |    0.0% |     0.0 |    43.5mm |    43.5mm | False
+   1 |    0.8% |    0.8% |     0.0 |    43.1mm |    43.1mm | False
+  10 |   28.9% |   25.6% |     2.7 |    28.6mm |    28.6mm | False
+  20 |   37.0% |   38.5% |     8.9 |    45.1mm |    26.8mm | False
+  30 |   77.4% |   48.0% |    15.3 |    33.8mm |    26.8mm | False
+  40 |   77.1% |   44.4% |    21.4 |    66.8mm |    26.8mm | False
+  50 |   42.3% |   44.3% |    12.1 |    81.5mm |    26.8mm | False
+  60 |   70.4% |   47.7% |    16.8 |    91.9mm |    26.8mm | False
+  70 |   76.9% |   44.6% |    23.0 |   121.8mm |    26.8mm | False
+  80 |   72.9% |   44.4% |    29.5 |   146.5mm |    26.8mm | False
+  90 |   75.4% |   46.3% |    36.0 |   159.8mm |    26.8mm | False
+ 100 |   77.2% |   46.3% |    42.5 |   188.5mm |    26.8mm | False
+ 110 |   73.2% |   44.6% |    49.1 |   215.2mm |    26.8mm | False
+ 120 |   75.0% |   44.6% |    55.8 |   229.4mm |    26.8mm | False
+ 130 |   77.2% |   47.7% |    39.4 |   244.2mm |    26.8mm | False
+ 140 |   75.4% |   44.6% |    20.0 |   255.2mm |    26.8mm | False
+ 150 |   75.3% |   44.6% |     0.7 |   265.6mm |    26.8mm | False
+  -> 过冲/卡住：连续 30 步无进展且 tip->tgt 从 26.8mm 回退 @ step 155
+—— brain_branch_37 (128.4mm) 结束：155 步 ——
+Wire 最终 arc = 75.5% | Cath 最终 arc = 47.7%
+wire tip 到目标最接近 = 26.84mm | 最终尖端间距 = 0.7mm | terminal=False
+ALL DONE

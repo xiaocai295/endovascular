@@ -1,0 +1,789 @@
+{
+ "source_run": "diagnostics/engineering_audit_v1/collision_backend_comparison/runs/full_nav_branch131_run1",
+ "Q1_branch155_saturation": {
+  "branch_155_length_mm": 5.469895664651546,
+  "max_target_arc_in_entry_records_mm": 5.469895664651546,
+  "conclusion": "推进量饱和值与 branch_155 全长逐位相等，是有限参考段连续投影 clamp(t∈[0,1]) 的截断，不是器械停滞。"
+ },
+ "Q2_lateral_objects": {
+  "value_0p817": "最后一步相对 CA-DFR 参考路径(branch_131_smoothed)的连续投影横向偏差",
+  "value_2p378": "相对 branch_155 定向中心线的“横向”，实际是到 J2 端点的欧氏距离（含纵向超出）",
+  "tip_final_mm": [
+   75.33851120549801,
+   109.54670361273668,
+   40.88580578983893
+  ],
+  "J2_mm": [
+   75.60686492919922,
+   109.34447479248047,
+   38.53140640258789
+  ],
+  "distance_tip_to_J2_mm": 2.378257070094528
+ },
+ "Q3_longitudinal_mixing": {
+  "conclusion": "是。尖端越过 branch_155 远端后，横向指标退化为到端点 J2 的距离，纵向沿 154 的推进被计入“横向误差”。",
+  "evidence": "末步 tip 与 J2 的位移主要沿 +z（2.354 mm），该分量与横向无关。"
+ },
+ "Q4_same_window": {
+  "conclusion": "归属/方向/推进在同一窗口成立，横向在同一窗口（path 口径）也成立；runner 的严格口径未通过是“点距 vs 轴距”的口径问题。",
+  "arc_window": "95-98 步 path lateral 0.414/0.275/0.118/0.125 mm，同时 target 归属 margin 4.36-4.89 mm、travel_dot 0.992-0.993"
+ },
+ "Q5_latch_coordinate": {
+  "historical_arc_mm": 64.43232902601754,
+  "definition": "Round4 峰值的“导丝尖端在参考路径上的弧长”（不是导管材料坐标）",
+  "material_interval_65p04_65p15": "是导管尖端所在全局材料坐标区间（Round4 时导管 xtip=65.079）",
+  "round5_state": "导管材料 xtip=65.079（保持不动），导丝弧长 73.97、材料 84.58",
+  "conclusion": "两者不是同一坐标系：64.432 是导丝弧长，65.04-65.15 是导管材料坐标。Round5 复检用导丝弧长阈值，与历史事件定义一致；未复现说明该保守包络事件与导管尖端局部构型有关，而不是导丝位置本身。"
+ },
+ "step_rows": [
+  {
+   "step": 0,
+   "arc": 0.395,
+   "lateral_path": 0.111,
+   "dist_to_J2": 43.694,
+   "arc_minus_155len": -71.768
+  },
+  {
+   "step": 1,
+   "arc": 1.06,
+   "lateral_path": 0.632,
+   "dist_to_J2": 43.378,
+   "arc_minus_155len": -71.104
+  },
+  {
+   "step": 2,
+   "arc": 1.921,
+   "lateral_path": 1.06,
+   "dist_to_J2": 42.917,
+   "arc_minus_155len": -70.243
+  },
+  {
+   "step": 3,
+   "arc": 3.005,
+   "lateral_path": 1.254,
+   "dist_to_J2": 42.262,
+   "arc_minus_155len": -69.158
+  },
+  {
+   "step": 4,
+   "arc": 4.278,
+   "lateral_path": 1.324,
+   "dist_to_J2": 41.515,
+   "arc_minus_155len": -67.885
+  },
+  {
+   "step": 5,
+   "arc": 5.367,
+   "lateral_path": 1.426,
+   "dist_to_J2": 40.733,
+   "arc_minus_155len": -66.796
+  },
+  {
+   "step": 6,
+   "arc": 6.718,
+   "lateral_path": 1.565,
+   "dist_to_J2": 39.946,
+   "arc_minus_155len": -65.445
+  },
+  {
+   "step": 7,
+   "arc": 7.505,
+   "lateral_path": 1.851,
+   "dist_to_J2": 39.461,
+   "arc_minus_155len": -64.659
+  },
+  {
+   "step": 8,
+   "arc": 8.433,
+   "lateral_path": 1.858,
+   "dist_to_J2": 38.603,
+   "arc_minus_155len": -63.731
+  },
+  {
+   "step": 9,
+   "arc": 8.904,
+   "lateral_path": 1.871,
+   "dist_to_J2": 37.924,
+   "arc_minus_155len": -63.26
+  },
+  {
+   "step": 10,
+   "arc": 9.469,
+   "lateral_path": 1.949,
+   "dist_to_J2": 37.049,
+   "arc_minus_155len": -62.694
+  },
+  {
+   "step": 11,
+   "arc": 10.504,
+   "lateral_path": 2.005,
+   "dist_to_J2": 35.608,
+   "arc_minus_155len": -61.66
+  },
+  {
+   "step": 12,
+   "arc": 11.721,
+   "lateral_path": 2.034,
+   "dist_to_J2": 33.979,
+   "arc_minus_155len": -60.442
+  },
+  {
+   "step": 13,
+   "arc": 13.142,
+   "lateral_path": 1.919,
+   "dist_to_J2": 32.302,
+   "arc_minus_155len": -59.022
+  },
+  {
+   "step": 14,
+   "arc": 14.379,
+   "lateral_path": 1.907,
+   "dist_to_J2": 30.899,
+   "arc_minus_155len": -57.784
+  },
+  {
+   "step": 15,
+   "arc": 15.823,
+   "lateral_path": 1.861,
+   "dist_to_J2": 29.764,
+   "arc_minus_155len": -56.34
+  },
+  {
+   "step": 16,
+   "arc": 16.891,
+   "lateral_path": 1.912,
+   "dist_to_J2": 29.094,
+   "arc_minus_155len": -55.272
+  },
+  {
+   "step": 17,
+   "arc": 17.997,
+   "lateral_path": 1.925,
+   "dist_to_J2": 28.597,
+   "arc_minus_155len": -54.166
+  },
+  {
+   "step": 18,
+   "arc": 19.155,
+   "lateral_path": 1.9,
+   "dist_to_J2": 28.184,
+   "arc_minus_155len": -53.008
+  },
+  {
+   "step": 19,
+   "arc": 20.715,
+   "lateral_path": 1.798,
+   "dist_to_J2": 27.812,
+   "arc_minus_155len": -51.448
+  },
+  {
+   "step": 20,
+   "arc": 23.24,
+   "lateral_path": 1.188,
+   "dist_to_J2": 28.051,
+   "arc_minus_155len": -48.924
+  },
+  {
+   "step": 21,
+   "arc": 25.807,
+   "lateral_path": 0.691,
+   "dist_to_J2": 28.505,
+   "arc_minus_155len": -46.357
+  },
+  {
+   "step": 22,
+   "arc": 27.149,
+   "lateral_path": 0.547,
+   "dist_to_J2": 29.047,
+   "arc_minus_155len": -45.015
+  },
+  {
+   "step": 23,
+   "arc": 28.279,
+   "lateral_path": 0.989,
+   "dist_to_J2": 29.416,
+   "arc_minus_155len": -43.884
+  },
+  {
+   "step": 24,
+   "arc": 29.477,
+   "lateral_path": 1.424,
+   "dist_to_J2": 29.328,
+   "arc_minus_155len": -42.686
+  },
+  {
+   "step": 25,
+   "arc": 30.83,
+   "lateral_path": 1.709,
+   "dist_to_J2": 28.547,
+   "arc_minus_155len": -41.334
+  },
+  {
+   "step": 26,
+   "arc": 32.229,
+   "lateral_path": 1.696,
+   "dist_to_J2": 27.38,
+   "arc_minus_155len": -39.934
+  },
+  {
+   "step": 27,
+   "arc": 33.261,
+   "lateral_path": 1.713,
+   "dist_to_J2": 26.331,
+   "arc_minus_155len": -38.902
+  },
+  {
+   "step": 28,
+   "arc": 34.299,
+   "lateral_path": 1.745,
+   "dist_to_J2": 25.273,
+   "arc_minus_155len": -37.865
+  },
+  {
+   "step": 29,
+   "arc": 35.35,
+   "lateral_path": 1.753,
+   "dist_to_J2": 24.106,
+   "arc_minus_155len": -36.813
+  },
+  {
+   "step": 30,
+   "arc": 36.605,
+   "lateral_path": 1.747,
+   "dist_to_J2": 22.83,
+   "arc_minus_155len": -35.558
+  },
+  {
+   "step": 31,
+   "arc": 38.105,
+   "lateral_path": 1.671,
+   "dist_to_J2": 21.317,
+   "arc_minus_155len": -34.059
+  },
+  {
+   "step": 32,
+   "arc": 39.58,
+   "lateral_path": 1.641,
+   "dist_to_J2": 19.654,
+   "arc_minus_155len": -32.583
+  },
+  {
+   "step": 33,
+   "arc": 41.34,
+   "lateral_path": 1.658,
+   "dist_to_J2": 17.805,
+   "arc_minus_155len": -30.823
+  },
+  {
+   "step": 34,
+   "arc": 43.095,
+   "lateral_path": 1.563,
+   "dist_to_J2": 16.138,
+   "arc_minus_155len": -29.068
+  },
+  {
+   "step": 35,
+   "arc": 44.793,
+   "lateral_path": 1.257,
+   "dist_to_J2": 14.563,
+   "arc_minus_155len": -27.371
+  },
+  {
+   "step": 36,
+   "arc": 46.312,
+   "lateral_path": 0.696,
+   "dist_to_J2": 12.728,
+   "arc_minus_155len": -25.851
+  },
+  {
+   "step": 37,
+   "arc": 47.681,
+   "lateral_path": 1.465,
+   "dist_to_J2": 11.218,
+   "arc_minus_155len": -24.483
+  },
+  {
+   "step": 38,
+   "arc": 49.827,
+   "lateral_path": 1.369,
+   "dist_to_J2": 11.144,
+   "arc_minus_155len": -22.337
+  },
+  {
+   "step": 39,
+   "arc": 52.392,
+   "lateral_path": 1.302,
+   "dist_to_J2": 12.027,
+   "arc_minus_155len": -19.772
+  },
+  {
+   "step": 40,
+   "arc": 54.955,
+   "lateral_path": 1.091,
+   "dist_to_J2": 12.291,
+   "arc_minus_155len": -17.209
+  },
+  {
+   "step": 41,
+   "arc": 55.963,
+   "lateral_path": 0.784,
+   "dist_to_J2": 12.459,
+   "arc_minus_155len": -16.2
+  },
+  {
+   "step": 42,
+   "arc": 56.176,
+   "lateral_path": 1.147,
+   "dist_to_J2": 13.129,
+   "arc_minus_155len": -15.987
+  },
+  {
+   "step": 43,
+   "arc": 56.076,
+   "lateral_path": 1.145,
+   "dist_to_J2": 13.417,
+   "arc_minus_155len": -16.088
+  },
+  {
+   "step": 44,
+   "arc": 56.142,
+   "lateral_path": 1.148,
+   "dist_to_J2": 13.45,
+   "arc_minus_155len": -16.022
+  },
+  {
+   "step": 45,
+   "arc": 56.305,
+   "lateral_path": 1.102,
+   "dist_to_J2": 13.398,
+   "arc_minus_155len": -15.859
+  },
+  {
+   "step": 46,
+   "arc": 56.485,
+   "lateral_path": 1.042,
+   "dist_to_J2": 13.291,
+   "arc_minus_155len": -15.678
+  },
+  {
+   "step": 47,
+   "arc": 56.701,
+   "lateral_path": 0.982,
+   "dist_to_J2": 13.114,
+   "arc_minus_155len": -15.462
+  },
+  {
+   "step": 48,
+   "arc": 56.899,
+   "lateral_path": 0.99,
+   "dist_to_J2": 12.945,
+   "arc_minus_155len": -15.264
+  },
+  {
+   "step": 49,
+   "arc": 56.993,
+   "lateral_path": 0.987,
+   "dist_to_J2": 12.852,
+   "arc_minus_155len": -15.171
+  },
+  {
+   "step": 50,
+   "arc": 57.04,
+   "lateral_path": 1.007,
+   "dist_to_J2": 12.794,
+   "arc_minus_155len": -15.123
+  },
+  {
+   "step": 51,
+   "arc": 57.037,
+   "lateral_path": 0.933,
+   "dist_to_J2": 12.751,
+   "arc_minus_155len": -15.126
+  },
+  {
+   "step": 52,
+   "arc": 57.122,
+   "lateral_path": 0.834,
+   "dist_to_J2": 12.639,
+   "arc_minus_155len": -15.041
+  },
+  {
+   "step": 53,
+   "arc": 57.448,
+   "lateral_path": 0.698,
+   "dist_to_J2": 12.454,
+   "arc_minus_155len": -14.715
+  },
+  {
+   "step": 54,
+   "arc": 57.712,
+   "lateral_path": 0.529,
+   "dist_to_J2": 12.089,
+   "arc_minus_155len": -14.452
+  },
+  {
+   "step": 55,
+   "arc": 57.844,
+   "lateral_path": 0.437,
+   "dist_to_J2": 11.898,
+   "arc_minus_155len": -14.319
+  },
+  {
+   "step": 56,
+   "arc": 58.698,
+   "lateral_path": 0.526,
+   "dist_to_J2": 11.183,
+   "arc_minus_155len": -13.466
+  },
+  {
+   "step": 57,
+   "arc": 59.626,
+   "lateral_path": 0.702,
+   "dist_to_J2": 10.489,
+   "arc_minus_155len": -12.537
+  },
+  {
+   "step": 58,
+   "arc": 60.139,
+   "lateral_path": 0.59,
+   "dist_to_J2": 10.22,
+   "arc_minus_155len": -12.024
+  },
+  {
+   "step": 59,
+   "arc": 61.068,
+   "lateral_path": 0.678,
+   "dist_to_J2": 9.585,
+   "arc_minus_155len": -11.096
+  },
+  {
+   "step": 60,
+   "arc": 62.064,
+   "lateral_path": 0.882,
+   "dist_to_J2": 8.783,
+   "arc_minus_155len": -10.099
+  },
+  {
+   "step": 61,
+   "arc": 63.007,
+   "lateral_path": 0.707,
+   "dist_to_J2": 8.127,
+   "arc_minus_155len": -9.156
+  },
+  {
+   "step": 62,
+   "arc": 63.578,
+   "lateral_path": 0.73,
+   "dist_to_J2": 7.77,
+   "arc_minus_155len": -8.585
+  },
+  {
+   "step": 63,
+   "arc": 63.958,
+   "lateral_path": 0.921,
+   "dist_to_J2": 7.671,
+   "arc_minus_155len": -8.205
+  },
+  {
+   "step": 64,
+   "arc": 64.073,
+   "lateral_path": 0.971,
+   "dist_to_J2": 7.692,
+   "arc_minus_155len": -8.09
+  },
+  {
+   "step": 65,
+   "arc": 64.409,
+   "lateral_path": 0.986,
+   "dist_to_J2": 7.407,
+   "arc_minus_155len": -7.754
+  },
+  {
+   "step": 66,
+   "arc": 64.409,
+   "lateral_path": 0.986,
+   "dist_to_J2": 7.407,
+   "arc_minus_155len": -7.754
+  },
+  {
+   "step": 67,
+   "arc": 64.528,
+   "lateral_path": 0.996,
+   "dist_to_J2": 7.343,
+   "arc_minus_155len": -7.635
+  },
+  {
+   "step": 68,
+   "arc": 64.629,
+   "lateral_path": 1.002,
+   "dist_to_J2": 7.263,
+   "arc_minus_155len": -7.535
+  },
+  {
+   "step": 69,
+   "arc": 64.728,
+   "lateral_path": 1.007,
+   "dist_to_J2": 7.18,
+   "arc_minus_155len": -7.436
+  },
+  {
+   "step": 70,
+   "arc": 64.871,
+   "lateral_path": 0.993,
+   "dist_to_J2": 7.021,
+   "arc_minus_155len": -7.292
+  },
+  {
+   "step": 71,
+   "arc": 64.989,
+   "lateral_path": 0.982,
+   "dist_to_J2": 6.882,
+   "arc_minus_155len": -7.174
+  },
+  {
+   "step": 72,
+   "arc": 65.095,
+   "lateral_path": 0.973,
+   "dist_to_J2": 6.765,
+   "arc_minus_155len": -7.069
+  },
+  {
+   "step": 73,
+   "arc": 65.277,
+   "lateral_path": 0.962,
+   "dist_to_J2": 6.601,
+   "arc_minus_155len": -6.886
+  },
+  {
+   "step": 74,
+   "arc": 65.446,
+   "lateral_path": 0.955,
+   "dist_to_J2": 6.434,
+   "arc_minus_155len": -6.717
+  },
+  {
+   "step": 75,
+   "arc": 65.689,
+   "lateral_path": 0.979,
+   "dist_to_J2": 6.134,
+   "arc_minus_155len": -6.474
+  },
+  {
+   "step": 76,
+   "arc": 65.975,
+   "lateral_path": 1.016,
+   "dist_to_J2": 5.774,
+   "arc_minus_155len": -6.189
+  },
+  {
+   "step": 77,
+   "arc": 66.231,
+   "lateral_path": 1.036,
+   "dist_to_J2": 5.51,
+   "arc_minus_155len": -5.933
+  },
+  {
+   "step": 78,
+   "arc": 66.505,
+   "lateral_path": 1.012,
+   "dist_to_J2": 5.275,
+   "arc_minus_155len": -5.658
+  },
+  {
+   "step": 79,
+   "arc": 66.837,
+   "lateral_path": 0.946,
+   "dist_to_J2": 5.014,
+   "arc_minus_155len": -5.327
+  },
+  {
+   "step": 80,
+   "arc": 67.064,
+   "lateral_path": 0.86,
+   "dist_to_J2": 4.837,
+   "arc_minus_155len": -5.099
+  },
+  {
+   "step": 81,
+   "arc": 67.362,
+   "lateral_path": 0.826,
+   "dist_to_J2": 4.593,
+   "arc_minus_155len": -4.802
+  },
+  {
+   "step": 82,
+   "arc": 67.679,
+   "lateral_path": 0.872,
+   "dist_to_J2": 4.308,
+   "arc_minus_155len": -4.484
+  },
+  {
+   "step": 83,
+   "arc": 67.821,
+   "lateral_path": 0.894,
+   "dist_to_J2": 4.154,
+   "arc_minus_155len": -4.342
+  },
+  {
+   "step": 84,
+   "arc": 68.001,
+   "lateral_path": 0.916,
+   "dist_to_J2": 3.986,
+   "arc_minus_155len": -4.162
+  },
+  {
+   "step": 85,
+   "arc": 68.248,
+   "lateral_path": 0.9,
+   "dist_to_J2": 3.798,
+   "arc_minus_155len": -3.915
+  },
+  {
+   "step": 86,
+   "arc": 68.511,
+   "lateral_path": 0.871,
+   "dist_to_J2": 3.611,
+   "arc_minus_155len": -3.652
+  },
+  {
+   "step": 87,
+   "arc": 68.821,
+   "lateral_path": 0.846,
+   "dist_to_J2": 3.302,
+   "arc_minus_155len": -3.342
+  },
+  {
+   "step": 88,
+   "arc": 69.181,
+   "lateral_path": 0.819,
+   "dist_to_J2": 2.958,
+   "arc_minus_155len": -2.983
+  },
+  {
+   "step": 89,
+   "arc": 69.613,
+   "lateral_path": 0.755,
+   "dist_to_J2": 2.587,
+   "arc_minus_155len": -2.55
+  },
+  {
+   "step": 90,
+   "arc": 69.927,
+   "lateral_path": 0.743,
+   "dist_to_J2": 2.262,
+   "arc_minus_155len": -2.236
+  },
+  {
+   "step": 91,
+   "arc": 70.229,
+   "lateral_path": 0.753,
+   "dist_to_J2": 1.956,
+   "arc_minus_155len": -1.935
+  },
+  {
+   "step": 92,
+   "arc": 70.646,
+   "lateral_path": 0.78,
+   "dist_to_J2": 1.568,
+   "arc_minus_155len": -1.517
+  },
+  {
+   "step": 93,
+   "arc": 71.086,
+   "lateral_path": 0.797,
+   "dist_to_J2": 1.295,
+   "arc_minus_155len": -1.078
+  },
+  {
+   "step": 94,
+   "arc": 71.753,
+   "lateral_path": 0.668,
+   "dist_to_J2": 1.036,
+   "arc_minus_155len": -0.411
+  },
+  {
+   "step": 95,
+   "arc": 72.068,
+   "lateral_path": 0.414,
+   "dist_to_J2": 0.77,
+   "arc_minus_155len": -0.095
+  },
+  {
+   "step": 96,
+   "arc": 72.276,
+   "lateral_path": 0.275,
+   "dist_to_J2": 0.693,
+   "arc_minus_155len": 0.112
+  },
+  {
+   "step": 97,
+   "arc": 72.581,
+   "lateral_path": 0.118,
+   "dist_to_J2": 0.768,
+   "arc_minus_155len": 0.417
+  },
+  {
+   "step": 98,
+   "arc": 72.8,
+   "lateral_path": 0.125,
+   "dist_to_J2": 0.926,
+   "arc_minus_155len": 0.636
+  },
+  {
+   "step": 99,
+   "arc": 72.984,
+   "lateral_path": 0.26,
+   "dist_to_J2": 1.117,
+   "arc_minus_155len": 0.821
+  },
+  {
+   "step": 100,
+   "arc": 73.079,
+   "lateral_path": 0.409,
+   "dist_to_J2": 1.25,
+   "arc_minus_155len": 0.915
+  },
+  {
+   "step": 101,
+   "arc": 73.215,
+   "lateral_path": 0.684,
+   "dist_to_J2": 1.497,
+   "arc_minus_155len": 1.052
+  },
+  {
+   "step": 102,
+   "arc": 73.413,
+   "lateral_path": 0.777,
+   "dist_to_J2": 1.765,
+   "arc_minus_155len": 1.25
+  },
+  {
+   "step": 103,
+   "arc": 73.598,
+   "lateral_path": 0.788,
+   "dist_to_J2": 1.954,
+   "arc_minus_155len": 1.435
+  },
+  {
+   "step": 104,
+   "arc": 73.754,
+   "lateral_path": 0.792,
+   "dist_to_J2": 2.117,
+   "arc_minus_155len": 1.591
+  },
+  {
+   "step": 105,
+   "arc": 73.907,
+   "lateral_path": 0.803,
+   "dist_to_J2": 2.291,
+   "arc_minus_155len": 1.743
+  },
+  {
+   "step": 106,
+   "arc": 73.975,
+   "lateral_path": 0.817,
+   "dist_to_J2": 2.378,
+   "arc_minus_155len": 1.811
+  }
+ ]
+}

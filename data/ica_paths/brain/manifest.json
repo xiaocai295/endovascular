@@ -1,0 +1,600 @@
+[
+  {
+    "branch": "brain_branch_0",
+    "goal_mm": [
+      117.3857,
+      85.8873,
+      5.3304
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_0.npy",
+    "status": "ok",
+    "elapsed_s": 48.4,
+    "returncode": 0,
+    "n_points": 1808,
+    "length_mm": 180.2
+  },
+  {
+    "branch": "brain_branch_1",
+    "goal_mm": [
+      79.7302,
+      109.7202,
+      35.0614
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_1.npy",
+    "status": "skip_exists"
+  },
+  {
+    "branch": "brain_branch_106",
+    "goal_mm": [
+      42.952,
+      103.5728,
+      51.4459
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_106.npy",
+    "status": "fail",
+    "elapsed_s": 38.4,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=2.62154/1.5, wall=0.421813/0.2 mm, obstacle=0.214772/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_109",
+    "goal_mm": [
+      22.4465,
+      90.8841,
+      78.6724
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_109.npy",
+    "status": "ok",
+    "elapsed_s": 49.8,
+    "returncode": 0,
+    "n_points": 1727,
+    "length_mm": 172.7
+  },
+  {
+    "branch": "brain_branch_115",
+    "goal_mm": [
+      119.0513,
+      59.6541,
+      98.493
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_115.npy",
+    "status": "fail",
+    "elapsed_s": 22.5,
+    "returncode": 2,
+    "error_tail": "obot_training/vascular_navigation/src/vascular_navigation/core/env_assets_window_mixin.py\", line 36, in _prepare_case_once\n    self._ensure_pool_prefill()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_pair_coarse_mixin.py\", line 743, in _ensure_pool_prefill\n    raise RuntimeError(\nRuntimeError: [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=4289; refusing to synthesize a degraded path\n[infer][ERROR] [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=4289; refusing to synthesize a degraded path\n"
+  },
+  {
+    "branch": "brain_branch_116",
+    "goal_mm": [
+      95.8717,
+      110.7325,
+      39.2254
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_116.npy",
+    "status": "ok",
+    "elapsed_s": 35.1,
+    "returncode": 0,
+    "n_points": 1102,
+    "length_mm": 109.8
+  },
+  {
+    "branch": "brain_branch_119",
+    "goal_mm": [
+      143.4801,
+      91.6548,
+      66.138
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_119.npy",
+    "status": "ok",
+    "elapsed_s": 61.4,
+    "returncode": 0,
+    "n_points": 1998,
+    "length_mm": 198.9
+  },
+  {
+    "branch": "brain_branch_12",
+    "goal_mm": [
+      117.6887,
+      129.3884,
+      34.5629
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_12.npy",
+    "status": "ok",
+    "elapsed_s": 54.8,
+    "returncode": 0,
+    "n_points": 1462,
+    "length_mm": 145.3
+  },
+  {
+    "branch": "brain_branch_120",
+    "goal_mm": [
+      152.9185,
+      94.6317,
+      72.2598
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_120.npy",
+    "status": "ok",
+    "elapsed_s": 59.8,
+    "returncode": 0,
+    "n_points": 2127,
+    "length_mm": 211.8
+  },
+  {
+    "branch": "brain_branch_123",
+    "goal_mm": [
+      138.6221,
+      57.7109,
+      73.6478
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_123.npy",
+    "status": "ok",
+    "elapsed_s": 81.3,
+    "returncode": 0,
+    "n_points": 2490,
+    "length_mm": 249.6
+  },
+  {
+    "branch": "brain_branch_126",
+    "goal_mm": [
+      84.4901,
+      144.7385,
+      61.017
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_126.npy",
+    "status": "ok",
+    "elapsed_s": 39.0,
+    "returncode": 0,
+    "n_points": 1260,
+    "length_mm": 127.1
+  },
+  {
+    "branch": "brain_branch_131",
+    "goal_mm": [
+      85.1841,
+      126.9721,
+      45.4714
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_131.npy",
+    "status": "ok",
+    "elapsed_s": 39.8,
+    "returncode": 0,
+    "n_points": 1008,
+    "length_mm": 100.2
+  },
+  {
+    "branch": "brain_branch_132",
+    "goal_mm": [
+      55.8973,
+      167.0853,
+      71.9822
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_132.npy",
+    "status": "fail",
+    "elapsed_s": 23.2,
+    "returncode": 2,
+    "error_tail": "obot_training/vascular_navigation/src/vascular_navigation/core/env_assets_window_mixin.py\", line 36, in _prepare_case_once\n    self._ensure_pool_prefill()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_pair_coarse_mixin.py\", line 743, in _ensure_pool_prefill\n    raise RuntimeError(\nRuntimeError: [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=5254; refusing to synthesize a degraded path\n[infer][ERROR] [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=5254; refusing to synthesize a degraded path\n"
+  },
+  {
+    "branch": "brain_branch_137",
+    "goal_mm": [
+      79.9097,
+      72.1461,
+      51.301
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_137.npy",
+    "status": "ok",
+    "elapsed_s": 38.0,
+    "returncode": 0,
+    "n_points": 1201,
+    "length_mm": 119.8
+  },
+  {
+    "branch": "brain_branch_141",
+    "goal_mm": [
+      82.645,
+      96.673,
+      78.7834
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_141.npy",
+    "status": "fail",
+    "elapsed_s": 20.5,
+    "returncode": 2,
+    "error_tail": "obot_training/vascular_navigation/src/vascular_navigation/core/env_assets_window_mixin.py\", line 36, in _prepare_case_once\n    self._ensure_pool_prefill()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_pair_coarse_mixin.py\", line 743, in _ensure_pool_prefill\n    raise RuntimeError(\nRuntimeError: [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=5557; refusing to synthesize a degraded path\n[infer][ERROR] [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=5557; refusing to synthesize a degraded path\n"
+  },
+  {
+    "branch": "brain_branch_149",
+    "goal_mm": [
+      145.5898,
+      98.9345,
+      66.2914
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_149.npy",
+    "status": "fail",
+    "elapsed_s": 65.0,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=1.99622/1.5, wall=0.448984/0.2 mm, obstacle=0.339272/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_153",
+    "goal_mm": [
+      81.6784,
+      99.3352,
+      39.4591
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_153.npy",
+    "status": "ok",
+    "elapsed_s": 29.8,
+    "returncode": 0,
+    "n_points": 792,
+    "length_mm": 80.0
+  },
+  {
+    "branch": "brain_branch_154",
+    "goal_mm": [
+      78.9381,
+      111.0101,
+      42.8342
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_154.npy",
+    "status": "fail",
+    "elapsed_s": 31.7,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=3.5181/1.5, wall=0.644456/0.2 mm, obstacle=0.0778249/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_155",
+    "goal_mm": [
+      75.6069,
+      109.3445,
+      38.5314
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_155.npy",
+    "status": "fail",
+    "elapsed_s": 39.7,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=2.06795/1.5, wall=0.691811/0.2 mm, obstacle=0.327478/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_156",
+    "goal_mm": [
+      79.7302,
+      109.7202,
+      35.0614
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_156.npy",
+    "status": "ok",
+    "elapsed_s": 25.6,
+    "returncode": 0,
+    "n_points": 672,
+    "length_mm": 66.8
+  },
+  {
+    "branch": "brain_branch_17",
+    "goal_mm": [
+      114.1933,
+      120.1709,
+      35.339
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_17.npy",
+    "status": "ok",
+    "elapsed_s": 53.7,
+    "returncode": 0,
+    "n_points": 1342,
+    "length_mm": 133.4
+  },
+  {
+    "branch": "brain_branch_22",
+    "goal_mm": [
+      56.131,
+      116.3763,
+      35.6165
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_22.npy",
+    "status": "ok",
+    "elapsed_s": 31.1,
+    "returncode": 0,
+    "n_points": 949,
+    "length_mm": 95.2
+  },
+  {
+    "branch": "brain_branch_23",
+    "goal_mm": [
+      24.2509,
+      91.0229,
+      50.7458
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_23.npy",
+    "status": "ok",
+    "elapsed_s": 46.3,
+    "returncode": 0,
+    "n_points": 1749,
+    "length_mm": 175.0
+  },
+  {
+    "branch": "brain_branch_24",
+    "goal_mm": [
+      65.7521,
+      112.9533,
+      37.1434
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_24.npy",
+    "status": "ok",
+    "elapsed_s": 42.5,
+    "returncode": 0,
+    "n_points": 839,
+    "length_mm": 84.5
+  },
+  {
+    "branch": "brain_branch_32",
+    "goal_mm": [
+      87.8213,
+      137.6597,
+      49.3578
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_32.npy",
+    "status": "ok",
+    "elapsed_s": 43.7,
+    "returncode": 0,
+    "n_points": 1474,
+    "length_mm": 147.2
+  },
+  {
+    "branch": "brain_branch_33",
+    "goal_mm": [
+      118.2185,
+      120.1709,
+      37.2822
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_33.npy",
+    "status": "ok",
+    "elapsed_s": 45.0,
+    "returncode": 0,
+    "n_points": 1388,
+    "length_mm": 138.0
+  },
+  {
+    "branch": "brain_branch_37",
+    "goal_mm": [
+      110.1958,
+      117.6725,
+      36.727
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_37.npy",
+    "status": "ok",
+    "elapsed_s": 53.9,
+    "returncode": 0,
+    "n_points": 1289,
+    "length_mm": 128.4
+  },
+  {
+    "branch": "brain_branch_4",
+    "goal_mm": [
+      120.6562,
+      122.2985,
+      41.9617
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_4.npy",
+    "status": "ok",
+    "elapsed_s": 44.0,
+    "returncode": 0,
+    "n_points": 1429,
+    "length_mm": 142.0
+  },
+  {
+    "branch": "brain_branch_41",
+    "goal_mm": [
+      43.9605,
+      129.7481,
+      37.6986
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_41.npy",
+    "status": "fail",
+    "elapsed_s": 22.9,
+    "returncode": 2,
+    "error_tail": "obot_training/vascular_navigation/src/vascular_navigation/core/env_assets_window_mixin.py\", line 36, in _prepare_case_once\n    self._ensure_pool_prefill()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_pair_coarse_mixin.py\", line 743, in _ensure_pool_prefill\n    raise RuntimeError(\nRuntimeError: [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=1669; refusing to synthesize a degraded path\n[infer][ERROR] [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=1669; refusing to synthesize a degraded path\n"
+  },
+  {
+    "branch": "brain_branch_47",
+    "goal_mm": [
+      87.8385,
+      98.011,
+      36.7098
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_47.npy",
+    "status": "ok",
+    "elapsed_s": 33.7,
+    "returncode": 0,
+    "n_points": 868,
+    "length_mm": 86.5
+  },
+  {
+    "branch": "brain_branch_48",
+    "goal_mm": [
+      87.8385,
+      98.011,
+      36.7098
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_48.npy",
+    "status": "ok",
+    "elapsed_s": 38.5,
+    "returncode": 0,
+    "n_points": 868,
+    "length_mm": 86.5
+  },
+  {
+    "branch": "brain_branch_49",
+    "goal_mm": [
+      93.2345,
+      99.2121,
+      38.9478
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_49.npy",
+    "status": "ok",
+    "elapsed_s": 44.6,
+    "returncode": 0,
+    "n_points": 934,
+    "length_mm": 93.0
+  },
+  {
+    "branch": "brain_branch_5",
+    "goal_mm": [
+      139.4549,
+      111.7041,
+      79.8938
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_5.npy",
+    "status": "ok",
+    "elapsed_s": 78.3,
+    "returncode": 0,
+    "n_points": 2248,
+    "length_mm": 226.5
+  },
+  {
+    "branch": "brain_branch_50",
+    "goal_mm": [
+      103.3669,
+      88.2469,
+      40.4746
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_50.npy",
+    "status": "fail",
+    "elapsed_s": 41.8,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=2.53264/1.5, wall=0.33361/0.2 mm, obstacle=0.0339621/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_51",
+    "goal_mm": [
+      93.7812,
+      108.8543,
+      34.3109
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_51.npy",
+    "status": "ok",
+    "elapsed_s": 31.3,
+    "returncode": 0,
+    "n_points": 1044,
+    "length_mm": 104.1
+  },
+  {
+    "branch": "brain_branch_64",
+    "goal_mm": [
+      109.7517,
+      113.3697,
+      51.4676
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_64.npy",
+    "status": "fail",
+    "elapsed_s": 21.9,
+    "returncode": 2,
+    "error_tail": "obot_training/vascular_navigation/src/vascular_navigation/core/env_assets_window_mixin.py\", line 36, in _prepare_case_once\n    self._ensure_pool_prefill()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_pair_coarse_mixin.py\", line 743, in _ensure_pool_prefill\n    raise RuntimeError(\nRuntimeError: [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=2402; refusing to synthesize a degraded path\n[infer][ERROR] [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: [POINTGRAPH] checked routing failed s_id=90 g_id=2402; refusing to synthesize a degraded path\n"
+  },
+  {
+    "branch": "brain_branch_65",
+    "goal_mm": [
+      99.7581,
+      109.7609,
+      41.1686
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_65.npy",
+    "status": "ok",
+    "elapsed_s": 40.7,
+    "returncode": 0,
+    "n_points": 1147,
+    "length_mm": 114.3
+  },
+  {
+    "branch": "brain_branch_73",
+    "goal_mm": [
+      53.0305,
+      126.6868,
+      43.3491
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_73.npy",
+    "status": "fail",
+    "elapsed_s": 21.7,
+    "returncode": 2,
+    "error_tail": "lf._prepare_case_once()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_assets_window_mixin.py\", line 36, in _prepare_case_once\n    self._ensure_pool_prefill()\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/env_pair_coarse_mixin.py\", line 743, in _ensure_pool_prefill\n    raise RuntimeError(\nRuntimeError: [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: final coarse path segment 1068 fails the configured clearance checks\n[infer][ERROR] [vascular_navigation][FATAL] cannot obtain any valid coarse path for training. tries=32, target=4, recent_errors=RuntimeError: final coarse path segment 1068 fails the configured clearance checks\n"
+  },
+  {
+    "branch": "brain_branch_74",
+    "goal_mm": [
+      42.5725,
+      107.6789,
+      60.323
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_74.npy",
+    "status": "ok",
+    "elapsed_s": 56.8,
+    "returncode": 0,
+    "n_points": 1367,
+    "length_mm": 137.4
+  },
+  {
+    "branch": "brain_branch_75",
+    "goal_mm": [
+      52.3487,
+      120.2312,
+      37.9762
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_75.npy",
+    "status": "ok",
+    "elapsed_s": 40.4,
+    "returncode": 0,
+    "n_points": 1008,
+    "length_mm": 103.1
+  },
+  {
+    "branch": "brain_branch_77",
+    "goal_mm": [
+      46.341,
+      91.5985,
+      66.4302
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_77.npy",
+    "status": "ok",
+    "elapsed_s": 56.5,
+    "returncode": 0,
+    "n_points": 1396,
+    "length_mm": 140.3
+  },
+  {
+    "branch": "brain_branch_85",
+    "goal_mm": [
+      71.0265,
+      85.1933,
+      40.6134
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_85.npy",
+    "status": "fail",
+    "elapsed_s": 42.7,
+    "returncode": 2,
+    "error_tail": "er_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=2.35762/1.5, wall=0.417217/0.2 mm, obstacle=-0.0576151/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_96",
+    "goal_mm": [
+      75.6069,
+      109.3445,
+      38.5314
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_96.npy",
+    "status": "fail",
+    "elapsed_s": 31.6,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=2.06795/1.5, wall=0.691811/0.2 mm, obstacle=0.327478/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  },
+  {
+    "branch": "brain_branch_99",
+    "goal_mm": [
+      145.5898,
+      98.9345,
+      66.2914
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain/brain_branch_99.npy",
+    "status": "fail",
+    "elapsed_s": 53.9,
+    "returncode": 2,
+    "error_tail": "nfer_path.py\", line 954, in run_inference\n    raise RuntimeError(\nRuntimeError: smoothed path failed physical validation: kappa_p95=1.99622/1.5, wall=0.448984/0.2 mm, obstacle=0.339272/0.2 mm\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1083, in main\n    run_inference(args)\n  File \"/data1/wangtao/lerobot_training/vascular_navigation/src/vascular_navigation/core/infer_path.py\", line 1004, in run_inference\n    raise RuntimeError(\nRuntimeError: physical validation failed; refusing to complete inference with an unvalidated path\n[infer][ERROR] physical validation failed; refusing to complete inference with an unvalidated path\n"
+  }
+]

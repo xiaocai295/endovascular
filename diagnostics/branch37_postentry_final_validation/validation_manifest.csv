@@ -1,0 +1,5 @@
+case_id,ref,mode,split,pulse_mm,steps_run,stopped_by,wall_s,status,rc,json
+val_coast_a_3mm,er_a87,hold,83,,184,max_steps,2147.3,ok,0,diagnostics/branch37_postentry_final_validation/validated_trajectories/val_coast_a_3mm.json
+val_coast_b_3mm,er_b87,hold,81,,182,max_steps,2090.1,ok,0,diagnostics/branch37_postentry_final_validation/validated_trajectories/val_coast_b_3mm.json
+val_train_a_3mm,,,,,228,max_steps,2481.4,ok,0,diagnostics/branch37_postentry_final_validation/validated_trajectories/val_train_a_3mm.json
+val_train_b_3mm,,,,,226,max_steps,2442.8,ok,0,diagnostics/branch37_postentry_final_validation/validated_trajectories/val_train_b_3mm.json

@@ -109,6 +109,9 @@ class MonoPlaneStatic(SimulatedIntervention):
         self.vessel_tree.reset(episode_number, vessel_seed)
         ip_pos = self.vessel_tree.insertion.position
         ip_dir = self.vessel_tree.insertion.direction
+        # 初始器械滚转/插入量由仿真层 RNG 决定。此前这里漏传 seed，导致
+        # env.reset(seed=...) 只控制血管/目标而无法复现器械初始状态。
+        simulation_seed = None if seed is None else self._np_random.integers(0, 2**31)
         self.simulation.reset(
             insertion_point=ip_pos,
             insertion_direction=ip_dir,
@@ -117,6 +120,7 @@ class MonoPlaneStatic(SimulatedIntervention):
             coords_low=self.vessel_tree.coordinate_space.low,
             coords_high=self.vessel_tree.coordinate_space.high,
             vessel_visual_path=self.vessel_tree.visu_mesh_path,
+            seed=simulation_seed,
         )
         target_seed = None if seed is None else self._np_random.integers(0, 2**31)
         self.target.reset(episode_number, target_seed)

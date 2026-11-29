@@ -62,6 +62,7 @@ class SimulationMP(Simulation):
         self._reset_count = 0
 
         self.simulation_error = False
+        self._error_reason: Optional[str] = None
 
         self._sofa_process: mp.Process = None
         self._task_queue: mp.Queue = None
@@ -94,12 +95,17 @@ class SimulationMP(Simulation):
         self._close_sofa_process()
 
     def step(self, action: np.ndarray, duration):
+        # 超时/worker 死亡后禁止继续用旧状态“假装”推进：直接置错并让属性变 None。
+        if self.simulation_error:
+            return
         if self._task_queue is not None:
             self._task_queue.put(["step", [action, duration], {}])
             self._get_result(timeout=self.step_timeout)
         self._update_properties()
 
     def reset_devices(self):
+        if self.simulation_error:
+            return
         if self._task_queue is not None:
             self._task_queue.put(["reset_devices", [], {}])
             self._get_result(timeout=self.step_timeout)
@@ -122,30 +128,29 @@ class SimulationMP(Simulation):
             self._close_sofa_process()
             self._new_sofa_process()
 
-        if (
-            np.any(insertion_point != self._insertion_point)
-            or np.any(insertion_direction != self._insertion_direction)
-            or mesh_path != self._mesh_path
-        ):
-            self._task_queue.put(
+        # 每个 episode 都必须向 worker 下发 reset：器械的滚转/插入量/DOF 形变
+        # 不能跨 episode 复用。几何不变时 worker 内部只重置器械状态，不重建场景。
+        self.simulation_error = False
+        self._error_reason = None
+        self._task_queue.put(
+            [
+                "reset",
                 [
-                    "reset",
-                    [
-                        insertion_point,
-                        insertion_direction,
-                        mesh_path,
-                        devices,
-                        None,
-                        None,
-                        None,
-                        seed,
-                    ],
-                    {},
-                ]
-            )
+                    insertion_point,
+                    insertion_direction,
+                    mesh_path,
+                    devices,
+                    coords_high,
+                    coords_low,
+                    vessel_visual_path,
+                    seed,
+                ],
+                {},
+            ]
+        )
 
-            self._get_result(timeout=60)
-            self.simulation_error = False
+        self._get_result(timeout=60)
+        if not self.simulation_error:
             self._insertion_point = insertion_point
             self._insertion_direction = insertion_direction
             self._mesh_path = mesh_path
@@ -173,6 +178,7 @@ class SimulationMP(Simulation):
 
     def _update_properties(self) -> None:
         if self._task_queue is None:
+            self._invalidate_properties()
             return
 
         self._task_queue.put(["dof_positions", (), {}])
@@ -187,6 +193,14 @@ class SimulationMP(Simulation):
         self._rotations = self._get_result(
             timeout=self.step_timeout, default_value=self._rotations
         )
+        if self.simulation_error:
+            self._invalidate_properties()
+
+    def _invalidate_properties(self) -> None:
+        """出错后不得再暴露“看起来正常”的旧状态。"""
+        self._dof_positions = None
+        self._inserted_lengths = None
+        self._rotations = None
 
     def _new_sofa_process(self):
         simu_dict = self.simulation.get_config_dict()
@@ -212,10 +226,14 @@ class SimulationMP(Simulation):
     def _get_result(self, timeout: float, default_value: Any = -1):
         try:
             return self._result_queue.get(timeout=timeout)
-        except queue.Empty:
-            self.logger.warning("Killing sofa because of timeout when getting results")
+        except (queue.Empty, EOFError, OSError) as exc:
+            self.logger.warning(
+                "Killing sofa because of timeout/worker failure when getting results: %s",
+                exc,
+            )
             self._kill_sofa_process()
             self.simulation_error = True
+            self._error_reason = f"mp_worker_failure:{type(exc).__name__}"
             return default_value
 
     def _kill_sofa_process(self):
@@ -225,6 +243,8 @@ class SimulationMP(Simulation):
         self._cleanup_sofa_process()
 
     def _close_sofa_process(self):
+        if self._sofa_process is None:
+            return
         self._shutdown_event.set()
         self._sofa_process.join(5)
         if self._sofa_process.exitcode is None:

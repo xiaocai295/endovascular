@@ -1,0 +1,436 @@
+--- a/repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py
++++ b/repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py
+@@ -8,6 +8,11 @@
+ from .simulation import Simulation
+ from ..device import Device
+ 
++from .collision_radius import (
++    compute_collision_distribution,
++    profile_from_device,
++)
++
+ 
+ class SofaBeamAdapter(Simulation):
+     def __init__(
+@@ -19,6 +24,11 @@
+         lcp_build: bool = True,
+         lcp_max_iterations: int = 3000,
+         vessel_both_side: bool = False,
++        radius_profiles=None,
++        safety_fn=None,
++        safety_tol: float = 0.02,
++        record_substeps: bool = False,
++        allow_no_safety: bool = False,
+     ) -> None:
+         self.logger = logging.getLogger(self.__module__)
+ 
+@@ -45,6 +55,10 @@
+         self.interim_target_size = 1
+ 
+         self._vessel_object = None
++        self._guide_object = None
++        self._guide_mesh_path = None
++        self._guide_contact_listener = None
++        self._guide_line_sphere_listener = None
+         self._instruments_combined = None
+ 
+         self._sofa = None
+@@ -64,6 +78,36 @@
+         self._inserted_lengths = None
+         self._rotations = None
+ 
++        # ---- radius-aware collision prototype (local copy) ----
++        self._radius_profiles = []
++        self._sphere_model = None
++        self._num_collis_points = 0
++        self._last_radii = None
++        self._last_distribution = None
++        self._vessel_line_sphere_listener = None
++        self._vessel_line_line_listener = None
++
++        # ---- v2: live timing / actual-mapping export / safety ----
++        self._provided_profiles = radius_profiles
++        if safety_fn is None and not allow_no_safety:
++            raise ValueError(
++                "SofaBeamAdapter: safety_fn is required in production; "
++                "pass allow_no_safety=True only for non-physical diagnostics."
++            )
++        self._safety_fn = safety_fn
++        self._allow_no_safety = bool(allow_no_safety)
++        self._safety_tol = float(safety_tol)
++        self._record_substeps = bool(record_substeps)
++        self._substep_index = 0
++        self._last_xtips_live = None
++        self._actual_mapping = None
++        self._mapping_snapshots = []
++        self._safety_trace = []
++        self._safety_stopped = False
++        self._safety_info = None
++        self._safety_failure = None
++        self._prev_substep_snapshot = None
++
+     @property
+     def dof_positions(self) -> np.ndarray:
+         return self._dof_positions
+@@ -84,9 +128,14 @@
+             self._sofa.Simulation.unload(self.root)
+ 
+     def step(self, action: np.ndarray, duration: float):
++        # 安全停止是锁存状态：在进入本方法时就直接返回，禁止再次执行 animate。
++        if self._safety_stopped:
++            return
+         n_steps = int(duration / self.dt_simulation)
+         for _ in range(n_steps):
+-            inserted_lengths = self.inserted_lengths
++            # 用实时 controller xtip，而不是 _update_properties 的缓存。
++            inserted_lengths = np.asarray(
++                self._instruments_combined.m_ircontroller.xtip.value, dtype=float)
+             if len(inserted_lengths) > 1:
+                 max_id = np.argmax(inserted_lengths)
+                 new_length = inserted_lengths + action[:, 0] * self.dt_simulation
+@@ -104,7 +153,12 @@
+             self._instruments_combined.m_ircontroller.xtip = x_tip
+             self._instruments_combined.m_ircontroller.rotationInstrument = tip_rot
+             self._apply_tip_guide()
++            # 半径必须在本次碰撞检测前更新：碰撞点分布由实时 xtip 决定。
++            self._compute_python_distribution()
+             self._sofa.Simulation.animate(self.root, self.dt_simulation)
++            self._after_substep()
++            if self._safety_stopped:
++                break
+         self._update_properties()
+ 
+     def set_tip_guide(self, vec) -> None:
+@@ -174,6 +228,7 @@
+         coords_low: Optional[Tuple[float, float, float]] = None,
+         vessel_visual_path: Optional[str] = None,
+         seed: int = None,
++        guide_mesh_path: Optional[str] = None,
+     ):
+         if seed is not None:
+             self._rng = np.random.default_rng(seed)
+@@ -187,6 +242,7 @@
+             or np.any(insertion_point != self._insertion_point)
+             or np.any(insertion_direction != self._insertion_direction)
+             or mesh_path != self._mesh_path
++            or guide_mesh_path != self._guide_mesh_path
+             or vessel_visual_path != self._vessel_visual_path
+             or np.any(coords_high != self._coords_high)
+             or np.any(coords_low != self._coords_low)
+@@ -201,7 +257,12 @@
+             self.root.dt = self.dt_simulation
+             self._load_plugins()
+             self._basic_setup(self.friction)
+-            self._vessel_object = self._add_vessel_tree(mesh_path=mesh_path)
++            self._vessel_object = self._add_vessel_tree(
++                mesh_path=mesh_path, name="vesselTree")
++            self._guide_object = None
++            if guide_mesh_path is not None:
++                self._guide_object = self._add_vessel_tree(
++                    mesh_path=guide_mesh_path, name="guideTree")
+             self._add_devices(
+                 devices=devices,
+                 insertion_point=insertion_point,
+@@ -222,6 +283,7 @@
+             self._insertion_point = insertion_point
+             self._insertion_direction = insertion_direction
+             self._mesh_path = mesh_path
++            self._guide_mesh_path = guide_mesh_path
+             self._coords_high = coords_high
+             self._coords_low = coords_low
+             self._vessel_visual_path = vessel_visual_path
+@@ -233,6 +295,145 @@
+             self._sofa.Simulation.reset(self.root)
+             self.simulation_error = False
+         self._update_properties()
++        self._compute_python_distribution()
++        self._validate_initial_state_and_clear_latch()
++
++    def _validate_initial_state_and_clear_latch(self) -> None:
++        """reset 成功后校验初始状态，再清除安全停止锁存。
++
++        若重建失败或初始状态非法，保留锁存并抛出异常，禁止在未知状态下继续仿真。
++        """
++        dof = self._dof_positions
++        if dof is None or not np.all(np.isfinite(np.asarray(dof))):
++            raise RuntimeError("reset 后 dof_positions 非法，保留安全锁存")
++        xtips = np.asarray(
++            self._instruments_combined.m_ircontroller.xtip.value, dtype=float)
++        if not np.all(np.isfinite(xtips)):
++            raise RuntimeError("reset 后 xtip 非法，保留安全锁存")
++        self._safety_stopped = False
++        self._safety_info = None
++        self._safety_failure = None
++        self._safety_trace = []
++        self._substep_index = 0
++        self._prev_substep_snapshot = None
++
++    def _compute_python_distribution(self) -> None:
++        """只计算 Python 诊断分布，不写 listRadius。
++
++        v3：C++ DiagMultiAdaptiveBeamMapping 是实际碰撞球半径的唯一写入来源；
++        这里的分布只用于逐点对照/日志，绝不参与实际碰撞参数。
++        """
++        if not self._radius_profiles:
++            return
++        xtips = np.asarray(
++            self._instruments_combined.m_ircontroller.xtip.value, dtype=float)
++        self._last_xtips_live = np.array(xtips, copy=True)
++        dist = compute_collision_distribution(self._radius_profiles, xtips)
++        self._last_radii = np.asarray(dist["radius_envelope"], dtype=float)
++        self._last_distribution = dist
++
++    def _read_actual_mapping(self) -> dict:
++        """从 C++ DiagMultiAdaptiveBeamMapping 读取真实映射状态（独立于 Python 重建）。"""
++        m = self._instruments_combined.CollisionModel.collisMap
++        self._actual_mapping = m
++        out = {}
++        for name, key, dtype in (
++            ("xPointListOut", "xPointList", float),
++            ("idInstrumentOut", "idInstrument", int),
++            ("xtipOut", "xtip", float),
++            ("nodeCurvAbsOut", "nodeCurvAbs", float),
++            ("activatedPointsOut", "activated", bool),
++            ("updateOk", "updateOk", bool),
++            ("updateError", "updateError", str),
++            ("nActivePoints", "nActive", int),
++            ("nInactivePoints", "nInactive", int),
++            ("firstActiveIndex", "firstActive", int),
++        ):
++            try:
++                val = getattr(m, name).value
++                out[key] = np.array(val, dtype=dtype, copy=True).reshape(-1)
++            except Exception as exc:
++                out[key] = None
++                out[key + "_error"] = f"{type(exc).__name__}: {exc}"
++        return out
++
++    def _after_substep(self) -> None:
++        coll = np.array(
++            self._instruments_combined.CollisionModel.CollisionDOFs.position.value,
++            dtype=float, copy=True)
++        radii_py = np.array(self._last_radii, dtype=float, copy=True) \
++            if self._last_radii is not None else None
++        try:
++            radii_actual = np.array(
++                self._instruments_combined.CollisionModel.instrument_spheres.listRadius.value,
++                dtype=float, copy=True)
++        except Exception:
++            radii_actual = radii_py
++        xtips = np.array(
++            self._instruments_combined.m_ircontroller.xtip.value,
++            dtype=float, copy=True)
++        snapshot = self._read_actual_mapping()
++        py_dist = None
++        if self._last_distribution is not None:
++            py_dist = {
++                k: np.array(v, copy=True)
++                for k, v in self._last_distribution.items()
++                if isinstance(v, np.ndarray)
++            }
++        snap = {
++            "substep": self._substep_index,
++            "coll": coll,
++            "radii": radii_actual,
++            "radii_python": radii_py,
++            "xtips": xtips,
++            "mapping": snapshot,
++            "py_dist": py_dist,
++        }
++        self._substep_index += 1
++        if self._record_substeps:
++            self._mapping_snapshots.append(snap)
++        else:
++            self._mapping_snapshots = [snap]
++        up_ok = True
++        err = ""
++        if snapshot.get("updateOk") is not None:
++            arr = np.asarray(snapshot["updateOk"]).reshape(-1)
++            up_ok = bool(arr[0]) if len(arr) else True
++        if snapshot.get("updateError") is not None:
++            arr = np.asarray(snapshot["updateError"]).reshape(-1)
++            err = str(arr[0]) if len(arr) else ""
++        if not up_ok:
++            info = {
++                "ok": False,
++                "reason": "radius_update_failed",
++                "error": err,
++                "substep": snap["substep"],
++                "min_surface_gap": float("nan"),
++                "xtips": xtips.tolist(),
++            }
++            self._safety_trace.append(info)
++            self._safety_stopped = True
++            self._safety_info = info
++            if self._safety_failure is None:
++                self._safety_failure = {
++                    "before": self._prev_substep_snapshot,
++                    "after": snap,
++                    "info": info,
++                }
++        elif self._safety_fn is not None:
++            info = self._safety_fn(coll, radii_actual, xtips, snapshot)
++            info["substep"] = snap["substep"]
++            self._safety_trace.append(info)
++            if not info.get("ok", True):
++                self._safety_stopped = True
++                self._safety_info = info
++                if self._safety_failure is None:
++                    self._safety_failure = {
++                        "before": self._prev_substep_snapshot,
++                        "after": snap,
++                        "info": info,
++                    }
++        self._prev_substep_snapshot = snap
+ 
+     def _update_properties(self) -> None:
+         tracking = self._instruments_combined.DOFs.position.value[:, 0:3][::-1]
+@@ -255,6 +456,7 @@
+             "RequiredPlugin",
+             pluginName="\
+             BeamAdapter\
++            DiagBeamMapping\
+             Sofa.Component.AnimationLoop\
+             Sofa.Component.Collision.Detection.Algorithm\
+             Sofa.Component.Collision.Detection.Intersection\
+@@ -291,9 +493,9 @@
+             build_lcp=self.lcp_build,
+         )
+ 
+-    def _add_vessel_tree(self, mesh_path, root=None):
++    def _add_vessel_tree(self, mesh_path, root=None, name="vesselTree"):
+         root = self.root if root is None else root
+-        vessel_object = root.addChild("vesselTree")
++        vessel_object = root.addChild(name)
+         vessel_object.addObject(
+             "MeshObjLoader",
+             filename=mesh_path,
+@@ -316,7 +518,8 @@
+         vessel_object.addObject("LineCollisionModel", moving=False, simulated=False)
+         # 注意：原始 stEVE 只有 Triangle + Line；这里不再额外加 PointCollisionModel，
+         # 避免 vessel point 与 instrument point 产生非物理点-点接触。
+-        self._vessel_object = vessel_object
++        if name == "vesselTree":
++            self._vessel_object = vessel_object
+         return vessel_object
+ 
+     def _add_devices(self, devices: List[Device], insertion_point, insertion_direction):
+@@ -325,7 +528,28 @@
+     def _add_devices_combined(
+         self, devices: List[Device], insertion_point, insertion_direction
+     ):
+-        """所有器械共用一根 BeamAdapter 梁（一个 DOF 链，stEVE 原始设计）。"""
++        """所有器械共用一根 BeamAdapter 梁（一个 DOF 链，stEVE 原始设计）。
++
++        半径感知原型：
++        - 碰撞几何改用 SphereCollisionModel（逐点外半径）；
++        - 保留 LineCollisionModel 作为梁段–vessel 边的安全网；
++        - 不再使用 PointCollisionModel（其全局 0.15 mm 皮肤会覆盖球半径）。
++        """
++        self._radius_profiles = (
++            list(self._provided_profiles)
++            if self._provided_profiles is not None
++            else [profile_from_device(d) for d in devices]
++        )
++        n_dev = len(devices)
++        xtips0 = np.zeros(n_dev, dtype=float)
++        if n_dev:
++            xtips0[0] = 0.1  # 与 _initial_xtip_rotations 的历史初始值一致
++        dist0 = compute_collision_distribution(self._radius_profiles, xtips0)
++        # 仅用于确定碰撞点数量；实际半径由 C++ 在首个 AnimateBegin 写入。
++        # 初始化 placeholder 不参与任何碰撞（首个 animate 前无碰撞检测）。
++        initial_radii = [0.1] * int(dist0["n_points"][0])
++        self._num_collis_points = int(dist0["n_points"][0])
++
+         for device in devices:
+             sofa_device = device.sofa_device
+             topo_lines = self.root.addChild("topolines_" + device.name)
+@@ -461,24 +685,35 @@
+         beam_collis.addObject("EdgeSetTopologyContainer", name="collisEdgeSet")
+         beam_collis.addObject("EdgeSetTopologyModifier", name="colliseEdgeModifier")
+         beam_collis.addObject("MechanicalObject", name="CollisionDOFs")
+-        beam_collis.addObject(
+-            "MultiAdaptiveBeamMapping",
++        self._diag_map = beam_collis.addObject(
++            "DiagMultiAdaptiveBeamMapping",
+             controller="../m_ircontroller",
+             useCurvAbs=True,
+             printLog=False,
+             name="collisMap",
+         )
++        # 把器械截面 profile 交给 C++ 诊断映射：它在每个 AnimateBegin、
++        # 碰撞检测前用真实 _xPointList/_idm_instrumentList 更新 listRadius。
++        self._diag_map.profileLength.value = [float(p.length) for p in self._radius_profiles]
++        self._diag_map.profileStraight.value = [float(p.straight_length) for p in self._radius_profiles]
++        self._diag_map.profileRadius.value = [float(p.radius) for p in self._radius_profiles]
++        self._diag_map.profileRadiusTip.value = [float(p.radius_extremity) for p in self._radius_profiles]
++        self._diag_map.enableRadiusUpdate.value = True
+         beam_collis.addObject(
+             "LineCollisionModel", proximity=0.0, group=1, name="instrument_lines"
+         )
+-        beam_collis.addObject(
+-            "PointCollisionModel", proximity=0.0, group=1, name="instrument_points"
++        self._sphere_model = beam_collis.addObject(
++            "SphereCollisionModel",
++            proximity=0.0,
++            group=1,
++            listRadius=initial_radii,
++            name="instrument_spheres",
+         )
+         self._contact_listener = self.root.addObject(
+             "ContactListener",
+             name="vessel_contact_listener",
+             collisionModel1=self._vessel_object.vessel_triangles.getLinkPath(),
+-            collisionModel2=beam_collis.instrument_points.getLinkPath(),
++            collisionModel2=beam_collis.instrument_spheres.getLinkPath(),
+         )
+         self._line_contact_listener = self.root.addObject(
+             "ContactListener",
+@@ -486,6 +721,47 @@
+             collisionModel1=self._vessel_object.vessel_triangles.getLinkPath(),
+             collisionModel2=beam_collis.instrument_lines.getLinkPath(),
+         )
++        # 生产未监听的两条 vessel-line 通道（诊断用）。
++        vessel_line = None
++        for obj in self._vessel_object.objects:
++            if obj.getClassName().startswith("LineCollisionModel"):
++                vessel_line = obj
++                break
++        if vessel_line is not None:
++            self._vessel_line_sphere_listener = self.root.addObject(
++                "ContactListener",
++                name="vessel_line_sphere_listener",
++                collisionModel1=vessel_line.getLinkPath(),
++                collisionModel2=beam_collis.instrument_spheres.getLinkPath(),
++            )
++            self._vessel_line_line_listener = self.root.addObject(
++                "ContactListener",
++                name="vessel_line_line_listener",
++                collisionModel1=vessel_line.getLinkPath(),
++                collisionModel2=beam_collis.instrument_lines.getLinkPath(),
++            )
++        # 近端导引通道（可选的第二套固定碰撞几何）接触诊断。
++        self._guide_contact_listener = None
++        self._guide_line_sphere_listener = None
++        if self._guide_object is not None:
++            self._guide_contact_listener = self.root.addObject(
++                "ContactListener",
++                name="guide_sphere_listener",
++                collisionModel1=self._guide_object.vessel_triangles.getLinkPath(),
++                collisionModel2=beam_collis.instrument_spheres.getLinkPath(),
++            )
++            guide_line = None
++            for obj in self._guide_object.objects:
++                if obj.getClassName().startswith("LineCollisionModel"):
++                    guide_line = obj
++                    break
++            if guide_line is not None:
++                self._guide_line_sphere_listener = self.root.addObject(
++                    "ContactListener",
++                    name="guide_line_sphere_listener",
++                    collisionModel1=guide_line.getLinkPath(),
++                    collisionModel2=beam_collis.instrument_spheres.getLinkPath(),
++                )
+ 
+     def _add_visual(
+         self,

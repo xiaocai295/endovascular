@@ -1,0 +1,13 @@
+[
+  {"case_id": "pc_a_3mm", "seed": 2, "steps": 228, "stop_s_mm": 120.0,
+   "wall_min": 90.0,
+   "COMPLETE_REF": "er_a87", "COMPLETE_SPLIT": 83, "COMPLETE_PRE_HOLD": 60,
+   "COMPLETE_PULSE_MM": 0.2, "COMPLETE_HOLD": 20, "COMPLETE_MAX_PULSES": 4,
+   "note": "A 原前缀 er_a87；arc51>=10.4 仅标记；完成原计划 4 次 0.2 mm 脉冲"},
+
+  {"case_id": "pc_b_3mm", "seed": 2, "steps": 226, "stop_s_mm": 120.0,
+   "wall_min": 90.0,
+   "COMPLETE_REF": "er_b87", "COMPLETE_SPLIT": 81, "COMPLETE_PRE_HOLD": 60,
+   "COMPLETE_PULSE_MM": 0.2, "COMPLETE_HOLD": 20, "COMPLETE_MAX_PULSES": 4,
+   "note": "B 原前缀 er_b87；arc51>=10.4 仅标记；完成原计划 4 次 0.2 mm 脉冲"}
+]

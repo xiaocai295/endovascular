@@ -1,0 +1,11 @@
+[
+  {"case_id": "val_coast_a_3mm", "seed": 2, "steps": 184, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_a87", "PROBE_MODE": "hold", "PROBE_SPLIT": 83,
+   "PROBE_PRE_HOLD": 100,
+   "note": "continuous cold-start 51->116 validation: stop at arc 3.10 mm, hold 100 steps"},
+
+  {"case_id": "val_coast_b_3mm", "seed": 2, "steps": 182, "stop_s_mm": 120.0,
+   "PROBE_REF": "er_b87", "PROBE_MODE": "hold", "PROBE_SPLIT": 81,
+   "PROBE_PRE_HOLD": 100,
+   "note": "continuous cold-start 51->116 validation: stop at arc 2.99 mm, hold 100 steps"}
+]

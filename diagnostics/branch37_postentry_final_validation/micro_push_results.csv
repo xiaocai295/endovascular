@@ -1,0 +1,7 @@
+case_id,pulse_vw_cmd_mm_s,pulse_actual_d_ins_mm,arc_pre_mm,arc_at_pulse_end_mm,delta_arc_immediate_mm,delta_arc_max_mm,delta_arc_final_mm,reverse_steps,signed_pre,signed_min_post,n_contacts_pre,n_contacts_tip_pre,n_contacts_tip_post_max,jtip_geo_pre,jtip_geo_post,active_arc_pre,active_arc_post,lcp_warn_post,result
+e2_pulse_a_01,0.758,0.1,8.273,8.332,0.059,1.293,1.293,0,0.15,0.149,87,2,3,53.6,53.86,102.097,102.092,0,A_forward
+e2_pulse_a_01_late,0.758,0.1,9.57,9.591,0.021,0.414,0.414,0,0.15,0.15,61,2,2,53.88,53.85,102.094,102.089,0,A_forward
+e2_pulse_a_02_late,1.515,0.2,9.57,9.6,0.03,0.387,0.387,0,0.15,0.15,61,2,2,53.88,53.88,102.094,103.753,0,A_forward
+e2_pulse_b_01,0.758,0.1,8.205,8.273,0.068,1.301,1.301,0,0.15,0.15,85,1,2,53.63,53.76,102.095,102.093,0,A_forward
+e2_pulse_b_01_late,0.758,0.1,9.568,9.585,0.017,0.568,0.567,1,0.15,0.15,63,1,2,53.78,53.76,102.095,102.093,0,C_partial
+e2_pulse_b_02_late,1.515,0.2,9.568,9.59,0.022,0.568,0.568,0,0.15,0.15,63,1,2,53.78,53.69,102.095,103.753,0,A_forward

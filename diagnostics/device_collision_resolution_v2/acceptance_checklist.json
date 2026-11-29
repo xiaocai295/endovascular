@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-24",
+  "overall": "PARTIAL",
+  "summary": "v2 fixed live radius timing, actual C++ mapping radii, NPZ snapshots and runtime safety. Remaining failures: coarse-mesh continuous chord penetration -0.0232 mm; Python dual-device reconstruction is not faithful in catheter-leading phase; J-tip entrance failure; catheter inner diameter not in mechanics; R3 control blocked.",
+  "checks": [
+    {
+      "id": "radius_timing",
+      "question": "半径是否与实际动态碰撞点同步？",
+      "status": "PASS",
+      "evidence": "DiagMultiAdaptiveBeamMapping updates SphereCollisionModel.listRadius in AnimateBeginEvent after actual _xPointList/_idm_instrumentList and before collision. Single-device actual vs Python xpl/id/radius diff = 0; map_xtip == live xtip."
+    },
+    {
+      "id": "python_mapping_single",
+      "question": "单器械 Python 重建是否与实际映射逐点一致？",
+      "status": "PASS",
+      "evidence": "r2_entrance_jtip/r5_dt0015/d2_continuous_ds2: max_abs_xpl_diff=0, id mismatch=0, activation rule mismatch=0, radius diff=0."
+    },
+    {
+      "id": "python_mapping_dual",
+      "question": "双器械 Python 重建是否与实际映射逐点一致？",
+      "status": "FAIL",
+      "evidence": "r1_dual catheter-leading cat_1..cat_9: max_abs_xpl_diff=13.1 mm, 595/602 id mismatch, max radius diff=0.20 mm. r4_tight_s failure frame: 10.25 mm / 595 id. Actual C++ mapping is used for radii; Python fallback is not valid in this phase."
+    },
+    {
+      "id": "data_saving",
+      "question": "NPZ 是否保存了独立帧？",
+      "status": "PASS",
+      "evidence": "All dynamic runs have n_unique_frames == n_frames (40/40, 15/15, 8/8, 28/28, 20/20, 10/10); last coll vs JSON tip <= 7.4e-14 mm; last xtip vs JSON = 0."
+    },
+    {
+      "id": "runtime_safety",
+      "question": "是否运行时检查实体表面并立即停止？",
+      "status": "PASS",
+      "evidence": "R2 stopped at pulse_14 min gap -0.6176 mm; R4 stopped at cat_7 min gap -2.0089 mm; D2 mesh-safe stopped at insert_9 chord gap -0.0232 mm; before/after configurations saved."
+    },
+    {
+      "id": "jtip_entrance",
+      "question": "J-tip 入口失败是否仍然存在？",
+      "status": "CONFIRMED_FAILURE",
+      "evidence": "R2: straight tube R=0.8 mm, safety stop at pulse_14 (xtip=2.918 mm), worst point [0.053,-0.998,0.858], s=0.054 mm, surface gap -0.6176 mm, radius 0.1015 mm."
+    },
+    {
+      "id": "no_precurve_control",
+      "question": "无预弯单因素对照是否完成？",
+      "status": "BLOCKED",
+      "evidence": "Custom non-procedural straight rest shape failed WireRestShape::getCollisionSampling (x_curv 596.387 not between keyPoints 0/297.487/300); per task, stopped and did not substitute a 60 mm uniform straight beam. J-tip causation is not fully isolated."
+    },
+    {
+      "id": "tight_s_first_anomaly",
+      "question": "紧 S 弯首次异常在哪里？",
+      "status": "CONFIRMED_FAILURE",
+      "evidence": "R4 safety stop at cat_7 (xtip_c=10.35 mm), worst point [0.055,0.352,2.332], s=0.055 mm, radius 0.45 mm, surface gap -2.0089 mm. Catheter is jammed/buckled outside at the entrance, not at the bend."
+    },
+    {
+      "id": "continuous_chord",
+      "question": "连续梁段实体碰撞是否通过？",
+      "status": "FAIL",
+      "evidence": "D2 corrected ds=2.0 mm coarse mesh: sphere centers min gap +0.0143 mm, but chord min gap -0.0617 mm offline; runtime mesh safety stopped at insert_9 with chord gap -0.0232 mm and 4 chord samples below -0.02 mm. Point cloud safe; face-interior chord penetration remains."
+    },
+    {
+      "id": "inner_diameter_mechanics",
+      "question": "微导管内径是否进入截面力学？",
+      "status": "CONFIRMED_LIMITATION",
+      "evidence": "sofabeamadapter.py does not pass innerRadius/innerRadiusExtremity to WireRestShape; both devices use solid sections. Catheter distal EI overestimated ~23.4%, proximal ~3.3%. Minimal fix documented; not applied."
+    },
+    {
+      "id": "eval_metrics",
+      "question": "fwd116/分支归属评测是否修复？",
+      "status": "PASS",
+      "evidence": "identify_new prev==best no longer forces junction; separate tip_displacement_mm / signed_forward_displacement_mm / movement_direction_cosine / tip_tangent_cosine. pc_a 228, pc_b 226; 2 mm sustained criterion unchanged; still only 12-step/0.088 mm run."
+    }
+  ],
+  "ready_for_real_cerebrovascular_short_scenario": "CONDITIONAL_YES_STATIC_ONLY",
+  "conditions": [
+    "Run wire-only and short dual-device static/quasi-static collision on the real cerebral mesh before any navigation comparison.",
+    "Resolve or bound the continuous face-interior chord penetration (denser collision points, denser vessel mesh, or CCD).",
+    "Provide a valid no-precurve single-factor control or mark J-tip attribution as not fully isolated.",
+    "Decide whether to pass inner radius to WireRestShape and recalibrate EI/GJ before claiming Marathon mechanics.",
+    "Keep the C++ actual-mapping radius component; do not rely on the Python dual-device reconstruction."
+  ]
+}

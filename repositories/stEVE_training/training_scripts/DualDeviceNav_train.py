@@ -23,14 +23,15 @@ EXPLORE_STEPS_BTW_EVAL = 2.5e5
 
 GAMMA = 0.99
 REWARD_SCALING = 1
-REPLAY_BUFFER_SIZE = 1e4
+REPLAY_BUFFER_SIZE = 5e4
 CONSECUTIVE_ACTION_STEPS = 1
 BATCH_SIZE = 32
-UPDATE_PER_EXPLORE_STEP = 1 / 20
+UPDATE_PER_EXPLORE_STEP = 0.5
 
 
 LR_END_FACTOR = 0.15
-LR_LINEAR_END_STEPS = 6e6
+LR_LINEAR_END_STEPS = 15e6
+EARLY_STOP_PATIENCE = 10
 
 DEBUG_LEVEL = logging.DEBUG
 
@@ -103,6 +104,14 @@ if __name__ == "__main__":
         type=str,
         default=None,
         help="Path to a .everl checkpoint to resume from (skips heatup).",
+    )
+    parser.add_argument(
+        "-p",
+        "--patience",
+        type=int,
+        default=EARLY_STOP_PATIENCE,
+        help="Early stopping: stop after this many evaluations without a new "
+        "best quality (0 disables early stopping).",
     )
     args = parser.parse_args()
 
@@ -182,7 +191,7 @@ if __name__ == "__main__":
     infos = list(env_eval.info.info.keys())
     runner = Runner(
         agent=agent,
-        heatup_action_low=[[-10.0, -1.0], [-11.0, -1.0]],
+        heatup_action_low=[[-10.0, -3.14], [-11.0, -3.14]],
         heatup_action_high=[[35, 3.14], [30, 3.14]],
         agent_parameter_for_result_file=custom_parameters,
         checkpoint_folder=checkpoint_folder,
@@ -201,25 +210,42 @@ if __name__ == "__main__":
             f"update={agent.step_counter.update}"
         )
         # Resume: skip heatup, continue the explore+eval loop from current counters.
-        next_eval_step_limit = (
+        first_eval_step_limit = (
             agent.step_counter.exploration + EXPLORE_STEPS_BTW_EVAL
         )
-        while agent.step_counter.exploration < TRAINING_STEPS:
-            runner.explore_and_update(
-                CONSECUTIVE_EXPLORE_EPISODES,
-                UPDATE_PER_EXPLORE_STEP,
-                explore_steps_limit=next_eval_step_limit,
-            )
-            runner.eval(episodes=None, seeds=EVAL_SEEDS)
-            next_eval_step_limit += EXPLORE_STEPS_BTW_EVAL
-        reward, success = None, None
     else:
-        reward, success = runner.training_run(
-            HEATUP_STEPS,
-            TRAINING_STEPS,
-            EXPLORE_STEPS_BTW_EVAL,
+        # From scratch: fill the replay buffer before the explore+eval loop.
+        runner.heatup(HEATUP_STEPS)
+        first_eval_step_limit = (
+            agent.step_counter.exploration + EXPLORE_STEPS_BTW_EVAL
+        )
+
+    # Unified explore+eval loop with early stopping.
+    # patience<=0 disables early stopping (runs until TRAINING_STEPS).
+    patience = args.patience
+    next_eval_step_limit = first_eval_step_limit
+    best_quality = -float("inf")
+    no_improvement_evals = 0
+
+    while agent.step_counter.exploration < TRAINING_STEPS:
+        runner.explore_and_update(
             CONSECUTIVE_EXPLORE_EPISODES,
             UPDATE_PER_EXPLORE_STEP,
-            eval_seeds=EVAL_SEEDS,
+            explore_steps_limit=next_eval_step_limit,
         )
+        quality, reward = runner.eval(episodes=None, seeds=EVAL_SEEDS)
+        if quality > best_quality:
+            best_quality = quality
+            no_improvement_evals = 0
+        else:
+            no_improvement_evals += 1
+        if patience > 0 and no_improvement_evals >= patience:
+            print(
+                f"Early stopping: {patience} evals without improvement "
+                f"(best quality={best_quality:.3f}, "
+                f"exploration steps={agent.step_counter.exploration})"
+            )
+            break
+        next_eval_step_limit += EXPLORE_STEPS_BTW_EVAL
+
     agent.close()

@@ -1,0 +1,242 @@
+{
+ "generated": "2026-11-26T23:02:34",
+ "selection_rule": "fixed start on ICA terminal branch 1 at 8.0 mm from node 3; goals defined by (branch_seq, arclength) on the centerline graph only",
+ "centerline_graph": "/data1/wangtao/lerobot_training/vascular_navigation/data/processed/brain/centerline_graph.json",
+ "centerline_graph_sha256": "342929215fc7dd666fa5bddb8c01514196196cda7593fd184a463045f480fb3a",
+ "resample_step_mm": 0.1,
+ "n_queries": 8,
+ "queries": [
+  {
+   "query_id": "Q1_b155_12",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    76.5971,
+    109.3438,
+    37.5028
+   ],
+   "branch_sequence": "155",
+   "n_main_bifurcation": 1,
+   "centerline_length_mm": 12.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.694,
+   "route_radius_mean_mm": 0.902,
+   "goal_radius_mm": 0.694,
+   "route_esdf_min_mm": 0.694,
+   "geom_class": "normal_curve_wide",
+   "kappa5_max_1_per_mm": 0.4464,
+   "kappa5_mean_1_per_mm": 0.3479,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q1_b155_12.npy",
+   "route_sha256": "07e6fae9ca795b99"
+  },
+  {
+   "query_id": "Q2_b156_18",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    80.7279,
+    100.8906,
+    38.9097
+   ],
+   "branch_sequence": "156",
+   "n_main_bifurcation": 1,
+   "centerline_length_mm": 18.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.793,
+   "route_radius_mean_mm": 0.893,
+   "goal_radius_mm": 0.795,
+   "route_esdf_min_mm": 0.793,
+   "geom_class": "wide_low_curvature",
+   "kappa5_max_1_per_mm": 0.423,
+   "kappa5_mean_1_per_mm": 0.2983,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q2_b156_18.npy",
+   "route_sha256": "0c2dd371bef2f03d"
+  },
+  {
+   "query_id": "Q3_96_22",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    67.7913,
+    111.8981,
+    38.3432
+   ],
+   "branch_sequence": "155->96",
+   "n_main_bifurcation": 2,
+   "centerline_length_mm": 22.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.694,
+   "route_radius_mean_mm": 0.854,
+   "goal_radius_mm": 0.818,
+   "route_esdf_min_mm": 0.694,
+   "geom_class": "low_curvature_two_junction",
+   "kappa5_max_1_per_mm": 0.4464,
+   "kappa5_mean_1_per_mm": 0.3156,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q3_96_22.npy",
+   "route_sha256": "1b55bd95585a42ea"
+  },
+  {
+   "query_id": "Q4_154_18",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    77.3675,
+    110.4137,
+    42.1254
+   ],
+   "branch_sequence": "155->154",
+   "n_main_bifurcation": 2,
+   "centerline_length_mm": 18.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.694,
+   "route_radius_mean_mm": 0.872,
+   "goal_radius_mm": 0.829,
+   "route_esdf_min_mm": 0.694,
+   "geom_class": "high_curvature",
+   "kappa5_max_1_per_mm": 0.9608,
+   "kappa5_mean_1_per_mm": 0.5396,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q4_154_18.npy",
+   "route_sha256": "b030d445f3c09fe8"
+  },
+  {
+   "query_id": "Q5_48_26",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    86.7093,
+    98.1231,
+    37.7538
+   ],
+   "branch_sequence": "156->48",
+   "n_main_bifurcation": 2,
+   "centerline_length_mm": 26.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.649,
+   "route_radius_mean_mm": 0.853,
+   "goal_radius_mm": 0.649,
+   "route_esdf_min_mm": 0.649,
+   "geom_class": "junction_to_narrow_65um",
+   "kappa5_max_1_per_mm": 0.423,
+   "kappa5_mean_1_per_mm": 0.2999,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q5_48_26.npy",
+   "route_sha256": "56d8cc75bd4d7f99"
+  },
+  {
+   "query_id": "Q6_153_26",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    77.2678,
+    95.9469,
+    37.6992
+   ],
+   "branch_sequence": "156->153",
+   "n_main_bifurcation": 2,
+   "centerline_length_mm": 26.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.646,
+   "route_radius_mean_mm": 0.84,
+   "goal_radius_mm": 0.675,
+   "route_esdf_min_mm": 0.646,
+   "geom_class": "narrow_65um",
+   "kappa5_max_1_per_mm": 0.6236,
+   "kappa5_mean_1_per_mm": 0.3572,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q6_153_26.npy",
+   "route_sha256": "c01ff8e74d2a7d06"
+  },
+  {
+   "query_id": "Q7_24_26",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    64.5672,
+    113.4756,
+    36.667
+   ],
+   "branch_sequence": "155->96->24",
+   "n_main_bifurcation": 3,
+   "centerline_length_mm": 26.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.694,
+   "route_radius_mean_mm": 0.85,
+   "goal_radius_mm": 0.789,
+   "route_esdf_min_mm": 0.694,
+   "geom_class": "three_junction_low_curvature",
+   "kappa5_max_1_per_mm": 0.4464,
+   "kappa5_mean_1_per_mm": 0.2948,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q7_24_26.npy",
+   "route_sha256": "2ac5816bfb2c980f"
+  },
+  {
+   "query_id": "Q8_131_26",
+   "start_mm": [
+    79.5087,
+    113.7948,
+    28.7195
+   ],
+   "goal_mm": [
+    82.7672,
+    114.9252,
+    40.3879
+   ],
+   "branch_sequence": "155->154->131",
+   "n_main_bifurcation": 3,
+   "centerline_length_mm": 26.0,
+   "start_radius_mm": 1.098,
+   "route_radius_min_mm": 0.694,
+   "route_radius_mean_mm": 0.839,
+   "goal_radius_mm": 0.813,
+   "route_esdf_min_mm": 0.694,
+   "geom_class": "three_junction_high_curvature",
+   "kappa5_max_1_per_mm": 0.9608,
+   "kappa5_mean_1_per_mm": 0.4861,
+   "initial_xtip_mm": 0.1,
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90",
+   "exec_budget": "max 30 env steps (0.1333 s each) AND wall clock <= 25 min",
+   "route_file": "paths/centerline_route_Q8_131_26.npy",
+   "route_sha256": "53bb9e319a5ffed9"
+  }
+ ]
+}

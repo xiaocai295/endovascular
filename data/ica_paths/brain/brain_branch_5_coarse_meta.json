@@ -1,0 +1,49 @@
+{
+  "anchor_pid_start": 90,
+  "anchor_pid_goal": 5275,
+  "n_points": 2251,
+  "n_nodes": 272,
+  "route_degraded": false,
+  "route_thr_relaxed": false,
+  "route_topology_only": false,
+  "edge_check_disabled": false,
+  "trusted_protocol": "strict_checked_v1",
+  "actual_route_thr_mm": 0.2,
+  "path_len_mm": 224.75726268428306,
+  "esdf_min_mm": 0.2775999892037362,
+  "esdf_min_interior_mm": 0.2775999892037362,
+  "esdf_mean_mm": 0.8251315461621036,
+  "obs_min_mm": null,
+  "endpoint_dist_start_mm": 0.0,
+  "endpoint_dist_goal_mm": 0.0,
+  "elapsed_s": 0.5615487098693848,
+  "kappa_max_1pm": 14976.95867983448,
+  "kappa_mean_1pm": 232.93769550480548,
+  "kappa_p90_1pm": 692.6213397283692,
+  "meta": {
+    "planner": "pointgraph",
+    "planner_version": "v2_refactored",
+    "output_full_path": true,
+    "resample_step_mm": 0.1,
+    "route_thr_mm": 0.2,
+    "snap_thr_mm": 0.0,
+    "edge_step_vox": 2.0,
+    "disable_edge_check": false,
+    "snap_s": {
+      "pid": 90,
+      "thr_m": 0.0,
+      "euclid_mm": 0.0072692938840842195,
+      "esdf_mm_at_pid": 2.0820000171661377
+    },
+    "snap_g": {
+      "pid": 5275,
+      "thr_m": 0.0,
+      "euclid_mm": 4.527289617392756e-05,
+      "esdf_mm_at_pid": 0.4163999557495117
+    },
+    "graph_points": 5983,
+    "graph_edges": 5982,
+    "obs_loaded": false,
+    "obs_margin_mm": 0.2
+  }
+}

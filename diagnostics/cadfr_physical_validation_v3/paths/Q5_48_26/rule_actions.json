@@ -1,0 +1,103 @@
+{
+ "action_trace": [
+  {
+   "step": 0,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.0005184240872040391,
+   "win_i0": 0,
+   "win_i1": 69,
+   "scene_type": 0.0,
+   "rule_reason": "stay_default",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 1,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.12765957415103912,
+   "win_i0": 28,
+   "win_i1": 97,
+   "scene_type": 3.0,
+   "rule_reason": "activate_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 2,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.12765957415103912,
+   "win_i0": 56,
+   "win_i1": 125,
+   "scene_type": 3.0,
+   "rule_reason": "hold_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 3,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.014184396713972092,
+   "win_i0": 84,
+   "win_i1": 153,
+   "scene_type": 0.0,
+   "rule_reason": "release_junction_to_default",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 4,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.00015145281213335693,
+   "win_i0": 112,
+   "win_i1": 181,
+   "scene_type": 0.0,
+   "rule_reason": "stay_default",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 5,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.1418439745903015,
+   "win_i0": 140,
+   "win_i1": 209,
+   "scene_type": 3.0,
+   "rule_reason": "activate_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 6,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.11347517371177673,
+   "win_i0": 168,
+   "win_i1": 237,
+   "scene_type": 3.0,
+   "rule_reason": "hold_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 7,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.1489361673593521,
+   "win_i0": 196,
+   "win_i1": 243,
+   "scene_type": 3.0,
+   "rule_reason": "hold_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 8,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.00161934201605618,
+   "win_i0": 215,
+   "win_i1": 268,
+   "scene_type": 0.0,
+   "rule_reason": "release_junction_to_default",
+   "profile_source": "rule_based"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+case_id,ref,mode,split,vw,steps_run,stopped_by,wall_s,status,json,rc
+pe_a_hold,er_a87,hold,84,0.0,94,max_steps,920.4,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/post_trajectories/pe_a_hold.json,0
+pe_a_slow5,er_a87,slow,84,5.0,106,max_steps,1094.6,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/post_trajectories/pe_a_slow5.json,0
+pe_b_hold,er_b87,hold,82,0.0,92,max_steps,899.9,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/post_trajectories/pe_b_hold.json,0
+pe_b_slow5,er_b87,slow,82,5.0,104,max_steps,1031.2,ok,/data1/wangtao/lerobot_training/endovascular/diagnostics/branch37_junction51_prerotation/post_trajectories/pe_b_slow5.json,0

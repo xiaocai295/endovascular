@@ -1,0 +1,59 @@
+{
+ "action_trace": [
+  {
+   "step": 0,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.0005214891862124205,
+   "win_i0": 0,
+   "win_i1": 69,
+   "scene_type": 0.0,
+   "rule_reason": "stay_default",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 1,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.1418439745903015,
+   "win_i0": 28,
+   "win_i1": 97,
+   "scene_type": 3.0,
+   "rule_reason": "activate_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 2,
+   "action": 4,
+   "policy_argmax": 4,
+   "risk_score": 0.12765957415103912,
+   "win_i0": 56,
+   "win_i1": 125,
+   "scene_type": 3.0,
+   "rule_reason": "hold_junction",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 3,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.014184396713972092,
+   "win_i0": 84,
+   "win_i1": 153,
+   "scene_type": 0.0,
+   "rule_reason": "release_junction_to_default",
+   "profile_source": "rule_based"
+  },
+  {
+   "step": 4,
+   "action": 0,
+   "policy_argmax": 0,
+   "risk_score": 0.0001341030147159472,
+   "win_i0": 112,
+   "win_i1": 180,
+   "scene_type": 0.0,
+   "rule_reason": "stay_default",
+   "profile_source": "rule_based"
+  }
+ ]
+}

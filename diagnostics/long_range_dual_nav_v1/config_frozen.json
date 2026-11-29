@@ -1,0 +1,298 @@
+{
+ "frozen_before_run": true,
+ "physics_environment": {
+  "device_profile": "simplified_research_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_mesh": "repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+  "collision_mesh_faces": 181848,
+  "collision_model": "sphere_line (Triangle+Line+Sphere vessel/instrument as frozen in candidate_env)",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_simulation_s": 0.003,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "lcp_tolerance": 0.0001,
+  "vessel_both_side": false,
+  "safety_tol_mm": 0.02,
+  "safety_step_mm": 0.02,
+  "env_step_duration_s": 0.13333333333333333,
+  "env_step_substeps": 44,
+  "devices": "micro_guidewire 0.203mm E423.6MPa tip R2.0mm/72deg; micro_catheter 0.50mm E79.4MPa",
+  "production_point_line_v1": "disabled"
+ },
+ "reference_path": {
+  "file": "data/ica_paths/brain_ca_dfr/brain_branch_131_smoothed.npy",
+  "sha256": "c22dc2424552ab659cc61faa952df51aa634421125ade98d99e8eb2b57eea4a5",
+  "n_points": 1008,
+  "length_mm": 99.70422382597008,
+  "start_mm": [
+   57.28000029921532,
+   86.30000054836273,
+   5.909999832510948
+  ],
+  "end_mm": [
+   85.18409729003906,
+   126.97209417819977,
+   45.471400022506714
+  ],
+  "manifest_goal_mm": [
+   85.1841,
+   126.9721,
+   45.4714
+  ],
+  "kappa_max_1_per_mm": 1.048172822321083,
+  "kappa_p95_1_per_mm": 0.5950000372713747,
+  "wall_min_collision_mm": 0.4882,
+  "wall_min_esdf_mm": 0.4108
+ },
+ "task": {
+  "initial_insertion_mm": 0.1,
+  "initial_tip_mm": [
+   57.28000029921532,
+   86.30000054836273,
+   5.909999832510948
+  ],
+  "final_goal_mm": [
+   85.1841,
+   126.9721,
+   45.4714
+  ],
+  "route": [
+   "brain_branch_1",
+   "brain_branch_155",
+   "brain_branch_154",
+   "brain_branch_131"
+  ],
+  "junction_order": [
+   "J1",
+   "J2",
+   "J3",
+   "GOAL"
+  ],
+  "junctions": [
+   {
+    "name": "J1",
+    "point_mm": [
+     79.73020935058594,
+     109.72022247314453,
+     35.061405181884766
+    ],
+    "arc_on_reference_mm": 66.6819157380075,
+    "reference_lateral_at_arc_mm": 0.22984726305372324,
+    "reference_tangent": [
+     -0.5740540144222415,
+     -0.5515256208803283,
+     0.6052119282022433
+    ],
+    "incoming_branch": "brain_branch_1",
+    "outgoing_branch": "brain_branch_155",
+    "siblings": [
+     "brain_branch_156"
+    ],
+    "turn_to_target_deg": null
+   },
+   {
+    "name": "J2",
+    "point_mm": [
+     75.60686492919922,
+     109.34447479248047,
+     38.53140640258789
+    ],
+    "arc_on_reference_mm": 71.96803623199908,
+    "reference_lateral_at_arc_mm": 0.34921870698949964,
+    "reference_tangent": [
+     -0.24524294660305762,
+     0.1326736481162381,
+     0.9603403564554489
+    ],
+    "incoming_branch": "brain_branch_155",
+    "outgoing_branch": "brain_branch_154",
+    "siblings": [
+     "brain_branch_96"
+    ],
+    "turn_to_target_deg": null
+   },
+   {
+    "name": "J3",
+    "point_mm": [
+     78.93806457519531,
+     111.01007843017578,
+     42.834205627441406
+    ],
+    "arc_on_reference_mm": 77.94823244753584,
+    "reference_lateral_at_arc_mm": 0.2886272934856541,
+    "reference_tangent": [
+     0.7985887467350286,
+     0.6005727265014712,
+     0.039603204046711464
+    ],
+    "incoming_branch": "brain_branch_154",
+    "outgoing_branch": "brain_branch_131",
+    "siblings": [
+     "brain_branch_141"
+    ],
+    "turn_to_target_deg": null
+   },
+   {
+    "name": "GOAL",
+    "point_mm": [
+     85.1841,
+     126.9721,
+     45.4714
+    ],
+    "arc_on_reference_mm": 99.70422382597008,
+    "reference_lateral_at_arc_mm": 6.421662771505873e-06,
+    "reference_tangent": [
+     0.23626646059966439,
+     0.945820928562287,
+     0.22271266396251524
+    ],
+    "incoming_branch": "brain_branch_131",
+    "outgoing_branch": null,
+    "siblings": [
+     "brain_branch_126",
+     "brain_branch_132"
+    ],
+    "turn_to_target_deg": null
+   }
+  ],
+  "branch_runs_along_reference": [
+   {
+    "branch": "brain_branch_1",
+    "s0": 0.0,
+    "s1": 66.69344118592964,
+    "max_lateral_mm": 0.16840789873671616
+   },
+   {
+    "branch": "brain_branch_155",
+    "s0": 66.69344118592964,
+    "s1": 71.8300907124657,
+    "max_lateral_mm": 0.1998594617793227
+   },
+   {
+    "branch": "brain_branch_154",
+    "s0": 71.8300907124657,
+    "s1": 78.03562778905362,
+    "max_lateral_mm": 0.2712510021880376
+   },
+   {
+    "branch": "brain_branch_131",
+    "s0": 78.03562778905362,
+    "s1": 99.70422382597008,
+    "max_lateral_mm": 0.2567840178204868
+   },
+   {
+    "branch": "brain_branch_126",
+    "s0": 99.70422382597008,
+    "s1": 99.70422382597008,
+    "max_lateral_mm": 3.352973058762832e-05
+   }
+  ],
+  "branch_131_lumen_radius_min_mm": 0.3992,
+  "branch_131_kappa_max_1_per_mm": 0.968
+ },
+ "junction_turns_deg": {
+  "J1": {
+   "incoming_dir": [
+    -0.07868800259352525,
+    -0.7673781562536844,
+    0.636348146498862
+   ],
+   "target_155_deg": 56.18030809544081,
+   "sibling_156_deg": 33.26657316306278
+  },
+  "J2": {
+   "incoming_dir": [
+    -0.6792081565306636,
+    0.00019633840116514212,
+    0.7339456666221621
+   ],
+   "target_154_deg": 75.47572116165516,
+   "sibling_96_deg": 56.37245817657622
+  },
+  "J3": {
+   "incoming_dir": [
+    0.9013740971986302,
+    0.3221274579197383,
+    0.289410845950047
+   ],
+   "target_131_deg": 50.61344818035175,
+   "sibling_141_deg": 75.1494303346077
+  }
+ },
+ "arrival_criteria": {
+  "radius_mm": 2.0,
+  "arc_back_mm": 2.0,
+  "lateral_max_mm": 1.0,
+  "definition": "导丝真实尖端到 manifest goal 的欧氏距离 <= 2.0 mm，同时参考路径弧长 >= length-2.0 mm 且横向偏差 <= 1.0 mm，且当步安全检查通过、无安全锁存；到达前不得更换目标点。"
+ },
+ "controller": {
+  "v_fast": 5.0,
+  "v_k22": 4.0,
+  "v_k35": 3.0,
+  "v_k50": 2.6,
+  "v_tight": 2.2,
+  "kappa_back_mm": 0.3,
+  "kappa_ahead_mm": 2.0,
+  "kappa_pct": 90.0,
+  "v_junction": 1.6,
+  "v_junction_after": 2.0,
+  "junction_slow_before_mm": 2.0,
+  "junction_slow_after_mm": 1.2,
+  "lateral_slow_mm": 0.85,
+  "lateral_slow_gain": 0.9,
+  "v_min": 1.0,
+  "v_goal": 1.2,
+  "goal_slow_mm": 3.0,
+  "prealign_mm": 4.0,
+  "prealign_arc_mm": 1.2,
+  "roll_deadband_rad": 0.3,
+  "roll_gain": 0.6,
+  "roll_step_max_rad": 0.2,
+  "roll_omega_max": 1.5,
+  "roll_err_trigger_rad": 1.0,
+  "roll_err_trigger_near_j_rad": 0.55,
+  "pure_roll_err_rad": 1.1,
+  "pure_roll_omega": 2.0,
+  "pure_roll_max_steps": 2,
+  "roll_budget_rad": 14.0,
+  "look_mm": 1.6,
+  "jr_margin_mm": 0.35,
+  "jr_check_after_mm": 5.0,
+  "jr_backout_max_steps": 16,
+  "jr_backout_target_mm": 0.8,
+  "jr_push_steps": 4,
+  "jr_push_v": 1.4,
+  "jr_roll_steps": [
+   3,
+   3,
+   6,
+   6
+  ],
+  "jr_max_attempts": 4,
+  "stall_window": 3,
+  "stall_min_arc_mm": 0.055,
+  "exposure_target_mm": 8.0,
+  "exposure_deadband_mm": 1.0,
+  "min_exposed_mm": 2.0,
+  "cath_follow_gain": 1.6,
+  "v_cath_max": 10.0,
+  "cath_radius_mm": 0.25,
+  "cath_clearance_margin_mm": 0.1,
+  "cath_lookahead_mm": 3.0,
+  "min_spatial_mm": 0.75
+ },
+ "replay": {
+  "source": "diagnostics/brain_first_bifurcation_navigation/results/round4_dual_support/run_round4.json",
+  "steps": "0-65",
+  "purpose": "复用已验证真实动作前缀，回放后由控制器接管"
+ },
+ "code_sha256": {
+  "path_spec.py": "eb9de6536dbaf5b2de2b3e1945b0d98f9e29a8523df9d72c5a327dc26ea139a5",
+  "controller_lr.py": "bd15a71484cd59c3b8e741146a6e4d7d18da495342d2341027a206ca81440cad",
+  "runner_lr.py": "0597d0f2c297a4b9cd85c7d7948e8573492390dab9f6bf358df4ba4fb15b7da8",
+  "path_spec.json": "b7d3e820385aa7cfbb62f10c40a9d6666daecf4389537f7b8e087c36622956e4"
+ },
+ "attempt1_note": "attempt1（run1_attempt1/）在 J2 发夹弯误入 branch_96 并卡死；v2 修正曲率取原始高分位、增加分叉前对准与分叉重试状态机。"
+}

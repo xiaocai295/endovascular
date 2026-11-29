@@ -8,7 +8,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
 fi
 
 _EV_PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-_EV_VENV="$_EV_PROJECT_ROOT/.venv"
+_EV_VENV="/data1/envs/rl_sim"
 _EV_SOFA="$_EV_PROJECT_ROOT/sofa/SOFA_v23.06.00_Linux"
 
 for required in \

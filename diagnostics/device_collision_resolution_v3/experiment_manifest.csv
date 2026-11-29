@@ -1,0 +1,10 @@
+case,mode,purpose,geometry,device,guide,dt_s,collis_per_mm,n_env_steps,wall_time_s,status,result_path
+d2_continuous_10epmm,continuous,D2 continuous coverage,"line6+arcR2.0_90+line6; tube R0.6; 16-gon; axial ds2.0",uniform r0.25 L60,none,0.003,10,"12x1.32 mm insert + 8 hold",28.8,safety_stop_insert_8,results/d2_continuous_10epmm.json
+d2_continuous_10epmm_dt00015,continuous,D2 single dt control,"line6+arcR2.0_90+line6; tube R0.6; 16-gon; axial ds2.0",uniform r0.25 L60,none,0.0015,10,"same 12x1.32 mm feed + 8 hold",99.1,safety_stop_hold_0,results/d2_continuous_10epmm_dt00015.json
+r3_shape_jtip,verify,R3 shape Data check,"straight R50 tube; no contact",J-tip 300 mm,none,0.003,2,"8x1.32 mm",not_timed,completed,results/r3_shape_jtip_shape.json
+r3_shape_straight,verify,R3 shape Data check,"straight R50 tube; no contact",no-precurve 300 mm,none,0.003,2,"8x1.32 mm",not_timed,completed,results/r3_shape_straight_shape.json
+r3_entrance_jtip_guide,entrance,single controllability J-tip,"line24 R0.8 + guide x[-4,2]",J-tip,R0.5 L6 32-gon,0.003,2,"30x0.2 mm",396.6,completed_no_stop,results/r3_entrance_jtip_guide.json
+r3_entrance_straight_guide,entrance,single controllability no-precurve,"line24 R0.8 + guide x[-4,2]",no-precurve,R0.5 L6 32-gon,0.003,2,"30x0.2 mm",655.6,completed_no_stop,results/r3_entrance_straight_guide.json
+r3_dual_guide,dual,dual basic controllability,"S R1.0 + guide x[-4,2]",wire+catheter,R0.6 L6 32-gon,0.003,2,"6+8+4+3+3 env steps",408.0,completed_no_stop,results/r3_dual_guide.json
+entrance_classification,offline,R2/R4 reclassification,"v2 R2/R4 geometry",n/a,none,-, -, -,~2,completed,results/entrance_classification.json
+d2_spline_check,offline,D2 continuous spline/mesh check,"D2 geometry",uniform r0.25,none,0.003/0.0015,-,-,-,~120,completed,results/d2_continuous_10epmm_spline_check.json

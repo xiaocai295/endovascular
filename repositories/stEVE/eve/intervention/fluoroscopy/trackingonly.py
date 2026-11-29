@@ -95,6 +95,7 @@ class TrackingOnly(SimulatedFluoroscopy):
         point_diff = position[:-1] - position[1:]
         length_btw_points = np.linalg.norm(point_diff, axis=-1)
         cum_length = np.cumsum(length_btw_points)
+        cum_length = np.concatenate(([0.0], cum_length))
         inserted_lengths = self.simulation.inserted_lengths
 
         d_lengths = np.array(inserted_lengths)

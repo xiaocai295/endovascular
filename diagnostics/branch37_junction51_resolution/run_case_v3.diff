@@ -1,0 +1,123 @@
+--- ../branch37_scripted_feasibility/run_case.py	2026-11-22 04:34:53.619499532 +0800
++++ run_case_v3.py	2026-11-22 15:42:57.752050400 +0800
+@@ -24,8 +24,13 @@
+ mp.set_start_method("spawn", force=True)
+ 
+ _HERE = os.path.dirname(os.path.abspath(__file__))
++_ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
++_OLD = os.path.join(_ROOT, "diagnostics", "branch37_scripted_feasibility")
+ sys.path.insert(0, _HERE)
++sys.path.insert(0, _OLD)
+ import diag_lib as L  # noqa: E402
++import entry_criteria as EC  # noqa: E402
++from controllers_v2 import StagedController  # noqa: E402
+ 
+ DURATION = 1.0 / 7.5  # fluoroscopy image_frequency
+ # SofaBeamAdapter 每步执行 int(DURATION/dt)=44 个 3ms 子步，实际仿真时间 0.132s。
+@@ -382,7 +387,25 @@
+         return self.actions[k].copy(), {"phase": "replay"}
+ 
+ 
+-def build_policy(args):
++def build_policy(args, path=None, bindex=None):
++    ctrl = getattr(args, "controller", "C0")
++    if ctrl in ("C1", "C2", "C3"):
++        return StagedController(
++            json.loads(args.stages), mode=ctrl, path=path, bindex=bindex,
++            hold_steps=args.hold_steps, v_w=args.v_w, v_c=args.v_c,
++            phase_v_w=args.phase_v_w, lookahead_mm=args.lookahead_mm,
++            guard_slow=args.guard_slow,
++            guard_stall_steps=args.guard_stall_steps,
++            guard_stop_steps=args.guard_stop_steps,
++            guard_from_s=args.guard_from_s,
++            max_overfeed_mm=args.max_overfeed_mm,
++            rec_retract_v=args.rec_retract_v,
++            rec_retract_max=args.rec_retract_max,
++            rec_roll_deg=args.rec_roll_deg,
++            rec_probe_v=args.rec_probe_v,
++            rec_probe_steps=args.rec_probe_steps,
++            rec_max_attempts=args.rec_max_attempts,
++            rec_continue_after_accept=args.rec_continue)
+     if args.policy == "fixed":
+         return FixedPolicy([[args.v_w, 0.0], [args.v_c, 0.0]])
+     if args.policy == "phase":
+@@ -455,6 +478,21 @@
+     p.add_argument("--no-internals", action="store_true")
+     p.add_argument("--markers", action="store_true",
+                    help="每个外层 step 前打印 [MARK]，用于把 SOFA 警告定位到 step")
++    p.add_argument("--controller", choices=["C0", "C1", "C2", "C3"],
++                   default="C0")
++    p.add_argument("--guard-slow", type=float, default=3.0)
++    p.add_argument("--guard-stall-steps", type=int, default=10)
++    p.add_argument("--guard-stop-steps", type=int, default=24)
++    p.add_argument("--guard-from-s", type=float, default=85.0)
++    p.add_argument("--max-overfeed-mm", type=float, default=25.0)
++    p.add_argument("--rec-retract-v", type=float, default=-6.0)
++    p.add_argument("--rec-retract-max", type=int, default=6)
++    p.add_argument("--rec-roll-deg", type=float, default=90.0)
++    p.add_argument("--rec-probe-v", type=float, default=4.0)
++    p.add_argument("--rec-probe-steps", type=int, default=6)
++    p.add_argument("--rec-max-attempts", type=int, default=2)
++    p.add_argument("--rec-continue", action="store_true",
++                   help="D4: 接受 51 后继续向 116/65/37 导航，而不是停止")
+     args = p.parse_args()
+ 
+     os.makedirs(args.out_dir, exist_ok=True)
+@@ -531,18 +569,26 @@
+     stopped_by = "max_steps"
+     sim_error = False
+     error_reason = None
+-    policy = build_policy(args)
++    bindex = EC.BranchIndex(EC.load_branches(), path)
++    policy = build_policy(args, path, bindex)
+     stop_branches = {b.strip() for b in args.stop_on_branch.split(",") if b.strip()}
++    prev_tip = np.asarray(tip, dtype=float).copy()
+ 
+     for step in range(args.steps):
+         if time.time() - t0 > args.wall_min * 60.0:
+             stopped_by = "wall_clock"
+             break
++        move_vec = np.asarray(tip, dtype=float) - prev_tip
++        mn = float(np.linalg.norm(move_vec))
++        move_dir = move_vec / mn if mn > 1e-9 else np.zeros(3)
++        # 记录“本步动作执行前”的尖端位置，供下一步计算实际位移方向。
++        prev_tip = np.asarray(tip, dtype=float).copy()
+         ctx = Ctx(
+             step=step, tip=tip, dir=d_tip, axis=axis, ins=state["ins"],
+             rot=state["rot"], path=path, path_idx=i_cur, path_s=s_cur,
+             path_radii=np.asarray(inter.target.path_radii, dtype=float),
+             dof=state["dof"], actual=actual, branch_state=bstate,
++            move_dir=move_dir,
+         )
+         act_req, tag = policy.act(ctx)
+         act_req = np.asarray(act_req, dtype=float).reshape(2, 2)
+@@ -588,8 +634,8 @@
+             break
+ 
+         cp, cl = L.contact_counts(inter.simulation) if with_internals else (-1, -1)
+-        prev_tip = arrays["tip"][-1]
+-        move_vec = tip - prev_tip
++        prev_arr_tip = arrays["tip"][-1]
++        move_vec = tip - prev_arr_tip
+         move_dist = float(np.linalg.norm(move_vec))
+         ctip, cdir = catheter_tip(state["dof"], state["ins"])
+         if ctip is not None:
+@@ -651,12 +697,17 @@
+         if stop_branches and actual in stop_branches:
+             stopped_by = "stop_branch"
+             break
++        if getattr(policy, "stop_requested", False):
++            stopped_by = "policy_stop"
++            break
+ 
+     # 保存
+     out_json = os.path.join(args.out_dir, f"{args.case_id}.json")
+     meta = {
+         "case_id": args.case_id, "impl": args.impl, "seed": args.seed,
+-        "policy": args.policy, "args": vars(args),
++        "policy": args.policy, "controller": getattr(args, "controller", "C0"),
++        "stop_reason": getattr(policy, "stop_reason", ""),
++        "args": vars(args),
+         "steps_requested": args.steps, "steps_run": len(records),
+         "stopped_by": stopped_by, "sim_error": sim_error,
+         "error_reason": error_reason, "wall_s": time.time() - t0,

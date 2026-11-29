@@ -1,0 +1,11 @@
+{
+ "n_steps": 183,
+ "lcp": {
+  "tolerance": 0.0001,
+  "maxIt": 3000,
+  "build_lcp": 0,
+  "mu": 0.1,
+  "constraint_forces_len": 0
+ },
+ "n_contacts": 10973
+}

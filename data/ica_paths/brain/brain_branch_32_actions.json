@@ -1,0 +1,1928 @@
+{
+  "action_trace": [
+    {
+      "step": 0,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 6.426682645256643e-13,
+      "reward": null,
+      "win_i0": 0,
+      "win_i1": 69,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22319020996064573,
+        0.30833328689137957,
+        0.2803795123213384,
+        0.07201656168748623,
+        0.11608042913915005
+      ],
+      "adjusted_score": [
+        -1.4997309116204418,
+        -1000000000000.0,
+        -1000000000000.0,
+        -1000000000000.0,
+        -1000000000000.0
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0157,kappa_viol=0,junction=4.32e-12/0",
+      "scene_kappa_p90_1_per_mm": 0.16958100424310887,
+      "scene_turn_angle_deg": 13.416510439486357,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 1,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 1.3654112562822007e-12,
+      "reward": null,
+      "win_i0": 28,
+      "win_i1": 98,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2278433804272346,
+        0.3065423255211739,
+        0.282973815389953,
+        0.06877180677757387,
+        0.11386867188406467
+      ],
+      "adjusted_score": [
+        -1.479096814021529,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0136,kappa_viol=0,junction=9.17e-12/0",
+      "scene_kappa_p90_1_per_mm": 0.26823345078613503,
+      "scene_turn_angle_deg": 34.5420174278737,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 2,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 3.908090864812586e-12,
+      "reward": null,
+      "win_i0": 56,
+      "win_i1": 126,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22927726292735495,
+        0.3054500153932717,
+        0.2837855156409998,
+        0.06785187718603289,
+        0.11363532885234068
+      ],
+      "adjusted_score": [
+        -1.4728232526595255,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0231,kappa_viol=0,junction=2.62e-11/0",
+      "scene_kappa_p90_1_per_mm": 0.3956871737762121,
+      "scene_turn_angle_deg": 55.445076541434936,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 3,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 2.5257593325861416e-12,
+      "reward": null,
+      "win_i0": 84,
+      "win_i1": 154,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22730640762407223,
+        0.3068152528085319,
+        0.28318704651526605,
+        0.06876770765612984,
+        0.11392358539599998
+      ],
+      "adjusted_score": [
+        -1.4814563583578766,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0357,kappa_viol=0,junction=1.7e-11/0",
+      "scene_kappa_p90_1_per_mm": 0.3408011390661245,
+      "scene_turn_angle_deg": 59.934787017010876,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 4,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 2.5193972342379967e-12,
+      "reward": null,
+      "win_i0": 113,
+      "win_i1": 182,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22803929448127747,
+        0.3063753843307495,
+        0.28359678387641907,
+        0.06825382262468338,
+        0.11373471468687057
+      ],
+      "adjusted_score": [
+        -1.4782373206611252,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0251,kappa_viol=0,junction=1.69e-11/0",
+      "scene_kappa_p90_1_per_mm": 0.23724657064769125,
+      "scene_turn_angle_deg": 44.62886184188168,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 5,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 1.7527887778354123e-12,
+      "reward": null,
+      "win_i0": 141,
+      "win_i1": 210,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22862008852436808,
+        0.3059836214041851,
+        0.28392635718262355,
+        0.06787643328769381,
+        0.11359349960112945
+      ],
+      "adjusted_score": [
+        -1.4756936551727518,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0148,kappa_viol=0,junction=1.18e-11/0",
+      "scene_kappa_p90_1_per_mm": 0.163910235410619,
+      "scene_turn_angle_deg": 22.98211525305612,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 6,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 7.164308751285431e-13,
+      "reward": null,
+      "win_i0": 169,
+      "win_i1": 238,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22854160794056688,
+        0.3060697155924014,
+        0.2837628252996277,
+        0.06799284672705144,
+        0.11363300444035251
+      ],
+      "adjusted_score": [
+        -1.4760369935809299,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.00769,kappa_viol=0,junction=4.81e-12/0",
+      "scene_kappa_p90_1_per_mm": 0.07985688673486278,
+      "scene_turn_angle_deg": 8.442595484708601,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 7,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 1.2069177309035478e-13,
+      "reward": null,
+      "win_i0": 197,
+      "win_i1": 266,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22847457570544744,
+        0.30608332613234707,
+        0.28464660472641296,
+        0.06740735571693414,
+        0.11338813771885839
+      ],
+      "adjusted_score": [
+        -1.4763303408977158,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0199,kappa_viol=0,junction=8.1e-13/0",
+      "scene_kappa_p90_1_per_mm": 0.21039280517267006,
+      "scene_turn_angle_deg": 5.150248669929342,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 8,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 1.569060501102268e-13,
+      "reward": null,
+      "win_i0": 225,
+      "win_i1": 294,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22812074592799503,
+        0.3062723301818395,
+        0.2848545632128012,
+        0.06736518492821741,
+        0.11338717574914675
+      ],
+      "adjusted_score": [
+        -1.477880202806128,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0257,kappa_viol=0,junction=1.05e-12/0",
+      "scene_kappa_p90_1_per_mm": 0.22375949240034734,
+      "scene_turn_angle_deg": 28.771750097894607,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 9,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 7.673734152453815e-13,
+      "reward": null,
+      "win_i0": 253,
+      "win_i1": 322,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2290420136386606,
+        0.3057052859449078,
+        0.2853188876506438,
+        0.06676876694192216,
+        0.11316504582386566
+      ],
+      "adjusted_score": [
+        -1.4738498265846585,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0299,kappa_viol=0,junction=5.15e-12/0",
+      "scene_kappa_p90_1_per_mm": 0.3750623018187033,
+      "scene_turn_angle_deg": 49.70699032044389,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 10,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 1.8862535231672917e-12,
+      "reward": null,
+      "win_i0": 281,
+      "win_i1": 350,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22906207572201231,
+        0.30556039388002726,
+        0.2861583062779146,
+        0.06619908211525152,
+        0.11302014200479427
+      ],
+      "adjusted_score": [
+        -1.473762239139663,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0334,kappa_viol=0,junction=1.27e-11/0",
+      "scene_kappa_p90_1_per_mm": 0.4010393860433011,
+      "scene_turn_angle_deg": 60.31543033644712,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 11,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 2.3912710353513056e-11,
+      "reward": null,
+      "win_i0": 309,
+      "win_i1": 378,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22874577216778827,
+        0.3057072642867127,
+        0.2862222365273378,
+        0.06625312216598524,
+        0.113071604852176
+      ],
+      "adjusted_score": [
+        -1.4751440573239154,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0258,kappa_viol=0,junction=1.61e-10/0",
+      "scene_kappa_p90_1_per_mm": 0.2848368978491472,
+      "scene_turn_angle_deg": 43.077730169319686,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 12,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 3.272888904337634e-10,
+      "reward": null,
+      "win_i0": 337,
+      "win_i1": 406,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22926072729120742,
+        0.30536825397376505,
+        0.2867030011093094,
+        0.06579853898147604,
+        0.11286947864424209
+      ],
+      "adjusted_score": [
+        -1.472895375957954,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0213,kappa_viol=0,junction=2.2e-09/0",
+      "scene_kappa_p90_1_per_mm": 0.24269357707804384,
+      "scene_turn_angle_deg": 23.858446785527665,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 13,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 2.4578687973786373e-09,
+      "reward": null,
+      "win_i0": 365,
+      "win_i1": 434,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22936792036026418,
+        0.30516655389839986,
+        0.2874012994543202,
+        0.06532281880538236,
+        0.1127414074816334
+      ],
+      "adjusted_score": [
+        -1.4724279255640131,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0243,kappa_viol=0,junction=1.65e-08/0",
+      "scene_kappa_p90_1_per_mm": 0.1804050137524957,
+      "scene_turn_angle_deg": 17.98683328962997,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 14,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 5.7708838596681744e-08,
+      "reward": null,
+      "win_i0": 393,
+      "win_i1": 462,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22919506129350192,
+        0.30526815252842704,
+        0.287420406848618,
+        0.06534363733674987,
+        0.11277274199270312
+      ],
+      "adjusted_score": [
+        -1.4731818419587752,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0199,kappa_viol=0,junction=3.87e-07/0",
+      "scene_kappa_p90_1_per_mm": 0.22132016499803034,
+      "scene_turn_angle_deg": 37.46958561210659,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 15,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 2.723515706293256e-07,
+      "reward": null,
+      "win_i0": 421,
+      "win_i1": 490,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.229607198083508,
+        0.30480501509912333,
+        0.28849870396403526,
+        0.06453774220552656,
+        0.11255134064780684
+      ],
+      "adjusted_score": [
+        -1.4713852644902168,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0172,kappa_viol=0,junction=1.83e-06/0",
+      "scene_kappa_p90_1_per_mm": 0.371492302522187,
+      "scene_turn_angle_deg": 61.85844811776756,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 16,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 4.7669644231973507e-07,
+      "reward": null,
+      "win_i0": 449,
+      "win_i1": 518,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22916378887999686,
+        0.3050437776731319,
+        0.28837161396826466,
+        0.06475093022731154,
+        0.11266988925129505
+      ],
+      "adjusted_score": [
+        -1.473318295802927,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.031,kappa_viol=0,junction=3.2e-06/0",
+      "scene_kappa_p90_1_per_mm": 0.3230773899108952,
+      "scene_turn_angle_deg": 56.06364686677086,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 17,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 1.0301041442062342e-07,
+      "reward": null,
+      "win_i0": 477,
+      "win_i1": 546,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22926916523678847,
+        0.30471653200263576,
+        0.2893302185733649,
+        0.06418107545645647,
+        0.11250300873075439
+      ],
+      "adjusted_score": [
+        -1.4728585716155569,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=5,obs_ratio=0,kappa_p90_ratio=0.0212,kappa_viol=0,junction=6.92e-07/0",
+      "scene_kappa_p90_1_per_mm": 0.24351593430661483,
+      "scene_turn_angle_deg": 8.659007807119599,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 18,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 4.4274209187733504e-08,
+      "reward": null,
+      "win_i0": 505,
+      "win_i1": 574,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22931285544205987,
+        0.30477849103180304,
+        0.2894248409483558,
+        0.06395131444858483,
+        0.11253249812919644
+      ],
+      "adjusted_score": [
+        -1.4726680268343249,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=4.96,obs_ratio=0,kappa_p90_ratio=0.0433,kappa_viol=0,junction=2.97e-07/0",
+      "scene_kappa_p90_1_per_mm": 0.7073604407366475,
+      "scene_turn_angle_deg": 109.30634216952679,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 19,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 4.794956112164073e-07,
+      "reward": null,
+      "win_i0": 533,
+      "win_i1": 602,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22881559004713936,
+        0.30505798883476903,
+        0.28926827210478756,
+        0.0642109484578245,
+        0.1126472005554795
+      ],
+      "adjusted_score": [
+        -1.4748388834798871,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=4.9,obs_ratio=0,kappa_p90_ratio=0.0629,kappa_viol=0,junction=3.22e-06/0",
+      "scene_kappa_p90_1_per_mm": 0.643646877654089,
+      "scene_turn_angle_deg": 105.06669828489441,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 20,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 7.244937478390057e-06,
+      "reward": null,
+      "win_i0": 561,
+      "win_i1": 630,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2289436808737445,
+        0.30466411198669924,
+        0.2895181839805436,
+        0.06411205375445009,
+        0.11276196940456262
+      ],
+      "adjusted_score": [
+        -1.4742792407240315,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=4.34,obs_ratio=0,kappa_p90_ratio=0.04,kappa_viol=0,junction=4.86e-05/0",
+      "scene_kappa_p90_1_per_mm": 0.4142524694162725,
+      "scene_turn_angle_deg": 50.94870534459688,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 21,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.0003050611703656614,
+      "reward": null,
+      "win_i0": 589,
+      "win_i1": 658,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22893596377777944,
+        0.3041552991913348,
+        0.2896989372282904,
+        0.06418936890928056,
+        0.1130204308933148
+      ],
+      "adjusted_score": [
+        -1.4743129486909872,
+        -1000000000000.1798,
+        -1000000000000.1798,
+        -1000000000000.1798,
+        -1000000000000.1798
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=4.16,obs_ratio=0,kappa_p90_ratio=0.0287,kappa_viol=0,junction=0.00205/0",
+      "scene_kappa_p90_1_per_mm": 0.3543668791157018,
+      "scene_turn_angle_deg": 53.079060432557846,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 22,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.1418439745903015,
+      "reward": null,
+      "win_i0": 617,
+      "win_i1": 686,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22930804530873725,
+        0.2963073739294941,
+        0.2816345884787072,
+        0.06864376110420521,
+        0.12410623117885622
+      ],
+      "adjusted_score": [
+        -1.472689003345927,
+        -1000000000000.107,
+        -1000000000000.107,
+        -1000000000000.107,
+        -2.1936690472931177
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=4.12,obs_ratio=0,kappa_p90_ratio=0.0378,kappa_viol=0,junction=0.952/1",
+      "scene_kappa_p90_1_per_mm": 0.6184798539342767,
+      "scene_turn_angle_deg": 43.59179978863786,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 23,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.1418439745903015,
+      "reward": null,
+      "win_i0": 645,
+      "win_i1": 714,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22849490685806512,
+        0.2958209250133403,
+        0.28019500253841256,
+        0.0699389067346835,
+        0.12555025885549853
+      ],
+      "adjusted_score": [
+        -1.4762413583577132,
+        -1000000000000.107,
+        -1000000000000.107,
+        -1000000000000.107,
+        -2.18210080181918
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=3.7,obs_ratio=0,kappa_p90_ratio=0.0469,kappa_viol=0,junction=0.952/1",
+      "scene_kappa_p90_1_per_mm": 0.4869265403680751,
+      "scene_turn_angle_deg": 32.89329061545667,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 24,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.08450279384851456,
+      "reward": null,
+      "win_i0": 673,
+      "win_i1": 719,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2291521430015564,
+        0.30451732873916626,
+        0.28677576780319214,
+        0.06491362303495407,
+        0.11464113742113113
+      ],
+      "adjusted_score": [
+        -1.473369116111072,
+        -1000000000000.1366,
+        -1000000000000.1366,
+        -1000000000000.1366,
+        -2.3024899941402217
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=3.74,obs_ratio=0,kappa_p90_ratio=0.0312,kappa_viol=0,junction=0.567/1",
+      "scene_kappa_p90_1_per_mm": 0.30376487719329154,
+      "scene_turn_angle_deg": 36.82350538722545,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 25,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.00014802758232690394,
+      "reward": null,
+      "win_i0": 692,
+      "win_i1": 761,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22983496353767977,
+        0.3034185333511889,
+        0.2894329299286188,
+        0.06418966215001067,
+        0.11312391103250186
+      ],
+      "adjusted_score": [
+        -1.4703937774572167,
+        -1000000000000.1799,
+        -1000000000000.1799,
+        -1000000000000.1799,
+        -1000000000000.1799
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0228,kappa_viol=0,junction=0.000994/0",
+      "scene_kappa_p90_1_per_mm": 0.2555328796305245,
+      "scene_turn_angle_deg": 5.769041946889877,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 26,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.042553190141916275,
+      "reward": null,
+      "win_i0": 720,
+      "win_i1": 789,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22979347287377552,
+        0.303122985549151,
+        0.2876839213182879,
+        0.06488759457395045,
+        0.11451202568483505
+      ],
+      "adjusted_score": [
+        -1.4705743174792436,
+        -1000000000000.1581,
+        -1000000000000.1581,
+        -1000000000000.1581,
+        -1000000000000.1581
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0287,kappa_viol=0,junction=0.286/1",
+      "scene_kappa_p90_1_per_mm": 0.3492772365129007,
+      "scene_turn_angle_deg": 39.7626350507465,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 27,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.12765957415103912,
+      "reward": null,
+      "win_i0": 748,
+      "win_i1": 817,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22807653758100876,
+        0.29412297071791377,
+        0.2781676116176161,
+        0.07176681768372993,
+        0.12786606239973147
+      ],
+      "adjusted_score": [
+        -1.478074015214587,
+        -1000000000000.1144,
+        -1000000000000.1144,
+        -1000000000000.1144,
+        -2.171118455132549
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.0354,kappa_viol=0,junction=0.857/1",
+      "scene_kappa_p90_1_per_mm": 0.4076571230284193,
+      "scene_turn_angle_deg": 67.35059138177704,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 28,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.12765957415103912,
+      "reward": null,
+      "win_i0": 776,
+      "win_i1": 845,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22728546607175967,
+        0.29388355113999726,
+        0.27779327788228997,
+        0.07236202536664808,
+        0.12867567953930498
+      ],
+      "adjusted_score": [
+        -1.4815484917792556,
+        -1000000000000.1144,
+        -1000000000000.1144,
+        -1000000000000.1144,
+        -2.1648066571280613
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=3.47,obs_ratio=0,kappa_p90_ratio=0.033,kappa_viol=0,junction=0.857/1",
+      "scene_kappa_p90_1_per_mm": 0.44547087930355334,
+      "scene_turn_angle_deg": 79.78668672204347,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 29,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.09929078072309494,
+      "reward": null,
+      "win_i0": 804,
+      "win_i1": 873,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.227534415032971,
+        0.29312190631867874,
+        0.27851253955448074,
+        0.07224797511285524,
+        0.12858316398101421
+      ],
+      "adjusted_score": [
+        -1.4804537771618191,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -2.1801155633844345
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=3.33,obs_ratio=0,kappa_p90_ratio=0.033,kappa_viol=0,junction=0.667/1",
+      "scene_kappa_p90_1_per_mm": 0.7782249517639558,
+      "scene_turn_angle_deg": 21.733925771049663,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 30,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.09929078072309494,
+      "reward": null,
+      "win_i0": 832,
+      "win_i1": 901,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22644260863129212,
+        0.2935531779163059,
+        0.27688870246542546,
+        0.07371831050095425,
+        0.12939720048602224
+      ],
+      "adjusted_score": [
+        -1.485263749692382,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -2.173804701637994
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=3.36,obs_ratio=0,kappa_p90_ratio=0.0943,kappa_viol=0,junction=0.667/1",
+      "scene_kappa_p90_1_per_mm": 1.0774475241928478,
+      "scene_turn_angle_deg": 69.52223623690978,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 31,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.09929078072309494,
+      "reward": null,
+      "win_i0": 860,
+      "win_i1": 929,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22540148252988298,
+        0.29404916263933617,
+        0.2763270632800809,
+        0.07455452253838916,
+        0.12966776901231075
+      ],
+      "adjusted_score": [
+        -1.4898721000694182,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -2.171715892601485
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=3.33,obs_ratio=0,kappa_p90_ratio=0.0987,kappa_viol=0,junction=0.667/1",
+      "scene_kappa_p90_1_per_mm": 1.1144204941949607,
+      "scene_turn_angle_deg": 28.77229017292969,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 32,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.08510638028383255,
+      "reward": null,
+      "win_i0": 888,
+      "win_i1": 957,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22479140608259476,
+        0.29033752026185516,
+        0.2733248337104817,
+        0.07757549450251428,
+        0.13397074544255408
+      ],
+      "adjusted_score": [
+        -1.4925823908633065,
+        -1000000000000.1362,
+        -1000000000000.1362,
+        -1000000000000.1362,
+        -2.1463648248843183
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=2.54,obs_ratio=0,kappa_p90_ratio=0.0413,kappa_viol=0,junction=0.571/1",
+      "scene_kappa_p90_1_per_mm": 0.48220925295060296,
+      "scene_turn_angle_deg": 98.57680064834892,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 33,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.08510638028383255,
+      "reward": null,
+      "win_i0": 916,
+      "win_i1": 985,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.2246778739640275,
+        0.2873608448553022,
+        0.2708675543154213,
+        0.08056797772222773,
+        0.13652574914302118
+      ],
+      "adjusted_score": [
+        -1.4930875738692286,
+        -1000000000000.1362,
+        -1000000000000.1362,
+        -1000000000000.1362,
+        -2.127473048162156
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=2.52,obs_ratio=0,kappa_p90_ratio=0.0403,kappa_viol=0,junction=0.571/1",
+      "scene_kappa_p90_1_per_mm": 0.4620803123505165,
+      "scene_turn_angle_deg": 63.723990646747026,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 34,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 1.828224594646599e-05,
+      "reward": null,
+      "win_i0": 944,
+      "win_i1": 1013,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22954563405363282,
+        0.3006002656623503,
+        0.28853789587380846,
+        0.06616232746999262,
+        0.11515387694021578
+      ],
+      "adjusted_score": [
+        -1.4716534280555271,
+        -1.3819645155921176,
+        -1000000000000.1799,
+        -1000000000000.1799,
+        -1000000000000.1799
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.48,obs_ratio=0,kappa_p90_ratio=0.0196,kappa_viol=0,junction=0.000123/0",
+      "scene_kappa_p90_1_per_mm": 0.22493866565884876,
+      "scene_turn_angle_deg": 10.265019863776935,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 35,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 0.014184396713972092,
+      "reward": null,
+      "win_i0": 972,
+      "win_i1": 1041,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2282893687633754,
+        0.30074430923752365,
+        0.28687085205245044,
+        0.06716697312765708,
+        0.11692849681899341
+      ],
+      "adjusted_score": [
+        -1.6498464608934005,
+        -1.201494846209866,
+        -1000000000000.1727,
+        -1000000000000.1727,
+        -1000000000000.1727
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.49,obs_ratio=0,kappa_p90_ratio=0.0242,kappa_viol=0,junction=0.0952/1",
+      "scene_kappa_p90_1_per_mm": 0.38317855252581695,
+      "scene_turn_angle_deg": 19.623656494840894,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 36,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.09929078072309494,
+      "reward": null,
+      "win_i0": 1000,
+      "win_i1": 1069,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.2254630507659811,
+        0.2854080647389855,
+        0.27006797574105984,
+        0.08107051575561158,
+        0.13799039299836197
+      ],
+      "adjusted_score": [
+        -1.6185351580752028,
+        -1000000000000.0,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -2.109507382115971
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=2.53,obs_ratio=0,kappa_p90_ratio=0.0543,kappa_viol=0,junction=0.667/1",
+      "scene_kappa_p90_1_per_mm": 0.7153675296875998,
+      "scene_turn_angle_deg": 93.88831214733115,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 37,
+      "action": 0,
+      "policy_argmax": 1,
+      "risk_score": 0.09929078072309494,
+      "reward": null,
+      "win_i0": 1028,
+      "win_i1": 1097,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22456357552300618,
+        0.28528053418637916,
+        0.2689853986795365,
+        0.08240960783987068,
+        0.13876088377120743
+      ],
+      "adjusted_score": [
+        -1.4935964247048676,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -2.1039392577515232
+      ],
+      "semantic_mask": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=2.51,obs_ratio=0,kappa_p90_ratio=0.0729,kappa_viol=0,junction=0.667/1",
+      "scene_kappa_p90_1_per_mm": 0.7455718943642918,
+      "scene_turn_angle_deg": 92.83350155467753,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 38,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 0.09929078072309494,
+      "reward": null,
+      "win_i0": 1056,
+      "win_i1": 1125,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.2247268691496175,
+        0.2847762873635463,
+        0.26901693755489214,
+        0.08247618868805102,
+        0.139003717243893
+      ],
+      "adjusted_score": [
+        -1.4928695290598006,
+        -1.3849875334862198,
+        -1000000000000.1289,
+        -1000000000000.1289,
+        -2.1021907733610434
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=2.32,obs_ratio=0,kappa_p90_ratio=0.0374,kappa_viol=0,junction=0.667/1",
+      "scene_kappa_p90_1_per_mm": 0.5873097898937195,
+      "scene_turn_angle_deg": 65.22266177964636,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 39,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 0.07092198729515076,
+      "reward": null,
+      "win_i0": 1084,
+      "win_i1": 1153,
+      "scene_type": 3.0,
+      "policy_prob": [
+        0.22511337026615827,
+        0.28301273933015053,
+        0.2679025152950729,
+        0.08362363029647975,
+        0.14034774481213852
+      ],
+      "adjusted_score": [
+        -1.6346769709322555,
+        -1.2622633670511725,
+        -1000000000000.1436,
+        -1000000000000.1436,
+        -2.1071578797226334
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=3,wall_ratio=2.13,obs_ratio=0,kappa_p90_ratio=0.0756,kappa_viol=0,junction=0.476/1",
+      "scene_kappa_p90_1_per_mm": 0.654697643737509,
+      "scene_turn_angle_deg": 107.17159596968627,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 40,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 1.730800067889504e-05,
+      "reward": null,
+      "win_i0": 1112,
+      "win_i1": 1181,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22924673728083622,
+        0.3006323598372367,
+        0.2877664885503537,
+        0.0666948934398211,
+        0.11565952089175224
+      ],
+      "adjusted_score": [
+        -1.6529474988340107,
+        -1.2018671566347197,
+        -1000000000000.1799,
+        -1000000000000.1799,
+        -1000000000000.1799
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.08,obs_ratio=0,kappa_p90_ratio=0.0359,kappa_viol=0,junction=0.000116/0",
+      "scene_kappa_p90_1_per_mm": 0.43513617919103864,
+      "scene_turn_angle_deg": 73.35826281977988,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 41,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 1.2589670639329142e-08,
+      "reward": null,
+      "win_i0": 1140,
+      "win_i1": 1209,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22809844189442208,
+        0.3015307351262539,
+        0.2877707352740734,
+        0.06708824334644184,
+        0.1155118443588088
+      ],
+      "adjusted_score": [
+        -1.6579779740408662,
+        -1.1988833272932387,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.03,obs_ratio=0,kappa_p90_ratio=0.029,kappa_viol=0,junction=8.45e-08/0",
+      "scene_kappa_p90_1_per_mm": 0.3182540173957641,
+      "scene_turn_angle_deg": 9.073771752756521,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 42,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 1.148225351604859e-11,
+      "reward": null,
+      "win_i0": 1168,
+      "win_i1": 1237,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.227255711840338,
+        0.30189546267921935,
+        0.2873462076333268,
+        0.06772053090362554,
+        0.11578208694349035
+      ],
+      "adjusted_score": [
+        -1.6616794116235645,
+        -1.1976744715998413,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.07,obs_ratio=0,kappa_p90_ratio=0.0263,kappa_viol=0,junction=7.71e-11/0",
+      "scene_kappa_p90_1_per_mm": 0.250217298549243,
+      "scene_turn_angle_deg": 26.844600243208742,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 43,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 5.690499900310635e-15,
+      "reward": null,
+      "win_i0": 1196,
+      "win_i1": 1265,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.227670537141491,
+        0.3011819146661603,
+        0.28677582954448333,
+        0.06817086091764912,
+        0.11620085773021621
+      ],
+      "adjusted_score": [
+        -1.6598557076024796,
+        -1.2000408291281839,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.04,obs_ratio=0,kappa_p90_ratio=0.0286,kappa_viol=0,junction=3.82e-14/0",
+      "scene_kappa_p90_1_per_mm": 0.4113555136492504,
+      "scene_turn_angle_deg": 65.88948458940315,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 44,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 4.038782688549434e-15,
+      "reward": null,
+      "win_i0": 1224,
+      "win_i1": 1293,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22786629879076178,
+        0.3006768316232214,
+        0.28719434998018595,
+        0.06789277696289947,
+        0.11636974264293141
+      ],
+      "adjusted_score": [
+        -1.658996230845037,
+        -1.201719240099608,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.05,obs_ratio=0,kappa_p90_ratio=0.0416,kappa_viol=0,junction=2.71e-14/0",
+      "scene_kappa_p90_1_per_mm": 0.4688691394892145,
+      "scene_turn_angle_deg": 79.29718103843344,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 45,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 4.3431252517989183e-13,
+      "reward": null,
+      "win_i0": 1252,
+      "win_i1": 1321,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2275393791715292,
+        0.30034493881310764,
+        0.2873201307693231,
+        0.06822782569010617,
+        0.11656772555593387
+      ],
+      "adjusted_score": [
+        -1.6604319603106954,
+        -1.2028236687914629,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.08,obs_ratio=0,kappa_p90_ratio=0.035,kappa_viol=0,junction=2.92e-12/0",
+      "scene_kappa_p90_1_per_mm": 0.40591659905861155,
+      "scene_turn_angle_deg": 18.80189920360075,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 46,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 1.2317549202833789e-09,
+      "reward": null,
+      "win_i0": 1280,
+      "win_i1": 1349,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22710208289112582,
+        0.29989720954954974,
+        0.2867054492752116,
+        0.06920936319578844,
+        0.11708589508832444
+      ],
+      "adjusted_score": [
+        -1.662355657587771,
+        -1.204315497873497,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=2.07,obs_ratio=0,kappa_p90_ratio=0.0171,kappa_viol=0,junction=8.27e-09/0",
+      "scene_kappa_p90_1_per_mm": 0.21235217201129813,
+      "scene_turn_angle_deg": 39.088172441790114,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 47,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 2.4554057631576143e-07,
+      "reward": null,
+      "win_i0": 1308,
+      "win_i1": 1377,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22731997242063262,
+        0.29936948641664896,
+        0.28682115887717274,
+        0.06928511760596273,
+        0.11720426467958289
+      ],
+      "adjusted_score": [
+        -1.6613965575991942,
+        -1.2060767279664302,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=1.97,obs_ratio=0,kappa_p90_ratio=0.0125,kappa_viol=0,junction=1.65e-06/0",
+      "scene_kappa_p90_1_per_mm": 0.15689894420361125,
+      "scene_turn_angle_deg": 10.647853820300359,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 48,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 2.4560685574215313e-07,
+      "reward": null,
+      "win_i0": 1336,
+      "win_i1": 1405,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.2271965095282381,
+        0.29882752227423665,
+        0.28651335195049604,
+        0.06984584622429656,
+        0.11761677002273269
+      ],
+      "adjusted_score": [
+        -1.6619398289329652,
+        -1.2078887206137523,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=1.98,obs_ratio=0,kappa_p90_ratio=0.0129,kappa_viol=0,junction=1.65e-06/0",
+      "scene_kappa_p90_1_per_mm": 0.14409368879364637,
+      "scene_turn_angle_deg": 15.878274119527607,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 49,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 6.977804645202923e-08,
+      "reward": null,
+      "win_i0": 1364,
+      "win_i1": 1433,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22730744054397523,
+        0.29863420351322145,
+        0.2863552591678147,
+        0.06996913306392083,
+        0.11773396371106776
+      ],
+      "adjusted_score": [
+        -1.661451778308193,
+        -1.2085358541770175,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=1.91,obs_ratio=0,kappa_p90_ratio=0.0159,kappa_viol=0,junction=4.69e-07/0",
+      "scene_kappa_p90_1_per_mm": 0.22968615945771886,
+      "scene_turn_angle_deg": 15.602910610643887,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 50,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 6.734995849910774e-07,
+      "reward": null,
+      "win_i0": 1392,
+      "win_i1": 1461,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.22771991656541327,
+        0.2980247913613791,
+        0.2862850598266756,
+        0.06993319511015386,
+        0.11803703713637811
+      ],
+      "adjusted_score": [
+        -1.6596384949192318,
+        -1.2105786034491863,
+        -1000000000000.18,
+        -1000000000000.18,
+        -1000000000000.18
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=1.84,obs_ratio=0,kappa_p90_ratio=0.0166,kappa_viol=0,junction=4.52e-06/0",
+      "scene_kappa_p90_1_per_mm": 0.15675219239195856,
+      "scene_turn_angle_deg": 4.065409498508266,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    },
+    {
+      "step": 51,
+      "action": 1,
+      "policy_argmax": 1,
+      "risk_score": 0.05516154319047928,
+      "reward": null,
+      "win_i0": 1420,
+      "win_i1": 1473,
+      "scene_type": 0.0,
+      "policy_prob": [
+        0.21735507930237505,
+        0.2993775494628567,
+        0.2740230160197982,
+        0.08345212476506364,
+        0.12579223044990634
+      ],
+      "adjusted_score": [
+        -1.6778541589484952,
+        -1.2060497949021307,
+        -1000000000000.1516,
+        -1000000000000.1516,
+        -1000000000000.1516
+      ],
+      "semantic_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "semantic_mask_enabled": true,
+      "semantic_reason": "scene=0,wall_ratio=1.84,obs_ratio=0,kappa_p90_ratio=0.0083,kappa_viol=0,junction=0.37/1",
+      "scene_kappa_p90_1_per_mm": 0.08614543348987726,
+      "scene_turn_angle_deg": 13.299100379507758,
+      "scene_sharp_turn": false,
+      "profile_source": "policy_dry_scan"
+    }
+  ]
+}

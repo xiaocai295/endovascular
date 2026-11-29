@@ -1,0 +1,574 @@
+[
+  {
+    "branch": "brain_branch_0",
+    "goal_mm": [
+      117.38565826416016,
+      85.88727569580078,
+      5.330446243286133
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_0.npy",
+    "status": "ok",
+    "n_points": 212,
+    "length_mm": 180.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_1",
+    "goal_mm": [
+      79.73020935058594,
+      109.72022247314453,
+      35.061405181884766
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_1.npy",
+    "status": "ok",
+    "n_points": 78,
+    "length_mm": 67.2,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_106",
+    "goal_mm": [
+      42.9520378112793,
+      103.57276916503906,
+      51.445926666259766
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_106.npy",
+    "status": "ok",
+    "n_points": 137,
+    "length_mm": 119.3,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_109",
+    "goal_mm": [
+      22.44646453857422,
+      90.88407897949219,
+      78.67237091064453
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_109.npy",
+    "status": "ok",
+    "n_points": 197,
+    "length_mm": 172.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_115",
+    "goal_mm": [
+      119.05126190185547,
+      59.65407943725586,
+      98.49300384521484
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_115.npy",
+    "status": "ok",
+    "n_points": 336,
+    "length_mm": 293.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_116",
+    "goal_mm": [
+      95.87166595458984,
+      110.73247528076172,
+      39.225406646728516
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_116.npy",
+    "status": "ok",
+    "n_points": 130,
+    "length_mm": 110.2,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_119",
+    "goal_mm": [
+      143.4800567626953,
+      91.6548080444336,
+      66.13795471191406
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_119.npy",
+    "status": "ok",
+    "n_points": 231,
+    "length_mm": 199.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_12",
+    "goal_mm": [
+      117.68873596191406,
+      129.3883514404297,
+      34.562870025634766
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_12.npy",
+    "status": "ok",
+    "n_points": 172,
+    "length_mm": 146.1,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_120",
+    "goal_mm": [
+      152.91845703125,
+      94.63167572021484,
+      72.25980377197266
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_120.npy",
+    "status": "ok",
+    "n_points": 246,
+    "length_mm": 212.6,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_123",
+    "goal_mm": [
+      138.62205505371094,
+      57.71087646484375,
+      73.6478042602539
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_123.npy",
+    "status": "ok",
+    "n_points": 287,
+    "length_mm": 248.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_126",
+    "goal_mm": [
+      84.49005889892578,
+      144.7384796142578,
+      61.017005920410156
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_126.npy",
+    "status": "ok",
+    "n_points": 146,
+    "length_mm": 126.1,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_131",
+    "goal_mm": [
+      85.1840591430664,
+      126.97207641601562,
+      45.471405029296875
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_131.npy",
+    "status": "ok",
+    "n_points": 117,
+    "length_mm": 100.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_132",
+    "goal_mm": [
+      55.89726257324219,
+      167.0852813720703,
+      71.98220825195312
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_132.npy",
+    "status": "ok",
+    "n_points": 234,
+    "length_mm": 205.5,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_137",
+    "goal_mm": [
+      79.90966033935547,
+      72.14608001708984,
+      51.30100631713867
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_137.npy",
+    "status": "ok",
+    "n_points": 139,
+    "length_mm": 120.0,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_141",
+    "goal_mm": [
+      82.64501190185547,
+      96.67301940917969,
+      78.78340911865234
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_141.npy",
+    "status": "ok",
+    "n_points": 199,
+    "length_mm": 175.0,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_149",
+    "goal_mm": [
+      145.58982849121094,
+      98.93447875976562,
+      66.2914047241211
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_149.npy",
+    "status": "ok",
+    "n_points": 218,
+    "length_mm": 187.0,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_153",
+    "goal_mm": [
+      71.02645874023438,
+      85.19327545166016,
+      40.613407135009766
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_153.npy",
+    "status": "ok",
+    "n_points": 115,
+    "length_mm": 98.7,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_154",
+    "goal_mm": [
+      78.93806457519531,
+      111.01007843017578,
+      42.834205627441406
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_154.npy",
+    "status": "ok",
+    "n_points": 92,
+    "length_mm": 79.1,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_155",
+    "goal_mm": [
+      75.60686492919922,
+      109.34447479248047,
+      38.53140640258789
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_155.npy",
+    "status": "ok",
+    "n_points": 84,
+    "length_mm": 72.7,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_156",
+    "goal_mm": [
+      81.67835998535156,
+      99.33516693115234,
+      39.45911407470703
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_156.npy",
+    "status": "ok",
+    "n_points": 93,
+    "length_mm": 79.1,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_17",
+    "goal_mm": [
+      114.1932601928711,
+      120.1708755493164,
+      35.33900451660156
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_17.npy",
+    "status": "ok",
+    "n_points": 158,
+    "length_mm": 133.9,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_22",
+    "goal_mm": [
+      56.13103485107422,
+      116.37627410888672,
+      35.61646270751953
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_22.npy",
+    "status": "ok",
+    "n_points": 110,
+    "length_mm": 94.5,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_23",
+    "goal_mm": [
+      24.25086212158203,
+      91.02288055419922,
+      50.74580764770508
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_23.npy",
+    "status": "ok",
+    "n_points": 200,
+    "length_mm": 175.0,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_24",
+    "goal_mm": [
+      60.78728485107422,
+      114.85452270507812,
+      35.50849914550781
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_24.npy",
+    "status": "ok",
+    "n_points": 104,
+    "length_mm": 89.4,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_32",
+    "goal_mm": [
+      87.82125854492188,
+      137.65968322753906,
+      49.35780715942383
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_32.npy",
+    "status": "ok",
+    "n_points": 171,
+    "length_mm": 147.4,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_33",
+    "goal_mm": [
+      118.21846008300781,
+      120.1708755493164,
+      37.28220748901367
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_33.npy",
+    "status": "ok",
+    "n_points": 164,
+    "length_mm": 138.5,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_37",
+    "goal_mm": [
+      110.1958236694336,
+      117.67247772216797,
+      36.72700881958008
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_37.npy",
+    "status": "ok",
+    "n_points": 152,
+    "length_mm": 129.0,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_4",
+    "goal_mm": [
+      120.65621948242188,
+      122.29851531982422,
+      41.96172332763672
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_4.npy",
+    "status": "ok",
+    "n_points": 168,
+    "length_mm": 142.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_41",
+    "goal_mm": [
+      43.9604606628418,
+      129.74807739257812,
+      37.698604583740234
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_41.npy",
+    "status": "ok",
+    "n_points": 149,
+    "length_mm": 129.9,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_47",
+    "goal_mm": [
+      86.57205963134766,
+      87.96927642822266,
+      14.935406684875488
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_47.npy",
+    "status": "ok",
+    "n_points": 130,
+    "length_mm": 111.4,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_48",
+    "goal_mm": [
+      87.83850860595703,
+      98.01103210449219,
+      36.70975875854492
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_48.npy",
+    "status": "ok",
+    "n_points": 102,
+    "length_mm": 86.8,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_49",
+    "goal_mm": [
+      93.23445892333984,
+      99.21207427978516,
+      38.94780731201172
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_49.npy",
+    "status": "ok",
+    "n_points": 110,
+    "length_mm": 93.4,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_5",
+    "goal_mm": [
+      139.45486450195312,
+      111.7040786743164,
+      79.89380645751953
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_5.npy",
+    "status": "ok",
+    "n_points": 260,
+    "length_mm": 224.9,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_50",
+    "goal_mm": [
+      103.36685943603516,
+      88.24687957763672,
+      40.474605560302734
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_50.npy",
+    "status": "ok",
+    "n_points": 129,
+    "length_mm": 110.1,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_51",
+    "goal_mm": [
+      93.78116607666016,
+      108.85430145263672,
+      34.31087112426758
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_51.npy",
+    "status": "ok",
+    "n_points": 123,
+    "length_mm": 104.3,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_64",
+    "goal_mm": [
+      109.75166320800781,
+      113.36968231201172,
+      51.467567443847656
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_64.npy",
+    "status": "ok",
+    "n_points": 153,
+    "length_mm": 129.7,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_65",
+    "goal_mm": [
+      99.75806427001953,
+      109.76087951660156,
+      41.16860580444336
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_65.npy",
+    "status": "ok",
+    "n_points": 136,
+    "length_mm": 114.7,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_73",
+    "goal_mm": [
+      53.03046798706055,
+      126.68682861328125,
+      43.34906005859375
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_73.npy",
+    "status": "ok",
+    "n_points": 140,
+    "length_mm": 121.0,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_74",
+    "goal_mm": [
+      42.57246398925781,
+      107.67887878417969,
+      60.32300567626953
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_74.npy",
+    "status": "ok",
+    "n_points": 158,
+    "length_mm": 136.6,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_75",
+    "goal_mm": [
+      52.3487434387207,
+      120.23116302490234,
+      37.9762077331543
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_75.npy",
+    "status": "ok",
+    "n_points": 117,
+    "length_mm": 100.6,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_77",
+    "goal_mm": [
+      46.34098815917969,
+      91.59845733642578,
+      66.43020629882812
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_77.npy",
+    "status": "ok",
+    "n_points": 160,
+    "length_mm": 139.7,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_85",
+    "goal_mm": [
+      63.53126525878906,
+      76.72647857666016,
+      35.75540542602539
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_85.npy",
+    "status": "ok",
+    "n_points": 133,
+    "length_mm": 114.1,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_96",
+    "goal_mm": [
+      65.89086151123047,
+      112.95327758789062,
+      37.14340591430664
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_96.npy",
+    "status": "ok",
+    "n_points": 97,
+    "length_mm": 83.7,
+    "exit_arc_mm": 67.2
+  },
+  {
+    "branch": "brain_branch_99",
+    "goal_mm": [
+      138.70419311523438,
+      62.127010345458984,
+      61.767669677734375
+    ],
+    "out": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_stitched/brain_branch_99.npy",
+    "status": "ok",
+    "n_points": 290,
+    "length_mm": 251.2,
+    "exit_arc_mm": 67.2
+  }
+]

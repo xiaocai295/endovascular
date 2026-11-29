@@ -1,0 +1,52 @@
+device,parameter,value,unit,source_class,evidence,notes
+micro_guidewire,distal_outer_diameter,0.2032,mm,manufacturer,Medtronic Mirage 0.008 in product page,0.008 in = 0.2032 mm
+micro_guidewire,proximal_outer_diameter,0.3048,mm,manufacturer,Medtronic Mirage 0.012 in product page,0.012 in = 0.3048 mm
+micro_guidewire,coil_length,100,mm,manufacturer,Medtronic Mirage product page,"coil is a distal flexibility feature, not a J-tip length"
+micro_guidewire,usable_length,2000,mm,manufacturer,Medtronic Mirage product page,simulation uses 300 mm truncation
+micro_guidewire,inner_diameter,0,mm,manufacturer/physics,solid guidewire,"no lumen; inner radius not used"
+micro_guidewire,simulated_length,300,mm,engineering_assumption,current cerebrovascular.py,not a real device length
+micro_guidewire,distal_outer_diameter_sim,0.203,mm,manufacturer,current cerebrovascular.py,rounded from 0.2032
+micro_guidewire,proximal_outer_diameter_sim,0.305,mm,manufacturer,current cerebrovascular.py,rounded from 0.3048
+micro_guidewire,section_taper_position,2.513,mm,engineering_assumption,derived from tip_radius*tip_angle,one-step taper at 2.513 mm from tip; real taper not published
+micro_guidewire,young_modulus_tip,423.6,MPa,literature_other_device + physics_derived,"Synchro 14 43 MPa scaled by E*d^4","not a Mirage measured modulus"
+micro_guidewire,young_modulus_straight,83.7,MPa,literature_other_device + physics_derived,"Synchro 14 43 MPa scaled by E*d^4","not a Mirage measured modulus"
+micro_guidewire,young_modulus_numeric_tip,423600,kPa,legacy_mechanics,current cerebrovascular.py,SOFA mm-kg-s numeric value
+micro_guidewire,young_modulus_numeric_straight,83700,kPa,legacy_mechanics,current cerebrovascular.py,SOFA mm-kg-s numeric value
+micro_guidewire,poisson_ratio,0.49,dimensionless,engineering_assumption,JShaped default,not measured for Mirage
+micro_guidewire,mass_density,6450,kg/m^3,engineering_assumption,current cerebrovascular.py,nickel-titanium approximate
+micro_guidewire,J_tip_radius,2.0,mm,engineering_assumption,current cerebrovascular.py,controllable pre-shape assumption
+micro_guidewire,J_tip_angle,72,deg,engineering_assumption,current cerebrovascular.py,controllable pre-shape assumption
+micro_guidewire,J_tip_arc_length,2.513,mm,physics_derived,radius*angle,not the 100 mm coil
+micro_guidewire,bending_stiffness_EI_tip,not measured,N*mm^2,unverified,missing Mirage EI/GJ data,cannot be fabricated
+micro_guidewire,torsional_stiffness_GJ,not measured,N*mm^2,unverified,missing Mirage GJ data,cannot be fabricated
+micro_catheter,distal_outer_diameter,0.500,mm,manufacturer,Medtronic Marathon 1.5 Fr product page,1.5 Fr = 0.50 mm
+micro_catheter,proximal_outer_diameter,0.900,mm,manufacturer,Medtronic Marathon 2.7 Fr product page,2.7 Fr = 0.90 mm
+micro_catheter,distal_inner_diameter,0.3302,mm,manufacturer,Medtronic Marathon 0.013 in ID,0.013 in = 0.3302 mm
+micro_catheter,proximal_inner_diameter,0.3810,mm,manufacturer,Medtronic Marathon 0.015 in ID,0.015 in = 0.3810 mm
+micro_catheter,usable_length,1650,mm,manufacturer,Medtronic Marathon product page,simulation uses 300 mm truncation
+micro_catheter,distal_coating_length,250,mm,manufacturer,Medtronic Marathon product page,not necessarily a mechanical soft-segment length
+micro_catheter,simulated_length,300,mm,engineering_assumption,current cerebrovascular.py,not a real device length
+micro_catheter,section_taper_position,2.513,mm,engineering_assumption,derived from tip_radius*tip_angle,real taper length/profile not published
+micro_catheter,young_modulus_tip,79.4,MPa,literature_other_device + physics_derived,"Echelon 10 47 MPa scaled by E*d^4","not a Marathon measured modulus"
+micro_catheter,young_modulus_straight,79.4,MPa,engineering_assumption,proximal set equal to distal,no proximal Marathon modulus available
+micro_catheter,young_modulus_numeric,79400,kPa,legacy_mechanics,current cerebrovascular.py,SOFA mm-kg-s numeric value
+micro_catheter,poisson_ratio,0.49,dimensionless,engineering_assumption,JShaped default,not measured for Marathon
+micro_catheter,mass_density,2000,kg/m^3,engineering_assumption,current cerebrovascular.py,polymer/braid composite approximate
+micro_catheter,J_tip_radius,2.0,mm,engineering_assumption,current cerebrovascular.py,real Marathon is flow-directed; J-tip is an approximation
+micro_catheter,J_tip_angle,72,deg,engineering_assumption,current cerebrovascular.py,real Marathon is flow-directed; J-tip is an approximation
+micro_catheter,inner_lumen_transfer,not passed,-,unverified,sofabeamadapter.py does not pass innerRadius,"mechanical section is solid; ID is not modeled"
+micro_catheter,bending_stiffness_EI_tip,not measured,N*mm^2,unverified,missing Marathon EI/GJ data,cannot be fabricated
+micro_catheter,torsional_stiffness_GJ,not measured,N*mm^2,unverified,missing Marathon GJ data,cannot be fabricated
+both,collision_edges_per_mm_tip,2.0,1/mm,numerical,current cerebrovascular.py,0.4189 mm spacing in the 2.513 mm tip
+both,collision_edges_per_mm_straight,2.0,1/mm,numerical,current cerebrovascular.py,0.500 mm spacing in the straight section
+both,beams_per_mm_tip,1.4,1/mm,numerical,current cerebrovascular.py,0.714 mm material spacing
+both,beams_per_mm_straight,0.6,1/mm,numerical,current cerebrovascular.py,1.667 mm material spacing
+both,friction,0.1,dimensionless,numerical,current cerebrovascular.py,LCP friction coefficient
+both,dt_simulation,0.003,s,numerical,current cerebrovascular.py,3 ms substep
+both,lcp_tolerance,1e-4,dimensionless,numerical,current cerebrovascular.py,LCP solver tolerance
+both,lcp_max_iterations,3000,iterations,numerical,current cerebrovascular.py,LCP solver max iterations
+both,lcp_build,false,boolean,numerical,current cerebrovascular.py,build_lcp disabled for speed
+both,lmd_alarm,0.5,mm,numerical,current cerebrovascular.py,proximity detection range
+both,lmd_contact_legacy,0.15,mm,numerical,current cerebrovascular.py,global legacy contact skin; NOT a device radius
+both,radius_aware_margin_candidate,0.02,mm,numerical,this prototype,numerical margin candidate; not a measured material property
+both,visual_radius,straight_outer_diameter/2,mm,engineering_assumption,Edge2QuadTopologicalMapping,visual tip is not tapered

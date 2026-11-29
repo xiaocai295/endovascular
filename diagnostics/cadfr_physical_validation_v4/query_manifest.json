@@ -1,0 +1,77 @@
+{
+ "generated": "2026-11-27T02:30:10",
+ "protocol": "P_s: 10x Laplacian (alpha=0.5) applied identically to all four arms; strict frozen evaluator (0.1 mm endpoint-preserving resample, kappa_max<=1.5, ESDF>=0.2 mm, endpoint<=0.5 mm); no virtual obstacles",
+ "candidate_pool": 26,
+ "n_condA": 8,
+ "n_condA_and_B": 8,
+ "selected": [
+  "V4_b22",
+  "V4_b131",
+  "V4_b126"
+ ],
+ "queries": [
+  {
+   "query_id": "V4_b22",
+   "branch": "brain_branch_22",
+   "start_mm": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "goal_mm": [
+    56.131,
+    116.3763,
+    35.6165
+   ],
+   "route_source": "formal coarse (structural) path, unsmoothed, 0.1 mm resampled",
+   "centerline_length_mm": 94.83,
+   "branch_sequence": "",
+   "route_file": "paths/route_V4_b22.npy",
+   "route_sha256": "5e4bd20a1a2a58de",
+   "selection_basis": "condA(CA feasible & Coarse not) + condB(CA != Fixed) + shortest 3",
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90"
+  },
+  {
+   "query_id": "V4_b131",
+   "branch": "brain_branch_131",
+   "start_mm": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "goal_mm": [
+    85.1841,
+    126.9721,
+    45.4714
+   ],
+   "route_source": "formal coarse (structural) path, unsmoothed, 0.1 mm resampled",
+   "centerline_length_mm": 100.74,
+   "branch_sequence": "",
+   "route_file": "paths/route_V4_b131.npy",
+   "route_sha256": "ef46a48a7dc86cee",
+   "selection_basis": "condA(CA feasible & Coarse not) + condB(CA != Fixed) + shortest 3",
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90"
+  },
+  {
+   "query_id": "V4_b126",
+   "branch": "brain_branch_126",
+   "start_mm": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "goal_mm": [
+    84.4901,
+    144.7385,
+    61.017
+   ],
+   "route_source": "formal coarse (structural) path, unsmoothed, 0.1 mm resampled",
+   "centerline_length_mm": 125.96,
+   "branch_sequence": "",
+   "route_file": "paths/route_V4_b126.npy",
+   "route_sha256": "98b844252a4b4ad8",
+   "selection_basis": "condA(CA feasible & Coarse not) + condB(CA != Fixed) + shortest 3",
+   "arrival_criterion": "tip_goal_dist<=2.0mm AND projected_route_progress>=0.90"
+  }
+ ]
+}

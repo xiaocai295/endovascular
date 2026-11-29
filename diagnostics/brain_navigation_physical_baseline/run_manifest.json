@@ -1,0 +1,356 @@
+{
+ "generated": "2026-11-24",
+ "project_root": "/data1/wangtao/lerobot_training/endovascular",
+ "evidence_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_navigation_physical_baseline",
+ "python": "3.8.20",
+ "platform": "Linux-5.15.0-113-generic-x86_64-with-glibc2.17",
+ "sofa": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux",
+ "sofa_version": "v23.06.00",
+ "runtime": "/data1/envs/rl_sim",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "DISPLAY": ":99"
+ },
+ "worker": "single process, single worker",
+ "commands": [
+  "source /data1/wangtao/lerobot_training/endovascular/activate.sh",
+  "cd diagnostics/brain_navigation_physical_baseline/candidate_env",
+  "python run_baseline_case.py --case T1 --outdir ../results --seed 0",
+  "python run_baseline_case.py --case T2 --outdir ../results --seed 0",
+  "python run_baseline_case.py --case T3 --outdir ../results --seed 0",
+  "python run_baseline_case.py --case T4 --outdir ../results --seed 0",
+  "cd .. && python scripts/validate_reference_paths.py",
+  "python scripts/analyze_baseline_results.py",
+  "python tests/test_safety_hardening.py"
+ ],
+ "config": {
+  "device_profile": "simplified_research_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "config_path": "endovascular/config/device_profile.json",
+  "config_sha256": "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb"
+ },
+ "production_state": {
+  "sofabeamadapter_sha256": "bab7a01fda4ee4e0c67678ee091ee9d2bc30918fca9c3b9fa2f9803485bde5da",
+  "production_physics_default": "production_point_line_v1 (point_line, 0.15 mm)",
+  "switched": false,
+  "deleted": false
+ },
+ "cases": {
+  "T1": {
+   "n_env_steps": 25,
+   "n_substeps": 1100,
+   "safety_stopped": false,
+   "min_surface_gap_mm": 0.01782182695184298,
+   "min_inactive_gap_mm": 1.8273030147540015,
+   "run_wall_s": 870.94,
+   "mean_step_wall_s": 34.837429189682005,
+   "n_collision_spheres": 3002,
+   "dt_simulation_s": 0.003
+  },
+  "T2": {
+   "n_env_steps": 21,
+   "n_substeps": 924,
+   "safety_stopped": false,
+   "min_surface_gap_mm": 0.018012974112049024,
+   "min_inactive_gap_mm": 1.6788030153081588,
+   "run_wall_s": 744.187,
+   "mean_step_wall_s": 35.437261933372135,
+   "n_collision_spheres": 3002,
+   "dt_simulation_s": 0.003
+  },
+  "T3": {
+   "n_env_steps": 27,
+   "n_substeps": 1188,
+   "safety_stopped": false,
+   "min_surface_gap_mm": 0.018734776934606803,
+   "min_inactive_gap_mm": 1.8273030153081589,
+   "run_wall_s": 945.526,
+   "mean_step_wall_s": 35.01922894407202,
+   "n_collision_spheres": 3002,
+   "dt_simulation_s": 0.003
+  },
+  "T4": {
+   "n_env_steps": 25,
+   "n_substeps": 1100,
+   "safety_stopped": false,
+   "min_surface_gap_mm": 0.01782182695184298,
+   "min_inactive_gap_mm": 1.8273030147540015,
+   "run_wall_s": 870.731,
+   "mean_step_wall_s": 34.82898970603943,
+   "n_collision_spheres": 3002,
+   "dt_simulation_s": 0.003
+  }
+ },
+ "rotation_effect": {
+  "case": "T3",
+  "advance_a_disp": [
+   -0.0913,
+   0.5251,
+   0.7469
+  ],
+  "advance_b_disp": [
+   0.8138,
+   0.6312,
+   0.6997
+  ],
+  "angle_between_deg": 46.96,
+  "rotation_a_rad": 1.256,
+  "rotation_b_rad": 1.256
+ },
+ "repeatability_T1_T4": {
+  "n_compared_frames": 26,
+  "tip_pos_max_abs_diff_mm": 0.0,
+  "tip_pos_rms_diff_mm": 0.0,
+  "xtips_max_abs_diff_mm": 0.0,
+  "min_gap_T1": 0.01782182695184298,
+  "min_gap_T4": 0.01782182695184298,
+  "safety_stopped_T1": false,
+  "safety_stopped_T4": false
+ },
+ "test_result": "tests/test_safety_hardening.py: 31 PASS",
+ "files": {
+  "candidate_env/DiagMultiAdaptiveBeamMapping.cpp": {
+   "sha256": "29408aa8b7db23a52d6abc3534e81987299578c46f5634996faa45a2c67c954d",
+   "size_bytes": 11526
+  },
+  "candidate_env/build_plugin.sh": {
+   "sha256": "0b71d2b16369119f8491c01c663840c2d7816e3986a7918d5cf58baac67bae9d",
+   "size_bytes": 1433
+  },
+  "candidate_env/collision_radius.py": {
+   "sha256": "7672582cb0829e27afd50afb4eda12ac16b8a9d16329c26bbb0c3a14c6761912",
+   "size_bytes": 8138
+  },
+  "candidate_env/debug_dual_mapping.py": {
+   "sha256": "7833c4069da38c66ace744bf9a6a36a019c1018c45b4a91e5395609dc89c7911",
+   "size_bytes": 3313
+  },
+  "candidate_env/libDiagBeamMapping.so": {
+   "sha256": "d1bb42853517f72023da896754499225467164f5db30dd74e8bfdef9631c3cfa",
+   "size_bytes": 494216
+  },
+  "candidate_env/profile_channels.py": {
+   "sha256": "c31657c832d52480f25d4a845472177fd2f47972ebcf01f662fa4f982e1eaa95",
+   "size_bytes": 2160
+  },
+  "candidate_env/profile_mapping.py": {
+   "sha256": "9d387b2c188359fd2ff06dded53cf19cc5c202c07842ba638adc64187d2ed050",
+   "size_bytes": 1139
+  },
+  "candidate_env/profile_substep.py": {
+   "sha256": "60cff7842cfd4ebfca1c7d67fb14588a52dafccf6dd050fce04252d038c031a9",
+   "size_bytes": 1500
+  },
+  "candidate_env/run_baseline_case.py": {
+   "sha256": "7d24096ca3ad99d8004d061b9a02b9b41d78e4608a388954a47b90ac593543e7",
+   "size_bytes": 14225
+  },
+  "candidate_env/scene.py": {
+   "sha256": "a72b0a213dd73169826559ea3273228e2975080a9ccf6491079362cb756405b4",
+   "size_bytes": 7367
+  },
+  "candidate_env/sofabeamadapter_v32.py": {
+   "sha256": "12ec32ec145ff3b42ca797bdb8fa40a645d46009bd0871cd5487d4af3d885a6b",
+   "size_bytes": 47095
+  },
+  "candidate_env/vessel_safety.py": {
+   "sha256": "4ffcffd8b4d19888919013f4f7cbf2e5ac8471cb5507e35576d7249489fb1410",
+   "size_bytes": 8275
+  },
+  "config_snapshot/device_profile.json": {
+   "sha256": "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb",
+   "size_bytes": 9966
+  },
+  "final_report.md": {
+   "sha256": "885fe90b5bccf436f29a6d69da6d2f4030cb0455ea34e9796b326003ee1f91ba",
+   "size_bytes": 24404
+  },
+  "logs/T1.log": {
+   "sha256": "45dd31bb6287a002e831fc63b4df15dfca89d0c5e4b2c910f52156170625a087",
+   "size_bytes": 4729
+  },
+  "logs/T2.log": {
+   "sha256": "e8401159a12459dbb81674f0053550ea40864c674263cdbd633bc216997a75ab",
+   "size_bytes": 10240
+  },
+  "logs/T2_aborted_short_protrusion.log": {
+   "sha256": "c6d454bccc100992831350bee46c2f5280ea67f3d5a0e645d2f0992a93e25f73",
+   "size_bytes": 13547
+  },
+  "logs/T3.log": {
+   "sha256": "7810a0cff02ab971e8e1b7f560973cff0a1a3f19074e0f9b246e089d939b2c9c",
+   "size_bytes": 9715
+  },
+  "logs/T4.log": {
+   "sha256": "0819c09267be6d04f4e1cfe696f40d7dbfab91d3db8f81275f6c819e0a92cc91",
+   "size_bytes": 9382
+  },
+  "logs/path_validation.log": {
+   "sha256": "40a86e413f23fdbe2c6e4f7f12b48809a203a1baaddbd74ba23c5bf6a32cf1f5",
+   "size_bytes": 231
+  },
+  "results/T1.json": {
+   "sha256": "d6093d45b432934e963f7310f6280ad2390ce4dd984c98c04cf438e762867d4c",
+   "size_bytes": 887000
+  },
+  "results/T1.npz": {
+   "sha256": "9f149ff2bc7a19a5aeebb77127af1a8f0469930f04a18715327e5d52ec113126",
+   "size_bytes": 79610
+  },
+  "results/T1_safety_trace.csv": {
+   "sha256": "8833a424013a95cf47666bbfc6cdcada7c92d66d38c8c92b62cb107e81b04d15",
+   "size_bytes": 60873
+  },
+  "results/T2.json": {
+   "sha256": "8aaff5755c549cc432e7b41ec88b4b8f4c7ca4b2965c4f999837b9ff73ab4e75",
+   "size_bytes": 822848
+  },
+  "results/T2.npz": {
+   "sha256": "8579df73d761c29ebf9d310f3ff76c4429c7517c856929006521254e9f4963ae",
+   "size_bytes": 51860
+  },
+  "results/T2_safety_trace.csv": {
+   "sha256": "ec6173a4b5b61d752f0382b6d7afa4936cb59469f6d60ecd1da206f516e5f559",
+   "size_bytes": 50479
+  },
+  "results/T3.json": {
+   "sha256": "846c141dc3596349344018ee306e1669f586132653e0e93183c10ae127878fa7",
+   "size_bytes": 1023106
+  },
+  "results/T3.npz": {
+   "sha256": "6520eeb5c3b9b1ec6b090d102cb8b2d4714ad77dae445946d50f49bd7065ecda",
+   "size_bytes": 88741
+  },
+  "results/T3_safety_trace.csv": {
+   "sha256": "d33797861812727b1e0f88003cb40ba93128cb2b4535dc225faa83947830389c",
+   "size_bytes": 66013
+  },
+  "results/T4.json": {
+   "sha256": "1a595c4b7fd11327948f3b6e9ce990240e213f094b221e0169a007d7a14d9a3f",
+   "size_bytes": 958068
+  },
+  "results/T4.npz": {
+   "sha256": "9f149ff2bc7a19a5aeebb77127af1a8f0469930f04a18715327e5d52ec113126",
+   "size_bytes": 79610
+  },
+  "results/T4_safety_trace.csv": {
+   "sha256": "8833a424013a95cf47666bbfc6cdcada7c92d66d38c8c92b62cb107e81b04d15",
+   "size_bytes": 60873
+  },
+  "results/aborted_T2_check_false_positive/T2.json": {
+   "sha256": "f952107636cdf7752884cf63e39be5a33528e0fe223c480088b55846c927f3bf",
+   "size_bytes": 11489
+  },
+  "results/aborted_T2_check_false_positive/T2.npz": {
+   "sha256": "27543d40b3ac0a1c2b90919ca281b18a593b26619ef5b463a429b6fc8a823285",
+   "size_bytes": 2585
+  },
+  "results/aborted_T2_check_false_positive/T2_failure.json": {
+   "sha256": "05fa7f29f61278cc9f8a432b030349467450528f6be3a50252c160bcad010817",
+   "size_bytes": 217
+  },
+  "results/aborted_T2_check_false_positive/T2_failure.npz": {
+   "sha256": "3e1d7d26b0807d9c6f15f8e08a08d79337d10cc60ed5dbf70d567bfe8cdd9aaa",
+   "size_bytes": 1929
+  },
+  "results/aborted_T2_check_false_positive/T2_safety_trace.csv": {
+   "sha256": "989c6ab78b8f8b216015deb28213117ec58bc73d6c18161fc9d65c909fa9bda6",
+   "size_bytes": 295
+  },
+  "results/action_sequence.csv": {
+   "sha256": "630c107c386818fa1e689a751a083077f9d8ebaebfbd868408466f3ac0eb8f6c",
+   "size_bytes": 8035
+  },
+  "results/fig_baseline.png": {
+   "sha256": "a67edf7f820e7bfd8f2e74bc8d5d83823fb4d9960bf6768ed6522d5b65f762a9",
+   "size_bytes": 91675
+  },
+  "results/phase_response.csv": {
+   "sha256": "ab2b6ae6cf456c400862e9f81518aeeb12f29c44f559b0b2bf915b76ad617252",
+   "size_bytes": 4130
+  },
+  "results/reference_path_revalidation.csv": {
+   "sha256": "403788a703c24ba7c20d6fbf53dff459195b765256d0ce68c5d6777d187fd3c1",
+   "size_bytes": 8249
+  },
+  "results/reference_path_revalidation.json": {
+   "sha256": "40d8351153a74a0beaece9dabeea94561b5e532109a74d1348ea258860f1f2a6",
+   "size_bytes": 30800
+  },
+  "results/summary_metrics.csv": {
+   "sha256": "d192db9c1d7d368b19858511d32e1453b01dd4b5aa4b77934a996481a8feb49e",
+   "size_bytes": 1127
+  },
+  "results/summary_metrics.json": {
+   "sha256": "57bfc49007120b1e8a1ebe813e6081940180f22022199d6ec146553604c1b6bd",
+   "size_bytes": 19982
+  },
+  "scripts/analyze_baseline_results.py": {
+   "sha256": "1b3641d8ef3e6d878435ebfbd24fbebfc9f11c4a116e7477e6ba5d648960da04",
+   "size_bytes": 11733
+  },
+  "scripts/make_manifest.py": {
+   "sha256": "07587770dfc074ebb471eae0b2b634a8153378a2a4c6923d85c213089812e697",
+   "size_bytes": 3848
+  },
+  "scripts/validate_reference_paths.py": {
+   "sha256": "03c6bcd35743487477494e44dc2411e7179b43d36bca7cce9db0aa4783757c9a",
+   "size_bytes": 11040
+  },
+  "src_snapshot/DiagMultiAdaptiveBeamMapping.cpp": {
+   "sha256": "29408aa8b7db23a52d6abc3534e81987299578c46f5634996faa45a2c67c954d",
+   "size_bytes": 11526
+  },
+  "src_snapshot/brain_assets.py": {
+   "sha256": "9656f2b443a47002272f6903a0ba10f733465842993d7d9c1427cbedb48d47bf",
+   "size_bytes": 6759
+  },
+  "src_snapshot/build_plugin.sh": {
+   "sha256": "0b71d2b16369119f8491c01c663840c2d7816e3986a7918d5cf58baac67bae9d",
+   "size_bytes": 1433
+  },
+  "src_snapshot/cerebrovascular.py": {
+   "sha256": "8b8713c66138d0f9c1af20d4b4e12a8dbd60f2938fe8aea18571e60e2041ca64",
+   "size_bytes": 21144
+  },
+  "src_snapshot/collision_radius.py": {
+   "sha256": "7672582cb0829e27afd50afb4eda12ac16b8a9d16329c26bbb0c3a14c6761912",
+   "size_bytes": 8138
+  },
+  "src_snapshot/device_profile.json": {
+   "sha256": "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb",
+   "size_bytes": 9966
+  },
+  "src_snapshot/device_profile.py": {
+   "sha256": "01eabc0fac1e4dccbbf270ceac20b8ebe747988ff555b9fdad14d270088ab274",
+   "size_bytes": 8679
+  },
+  "src_snapshot/pathfinder.py": {
+   "sha256": "88e12dc58606c86807b0f858477b82a9a9a8541a7c30a54f4052e95ce48fa6d4",
+   "size_bytes": 19593
+  },
+  "src_snapshot/run_baseline_case.py": {
+   "sha256": "0fe146d769ca8a3a172bb9e1c65486e8646e80cd02c18e4dcccc9772afef4542",
+   "size_bytes": 13909
+  },
+  "src_snapshot/scene.py": {
+   "sha256": "a72b0a213dd73169826559ea3273228e2975080a9ccf6491079362cb756405b4",
+   "size_bytes": 7367
+  },
+  "src_snapshot/sofabeamadapter_v32.py": {
+   "sha256": "12ec32ec145ff3b42ca797bdb8fa40a645d46009bd0871cd5487d4af3d885a6b",
+   "size_bytes": 47095
+  },
+  "src_snapshot/vessel_safety.py": {
+   "sha256": "4ffcffd8b4d19888919013f4f7cbf2e5ac8471cb5507e35576d7249489fb1410",
+   "size_bytes": 8275
+  },
+  "tests/test_safety_hardening.py": {
+   "sha256": "369c6e6f46ff3f9b7677b8981f4e6324ff2a8524f2a5003f53faf14803940607",
+   "size_bytes": 7972
+  }
+ }
+}

@@ -1,0 +1,16 @@
+[
+  {"case_id": "d1_m135", "group": "D1", "impl": "nonmp", "seed": 2,
+   "policy": "multi_stage", "hold_steps": 6, "v_w": 15.0, "v_c": 12.0,
+   "stages": [{"s": 76.0, "phase_deg": -135}, {"s": 91.0, "phase_deg": -135}],
+   "steps": 110, "stop_s_mm": 95.0, "markers": true,
+   "note": "D1 replay of g2_j3_m135 with per-step LCP markers; capped before long overfeed"},
+  {"case_id": "d1_p000", "group": "D1", "impl": "nonmp", "seed": 2,
+   "policy": "multi_stage", "hold_steps": 6, "v_w": 15.0, "v_c": 12.0,
+   "stages": [{"s": 76.0, "phase_deg": -135}, {"s": 91.0, "phase_deg": 0}],
+   "steps": 110, "stop_s_mm": 95.0, "markers": true,
+   "note": "D1 replay of g2_j3_p000 with per-step LCP markers; capped"},
+  {"case_id": "d1_full_d", "group": "D1", "impl": "nonmp", "seed": 2,
+   "policy": "phase_steer", "phase_deg": -135, "pre_s_mm": 76.0, "hold_steps": 6,
+   "v_w": 15.0, "v_c": 12.0, "steps": 120, "stop_s_mm": 95.0, "markers": true,
+   "note": "D1 replay of g2_full_d with per-step LCP markers; capped after 50 entry"}
+]

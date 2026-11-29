@@ -1,0 +1,1736 @@
+obstacles:
+- center_m:
+  - 0.0801333128939021
+  - 0.10963670512568749
+  - 0.0357495358544212
+  center_xyz_m:
+  - 0.0801333128939021
+  - 0.10963670512568749
+  - 0.0357495358544212
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 0.97159964150658
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.33829982075329
+  name: auto_sphere_0
+  radius_m: 9.473217337430288e-05
+  radius_mm: 0.09473217337430288
+  type: sphere
+- center_m:
+  - 0.07424093879078847
+  - 0.10129151353053471
+  - 0.015982515802255133
+  center_xyz_m:
+  - 0.07424093879078847
+  - 0.10129151353053471
+  - 0.015982515802255133
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.5267999842762943
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6158999921381472
+  name: auto_sphere_1
+  radius_m: 0.00013948479569113843
+  radius_mm: 0.13948479569113842
+  type: sphere
+- center_m:
+  - 0.07069462585449218
+  - 0.09994310060367978
+  - 0.011208557840008947
+  center_xyz_m:
+  - 0.07069462585449218
+  - 0.09994310060367978
+  - 0.011208557840008947
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.6453767099645555
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6751883549822778
+  name: auto_sphere_2
+  radius_m: 0.00043071290917210634
+  radius_mm: 0.4307129091721063
+  type: sphere
+- center_m:
+  - 0.044514862946884795
+  - 0.1069894154042162
+  - 0.04665065163956546
+  center_xyz_m:
+  - 0.044514862946884795
+  - 0.1069894154042162
+  - 0.04665065163956546
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.6605196142595147
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.1827598071297573
+  name: auto_sphere_3
+  radius_m: 4.0918538397041966e-05
+  radius_mm: 0.040918538397041966
+  type: sphere
+- center_m:
+  - 0.07910852087487436
+  - 0.11335907616072975
+  - 0.028646829104748674
+  center_xyz_m:
+  - 0.07910852087487436
+  - 0.11335907616072975
+  - 0.028646829104748674
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.0979120470558188
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.40145602352790943
+  name: auto_sphere_4
+  radius_m: 0.00019417352417617486
+  radius_mm: 0.19417352417617487
+  type: sphere
+- center_m:
+  - 0.05628795927603539
+  - 0.0896723445199138
+  - 0.01063022529441672
+  center_xyz_m:
+  - 0.05628795927603539
+  - 0.0896723445199138
+  - 0.01063022529441672
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.9319287520008672
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.8184643760004336
+  name: auto_sphere_5
+  radius_m: 0.0001439867836322728
+  radius_mm: 0.1439867836322728
+  type: sphere
+- center_m:
+  - 0.08082326446316958
+  - 0.11129872312434538
+  - 0.04330385551551993
+  center_xyz_m:
+  - 0.08082326446316958
+  - 0.11129872312434538
+  - 0.04330385551551993
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.6534330857769994
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.1792165428884997
+  name: auto_sphere_6
+  radius_m: 3.910909665578944e-05
+  radius_mm: 0.03910909665578944
+  type: sphere
+- center_m:
+  - 0.06166096551404358
+  - 0.09539763975188005
+  - 0.01483060545009649
+  center_xyz_m:
+  - 0.06166096551404358
+  - 0.09539763975188005
+  - 0.01483060545009649
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.761574886396011
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7332874431980055
+  name: auto_sphere_7
+  radius_m: 0.00014601530241348335
+  radius_mm: 0.14601530241348334
+  type: sphere
+- center_m:
+  - 0.08098046228830917
+  - 0.11179859101553502
+  - 0.03166964559747646
+  center_xyz_m:
+  - 0.08098046228830917
+  - 0.11179859101553502
+  - 0.03166964559747646
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9575711930738682
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.3312855965369341
+  name: auto_sphere_8
+  radius_m: 0.00010595077379624068
+  radius_mm: 0.10595077379624068
+  type: sphere
+- center_m:
+  - 0.07685765354028876
+  - 0.10992411345959151
+  - 0.041151385897531007
+  center_xyz_m:
+  - 0.07685765354028876
+  - 0.10992411345959151
+  - 0.041151385897531007
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.8293343954234775
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.2671671977117388
+  name: auto_sphere_9
+  radius_m: 9.249952777340054e-05
+  radius_mm: 0.09249952777340054
+  type: sphere
+- center_m:
+  - 0.09959776164536147
+  - 0.10201264075040996
+  - 0.018836717104485888
+  center_xyz_m:
+  - 0.09959776164536147
+  - 0.10201264075040996
+  - 0.018836717104485888
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.3879999751225112
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.5464999875612556
+  name: auto_sphere_10
+  radius_m: 0.00014829178945671562
+  radius_mm: 0.14829178945671562
+  type: sphere
+- center_m:
+  - 0.0765153920525949
+  - 0.10602665710449219
+  - 0.026796558323570658
+  center_xyz_m:
+  - 0.0765153920525949
+  - 0.10602665710449219
+  - 0.026796558323570658
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.3826670096829101
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.5438335048414551
+  name: auto_sphere_11
+  radius_m: 0.00011062642529725291
+  radius_mm: 0.1106264252972529
+  type: sphere
+- center_m:
+  - 0.10882417659915457
+  - 0.09808418614610515
+  - 0.013161137465955411
+  center_xyz_m:
+  - 0.10882417659915457
+  - 0.09808418614610515
+  - 0.013161137465955411
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.632372528424548
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6686862642122741
+  name: auto_sphere_12
+  radius_m: 0.0004920146563181185
+  radius_mm: 0.4920146563181185
+  type: sphere
+- center_m:
+  - 0.06307563095448568
+  - 0.09550883189111685
+  - 0.014179904501763771
+  center_xyz_m:
+  - 0.06307563095448568
+  - 0.09550883189111685
+  - 0.014179904501763771
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.7851842208082873
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7450921104041437
+  name: auto_sphere_13
+  radius_m: 0.0005348463333991227
+  radius_mm: 0.5348463333991227
+  type: sphere
+- center_m:
+  - 0.08596788509821332
+  - 0.0896125385241315
+  - 0.016613687571042476
+  center_xyz_m:
+  - 0.08596788509821332
+  - 0.0896125385241315
+  - 0.016613687571042476
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.0315674712759768
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.36828373563798844
+  name: auto_sphere_14
+  radius_m: 0.00011390177178904182
+  radius_mm: 0.11390177178904182
+  type: sphere
+- center_m:
+  - 0.11666508387745765
+  - 0.09390059666334688
+  - 0.019896223087784996
+  center_xyz_m:
+  - 0.11666508387745765
+  - 0.09390059666334688
+  - 0.019896223087784996
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6518282874288166
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6784141437144083
+  name: auto_sphere_15
+  radius_m: 0.00028828341298195746
+  radius_mm: 0.2882834129819575
+  type: sphere
+- center_m:
+  - 0.08709697156187127
+  - 0.09601473064373446
+  - 0.027277700620016915
+  center_xyz_m:
+  - 0.08709697156187127
+  - 0.09601473064373446
+  - 0.027277700620016915
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9715999476611615
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.33829997383058075
+  name: auto_sphere_16
+  radius_m: 0.00013620298072881295
+  radius_mm: 0.13620298072881296
+  type: sphere
+- center_m:
+  - 0.11698117979443165
+  - 0.08747720712095064
+  - 0.008028208889307747
+  center_xyz_m:
+  - 0.11698117979443165
+  - 0.08747720712095064
+  - 0.008028208889307747
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.7141569274215516
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7095784637107758
+  name: auto_sphere_17
+  radius_m: 0.00021335644984342254
+  radius_mm: 0.21335644984342253
+  type: sphere
+- center_m:
+  - 0.06818371464123453
+  - 0.09863767515371706
+  - 0.013364991124348233
+  center_xyz_m:
+  - 0.06818371464123453
+  - 0.09863767515371706
+  - 0.013364991124348233
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.7440465613579903
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7245232806789952
+  name: auto_sphere_18
+  radius_m: 0.00039027214936394243
+  radius_mm: 0.39027214936394244
+  type: sphere
+- center_m:
+  - 0.11513540702978001
+  - 0.09577377152698215
+  - 0.017529579302842185
+  center_xyz_m:
+  - 0.11513540702978001
+  - 0.09577377152698215
+  - 0.017529579302842185
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.739492989571677
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7222464947858386
+  name: auto_sphere_19
+  radius_m: 0.00020381440083669638
+  radius_mm: 0.20381440083669639
+  type: sphere
+- center_m:
+  - 0.11175183564875613
+  - 0.09774270179430823
+  - 0.01580564774085181
+  center_xyz_m:
+  - 0.11175183564875613
+  - 0.09774270179430823
+  - 0.01580564774085181
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.668992339941684
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.686996169970842
+  name: auto_sphere_20
+  radius_m: 0.0004387936331000411
+  radius_mm: 0.4387936331000411
+  type: sphere
+- center_m:
+  - 0.0993613626266508
+  - 0.10301833713120895
+  - 0.021965375990273688
+  center_xyz_m:
+  - 0.0993613626266508
+  - 0.10301833713120895
+  - 0.021965375990273688
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.3512650169089573
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.5281325084544787
+  name: auto_sphere_21
+  radius_m: 0.0003178738693289731
+  radius_mm: 0.3178738693289731
+  type: sphere
+- center_m:
+  - 0.08066935763842062
+  - 0.10590000925860907
+  - 0.03641440091183125
+  center_xyz_m:
+  - 0.08066935763842062
+  - 0.10590000925860907
+  - 0.03641440091183125
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.8282603221918216
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.26663016109591076
+  name: auto_sphere_22
+  radius_m: 8.761250865883567e-05
+  radius_mm: 0.08761250865883567
+  type: sphere
+- center_m:
+  - 0.09790173408311956
+  - 0.11550056591105533
+  - 0.026733119001811453
+  center_xyz_m:
+  - 0.09790173408311956
+  - 0.11550056591105533
+  - 0.026733119001811453
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9421011941575046
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.32355059707875233
+  name: auto_sphere_23
+  radius_m: 0.00014663458287887703
+  radius_mm: 0.14663458287887704
+  type: sphere
+- center_m:
+  - 0.07475915948159804
+  - 0.10240407634144234
+  - 0.014694338997357385
+  center_xyz_m:
+  - 0.07475915948159804
+  - 0.10240407634144234
+  - 0.014694338997357385
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.599965160596285
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6524825802981425
+  name: auto_sphere_24
+  radius_m: 0.00027477448272282995
+  radius_mm: 0.27477448272282995
+  type: sphere
+- center_m:
+  - 0.07359597359280932
+  - 0.09965882140510396
+  - 0.01326964817624437
+  center_xyz_m:
+  - 0.07359597359280932
+  - 0.09965882140510396
+  - 0.01326964817624437
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6379401144540688
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6714700572270345
+  name: auto_sphere_26
+  radius_m: 0.0004813601907915469
+  radius_mm: 0.4813601907915469
+  type: sphere
+- center_m:
+  - 0.07771030588186134
+  - 0.11533685241267781
+  - 0.026966913509007834
+  center_xyz_m:
+  - 0.07771030588186134
+  - 0.11533685241267781
+  - 0.026966913509007834
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.0751641817861026
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.39008209089305135
+  name: auto_sphere_27
+  radius_m: 9.295343285614775e-05
+  radius_mm: 0.09295343285614775
+  type: sphere
+- center_m:
+  - 0.056639754497022146
+  - 0.08888109672478757
+  - 0.01193718650524749
+  center_xyz_m:
+  - 0.056639754497022146
+  - 0.08888109672478757
+  - 0.01193718650524749
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.8504308058330918
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.777715402916546
+  name: auto_sphere_28
+  radius_m: 0.0003961429807456527
+  radius_mm: 0.3961429807456527
+  type: sphere
+- center_m:
+  - 0.07547510819281517
+  - 0.10347963234517568
+  - 0.022790369033813478
+  center_xyz_m:
+  - 0.07547510819281517
+  - 0.10347963234517568
+  - 0.022790369033813478
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.3879999751225114
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.5464999875612557
+  name: auto_sphere_29
+  radius_m: 0.00017491034951443559
+  radius_mm: 0.17491034951443557
+  type: sphere
+- center_m:
+  - 0.061187841163210625
+  - 0.09597171663137778
+  - 0.015845650446552634
+  center_xyz_m:
+  - 0.061187841163210625
+  - 0.09597171663137778
+  - 0.015845650446552634
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.8025226857273573
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7537613428636787
+  name: auto_sphere_30
+  radius_m: 0.00023900425912660227
+  radius_mm: 0.23900425912660228
+  type: sphere
+- center_m:
+  - 0.07969703845796729
+  - 0.11282683074120224
+  - 0.030221138988689458
+  center_xyz_m:
+  - 0.07969703845796729
+  - 0.11282683074120224
+  - 0.030221138988689458
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9715999476611615
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.33829997383058075
+  name: auto_sphere_31
+  radius_m: 7.85990584561679e-05
+  radius_mm: 0.0785990584561679
+  type: sphere
+- center_m:
+  - 0.057517172234943514
+  - 0.08766292683981033
+  - 0.00734258123637855
+  center_xyz_m:
+  - 0.057517172234943514
+  - 0.08766292683981033
+  - 0.00734258123637855
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.9431998953223228
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.8240999476611615
+  name: auto_sphere_32
+  radius_m: 0.0004100711690572932
+  radius_mm: 0.4100711690572932
+  type: sphere
+- center_m:
+  - 0.07735546555514357
+  - 0.10457566833496094
+  - 0.024922590255737304
+  center_xyz_m:
+  - 0.07735546555514357
+  - 0.10457566833496094
+  - 0.024922590255737304
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.385660918571763
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.5453304592858815
+  name: auto_sphere_33
+  radius_m: 0.0002691758229771104
+  radius_mm: 0.2691758229771104
+  type: sphere
+- center_m:
+  - 0.08640373811904005
+  - 0.09180100250244141
+  - 0.019449105810020288
+  center_xyz_m:
+  - 0.08640373811904005
+  - 0.09180100250244141
+  - 0.019449105810020288
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9715999476611614
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.33829997383058075
+  name: auto_sphere_34
+  radius_m: 0.0001432676477656784
+  radius_mm: 0.1432676477656784
+  type: sphere
+- center_m:
+  - 0.09718517724227296
+  - 0.1104968228843571
+  - 0.02728119926836271
+  center_xyz_m:
+  - 0.09718517724227296
+  - 0.1104968228843571
+  - 0.02728119926836271
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.0717873026115088
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.38839365130575443
+  name: auto_sphere_35
+  radius_m: 9.144834011192712e-05
+  radius_mm: 0.09144834011192711
+  type: sphere
+- center_m:
+  - 0.12088759711902786
+  - 0.0911880128782973
+  - 0.015897325434845032
+  center_xyz_m:
+  - 0.12088759711902786
+  - 0.0911880128782973
+  - 0.015897325434845032
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.756017659795793
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7305088298978966
+  name: auto_sphere_36
+  radius_m: 0.0003289034087905977
+  radius_mm: 0.3289034087905977
+  type: sphere
+- center_m:
+  - 0.06746918052966318
+  - 0.09748582396598343
+  - 0.012140851036812308
+  center_xyz_m:
+  - 0.06746918052966318
+  - 0.09748582396598343
+  - 0.012140851036812308
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.758000159292584
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.731500079646292
+  name: auto_sphere_37
+  radius_m: 0.0004716137105744677
+  radius_mm: 0.4716137105744677
+  type: sphere
+- center_m:
+  - 0.11624797247123325
+  - 0.09395150168185097
+  - 0.017865717745081743
+  center_xyz_m:
+  - 0.11624797247123325
+  - 0.09395150168185097
+  - 0.017865717745081743
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.727332354831315
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7161661774156576
+  name: auto_sphere_38
+  radius_m: 0.0003361092244021446
+  radius_mm: 0.33610922440214464
+  type: sphere
+- center_m:
+  - 0.11269464797613604
+  - 0.096936300933532
+  - 0.016658533641751117
+  center_xyz_m:
+  - 0.11269464797613604
+  - 0.096936300933532
+  - 0.016658533641751117
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6717576932850395
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6883788466425198
+  name: auto_sphere_39
+  radius_m: 0.0002994488606213061
+  radius_mm: 0.2994488606213061
+  type: sphere
+- center_m:
+  - 0.08662288823987349
+  - 0.0941571435239334
+  - 0.024561221791362157
+  center_xyz_m:
+  - 0.08662288823987349
+  - 0.0941571435239334
+  - 0.024561221791362157
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.0805459265257609
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.39277296326288047
+  name: auto_sphere_40
+  radius_m: 0.000160905530392277
+  radius_mm: 0.160905530392277
+  type: sphere
+- center_m:
+  - 0.11846565574433335
+  - 0.0890999676191361
+  - 0.008733278154313209
+  center_xyz_m:
+  - 0.11846565574433335
+  - 0.0890999676191361
+  - 0.008733278154313209
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.901038866098765
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.8030194330493825
+  name: auto_sphere_41
+  radius_m: 0.0001961508859239317
+  radius_mm: 0.1961508859239317
+  type: sphere
+- center_m:
+  - 0.07488288086172668
+  - 0.10250405039534673
+  - 0.01770747613869858
+  center_xyz_m:
+  - 0.07488288086172668
+  - 0.10250405039534673
+  - 0.01770747613869858
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.4998969002266607
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6024484501133304
+  name: auto_sphere_42
+  radius_m: 0.00022292339689331515
+  radius_mm: 0.22292339689331514
+  type: sphere
+- center_m:
+  - 0.0600760694449466
+  - 0.09389152713194528
+  - 0.016958898442530623
+  center_xyz_m:
+  - 0.0600760694449466
+  - 0.09389152713194528
+  - 0.016958898442530623
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.757486699480891
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.7312433497404456
+  name: auto_sphere_43
+  radius_m: 0.0002817625233561374
+  radius_mm: 0.2817625233561374
+  type: sphere
+- center_m:
+  - 0.07277059651828806
+  - 0.10059848822883775
+  - 0.011607297607209178
+  center_xyz_m:
+  - 0.07277059651828806
+  - 0.10059848822883775
+  - 0.011607297607209178
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6579341177842941
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6814670588921471
+  name: auto_sphere_44
+  radius_m: 0.00017154281128607367
+  radius_mm: 0.17154281128607368
+  type: sphere
+- center_m:
+  - 0.11789843574480394
+  - 0.12032032871716529
+  - 0.036348734780828416
+  center_xyz_m:
+  - 0.11789843574480394
+  - 0.12032032871716529
+  - 0.036348734780828416
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.6932608090457107
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.19913040452285535
+  name: auto_sphere_45
+  radius_m: 4.035845140037715e-05
+  radius_mm: 0.040358451400377145
+  type: sphere
+- center_m:
+  - 0.07633827537890389
+  - 0.11040360302353044
+  - 0.026711750539995388
+  center_xyz_m:
+  - 0.07633827537890389
+  - 0.11040360302353044
+  - 0.026711750539995388
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.249199965968728
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.47709998298436407
+  name: auto_sphere_46
+  radius_m: 0.00011105561625805382
+  radius_mm: 0.11105561625805382
+  type: sphere
+- center_m:
+  - 0.07899999856373359
+  - 0.11497967860184533
+  - 0.028142684500458846
+  center_xyz_m:
+  - 0.07899999856373359
+  - 0.11497967860184533
+  - 0.028142684500458846
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.073188430709751
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.38909421535487554
+  name: auto_sphere_47
+  radius_m: 0.000255314773066429
+  radius_mm: 0.25531477306642897
+  type: sphere
+- center_m:
+  - 0.05751539088106061
+  - 0.08847770624987414
+  - 0.008147886050138517
+  center_xyz_m:
+  - 0.05751539088106061
+  - 0.08847770624987414
+  - 0.008147886050138517
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.939599592790667
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.8222997963953336
+  name: auto_sphere_48
+  radius_m: 0.00012182347195989451
+  radius_mm: 0.1218234719598945
+  type: sphere
+- center_m:
+  - 0.08201258822401776
+  - 0.11062088807682621
+  - 0.04285216769841831
+  center_xyz_m:
+  - 0.08201258822401776
+  - 0.11062088807682621
+  - 0.04285216769841831
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 0.5551999784074724
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.13009998920373617
+  name: auto_sphere_49
+  radius_m: 3.417689998155699e-05
+  radius_mm: 0.03417689998155699
+  type: sphere
+- center_m:
+  - 0.08084157244291203
+  - 0.11181788641485324
+  - 0.03313945188782971
+  center_xyz_m:
+  - 0.08084157244291203
+  - 0.11181788641485324
+  - 0.03313945188782971
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9229687362143624
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.3139843681071812
+  name: auto_sphere_50
+  radius_m: 6.513494699737339e-05
+  radius_mm: 0.06513494699737338
+  type: sphere
+- center_m:
+  - 0.0772949886485801
+  - 0.10395610876475081
+  - 0.02405191811278573
+  center_xyz_m:
+  - 0.0772949886485801
+  - 0.10395610876475081
+  - 0.02405191811278573
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.3766938336790377
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.5408469168395189
+  name: auto_sphere_51
+  radius_m: 0.00012062020988482056
+  radius_mm: 0.12062020988482056
+  type: sphere
+- center_m:
+  - 0.10664089123079556
+  - 0.09892758960605201
+  - 0.012534149820839566
+  center_xyz_m:
+  - 0.10664089123079556
+  - 0.09892758960605201
+  - 0.012534149820839566
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.526799984276295
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6158999921381475
+  name: auto_sphere_52
+  radius_m: 0.0003067838872781205
+  radius_mm: 0.30678388727812045
+  type: sphere
+- center_m:
+  - 0.08784615694844641
+  - 0.09853733985485251
+  - 0.03670211041605555
+  center_xyz_m:
+  - 0.08784615694844641
+  - 0.09853733985485251
+  - 0.03670211041605555
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.7846458478597074
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.24482292392985372
+  name: auto_sphere_53
+  radius_m: 6.937972794201275e-05
+  radius_mm: 0.06937972794201275
+  type: sphere
+- center_m:
+  - 0.0674978685822283
+  - 0.09781047448174679
+  - 0.01432427518178774
+  center_xyz_m:
+  - 0.0674978685822283
+  - 0.09781047448174679
+  - 0.01432427518178774
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.8017929017930518
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.753396450896526
+  name: auto_sphere_54
+  radius_m: 0.00035940118053790816
+  radius_mm: 0.35940118053790815
+  type: sphere
+- center_m:
+  - 0.12304884129210146
+  - 0.09122385238699554
+  - 0.014215331077575683
+  center_xyz_m:
+  - 0.12304884129210146
+  - 0.09122385238699554
+  - 0.014215331077575683
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6223085591509931
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6636542795754966
+  name: auto_sphere_55
+  radius_m: 0.00033416582056965106
+  radius_mm: 0.33416582056965105
+  type: sphere
+- center_m:
+  - 0.11670345761301454
+  - 0.08639130948175713
+  - 0.005958197431663227
+  center_xyz_m:
+  - 0.11670345761301454
+  - 0.08639130948175713
+  - 0.005958197431663227
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6543745988241634
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6796872994120817
+  name: auto_sphere_56
+  radius_m: 0.00035514932631265764
+  radius_mm: 0.3551493263126576
+  type: sphere
+- center_m:
+  - 0.06669203131670987
+  - 0.1131946461847287
+  - 0.037732374034997525
+  center_xyz_m:
+  - 0.06669203131670987
+  - 0.1131946461847287
+  - 0.037732374034997525
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.832799938507378
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.268899969253689
+  name: auto_sphere_57
+  radius_m: 8.618658515902339e-05
+  radius_mm: 0.08618658515902339
+  type: sphere
+- center_m:
+  - 0.11493350515397537
+  - 0.09394445694321497
+  - 0.018698477642790857
+  center_xyz_m:
+  - 0.11493350515397537
+  - 0.09394445694321497
+  - 0.018698477642790857
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6570615243324118
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.681030762166206
+  name: auto_sphere_58
+  radius_m: 0.0003599470052350743
+  radius_mm: 0.3599470052350743
+  type: sphere
+- center_m:
+  - 0.07574192736515922
+  - 0.11398590326548703
+  - 0.025773421274792496
+  center_xyz_m:
+  - 0.07574192736515922
+  - 0.11398590326548703
+  - 0.025773421274792496
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 1.1195081318416946
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.41225406592084735
+  name: auto_sphere_59
+  radius_m: 0.00015261065771663811
+  radius_mm: 0.15261065771663812
+  type: sphere
+- axes_m:
+  - 0.00024648109846871696
+  - 0.000111824496574311
+  - 8.371251790015511e-05
+  center_m:
+  - 0.08103964413657151
+  - 0.10742008101699956
+  - 0.03676325212275915
+  center_xyz_m:
+  - 0.08103964413657151
+  - 0.10742008101699956
+  - 0.03676325212275915
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 0.8237881802176525
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.2643940901088263
+  name: auto_ellipsoid_0
+  radii_mm:
+  - 0.24648109846871694
+  - 0.111824496574311
+  - 0.0837125179001551
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 157.14237039491664
+  type: ellipsoid
+- axes_m:
+  - 0.0008674513625129319
+  - 0.0004093485892081813
+  - 0.0003236920538601675
+  center_m:
+  - 0.055093000337128904
+  - 0.09135696347937267
+  - 0.014939394332140893
+  center_xyz_m:
+  - 0.055093000337128904
+  - 0.09135696347937267
+  - 0.014939394332140893
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.9331121243145823
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.8190560621572912
+  name: auto_ellipsoid_1
+  radii_mm:
+  - 0.8674513625129319
+  - 0.4093485892081813
+  - 0.32369205386016753
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 95.5171749730927
+  type: ellipsoid
+- axes_m:
+  - 0.0003162488185575298
+  - 0.00011431294968179456
+  - 0.0001043370143787164
+  center_m:
+  - 0.11738556977845074
+  - 0.08466588025636532
+  - 0.0050251292432471496
+  center_xyz_m:
+  - 0.11738556977845074
+  - 0.08466588025636532
+  - 0.0050251292432471496
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.665594014035224
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.685297007017612
+  name: auto_ellipsoid_2
+  radii_mm:
+  - 0.3162488185575298
+  - 0.11431294968179456
+  - 0.1043370143787164
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 36.082357285784624
+  type: ellipsoid
+- axes_m:
+  - 0.001
+  - 0.00046790832510274275
+  - 0.00021373245916581378
+  center_m:
+  - 0.0589204216003418
+  - 0.09319445800781251
+  - 0.01687771165493077
+  center_xyz_m:
+  - 0.0589204216003418
+  - 0.09319445800781251
+  - 0.01687771165493077
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.7592293952134979
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.732114697606749
+  name: auto_ellipsoid_3
+  radii_mm:
+  - 1.0
+  - 0.4679083251027427
+  - 0.21373245916581377
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 60.13996221556964
+  type: ellipsoid
+- axes_m:
+  - 0.0006925481035930957
+  - 0.00013483570475933174
+  - 0.0002000899965033555
+  center_m:
+  - 0.06991925048828125
+  - 0.09890774108009819
+  - 0.013311614065077321
+  center_xyz_m:
+  - 0.06991925048828125
+  - 0.09890774108009819
+  - 0.013311614065077321
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.6259994330687788
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6654997165343894
+  name: auto_ellipsoid_4
+  radii_mm:
+  - 0.6925481035930956
+  - 0.13483570475933174
+  - 0.2000899965033555
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 75.02479221200458
+  type: ellipsoid
+- axes_m:
+  - 0.0007411604438444995
+  - 0.0003479550686204389
+  - 0.00026182839289864247
+  center_m:
+  - 0.1028554808393409
+  - 0.10017751401791407
+  - 0.01465906483376625
+  center_xyz_m:
+  - 0.1028554808393409
+  - 0.10017751401791407
+  - 0.01465906483376625
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.526705560685371
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.6158527803426855
+  name: auto_ellipsoid_5
+  radii_mm:
+  - 0.7411604438444995
+  - 0.3479550686204389
+  - 0.26182839289864246
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 168.1185486746227
+  type: ellipsoid
+- axes_m:
+  - 0.0003632861481563382
+  - 8.844423899117923e-05
+  - 0.00010675155913767944
+  center_m:
+  - 0.08683604452835691
+  - 0.09673474234755611
+  - 0.03108068601419537
+  center_xyz_m:
+  - 0.08683604452835691
+  - 0.09673474234755611
+  - 0.03108068601419537
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 0.9643785543626386
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.33468927718131936
+  name: auto_ellipsoid_6
+  radii_mm:
+  - 0.3632861481563382
+  - 0.08844423899117923
+  - 0.10675155913767945
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 128.51554075714043
+  type: ellipsoid
+- axes_m:
+  - 0.0008150963662423476
+  - 0.0002890116083421231
+  - 0.0003079408195439335
+  center_m:
+  - 0.06912395304381184
+  - 0.09842135148950777
+  - 0.011599210369179814
+  center_xyz_m:
+  - 0.06912395304381184
+  - 0.09842135148950777
+  - 0.011599210369179814
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.665599877014756
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.685299938507378
+  name: auto_ellipsoid_7
+  radii_mm:
+  - 0.8150963662423476
+  - 0.2890116083421231
+  - 0.3079408195439335
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 82.26509252791521
+  type: ellipsoid
+- axes_m:
+  - 0.0006607222740866402
+  - 0.00021593605836748496
+  - 0.00013645562127902487
+  center_m:
+  - 0.06428748014774516
+  - 0.09585905571336867
+  - 0.013667739838686915
+  center_xyz_m:
+  - 0.06428748014774516
+  - 0.09585905571336867
+  - 0.013667739838686915
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: true
+    cluster_id: -1
+    d_anchor_mm: 1.8039407616071
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.75447038080355
+  name: auto_ellipsoid_8
+  radii_mm:
+  - 0.6607222740866402
+  - 0.21593605836748495
+  - 0.13645562127902486
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 122.01256022692314
+  type: ellipsoid
+- axes_m:
+  - 0.000504264535384279
+  - 0.00022726899574079473
+  - 6.979952838665012e-05
+  center_m:
+  - 0.09830830404012444
+  - 0.11205344440910885
+  - 0.027773508896195193
+  center_xyz_m:
+  - 0.09830830404012444
+  - 0.11205344440910885
+  - 0.027773508896195193
+  meta:
+    anchor_source: centerline_graph
+    branch_guard_mm: 0.4
+    center_bias_used: false
+    cluster_id: -1
+    d_anchor_mm: 0.9484136842971026
+    obs_bin_max: 4
+    obs_bin_mm: 5.0
+    path_guard_eps_mm: 0.02
+    path_guard_mm: 0.2
+    r_max_geom_mm: 0.3267068421485513
+  name: auto_ellipsoid_9
+  radii_mm:
+  - 0.5042645353842791
+  - 0.22726899574079473
+  - 0.06979952838665011
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 65.21089896862992
+  type: ellipsoid
+placement:
+  branch_guard_max_points: 8000
+  branch_guard_mm: 0.4
+  center_bias_depth_range:
+  - 0.1
+  - 0.38
+  center_bias_min_extra_lumen_mm: 0.03
+  center_bias_prob: 0.9
+  cluster_fallback_radius_mm: 18.0
+  cluster_near_path_max_mm: 25.0
+  cluster_quota_slack: 4
+  cluster_radius_mm: 10.0
+  cluster_seed_min_gap_mm: 22.0
+  enable_branch_guard: true
+  enable_cluster_mode: false
+  enable_region_focus: true
+  extended_fill_cluster_radius_mm: 18.0
+  extended_fill_max_tries: 25000
+  extended_fill_near_path_max_mm: 5.0
+  n_clusters: 4
+  region_axis: z
+  region_frac_range:
+  - 0.04
+  - 0.42
+  region_use_anchor_extents: false
+robot:
+  ell_bc_min_abs_mm: 0.027
+  min_obs_gap_mm: 0.6
+  obs_bin_max: 4
+  obs_bin_mm: 5.0
+  path_guard_eps_mm: 0.02
+  path_guard_mm: 0.2
+  robot_radius_mm: 0.15
+  safe_margin_mm: 0.05
+  slack_mm: 0.075
+  sph_min_abs_mm: 0.03
+  wall_margin_mm: 0.075
+units:
+  center: m
+  size_m: m
+  size_mm: mm
+verification:
+  reference_path_guard:
+    margin_mm: 0.11809789812121843
+    min_clear_mm: 0.33809789812121843
+    ok: true
+    required_mm: 0.22
+version: 3

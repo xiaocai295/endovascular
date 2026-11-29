@@ -1,0 +1,87 @@
+item,value,class,source,status,note
+micro_guidewire.tip_outer_diameter_mm,0.203,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.straight_outer_diameter_mm,0.305,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.usable_length_mm,2000,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.coil_length_mm,100,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.tip_inner_diameter_mm,0.0,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.straight_inner_diameter_mm,0.0,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.source,manufacturer datasheet / product label,manufacturer_nominal,config/device_profile.json,,
+micro_guidewire.young_modulus_tip_kpa,423600.0,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.young_modulus_straight_kpa,83700.0,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.poisson_ratio,0.49,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.mass_density_tip_kg_mm3,6.45e-06,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.mass_density_straight_kg_mm3,6.45e-06,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.basis,"E*d^4 scaling from Synchro 14 (0.36 mm, 43 MPa); NOT measured for Mirage",equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.status,uncalibrated,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_guidewire.length_mm,300,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.shape,jshaped,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.tip_radius_mm,2.0,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.tip_angle_deg,72.0,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.tip_length_mm,2.51327412287185,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.status,engineering_assumption_not_manufacturer,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.note,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip.",natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,"2.0 mm / 72 deg J-tip is a controllable-shape approximation, not the Mirage factory tip."
+micro_guidewire.velocity_limit_translation_mm_s,40.0,numerical_solver,config/device_profile.json,,
+micro_guidewire.velocity_limit_rotation_rad_s,3.14,numerical_solver,config/device_profile.json,,
+micro_guidewire.collis_edges_per_mm_tip,2.0,numerical_solver,config/device_profile.json,,
+micro_guidewire.collis_edges_per_mm_straight,2.0,numerical_solver,config/device_profile.json,,
+micro_guidewire.beams_per_mm_tip,1.4,numerical_solver,config/device_profile.json,,
+micro_guidewire.beams_per_mm_straight,0.6,numerical_solver,config/device_profile.json,,
+micro_catheter.tip_outer_diameter_mm,0.5,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.straight_outer_diameter_mm,0.9,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.tip_inner_diameter_mm,0.33,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.straight_inner_diameter_mm,0.381,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.usable_length_mm,1650,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.coating_length_mm,250,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.source,manufacturer datasheet / product label,manufacturer_nominal,config/device_profile.json,,
+micro_catheter.young_modulus_tip_kpa,79400.0,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.young_modulus_straight_kpa,79400.0,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.poisson_ratio,0.49,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.mass_density_tip_kg_mm3,2e-06,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.mass_density_straight_kg_mm3,2e-06,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.basis,"E*d^4 scaling from Echelon 10 (0.57 mm, 47 MPa); proximal value assumed equal to distal",equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.status,uncalibrated,equivalent_mechanics_uncalibrated,config/device_profile.json,uncalibrated,
+micro_catheter.length_mm,300,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.shape,jshaped,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.tip_radius_mm,2.0,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.tip_angle_deg,72.0,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.straight_tip_length_mm,15.0,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.status,engineering_assumption_not_manufacturer,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.note,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.,natural_shape_engineering_assumption,config/device_profile.json,engineering_assumption_not_manufacturer,Marathon is flow-directed and nominally straight; the J-shape is the only shape that passed branch_1 in BeamAdapter. Straight mode is retained but degraded.
+micro_catheter.velocity_limit_translation_mm_s,40.0,numerical_solver,config/device_profile.json,,
+micro_catheter.velocity_limit_rotation_rad_s,3.14,numerical_solver,config/device_profile.json,,
+micro_catheter.collis_edges_per_mm_tip,2.0,numerical_solver,config/device_profile.json,,
+micro_catheter.collis_edges_per_mm_straight,2.0,numerical_solver,config/device_profile.json,,
+micro_catheter.beams_per_mm_tip,1.4,numerical_solver,config/device_profile.json,,
+micro_catheter.beams_per_mm_straight,0.6,numerical_solver,config/device_profile.json,,
+collision.historical_point_line.model,point_line,collision_model,config/device_profile.json,regression_only,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.
+collision.historical_point_line.contact_distance_mm,0.15,collision_model,config/device_profile.json,regression_only,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.
+collision.historical_point_line.alarm_distance_mm,0.5,collision_model,config/device_profile.json,regression_only,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.
+collision.historical_point_line.sphere_radius_source,none,collision_model,config/device_profile.json,regression_only,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.
+collision.historical_point_line.status,regression_only,collision_model,config/device_profile.json,regression_only,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.
+collision.historical_point_line.note,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.,collision_model,config/device_profile.json,regression_only,BeamAdapter default Point/Line collision; no physical device radius enters the contact geometry. Used only for historical regression.
+collision.candidate_sphere_line.model,sphere_line,collision_model,config/device_profile.json,candidate_not_in_production,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.
+collision.candidate_sphere_line.contact_distance_mm,0.02,collision_model,config/device_profile.json,candidate_not_in_production,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.
+collision.candidate_sphere_line.alarm_distance_mm,0.5,collision_model,config/device_profile.json,candidate_not_in_production,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.
+collision.candidate_sphere_line.sphere_radius_source,wire_rest_shape_outer_radius,collision_model,config/device_profile.json,candidate_not_in_production,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.
+collision.candidate_sphere_line.status,candidate_not_in_production,collision_model,config/device_profile.json,candidate_not_in_production,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.
+collision.candidate_sphere_line.note,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.,collision_model,config/device_profile.json,candidate_not_in_production,v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius.
+physics.production_point_line_v1.collision_profile,historical_point_line,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.dt_simulation_s,0.003,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.lcp_build,False,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.lcp_max_iterations,3000,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.friction,0.1,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.vessel_both_side,False,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.image_frequency_hz,7.5,physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.image_rot_zx_deg,"[20, 5]",physics_profile,config/device_profile.json,production,
+physics.production_point_line_v1.status,production,physics_profile,config/device_profile.json,production,
+physics.candidate_sphere_line_v1.collision_profile,candidate_sphere_line,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.dt_simulation_s,0.003,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.lcp_build,False,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.lcp_max_iterations,3000,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.friction,0.1,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.vessel_both_side,False,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.image_frequency_hz,7.5,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.image_rot_zx_deg,"[20, 5]",physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.status,candidate_not_in_production,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+physics.candidate_sphere_line_v1.note,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.,physics_profile,config/device_profile.json,candidate_not_in_production,Requires v3 integration.patch + safety_latch_fix; must pass the minimal physical A/B before replacing production.
+solver.lcp_tolerance,0.0001,numerical_solver,repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py:288,hardcoded_unchanged,本轮不改求解器常量
