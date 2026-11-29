@@ -36,3 +36,16 @@ data/brain/processed/inside.npy
 data/brain/processed/occupancy.npy
 data/brain/raw/*.stl
 .dbg/
+
+# --- GitHub 单文件 100MB 限制 / 可重建的大体积中间产物 ---
+data/brain/processed/esdf.npy
+data/brain/processed/inside.npy
+data/brain/processed/occupancy.npy
+data/brain/raw/*.stl
+.dbg/
+
+# --- 训练产物 ---
+*.everl
+*.pt
+*.pth
+*.ckpt
