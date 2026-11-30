@@ -1,0 +1,97 @@
+{
+ "mesh_faces": 181848,
+ "tol_mm": 0.02,
+ "step_mm": 0.02,
+ "frames": [
+  {
+   "frame": "before",
+   "n_active": 1054,
+   "n_segments": 1053,
+   "sphere_min_gap_mm": 0.015490679100494231,
+   "n_sphere_below_tol": 0,
+   "n_ambiguous_spheres": 0,
+   "near_wall_segments_h0": 847,
+   "samples_per_near_segment_median": 5.0,
+   "required_samples_h0": 4024,
+   "required_samples_if_all_segments_near": 4955,
+   "sample_budget": 4000,
+   "budget_exceeded_even_with_h0": true,
+   "budget_exceeded_if_all_near": true,
+   "implied_near_segments_at_runtime_gt": 800,
+   "max_seg_len_mm": 7.699606410784767,
+   "median_seg_len_mm": 0.10008958489813413,
+   "n_per_segment_hist": {
+    "5": 236,
+    "6": 608,
+    "11": 1,
+    "16": 2
+   },
+   "sign_audit": {
+    "ratio_threshold": 0.5,
+    "n_face": 1033,
+    "n_edge": 21,
+    "n_vertex": 0,
+    "n_degenerate": 0,
+    "n_ratio_below_threshold": 0,
+    "n_ray_inside": 0,
+    "n_ray_outside": 0,
+    "n_ray_undecided": 0,
+    "n_flipped_vs_face_normal": 0,
+    "elapsed_s": 0.03181934356689453
+   }
+  },
+  {
+   "frame": "after",
+   "n_active": 1054,
+   "n_segments": 1053,
+   "sphere_min_gap_mm": 0.016485087714073296,
+   "n_sphere_below_tol": 0,
+   "n_ambiguous_spheres": 0,
+   "near_wall_segments_h0": 849,
+   "samples_per_near_segment_median": 5.0,
+   "required_samples_h0": 4034,
+   "required_samples_if_all_segments_near": 4955,
+   "sample_budget": 4000,
+   "budget_exceeded_even_with_h0": true,
+   "budget_exceeded_if_all_near": true,
+   "implied_near_segments_at_runtime_gt": 800,
+   "max_seg_len_mm": 7.698115206456796,
+   "median_seg_len_mm": 0.10008941769770026,
+   "n_per_segment_hist": {
+    "5": 236,
+    "6": 610,
+    "11": 1,
+    "16": 2
+   },
+   "sign_audit": {
+    "ratio_threshold": 0.5,
+    "n_face": 1033,
+    "n_edge": 21,
+    "n_vertex": 0,
+    "n_degenerate": 0,
+    "n_ratio_below_threshold": 0,
+    "n_ray_inside": 0,
+    "n_ray_outside": 0,
+    "n_ray_undecided": 0,
+    "n_flipped_vs_face_normal": 0,
+    "elapsed_s": 0.03210806846618652
+   }
+  }
+ ],
+ "runtime_info": {
+  "substep": 9780,
+  "n_active": 1054,
+  "min_surface_gap": 0.016485087714073296,
+  "reason": "capsule_sample_budget_exceeded",
+  "capsule_check": {
+   "status": "failed",
+   "reason": "capsule_sample_budget_exceeded",
+   "min_gap": 0.0057814338637829955
+  },
+  "n_below_tol": 0,
+  "n_ambiguous": 0,
+  "inactive_min_gap": 1.6788029347090776,
+  "capsule_timing_s": 0.6458845138549805
+ },
+ "conclusion": "球间隙全部为正、内外判定无歧义、非激活点审计通过 → 非几何穿透。失败子步共 1053 段，按 step_mm=0.02 每段内部采样 5 点；全段近壁时需 4955 点 > 上限 4000，故采样上限在近壁段数 ≥ 800 时必然触发；取曲线偏离界 h=0（近壁集合最小）时近壁 849 段、4034 点（已占预算 101%）。即：在导丝插入约 105 mm、激活球 1054 个的构型下，该 4000 点固定上限属于随器械长度增长而被结构性命中的资源上限，与容差/几何判据无关；按 fail-safe 规则停机正确。是否放宽该资源上限属于安全层参数决策，不在本轮授权范围。"
+}

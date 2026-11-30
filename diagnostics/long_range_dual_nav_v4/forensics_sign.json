@@ -1,0 +1,275 @@
+{
+ "failing_index": 2957,
+ "same_query_point_distances": {
+  "note": "同一查询点到两个候选面的真实最近距离（修正 v3 口径）",
+  "after_to_faceA(101655)": 0.5470110024290907,
+  "after_to_faceB(102773)": 0.5470593902809125,
+  "after_dist_diff_mm": 4.838785182181837e-05,
+  "before_to_faceA": 0.5461802097502363,
+  "before_to_faceB": 0.5459630521731987,
+  "before_dist_diff_mm": 0.00021715757703755223,
+  "nearest_face_after": 102773,
+  "nearest_face_before": 101655
+ },
+ "true_normal_dot": {
+  "dot": -0.2289219222703078,
+  "angle_deg": 103.233609121307
+ },
+ "side_signs": {
+  "after_vs_faceA": -0.20933644456031883,
+  "after_vs_faceB": 0.5470593902809125,
+  "before_vs_faceA": -0.19792365043305318,
+  "before_vs_faceB": 0.5459630521731986
+ },
+ "face_geometry": {
+  "shares_vertex": true,
+  "centroid_distance_mm": 0.32819444878601006,
+  "faceA_vertices": [
+   [
+    80.32585144042969,
+    111.51716613769531,
+    43.20539855957031
+   ],
+   [
+    80.16635131835938,
+    111.53157806396484,
+    43.32217788696289
+   ],
+   [
+    80.35969543457031,
+    111.52590942382812,
+    43.01914596557617
+   ]
+  ],
+  "faceB_vertices": [
+   [
+    80.26789855957031,
+    111.80658721923828,
+    43.380943298339844
+   ],
+   [
+    80.16635131835938,
+    111.53157806396484,
+    43.32217788696289
+   ],
+   [
+    79.80438232421875,
+    111.47582244873047,
+    43.575740814208984
+   ]
+  ],
+  "faceA_area_mm2": 0.013044098339156368,
+  "faceB_area_mm2": 0.06394360420115136
+ },
+ "rays": {
+  "after_counts": [
+   3,
+   1,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   3,
+   3,
+   1,
+   1
+  ],
+  "after_endpoints_outside": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "before_counts": [
+   3,
+   1,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   1,
+   3,
+   3,
+   1,
+   1
+  ],
+  "before_endpoints_outside": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "after_inside_votes": "16/16",
+  "before_inside_votes": "16/16",
+  "ray_length_mm": 300.0,
+  "mesh_diag_mm": 239.50007569610776
+ },
+ "mesh": {
+  "n_vertices": 90926,
+  "n_faces": 181848,
+  "edge_face_count_histogram": {
+   "2": 272772
+  },
+  "n_boundary_edges(single_face)": 0,
+  "n_nonmanifold_edges(>2)": 0,
+  "n_manifold_edges": 272772,
+  "orientation_checked_edges": 272772,
+  "orientation_consistent_edges": 272772,
+  "orientation_inconsistent_edges": 0,
+  "duplicate_faces": 0,
+  "degenerate_faces(area<1e-12)": 0,
+  "area_total_mm2": 18921.69672773549,
+  "bbox_min": [
+   18.213415145874023,
+   20.854568481445312,
+   2.7854738235473633
+  ],
+  "bbox_max": [
+   156.59988403320312,
+   177.68199157714844,
+   119.46722412109375
+  ],
+  "is_watertight": true,
+  "orientable_consistent": true
+ },
+ "local_mesh": {
+  "n_faces_within_2mm": 307,
+  "local_boundary_edges": 75,
+  "local_nonmanifold_edges": 0,
+  "local_area_mm2": 24.88641644088861,
+  "local_normal_mean": [
+   0.011505623404463318,
+   -0.148080762513692,
+   -0.05779999211586964
+  ],
+  "local_face_ids": [
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4783,
+   4784,
+   4785,
+   4786,
+   4787,
+   4788,
+   4789,
+   4790,
+   4791,
+   4792,
+   4793,
+   4794,
+   4795,
+   4796,
+   4797
+  ]
+ },
+ "capsule_at_failing_substep": {
+  "substep": "7403",
+  "capsule_min_gap": "-0.012104106783055485",
+  "max_slack_mm": "0.039040888357304376",
+  "curve_stretch": "4.685794787771628",
+  "n_below_tol": "1",
+  "adjacent_spacing_max_mm": "0.2774716006142666"
+ },
+ "capsule_min_over_all_substeps": {
+  "index": 7139,
+  "value": -0.7926168474837276
+ },
+ "mapping_recompute": {
+  "before": {
+   "n_points": 3002,
+   "n_python": 3002,
+   "max_abs_xpl_diff_mm": 9.95498799037017,
+   "argmax_index": 2901,
+   "argmax_xpl": 300.0,
+   "argmax_python_xpl": 290.04501200962983,
+   "argmax_active": true,
+   "argmax_python_id": 0,
+   "argmax_cpp_id": 1,
+   "n_id_mismatch": 1,
+   "id_mismatch_indices": [
+    2901
+   ],
+   "id_mismatch_active": [
+    true
+   ],
+   "id_mismatch_xpl": [
+    300.0
+   ],
+   "idx2957": {
+    "cpp_xpl": 295.643950538599,
+    "py_xpl": 295.643950538599,
+    "diff": 0.0,
+    "cpp_id": 0,
+    "py_id": 0,
+    "active": true
+   }
+  },
+  "after": {
+   "n_points": 3002,
+   "n_python": 3002,
+   "max_abs_xpl_diff_mm": 9.95498799037017,
+   "argmax_index": 2901,
+   "argmax_xpl": 300.0,
+   "argmax_python_xpl": 290.04501200962983,
+   "argmax_active": true,
+   "argmax_python_id": 0,
+   "argmax_cpp_id": 1,
+   "n_id_mismatch": 1,
+   "id_mismatch_indices": [
+    2901
+   ],
+   "id_mismatch_active": [
+    true
+   ],
+   "id_mismatch_xpl": [
+    300.0
+   ],
+   "idx2957": {
+    "cpp_xpl": 295.643950538599,
+    "py_xpl": 295.643950538599,
+    "diff": 0.0,
+    "cpp_id": 0,
+    "py_id": 0,
+    "active": true
+   }
+  }
+ }
+}

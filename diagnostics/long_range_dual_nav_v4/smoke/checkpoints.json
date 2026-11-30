@@ -1,0 +1,13 @@
+{
+ "nav_takeover": {
+  "step": 0,
+  "arc_mm": 0.0014772498927324098,
+  "cath_arc_mm": 1.8740277353840523e-08
+ },
+ "final": {
+  "step": 3,
+  "arc_mm": 1.4245446226390555,
+  "goal_distance_mm": 62.56108234799142,
+  "stop_reason": "max_nav_steps"
+ }
+}

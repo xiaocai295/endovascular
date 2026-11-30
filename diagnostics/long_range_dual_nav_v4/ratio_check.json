@@ -1,0 +1,17 @@
+{
+ "purpose": "验证 SurfaceQueryV3 的 RATIO_THRESHOLD=0.5 不会把正常腔内点送进射线分支",
+ "threshold": 0.5,
+ "n_points": 84,
+ "ratio_min": 0.9807642819765489,
+ "ratio_p05": 0.9987296677569971,
+ "ratio_median": 1.0,
+ "n_below_threshold": 0,
+ "feature_kinds": {
+  "n_face": 59,
+  "n_edge": 25,
+  "n_vertex": 0,
+  "n_degenerate": 0
+ },
+ "failing_sphere_ratio": -0.04005929955899817,
+ "note": "失败球 ratio 取自回归 A/I 的 sign_audit 例子"
+}
