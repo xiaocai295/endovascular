@@ -1,0 +1,38 @@
+{
+ "nav_takeover": {
+  "step": 0,
+  "arc_mm": 0.0014772498927324098,
+  "cath_arc_mm": 1.8740277353840523e-08
+ },
+ "arc_66mm": {
+  "step": 119,
+  "arc_mm": 67.19202526441235,
+  "goal_distance_mm": 20.281009872745894
+ },
+ "arc_72mm": {
+  "step": 128,
+  "arc_mm": 72.41990583687661,
+  "goal_distance_mm": 20.522575728297507
+ },
+ "arc_78mm": {
+  "step": 149,
+  "arc_mm": 78.32952027246706,
+  "goal_distance_mm": 16.695478642278356
+ },
+ "arc_80mm": {
+  "step": 161,
+  "arc_mm": 80.1889780508434,
+  "goal_distance_mm": 15.009640473169682
+ },
+ "arc_82mm": {
+  "step": 167,
+  "arc_mm": 82.63394660666991,
+  "goal_distance_mm": 14.02572777216997
+ },
+ "final": {
+  "step": 169,
+  "arc_mm": 83.06267979865542,
+  "goal_distance_mm": 13.773601175828482,
+  "stop_reason": "safety_latch"
+ }
+}

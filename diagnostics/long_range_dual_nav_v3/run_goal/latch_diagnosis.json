@@ -1,0 +1,193 @@
+{
+ "info": {
+  "ok": false,
+  "tol": 0.02,
+  "n_points": 3002,
+  "n_active": 889,
+  "n_inactive": 2113,
+  "xtips": [
+   88.76560000000704,
+   78.79050224001872
+  ],
+  "min_surface_gap": -0.6485110024290908,
+  "worst_point": [
+   79.83257062503334,
+   111.81669883841231,
+   42.97933946548021
+  ],
+  "worst_radius": 0.1015,
+  "worst_material_mm": 84.40955053860603,
+  "worst_global_index": 2957,
+  "min_signed_clearance": -0.5470110024290907,
+  "n_outside_wall": 1,
+  "n_below_tol": 1,
+  "n_ambiguous": 0,
+  "sphere_query": {
+   "n_points": 889,
+   "n_ambiguity_checked": 196,
+   "n_ambiguous": 0
+  },
+  "sphere_violation": true,
+  "reason": "sphere_solid_gap_below_tol",
+  "adjacent_spacing_max_mm": 0.2774716006142666,
+  "adjacent_spacing_p95_mm": 0.10091183580943833,
+  "material_gap_max_mm": 0.12009081477833661,
+  "near_wall_segments": 464,
+  "segment_total": 888,
+  "capsule_check_dbg": [
+   {
+    "old_min": 0.006847949115266346,
+    "segment": 427,
+    "n": 5,
+    "gmin": 0.016847117649111287,
+    "slack_new": 0.009999744619827406,
+    "slack_old": 0.009999168533844941,
+    "span": 0.09999168533844942,
+    "L": 0.09999145527048574
+   },
+   {
+    "old_min": 0.006965065156788481,
+    "segment": 310,
+    "n": 5,
+    "gmin": 0.016964375266968867,
+    "slack_new": 0.010129768789087279,
+    "slack_old": 0.009999310110180386,
+    "span": 0.09999310110180387,
+    "L": 0.09999246859827494
+   },
+   {
+    "old_min": 0.007119932487296228,
+    "segment": 426,
+    "n": 5,
+    "gmin": 0.01711894143058823,
+    "slack_new": 0.010042958628955911,
+    "slack_old": 0.009999008943292002,
+    "span": 0.09999008943292002,
+    "L": 0.09998984380813107
+   }
+  ],
+  "capsule_check": {
+   "status": "ok",
+   "min_gap": -0.012104106783055485,
+   "min_gap_old_slack": 0.006847949115266346,
+   "max_slack_mm": 0.039040888357304376,
+   "curve_stretch": 4.685794787771628,
+   "worst": {
+    "point": [
+     77.28474290322455,
+     109.15713804903947,
+     37.973162766790054
+    ],
+    "material_mm": 75.82784416235866,
+    "local_rest_mm": 287.0622441623516,
+    "segment": 758,
+    "radius_capsule": 0.25,
+    "chord_deviation_bound": 0.0001319784212851712,
+    "slack_mm": 0.039040888357304376,
+    "slack_source": "local_beam_derivative_bound",
+    "material_interval_mm": 0.09998104516017747,
+    "curve_stretch": 4.685794787771628
+   },
+   "violated_segments": [],
+   "n_segments_checked": 464,
+   "n_samples": 2260,
+   "max_chord_deviation_bound_mm": 9.580587725250243,
+   "step_mm": 0.02
+  },
+  "capsule_violation_conservative": false,
+  "capsule_violation": false,
+  "inactive_audit": {
+   "status": "ok",
+   "n_unique": 1,
+   "n_points": 2113,
+   "min_gap": 1.6788029744642199,
+   "max_radius": 0.25
+  },
+  "inactive_min_gap": 1.6788029744642199,
+  "inactive_n_unique": 1,
+  "inactive_max_radius": 0.25,
+  "inactive_violation": false,
+  "timing_s": {
+   "sphere": 0.031470298767089844,
+   "capsule": 0.32134461402893066,
+   "inactive": 0.0015118122100830078,
+   "total": 0.3546624183654785
+  },
+  "substep": 7403,
+  "mapping_consistency": {
+   "max_abs_radius_diff": 0.0,
+   "n_radius_mismatch": 0,
+   "max_abs_xpl_diff_vs_python_reconstruction": 9.95498799037017,
+   "n_id_mismatch_vs_python": 1,
+   "n_active": 889,
+   "n_inactive": 2113
+  },
+  "tips": [
+   {
+    "device": "micro_guidewire",
+    "inserted_length_mm": 88.76560000000704,
+    "rest_tip_coordinate_mm": 300.0,
+    "tip_pos_mm": [
+     82.23105188939992,
+     114.3235998039105,
+     40.88805635187706
+    ],
+    "tip_tangent": [
+     -0.2483018690950365,
+     0.0854491868997789,
+     -0.9649065334332015
+    ],
+    "beam": 56,
+    "bary": 1.0,
+    "beam_rest_length_mm": 0.6283185307179622,
+    "zero_insertion": false,
+    "tip_definition": "beam_interpolation",
+    "material_protrusion_vs_1_mm": 9.975097759988316,
+    "tip_spatial_distance_mm": 7.9200512887819485
+   },
+   {
+    "device": "micro_catheter",
+    "inserted_length_mm": 78.79050224001872,
+    "rest_tip_coordinate_mm": 300.0,
+    "tip_pos_mm": [
+     76.30889645051985,
+     109.06477342051741,
+     40.882360387635806
+    ],
+    "tip_tangent": [
+     0.31446880061404725,
+     0.1797641597670961,
+     0.9320913154319123
+    ],
+    "beam": 48,
+    "bary": 1.0,
+    "beam_rest_length_mm": 1.2396513993997331,
+    "zero_insertion": false,
+    "tip_definition": "beam_interpolation",
+    "material_protrusion_vs_0_mm": -9.975097759988316,
+    "tip_spatial_distance_mm": 7.9200512887819485
+   }
+  ]
+ },
+ "capsule": {
+  "min_gap": -0.012104106783055485,
+  "max_slack_mm": 0.039040888357304376,
+  "curve_stretch": 4.685794787771628
+ },
+ "worst_point": [
+  79.83257062503334,
+  111.81669883841231,
+  42.97933946548021
+ ],
+ "worst_ref_s_mm": 79.00679721571952,
+ "worst_lateral_mm": 0.46806334077023515,
+ "lumen_radius_at_s_mm": 0.8165355220740901,
+ "before_xtips": [
+  88.75780000000704,
+  78.79050224001872
+ ],
+ "after_xtips": [
+  88.76560000000704,
+  78.79050224001872
+ ]
+}

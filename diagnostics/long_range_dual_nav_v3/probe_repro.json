@@ -1,0 +1,253 @@
+{
+ "build_s": 7.975294589996338,
+ "initial_xtips_mm": [
+  0.1,
+  0.0
+ ],
+ "initial_rotations_rad": [
+  4.002148315014479,
+  1.6951199159934145
+ ],
+ "initial_tips": [
+  {
+   "device": "micro_guidewire",
+   "inserted_length_mm": 0.1,
+   "rest_tip_coordinate_mm": 300.0,
+   "tip_pos_mm": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "tip_tangent": [
+    -0.3304418905324827,
+    0.4087613817005218,
+    0.8507186901741368
+   ],
+   "beam": 0,
+   "bary": 1.0,
+   "beam_rest_length_mm": 0.10000000000002274,
+   "zero_insertion": false,
+   "tip_definition": "beam_interpolation",
+   "material_protrusion_vs_1_mm": 0.1,
+   "tip_spatial_distance_mm": 0.0014790637316250427
+  },
+  {
+   "device": "micro_catheter",
+   "inserted_length_mm": 0.0,
+   "rest_tip_coordinate_mm": 300.0,
+   "tip_pos_mm": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "tip_tangent": [
+    -0.3300825309503963,
+    0.4101025384535226,
+    0.8502125797207176
+   ],
+   "beam": -1,
+   "bary": 0.0,
+   "beam_rest_length_mm": 0.0,
+   "zero_insertion": true,
+   "tip_definition": "insertion_point",
+   "material_protrusion_vs_0_mm": -0.1,
+   "tip_spatial_distance_mm": 0.0014790637316250427
+  }
+ ],
+ "n_collision_points": 3002,
+ "runC_initial_rotations_rad": [
+  4.002148315014479,
+  1.6951199159934145
+ ],
+ "lcp_probe_initial": {
+  "iterations": {
+   "exists": false,
+   "error": "AttributeError: Unable to find attribute: iterations"
+  },
+  "toleranceThreshold": {
+   "exists": false,
+   "error": "AttributeError: Unable to find attribute: toleranceThreshold  \n   You possibly wanted to access:   \n   - The data field named 'tolerance' (66% match)\n"
+  },
+  "maxIterations": {
+   "exists": false,
+   "error": "AttributeError: Unable to find attribute: maxIterations"
+  },
+  "mu": {
+   "exists": true,
+   "value": 0.1
+  },
+  "python_attrs": [
+   "bbox",
+   "build_lcp",
+   "componentState",
+   "computeConstraintForces",
+   "constraintForces",
+   "displayDebug",
+   "graph",
+   "group",
+   "initial_guess",
+   "listening",
+   "maxF",
+   "maxIt",
+   "merge_local_levels",
+   "merge_method",
+   "merge_spatial_step",
+   "minW",
+   "mu",
+   "multi_grid",
+   "multi_grid_levels",
+   "name",
+   "printLog",
+   "showCellWidth",
+   "showLevelTranslation",
+   "showLevels",
+   "showTranslation",
+   "tags",
+   "tolerance"
+  ]
+ },
+ "first_steps_vs_runC": [
+  {
+   "step": 0,
+   "arc_mm": 0.0014772498927324098,
+   "runC_arc_mm": 0.0014772498927324098,
+   "d_arc_mm": 0.0,
+   "tip": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "runC_tip": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ]
+  },
+  {
+   "step": 1,
+   "arc_mm": 0.2902994040966371,
+   "runC_arc_mm": 0.2902994040966371,
+   "d_arc_mm": 0.0,
+   "d_tip_mm": 0.0,
+   "wall_s": 42.97949266433716,
+   "gap": 1.8292950568959756,
+   "tip": [
+    57.156483686970546,
+    86.32068292380168,
+    6.196988716772803
+   ],
+   "runC_tip": [
+    57.156483686970546,
+    86.32068292380168,
+    6.196988716772803
+   ]
+  },
+  {
+   "step": 2,
+   "arc_mm": 0.7283355645104773,
+   "runC_arc_mm": 0.7283355645104773,
+   "d_arc_mm": 0.0,
+   "d_tip_mm": 0.0,
+   "wall_s": 43.06327962875366,
+   "gap": 1.5937241111993963,
+   "tip": [
+    56.93225210782473,
+    86.2656120703865,
+    6.696252915754293
+   ],
+   "runC_tip": [
+    56.93225210782473,
+    86.2656120703865,
+    6.696252915754293
+   ]
+  },
+  {
+   "step": 3,
+   "arc_mm": 1.4245446226390555,
+   "runC_arc_mm": 1.4245446226390555,
+   "d_arc_mm": 0.0,
+   "d_tip_mm": 0.0,
+   "wall_s": 43.376407623291016,
+   "gap": 1.4356709935777827,
+   "tip": [
+    56.674548379592636,
+    86.40809896313814,
+    7.318335760846642
+   ],
+   "runC_tip": [
+    56.674548379592636,
+    86.40809896313814,
+    7.318335760846642
+   ]
+  }
+ ],
+ "lcp_probe_after_steps": {
+  "iterations": "unavailable: AttributeError",
+  "toleranceThreshold": "unavailable: AttributeError"
+ },
+ "safety_trace_keys": [
+  "adjacent_spacing_max_mm",
+  "adjacent_spacing_p95_mm",
+  "capsule_check",
+  "inactive_audit",
+  "inactive_max_radius",
+  "inactive_min_gap",
+  "inactive_n_unique",
+  "inactive_violation",
+  "mapping_consistency",
+  "material_gap_max_mm",
+  "min_signed_clearance",
+  "min_surface_gap",
+  "n_active",
+  "n_ambiguous",
+  "n_below_tol",
+  "n_inactive",
+  "n_outside_wall",
+  "n_points",
+  "near_wall_segments",
+  "ok",
+  "segment_total",
+  "sphere_query",
+  "substep",
+  "timing_s",
+  "tips",
+  "tol",
+  "worst_global_index",
+  "worst_material_mm",
+  "worst_point",
+  "worst_radius",
+  "xtips"
+ ],
+ "capsule_keys": [
+  "curve_stretch",
+  "max_chord_deviation_bound_mm",
+  "max_slack_mm",
+  "min_gap",
+  "min_gap_old_slack",
+  "n_samples",
+  "n_segments_checked",
+  "status",
+  "step_mm",
+  "violated_segments",
+  "worst"
+ ],
+ "last_capsule": {
+  "min_gap": null,
+  "max_slack_mm": 0.0,
+  "curve_stretch": 1.000000000000001,
+  "n_segments_checked": 0,
+  "n_samples": 0
+ },
+ "worst_beam_stretch_wire": {
+  "beam": 0,
+  "stretch": 1.000000000000001,
+  "curv_abs_mm": [
+   297.128,
+   298.7433629385641
+  ],
+  "rest_length_mm": 1.6153629385640897,
+  "control_polygon_mm": 1.493054203828407,
+  "polyline_arc_mm": 0.660763047590377
+ },
+ "total_s": 137.40675687789917
+}

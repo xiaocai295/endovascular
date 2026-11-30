@@ -1,0 +1,350 @@
+{
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/long_range_dual_nav_v3/smoke",
+ "source": "run_nav",
+ "arrival": {
+  "arrived": false,
+  "arrival_event": null,
+  "stop_reason": null,
+  "final_step": 2,
+  "final_arc_mm": 0.7283355645104773,
+  "final_cath_arc_mm": 1.8740277353840523e-08,
+  "final_goal_distance_mm": 62.91817782081158,
+  "final_tip_mm": [
+   56.93225210782473,
+   86.2656120703865,
+   6.696252915754293
+  ],
+  "final_cath_tip_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "final_lateral_mm": 0.42900732739356595,
+  "final_exposure_material_mm": 1.9479999999999964,
+  "final_branch": {
+   "distances_mm": {
+    "b1": 0.4235,
+    "b155": 42.9038,
+    "b156": 42.6342,
+    "b154": 43.5299,
+    "b96": 41.4671,
+    "b131": 49.1479,
+    "b141": 49.0777,
+    "b126": 62.9181,
+    "b132": 61.5529
+   },
+   "nearest": "b1",
+   "margin_mm": 41.0436
+  },
+  "final_safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 1.5937241111993963,
+   "n_active": 20,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.08798289209448823,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null,
+   "worst_material_mm": 1.947999999999979,
+   "worst_point": [
+    56.9322521078246,
+    86.26561207038647,
+    6.69625291575435
+   ]
+  },
+  "max_arc_mm": 0.7283355645104773,
+  "reference_length_mm": 99.70422382597008,
+  "remaining_path_mm": 98.9758882614596,
+  "criteria": {
+   "radius_mm": 2.0,
+   "arc_back_mm": 2.0,
+   "lateral_max_mm": 1.0,
+   "definition": "导丝真实尖端到 manifest goal 的欧氏距离 <= 2.0 mm，同时参考路径弧长 >= length-2.0 mm 且横向偏差 <= 1.0 mm，且当步安全检查通过、无安全锁存；到达前不得更换目标点。"
+  }
+ },
+ "safety_substeps": {
+  "n_substeps": 88,
+  "n_gap_substeps": 88,
+  "min_gap_mm": 1.5937241111993963,
+  "min_gap_substep_index": 87,
+  "n_gap_negative": 0,
+  "n_gap_below_minus_tol": 0,
+  "negative_gap_examples": [
+   {
+    "i": 87,
+    "substep": "87",
+    "gap_mm": 1.5937241111993963,
+    "n_active": 20.0,
+    "worst_material_mm": 1.947999999999979,
+    "worst_point": [
+     56.9322521078246,
+     86.26561207038647,
+     6.69625291575435
+    ]
+   },
+   {
+    "i": 86,
+    "substep": "86",
+    "gap_mm": 1.5986872204982427,
+    "n_active": 20.0,
+    "worst_material_mm": 1.927000000000021,
+    "worst_point": [
+     56.93776942608246,
+     86.26436783762801,
+     6.683358312254036
+    ]
+   },
+   {
+    "i": 85,
+    "substep": "85",
+    "gap_mm": 1.6037254440130493,
+    "n_active": 20.0,
+    "worst_material_mm": 1.906000000000006,
+    "worst_point": [
+     56.943274498620674,
+     86.26323462326161,
+     6.670517733552295
+    ]
+   },
+   {
+    "i": 84,
+    "substep": "84",
+    "gap_mm": 1.608841820363798,
+    "n_active": 20.0,
+    "worst_material_mm": 1.884999999999991,
+    "worst_point": [
+     56.94876856031178,
+     86.26221457184829,
+     6.657728862237747
+    ]
+   },
+   {
+    "i": 83,
+    "substep": "83",
+    "gap_mm": 1.61403990115263,
+    "n_active": 20.0,
+    "worst_material_mm": 1.863999999999976,
+    "worst_point": [
+     56.954253166099264,
+     86.26131003864961,
+     6.644988699241864
+    ]
+   },
+   {
+    "i": 82,
+    "substep": "82",
+    "gap_mm": 1.6192580418732998,
+    "n_active": 19.0,
+    "worst_material_mm": 1.8430000000000177,
+    "worst_point": [
+     56.959730278913995,
+     86.26052366294545,
+     6.632293380226585
+    ]
+   },
+   {
+    "i": 81,
+    "substep": "81",
+    "gap_mm": 1.6243234307722638,
+    "n_active": 19.0,
+    "worst_material_mm": 1.8220000000000027,
+    "worst_point": [
+     56.965202387793326,
+     86.25985847433058,
+     6.61963793072286
+    ]
+   },
+   {
+    "i": 80,
+    "substep": "80",
+    "gap_mm": 1.6294849269176408,
+    "n_active": 19.0,
+    "worst_material_mm": 1.8009999999999877,
+    "worst_point": [
+     56.970672669061855,
+     86.25931804957582,
+     6.6070159347741395
+    ]
+   },
+   {
+    "i": 79,
+    "substep": "79",
+    "gap_mm": 1.6347501279387788,
+    "n_active": 19.0,
+    "worst_material_mm": 1.7799999999999727,
+    "worst_point": [
+     56.976145210123555,
+     86.25890674877003,
+     6.594419079168681
+    ]
+   },
+   {
+    "i": 78,
+    "substep": "78",
+    "gap_mm": 1.6401435347498103,
+    "n_active": 19.0,
+    "worst_material_mm": 1.7590000000000146,
+    "worst_point": [
+     56.981625326316006,
+     86.25863007897217,
+     6.581836515024321
+    ]
+   }
+  ],
+  "min_capsule_gap_mm": null,
+  "n_capsule_negative": 0,
+  "n_capsule_below_minus_tol": 0,
+  "n_refined": 0,
+  "n_refined_pass": 0,
+  "n_refined_fail": 0,
+  "reason_counts": {}
+ },
+ "junctions": [
+  {
+   "name": "J1",
+   "junction_arc_mm": 66.6819157380075,
+   "target": "b155",
+   "sibling": "b156",
+   "first_projection_cross": null,
+   "sustained_entry": null,
+   "target_hold_steps": 0,
+   "target_max_arc_mm": null,
+   "left_target_after": null
+  },
+  {
+   "name": "J2",
+   "junction_arc_mm": 71.96803623199908,
+   "target": "b154",
+   "sibling": "b96",
+   "first_projection_cross": null,
+   "sustained_entry": null,
+   "target_hold_steps": 0,
+   "target_max_arc_mm": null,
+   "left_target_after": null
+  },
+  {
+   "name": "J3",
+   "junction_arc_mm": 77.94823244753584,
+   "target": "b131",
+   "sibling": "b141",
+   "first_projection_cross": null,
+   "sustained_entry": null,
+   "target_hold_steps": 0,
+   "target_max_arc_mm": null,
+   "left_target_after": null
+  }
+ ],
+ "topology_route": [
+  {
+   "branch": "b1",
+   "n": 3,
+   "step0": 0,
+   "step1": 2,
+   "s0": 0.0014772498927324098,
+   "s1": 0.7283355645104773
+  }
+ ],
+ "lcp_solver": {
+  "iterations_available": false,
+  "residual_available": false,
+  "config": {
+   "tolerance": 0.0001,
+   "maxIt": 3000,
+   "mu": 0.1,
+   "build_lcp": 0
+  },
+  "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段（tolerance/maxIt/mu/build_lcp），不提供逐次求解的迭代数与残差；故逐子步 iter/residual 记为 null（不可取得 ≠ 0）。",
+  "evidence": "diagnostics/long_range_dual_nav_v3/probe_repro.json"
+ },
+ "action_accounting": {
+  "wire_forward_mm": 1.848,
+  "wire_backward_mm": 0.0,
+  "cath_forward_mm": 0.0,
+  "cath_backward_mm": 0.0,
+  "wire_roll_rad": 0.0,
+  "roll_by_stage_rad": {
+   "push": 0.0
+  },
+  "modes": {
+   "initial": 1,
+   "push": 2,
+   "switch_nav": 1
+  },
+  "abnormal_tip_jumps": []
+ },
+ "endgame": {
+  "cfg": {
+   "endgame_from_s": 80.0,
+   "endgame_exposure_min_mm": 10.0,
+   "endgame_cath_max_v": 3.0,
+   "endgame_min_step_gain_mm": 0.02,
+   "ego_push_v": 2.6,
+   "ego_push_v_hi": 2.8,
+   "ego_success_mm": 0.1,
+   "ego_max_cycles": 16,
+   "ego_no_response_stop": 4
+  },
+  "cycles": 0,
+  "cath_hold_steps": 0,
+  "cath_follow_steps": 0,
+  "events": [],
+  "stall_events": [],
+  "recovery_events": []
+ },
+ "timing": {
+  "build_s": 8.07371997833252,
+  "replay_s": 0.0,
+  "run_s": 87.1687364578247,
+  "step_wall_s": {
+   "n": 2,
+   "mean": 43.57719075679779,
+   "p95": 43.63380821943283,
+   "max": 43.6400990486145
+  },
+  "sim_internal": {
+   "animate_s": 85.25251475162804,
+   "python_distribution_s": 1.315996378660202,
+   "safety_s": 0.355357026681304,
+   "safety_sphere_s": 0.06921792030334473,
+   "safety_capsule_s": 0.06880378723144531,
+   "safety_inactive_s": 0.1912226676940918,
+   "tip_reconstruct_s": 0.03694239817559719,
+   "n_substeps": 88
+  }
+ },
+ "args": {
+  "outdir": "diagnostics/long_range_dual_nav_v3/smoke",
+  "seed": 0,
+  "device_profile": "simplified_research_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "tol": 0.02,
+  "safety_step_mm": 0.02,
+  "step_dt": 0.132,
+  "track_window_mm": 4.0,
+  "round4_json": "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/results/round4_dual_support/run_round4.json",
+  "replay_last_step": 65,
+  "replay_max_mismatch_mm": 0.3,
+  "max_nav_steps": 2,
+  "max_wall_min": 4.0,
+  "tip": "B",
+  "mode": "cold",
+  "carina_roll": 0,
+  "carina_v": 1.5,
+  "creep_v": 1.2,
+  "v_open": 7.0,
+  "v_open_max_s": 57.0,
+  "v_open_kappa": 0.85,
+  "probe_arc_mm": 8.0,
+  "endgame_from": 80.0,
+  "endgame_exposure_min": 10.0,
+  "endgame_cath_max_v": 3.0,
+  "ego_push_v": 2.6,
+  "ego_push_v_hi": 2.8,
+  "ego_max_cycles": 16
+ },
+ "mechanics_tail": [],
+ "n_env_steps": 3,
+ "max_arc_mm": 0.7283355645104773
+}
