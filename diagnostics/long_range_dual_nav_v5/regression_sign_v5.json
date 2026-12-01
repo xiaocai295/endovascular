@@ -1,0 +1,206 @@
+{
+ "cases": {
+  "A_failing_sphere": {
+   "after": {
+    "v4_sd_mm": 0.5470110024290907,
+    "v4_amb": false,
+    "v2_sd_mm": -0.5470110024290907,
+    "oracle_inside": true,
+    "oracle_outside": false,
+    "oracle_votes_in": "24/24"
+   },
+   "before": {
+    "v4_sd_mm": 0.5459630521731987,
+    "v4_amb": false,
+    "v2_sd_mm": 0.5459630521731987,
+    "oracle_inside": true,
+    "oracle_outside": false,
+    "oracle_votes_in": "24/24"
+   },
+   "pass": true,
+   "v3_sign_audit": {
+    "ratio_threshold": 0.5,
+    "n_face": 0,
+    "n_edge": 1,
+    "n_vertex": 0,
+    "n_degenerate": 0,
+    "n_ratio_below_threshold": 0,
+    "n_ray_inside": 0,
+    "n_ray_outside": 0,
+    "n_ray_undecided": 0,
+    "n_flipped_vs_face_normal": 0,
+    "elapsed_s": 0.0006248950958251953
+   }
+  },
+  "B_path_inside": {
+   "n": 84,
+   "v4_min_sd_mm": 0.4994110668264316,
+   "v4_n_negative": 0,
+   "v4_n_amb": 0,
+   "v2_n_negative": 0,
+   "pass": true
+  },
+  "C_outside": {
+   "n": 56,
+   "v4_n_negative": 56,
+   "v4_n_amb": 0,
+   "v3_max_abs_err_mm": 0.08260346905903015,
+   "oracle_n_outside": 56,
+   "pass": true
+  },
+  "D_feature_neighborhoods": {
+   "n": 44,
+   "v4_sign_match_expected": 44,
+   "v2_sign_match_expected": 44,
+   "v2_sign_match_v3": 44,
+   "v4_oracle_agreement": 44,
+   "v4_n_amb": 0,
+   "pass": true
+  },
+  "E_tolerance": {
+   "rows": [
+    {
+     "center_to_wall_mm": 0.15150000000000002,
+     "sd_mm": 0.15478726618952524,
+     "gap_mm": 0.05328726618952523,
+     "reject": false,
+     "expect_reject": false,
+     "amb": false
+    },
+    {
+     "center_to_wall_mm": 0.12150000000000001,
+     "sd_mm": 0.1248716470640526,
+     "gap_mm": 0.023371647064052592,
+     "reject": false,
+     "expect_reject": false,
+     "amb": false
+    },
+    {
+     "center_to_wall_mm": 0.10650000000000001,
+     "sd_mm": 0.10991383750131674,
+     "gap_mm": 0.008413837501316732,
+     "reject": false,
+     "expect_reject": false,
+     "amb": false
+    },
+    {
+     "center_to_wall_mm": 0.0965,
+     "sd_mm": 0.09994196445950117,
+     "gap_mm": -0.0015580355404988394,
+     "reject": false,
+     "expect_reject": false,
+     "amb": false
+    },
+    {
+     "center_to_wall_mm": 0.08650000000000001,
+     "sd_mm": 0.08997009141768275,
+     "gap_mm": -0.011529908582317255,
+     "reject": false,
+     "expect_reject": false,
+     "amb": false
+    },
+    {
+     "center_to_wall_mm": 0.07150000000000001,
+     "sd_mm": 0.07501228185494767,
+     "gap_mm": -0.02648771814505234,
+     "reject": true,
+     "expect_reject": true,
+     "amb": false
+    },
+    {
+     "center_to_wall_mm": 0.04150000000000001,
+     "sd_mm": 0.04509666272948562,
+     "gap_mm": -0.056403337270514387,
+     "reject": true,
+     "expect_reject": true,
+     "amb": false
+    }
+   ],
+   "pass": true
+  },
+  "F_undecidable": {
+   "open_patch": {
+    "amb": true,
+    "sd_mm": -0.05,
+    "feature_degenerate": 1
+   },
+   "nonmanifold": {
+    "amb": true,
+    "sd_mm": -0.0,
+    "feature_degenerate": 0
+   },
+   "pass": true
+  },
+  "G_capsule_violation_rejected": {
+   "sphere_min_gap_mm": 0.04084952459892524,
+   "sphere_below_tol": false,
+   "capsule_min_gap_mm": -0.35155788538606847,
+   "capsule_violated_segments": 1,
+   "ok": false,
+   "reason": "continuous_solid_gap_below_tol_after_refinement",
+   "pass": true
+  },
+  "H_consistency": {
+   "safety_query_is_v4": true,
+   "radius_mismatch_detectable_mm": 0.19849999999999998,
+   "radius_tol_mm": 1e-09,
+   "pass": true
+  },
+  "I_v2_v4_compare": {
+   "n_points": 889,
+   "n_sign_flip": 1,
+   "flip_indices_active": [
+    844
+   ],
+   "v4_time_s": 0.033594608306884766,
+   "v2_time_s": 0.014467716217041016,
+   "v4_audit": {
+    "ratio_threshold": 0.5,
+    "n_face": 832,
+    "n_edge": 57,
+    "n_vertex": 0,
+    "n_degenerate": 0,
+    "n_ratio_below_threshold": 0,
+    "n_ray_inside": 0,
+    "n_ray_outside": 0,
+    "n_ray_undecided": 0,
+    "n_flipped_vs_face_normal": 0,
+    "elapsed_s": 0.03357529640197754
+   },
+   "pass": true
+  },
+  "J_pseudonormal_definition": {
+   "edge": {
+    "kind": 1,
+    "angle_to_equal_weight_deg": 0.0,
+    "v3_angle_to_its_own_rule_deg": 8.537736462515939e-07,
+    "equal_weight_vs_corner_weight_deg": 56.95202548113107,
+    "n1": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "n2": [
+     0.0,
+     0.7071067811865475,
+     -0.7071067811865475
+    ]
+   },
+   "vertex": {
+    "kind": 2,
+    "angle_to_angle_weight_deg": 0.0,
+    "angles_rad": [
+     1.5707963267948966,
+     0.7853981633974483,
+     1.5707963267948966
+    ]
+   },
+   "pass": true
+  }
+ },
+ "summary": {
+  "all_pass": true,
+  "n_cases": 10,
+  "elapsed_s": 3.295208692550659
+ }
+}

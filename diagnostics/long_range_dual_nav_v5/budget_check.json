@@ -1,0 +1,431 @@
+{
+ "purpose": "复用生产安全代码 + 真实运动学，复核 v4 失败帧的采样预算与判定",
+ "budget_derivation": {
+  "step_mm": 0.02,
+  "n_per_segment_max": 16,
+  "internal_points_per_segment_max": 15,
+  "n_collision_points_total": 3002,
+  "max_segments": 3001,
+  "hard_cap_samples": 45015
+ },
+ "scene": {
+  "profiles": [
+   {
+    "name": "micro_guidewire",
+    "length_mm": 300.0,
+    "straight_length_mm": 298.7433629385641
+   },
+   {
+    "name": "micro_catheter",
+    "length_mm": 300.0,
+    "straight_length_mm": 297.48672587712815
+   }
+  ],
+  "n_dofs_expected": 366,
+  "build_s": 8.052677154541016
+ },
+ "safety_config": {
+  "v2_max_capsule_samples": 4000,
+  "class": "VesselSafetyV4",
+  "configured_sample_cap": 4000,
+  "per_segment_max_internal_samples": 15,
+  "hard_cap_samples": 45015,
+  "budget_rule": "min(hard_cap, max(configured_cap, 15*(n_active-1)))",
+  "step_mm": 0.02,
+  "tol_mm": 0.02
+ },
+ "frames": {
+  "before": {
+   "n_beams": [
+    67,
+    59
+   ],
+   "tip_recon_mm": [
+    [
+     82.299576,
+     119.526895,
+     41.244668
+    ],
+    [
+     80.559689,
+     112.252607,
+     42.85724
+    ]
+   ],
+   "baseline_4000": {
+    "ok": true,
+    "reason": null,
+    "n_active": 1054,
+    "min_surface_gap_mm": 0.015490679100494231,
+    "n_below_tol": 0,
+    "n_ambiguous": 0,
+    "capsule_status": "ok",
+    "capsule_reason": null,
+    "capsule_min_gap_mm": 0.004126545372269877,
+    "capsule_n_samples": 3998,
+    "capsule_n_segments_checked": 847,
+    "capsule_near_wall_segments": 847,
+    "capsule_segment_total": 1053,
+    "capsule_max_slack_mm": 0.010836226131799,
+    "capsule_stretch": 1.0992443698466305,
+    "capsule_budget": null,
+    "refined_pass": null,
+    "refined_bound_mm": null,
+    "refinement": {
+     "all_passed": null,
+     "bound_mm": null,
+     "n_segments": null,
+     "outcome": null
+    },
+    "inactive_min_gap_mm": 1.6788029352699931,
+    "sign": {
+     "n_face": null,
+     "n_edge": null,
+     "n_vertex": null,
+     "n_ratio_below_threshold": null,
+     "n_ray_inside": null,
+     "n_flipped_vs_face_normal": null,
+     "elapsed_s": null
+    },
+    "timing_s": {
+     "sphere": 0.02959895133972168,
+     "capsule": 0.5613558292388916,
+     "inactive": 0.0014829635620117188,
+     "total": 0.5928277969360352
+    }
+   },
+   "fixed_budget": {
+    "ok": true,
+    "reason": null,
+    "n_active": 1054,
+    "min_surface_gap_mm": 0.015490679100494231,
+    "n_below_tol": 0,
+    "n_ambiguous": 0,
+    "capsule_status": "ok",
+    "capsule_reason": null,
+    "capsule_min_gap_mm": 0.004126545372269877,
+    "capsule_n_samples": 3998,
+    "capsule_n_segments_checked": 847,
+    "capsule_near_wall_segments": 847,
+    "capsule_segment_total": 1053,
+    "capsule_max_slack_mm": 0.010836226131799,
+    "capsule_stretch": 1.0992443698466305,
+    "capsule_budget": {
+     "budget": 15795,
+     "configured_cap": 4000,
+     "hard_cap": 45015,
+     "n_segments": 1053,
+     "theoretical_max_samples": 15795,
+     "n_samples_used": 3998,
+     "n_segments_checked": 847
+    },
+    "refined_pass": null,
+    "refined_bound_mm": null,
+    "refinement": {
+     "all_passed": null,
+     "bound_mm": null,
+     "n_segments": null,
+     "outcome": null
+    },
+    "inactive_min_gap_mm": 1.6788029352699931,
+    "sign": {
+     "n_face": 1033,
+     "n_edge": 21,
+     "n_vertex": 0,
+     "n_ratio_below_threshold": 0,
+     "n_ray_inside": 0,
+     "n_flipped_vs_face_normal": 0,
+     "elapsed_s": 0.029758930206298828
+    },
+    "timing_s": {
+     "sphere": 0.029775142669677734,
+     "capsule": 0.63299560546875,
+     "inactive": 0.001562356948852539,
+     "total": 0.664656400680542
+    }
+   },
+   "wall_s": {
+    "baseline": 0.5928337574005127,
+    "fixed": 0.664670467376709
+   },
+   "sphere_sign_compare_v3_v4": {
+    "n_points": 1054,
+    "n_sign_diff": 0,
+    "max_abs_delta_mm": 0.0,
+    "p99_abs_delta_mm": 0.0
+   },
+   "budget_audit": {
+    "n_calls": 1,
+    "max_segments": 1053,
+    "max_budget": 15795,
+    "max_samples_used": 3998,
+    "max_required_theoretical": 15795,
+    "n_budget_binding": 0,
+    "n_aborted": 0
+   }
+  },
+  "after": {
+   "n_beams": [
+    67,
+    59
+   ],
+   "tip_recon_mm": [
+    [
+     82.296246,
+     119.529227,
+     41.25077
+    ],
+    [
+     80.562578,
+     112.252954,
+     42.854245
+    ]
+   ],
+   "baseline_4000": {
+    "ok": false,
+    "reason": "capsule_sample_budget_exceeded",
+    "n_active": 1054,
+    "min_surface_gap_mm": 0.016485087714073296,
+    "n_below_tol": 0,
+    "n_ambiguous": 0,
+    "capsule_status": "failed",
+    "capsule_reason": "capsule_sample_budget_exceeded",
+    "capsule_min_gap_mm": 0.0057814338637829955,
+    "capsule_n_samples": null,
+    "capsule_n_segments_checked": null,
+    "capsule_near_wall_segments": null,
+    "capsule_segment_total": null,
+    "capsule_max_slack_mm": null,
+    "capsule_stretch": null,
+    "capsule_budget": null,
+    "refined_pass": null,
+    "refined_bound_mm": null,
+    "refinement": {
+     "all_passed": null,
+     "bound_mm": null,
+     "n_segments": null,
+     "outcome": null
+    },
+    "inactive_min_gap_mm": 1.6788029347090776,
+    "sign": {
+     "n_face": null,
+     "n_edge": null,
+     "n_vertex": null,
+     "n_ratio_below_threshold": null,
+     "n_ray_inside": null,
+     "n_flipped_vs_face_normal": null,
+     "elapsed_s": null
+    },
+    "timing_s": {
+     "sphere": 0.02974390983581543,
+     "capsule": 0.5494973659515381,
+     "inactive": 0.0014691352844238281,
+     "total": 0.5810716152191162
+    }
+   },
+   "fixed_budget": {
+    "ok": true,
+    "reason": null,
+    "n_active": 1054,
+    "min_surface_gap_mm": 0.016485087714073296,
+    "n_below_tol": 0,
+    "n_ambiguous": 0,
+    "capsule_status": "ok",
+    "capsule_reason": null,
+    "capsule_min_gap_mm": 0.0057814338637829955,
+    "capsule_n_samples": 4003,
+    "capsule_n_segments_checked": 848,
+    "capsule_near_wall_segments": 848,
+    "capsule_segment_total": 1053,
+    "capsule_max_slack_mm": 0.010836035832343245,
+    "capsule_stretch": 1.099298008144404,
+    "capsule_budget": {
+     "budget": 15795,
+     "configured_cap": 4000,
+     "hard_cap": 45015,
+     "n_segments": 1053,
+     "theoretical_max_samples": 15795,
+     "n_samples_used": 4003,
+     "n_segments_checked": 848
+    },
+    "refined_pass": null,
+    "refined_bound_mm": null,
+    "refinement": {
+     "all_passed": null,
+     "bound_mm": null,
+     "n_segments": null,
+     "outcome": null
+    },
+    "inactive_min_gap_mm": 1.6788029347090776,
+    "sign": {
+     "n_face": 1033,
+     "n_edge": 21,
+     "n_vertex": 0,
+     "n_ratio_below_threshold": 0,
+     "n_ray_inside": 0,
+     "n_flipped_vs_face_normal": 0,
+     "elapsed_s": 0.030529260635375977
+    },
+    "timing_s": {
+     "sphere": 0.030545473098754883,
+     "capsule": 0.6317698955535889,
+     "inactive": 0.0015540122985839844,
+     "total": 0.6642048358917236
+    }
+   },
+   "wall_s": {
+    "baseline": 0.5810816287994385,
+    "fixed": 0.6642217636108398
+   },
+   "sphere_sign_compare_v3_v4": {
+    "n_points": 1054,
+    "n_sign_diff": 0,
+    "max_abs_delta_mm": 0.0,
+    "p99_abs_delta_mm": 0.0
+   },
+   "budget_audit": {
+    "n_calls": 2,
+    "max_segments": 1053,
+    "max_budget": 15795,
+    "max_samples_used": 4003,
+    "max_required_theoretical": 15795,
+    "n_budget_binding": 0,
+    "n_aborted": 0
+   }
+  }
+ },
+ "R3_subset_invariance": {
+  "n_segments": 600,
+  "v2_4000": {
+   "status": "ok",
+   "reason": null,
+   "min_gap": 0.008165499150214741,
+   "n_samples": 2430,
+   "n_segments_checked": 525,
+   "max_slack_mm": 0.010297903119226152
+  },
+  "v4_budget": {
+   "status": "ok",
+   "reason": null,
+   "min_gap": 0.008165499150214741,
+   "n_samples": 2430,
+   "n_segments_checked": 525,
+   "max_slack_mm": 0.010297903119226152
+  },
+  "identical": true,
+  "budget_v2": 4000,
+  "budget_v4": 9000
+ },
+ "R4_violation_rejected": {
+  "ok": false,
+  "reason": "sphere_solid_gap_below_tol",
+  "n_active": 1054,
+  "min_surface_gap_mm": -0.23341010078284766,
+  "n_below_tol": 933,
+  "n_ambiguous": 0,
+  "capsule_status": "ok",
+  "capsule_reason": null,
+  "capsule_min_gap_mm": 0.0057814338637829955,
+  "capsule_n_samples": 4954,
+  "capsule_n_segments_checked": 1009,
+  "capsule_near_wall_segments": 1009,
+  "capsule_segment_total": 1053,
+  "capsule_max_slack_mm": 0.01669540986579137,
+  "capsule_stretch": 1.099298008144404,
+  "capsule_budget": {
+   "budget": 15795,
+   "configured_cap": 4000,
+   "hard_cap": 45015,
+   "n_segments": 1053,
+   "theoretical_max_samples": 15795,
+   "n_samples_used": 4954,
+   "n_segments_checked": 1009
+  },
+  "refined_pass": null,
+  "refined_bound_mm": null,
+  "refinement": {
+   "all_passed": null,
+   "bound_mm": null,
+   "n_segments": null,
+   "outcome": null
+  },
+  "inactive_min_gap_mm": 1.6788029347090776,
+  "sign": {
+   "n_face": 1035,
+   "n_edge": 19,
+   "n_vertex": 0,
+   "n_ratio_below_threshold": 0,
+   "n_ray_inside": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 0.027623653411865234
+  },
+  "timing_s": {
+   "sphere": 0.027638912200927734,
+   "capsule": 0.7647180557250977,
+   "inactive": 0.0015892982482910156,
+   "total": 0.7942821979522705
+  },
+  "expected": "ok=False（sphere 或 capsule 违规，或精化后仍拒绝）"
+ },
+ "R5_undecidable_rejected": {
+  "ok": false,
+  "reason": "inside_outside_undecidable",
+  "n_active": 1,
+  "min_surface_gap_mm": -0.051499999999999185,
+  "n_below_tol": 1,
+  "n_ambiguous": 1,
+  "capsule_status": "failed",
+  "capsule_reason": "capsule_undecidable_single_active_point",
+  "capsule_min_gap_mm": null,
+  "capsule_n_samples": null,
+  "capsule_n_segments_checked": null,
+  "capsule_near_wall_segments": null,
+  "capsule_segment_total": null,
+  "capsule_max_slack_mm": null,
+  "capsule_stretch": null,
+  "capsule_budget": {
+   "budget": 4000,
+   "configured_cap": 4000,
+   "hard_cap": 45015,
+   "n_segments": 0,
+   "theoretical_max_samples": 0,
+   "n_samples_used": null,
+   "n_segments_checked": null
+  },
+  "refined_pass": null,
+  "refined_bound_mm": null,
+  "refinement": {
+   "all_passed": null,
+   "bound_mm": null,
+   "n_segments": null,
+   "outcome": null
+  },
+  "inactive_min_gap_mm": null,
+  "sign": {
+   "n_face": 0,
+   "n_edge": 0,
+   "n_vertex": 0,
+   "n_ratio_below_threshold": 0,
+   "n_ray_inside": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 0.00046181678771972656
+  },
+  "timing_s": {
+   "sphere": 0.0004775524139404297,
+   "capsule": 1.1205673217773438e-05,
+   "inactive": 8.106231689453125e-06,
+   "total": 0.0006778240203857422
+  },
+  "n_open_faces": 153,
+  "n_open_vertices": 113,
+  "n_boundary_edges": 71,
+  "query_ambiguous": true,
+  "query_sd_mm": 0.05000000000000082,
+  "probe_point_mm": [
+   79.94934505012537,
+   112.36174601551852,
+   41.52398898815665
+  ]
+ },
+ "elapsed_s": 17.961793422698975
+}
