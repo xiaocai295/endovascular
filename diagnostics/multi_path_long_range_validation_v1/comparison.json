@@ -1,0 +1,466 @@
+{
+ "A_branch_137": {
+  "run": "A_branch_137",
+  "role": "A",
+  "note": "90–120 mm 普通长程，远端拓扑 b156→b153→b137",
+  "task_id": "A_branch_137",
+  "route": [
+   "brain_branch_1",
+   "brain_branch_156",
+   "brain_branch_153",
+   "brain_branch_137"
+  ],
+  "length_mm": 119.0842232882729,
+  "stop_reason": "manual_stop_user_request",
+  "arrived": false,
+  "partial": true,
+  "n_env_steps": 407,
+  "n_substeps": 17908,
+  "max_safe_arc_mm": 67.42432866478846,
+  "max_safe_frac": 0.5661902710787402,
+  "final_arc_mm": 65.35677998161346,
+  "final_goal_distance_mm": 42.13735637058947,
+  "final_lateral_mm": 0.7602915693848622,
+  "final_branch": "b1",
+  "arrival": {},
+  "junctions": [],
+  "n_junctions_passed": 0,
+  "n_junctions": 0,
+  "safety": {
+   "min_gap_mm": -0.006009417017888846,
+   "n_negative": 37,
+   "n_below_tol": 0,
+   "min_capsule_gap_mm": -1.3140683169404728,
+   "n_refinement_failed": null,
+   "budget_aborts": 0,
+   "n_outside_wall": 2
+  },
+  "timing": {
+   "run_s": null,
+   "mean_step_s": null,
+   "p95_step_s": null,
+   "max_step_s": null
+  },
+  "resources": {
+   "kind": "nav",
+   "step": 404,
+   "wall_s": 27000.850841760635,
+   "proc": {
+    "VmSize": "1385120 kB",
+    "VmRSS": "972412 kB",
+    "Threads": "1",
+    "MemFree": "88838804 kB",
+    "MemAvailable": "933525544 kB",
+    "cpu_user_s": 27001.91,
+    "cpu_sys_s": 6.51
+   }
+  },
+  "stalls": 0,
+  "ego_cycles": null,
+  "eta": {
+   "n_fwd": 221,
+   "eta_median": 0.48410573750247254,
+   "eta_p25": 0.12402501955762052,
+   "eta_p75": 0.8641957443686407,
+   "n_eta_below_0p3": 84,
+   "frac_eta_below_0p3": 0.38009049773755654
+  },
+  "peak_samples": null,
+  "control_modes": {}
+ },
+ "B_branch_37": {
+  "run": "B_branch_37",
+  "role": "B",
+  "note": "90–130 mm 复杂长程，7 个分叉，含 49→51 历史困难分叉",
+  "task_id": "B_branch_37",
+  "route": [
+   "brain_branch_1",
+   "brain_branch_156",
+   "brain_branch_48",
+   "brain_branch_49",
+   "brain_branch_51",
+   "brain_branch_116",
+   "brain_branch_65",
+   "brain_branch_37"
+  ],
+  "length_mm": 127.69589655410738,
+  "stop_reason": "manual_stop_user_request",
+  "arrived": false,
+  "partial": true,
+  "n_env_steps": 407,
+  "n_substeps": 17908,
+  "max_safe_arc_mm": 67.35939267522308,
+  "max_safe_frac": 0.5274984904991173,
+  "final_arc_mm": 66.28370389162902,
+  "final_goal_distance_mm": 31.65084334636027,
+  "final_lateral_mm": 0.6187889372755324,
+  "final_branch": "b1",
+  "arrival": {},
+  "junctions": [],
+  "n_junctions_passed": 0,
+  "n_junctions": 0,
+  "safety": {
+   "min_gap_mm": -0.004353529598180306,
+   "n_negative": 16,
+   "n_below_tol": 0,
+   "min_capsule_gap_mm": -1.406296550766737,
+   "n_refinement_failed": null,
+   "budget_aborts": 0,
+   "n_outside_wall": 0
+  },
+  "timing": {
+   "run_s": null,
+   "mean_step_s": null,
+   "p95_step_s": null,
+   "max_step_s": null
+  },
+  "resources": {
+   "kind": "nav",
+   "step": 404,
+   "wall_s": 26992.74046730995,
+   "proc": {
+    "VmSize": "1371352 kB",
+    "VmRSS": "957352 kB",
+    "Threads": "1",
+    "MemFree": "88831004 kB",
+    "MemAvailable": "933517820 kB",
+    "cpu_user_s": 26993.08,
+    "cpu_sys_s": 7.43
+   }
+  },
+  "stalls": 0,
+  "ego_cycles": null,
+  "eta": {
+   "n_fwd": 234,
+   "eta_median": 0.5294655168854134,
+   "eta_p25": 0.27678046446286064,
+   "eta_p75": 0.8829361565296184,
+   "n_eta_below_0p3": 62,
+   "frac_eta_below_0p3": 0.26495726495726496
+  },
+  "peak_samples": null,
+  "control_modes": {}
+ },
+ "C_branch_75": {
+  "run": "C_branch_75",
+  "role": "C",
+  "note": "90–130 mm 高曲率长程（kappa_p95=1.33）",
+  "task_id": "C_branch_75",
+  "route": [
+   "brain_branch_1",
+   "brain_branch_155",
+   "brain_branch_96",
+   "brain_branch_24",
+   "brain_branch_22",
+   "brain_branch_75"
+  ],
+  "length_mm": 101.45686052055522,
+  "stop_reason": "goal_reached",
+  "arrived": true,
+  "partial": false,
+  "n_env_steps": 361,
+  "n_substeps": 15840,
+  "max_safe_arc_mm": 99.65544665543851,
+  "max_safe_frac": 0.9822445337272018,
+  "final_arc_mm": 99.65544665543851,
+  "final_goal_distance_mm": 1.8395013132169475,
+  "final_lateral_mm": 0.4934021477232977,
+  "final_branch": "b75",
+  "arrival": {
+   "step": 360,
+   "arc_mm": 99.65544665543851,
+   "goal_distance_mm": 1.8395013132169475,
+   "lateral_mm": 0.4934021477232977,
+   "branch": {
+    "distances_mm": {
+     "b1": 26.099,
+     "b155": 24.2078,
+     "b96": 13.8524,
+     "b24": 8.6143,
+     "b22": 4.2132,
+     "b75": 0.494,
+     "b156": 27.875,
+     "b154": 24.2078,
+     "b41": 6.0652,
+     "b23": 3.7273,
+     "b106": 3.9254,
+     "b73": 1.8395,
+     "b74": 1.8395
+    },
+    "nearest": "b75",
+    "margin_mm": 1.3455
+   },
+   "topology_evidence": {
+    "target_branch": "b75",
+    "d_target_mm": 0.494,
+    "nearest": "b75",
+    "nearest_other": "b73",
+    "d_nearest_other_mm": 1.8395,
+    "margin_mm": 1.3455,
+    "goal_adjacent_branches": [
+     "b73",
+     "b74"
+    ],
+    "all_distances_mm": {
+     "b1": 26.099,
+     "b155": 24.2078,
+     "b96": 13.8524,
+     "b24": 8.6143,
+     "b22": 4.2132,
+     "b75": 0.494,
+     "b156": 27.875,
+     "b154": 24.2078,
+     "b41": 6.0652,
+     "b23": 3.7273,
+     "b106": 3.9254,
+     "b73": 1.8395,
+     "b74": 1.8395
+    }
+   },
+   "criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_75",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   }
+  },
+  "junctions": [
+   {
+    "name": "J1",
+    "arc": 68.52410129256317,
+    "target": "b155",
+    "sibling": "b156",
+    "first_cross": 69.50988532242806,
+    "sustained": true,
+    "sustained_arc": 69.50988532242806,
+    "hold_steps": 9,
+    "left_target_after": {
+     "step": 273,
+     "arc_mm": 74.27010988377222,
+     "nearest": "b96"
+    }
+   },
+   {
+    "name": "J2",
+    "arc": 73.8614866863079,
+    "target": "b96",
+    "sibling": "b154",
+    "first_cross": 73.86712988867487,
+    "sustained": true,
+    "sustained_arc": 74.43227259596664,
+    "hold_steps": 24,
+    "left_target_after": {
+     "step": 298,
+     "arc_mm": 84.49414089328573,
+     "nearest": "b24"
+    }
+   },
+   {
+    "name": "J3",
+    "arc": 84.8066787485519,
+    "target": "b24",
+    "sibling": "b41",
+    "first_cross": 84.9039004078547,
+    "sustained": true,
+    "sustained_arc": 84.49414089328573,
+    "hold_steps": 22,
+    "left_target_after": {
+     "step": 320,
+     "arc_mm": 90.82751286821424,
+     "nearest": "b22"
+    }
+   },
+   {
+    "name": "J4",
+    "arc": 90.51214456024961,
+    "target": "b22",
+    "sibling": "b23",
+    "first_cross": 90.51949124539267,
+    "sustained": true,
+    "sustained_arc": 90.98684928454864,
+    "hold_steps": 20,
+    "left_target_after": {
+     "step": 341,
+     "arc_mm": 95.95909494868351,
+     "nearest": "b75"
+    }
+   },
+   {
+    "name": "J5",
+    "arc": 95.41040292401213,
+    "target": "b75",
+    "sibling": "b106",
+    "first_cross": 95.8711182381058,
+    "sustained": true,
+    "sustained_arc": 95.8711182381058,
+    "hold_steps": 20,
+    "left_target_after": {
+     "step": 340,
+     "arc_mm": 95.8711182381058,
+     "nearest": "b22"
+    }
+   }
+  ],
+  "n_junctions_passed": 5,
+  "n_junctions": 5,
+  "safety": {
+   "min_gap_mm": -0.007683372685583445,
+   "n_negative": 39,
+   "n_below_tol": 0,
+   "min_capsule_gap_mm": -0.7443678529152117,
+   "n_refinement_failed": 0,
+   "budget_aborts": 0,
+   "n_outside_wall": 2
+  },
+  "timing": {
+   "run_s": 22836.32573056221,
+   "mean_step_s": 63.42212226986885,
+   "p95_step_s": 86.90447396039963,
+   "max_step_s": 88.84805417060852
+  },
+  "resources": {
+   "pid": 85726,
+   "peak_threads": 1,
+   "peak_rss_mb": 988.96484375,
+   "n_cpu": 128
+  },
+  "stalls": 3,
+  "ego_cycles": 0,
+  "eta": {
+   "n_fwd": 323,
+   "eta_median": 0.667158015264363,
+   "eta_p25": 0.37559785500506804,
+   "eta_p75": 1.0834555664991168,
+   "n_eta_below_0p3": 59,
+   "frac_eta_below_0p3": 0.1826625386996904
+  },
+  "peak_samples": 2738,
+  "control_modes": {}
+ },
+ "BASELINE_v5_branch_131": {
+  "run": "BASELINE_v5_branch_131",
+  "role": "baseline",
+  "note": "v5 历史成功基线（goal_reached）",
+  "task_id": null,
+  "route": [
+   "brain_branch_1",
+   "brain_branch_155",
+   "brain_branch_154",
+   "brain_branch_131"
+  ],
+  "length_mm": 99.70422382597008,
+  "stop_reason": "goal_reached",
+  "arrived": true,
+  "partial": false,
+  "n_env_steps": 259,
+  "n_substeps": 11352,
+  "max_safe_arc_mm": 97.83974651488279,
+  "max_safe_frac": 0.9812999164976034,
+  "final_arc_mm": 97.83974651488279,
+  "final_goal_distance_mm": 1.9967730639035732,
+  "final_lateral_mm": 0.632365689320487,
+  "final_branch": "b131",
+  "arrival": {
+   "step": 258,
+   "arc_mm": 97.83974651488279,
+   "goal_distance_mm": 1.9967730639035732,
+   "lateral_mm": 0.632365689320487,
+   "branch": {
+    "distances_mm": {
+     "b1": 18.7831,
+     "b155": 19.065,
+     "b156": 19.065,
+     "b154": 15.4071,
+     "b96": 19.4053,
+     "b131": 0.6532,
+     "b141": 3.2745,
+     "b126": 1.9967,
+     "b132": 1.9967
+    },
+    "nearest": "b131",
+    "margin_mm": 1.3435
+   },
+   "criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "definition": "导丝真实尖端到 manifest goal 的欧氏距离 <= 2.0 mm，同时参考路径弧长 >= length-2.0 mm 且横向偏差 <= 1.0 mm，且当步安全检查通过、无安全锁存；到达前不得更换目标点。"
+   }
+  },
+  "junctions": [
+   {
+    "name": "J1",
+    "arc": 66.6819157380075,
+    "target": "b155",
+    "sibling": "b156",
+    "first_cross": 67.19202526441235,
+    "sustained": true,
+    "sustained_arc": 67.79001135250098,
+    "hold_steps": 7,
+    "left_target_after": {
+     "step": 126,
+     "arc_mm": 71.89085564750468,
+     "nearest": "b154"
+    }
+   },
+   {
+    "name": "J2",
+    "arc": 71.96803623199908,
+    "target": "b154",
+    "sibling": "b96",
+    "first_cross": 72.17728946759621,
+    "sustained": true,
+    "sustained_arc": 72.72007279364453,
+    "hold_steps": 18,
+    "left_target_after": {
+     "step": 147,
+     "arc_mm": 78.09012453418104,
+     "nearest": "b131"
+    }
+   },
+   {
+    "name": "J3",
+    "arc": 77.94823244753584,
+    "target": "b131",
+    "sibling": "b141",
+    "first_cross": 78.09012453418104,
+    "sustained": true,
+    "sustained_arc": 78.32952027246706,
+    "hold_steps": 110,
+    "left_target_after": null
+   }
+  ],
+  "n_junctions_passed": 3,
+  "n_junctions": 3,
+  "safety": {
+   "min_gap_mm": -0.005439199224427732,
+   "n_negative": 13,
+   "n_below_tol": 0,
+   "min_capsule_gap_mm": -0.7926168474837276,
+   "n_refinement_failed": 0,
+   "budget_aborts": 0,
+   "n_outside_wall": 0
+  },
+  "timing": {
+   "run_s": 19502.900923490524,
+   "mean_step_s": 75.58280537664429,
+   "p95_step_s": 111.5300241947174,
+   "max_step_s": 168.82536149024963
+  },
+  "resources": null,
+  "stalls": 3,
+  "ego_cycles": 0,
+  "eta": {
+   "n_fwd": 237,
+   "eta_median": 0.7826480273170724,
+   "eta_p25": 0.3441721941607395,
+   "eta_p75": 1.195072849281727,
+   "n_eta_below_0p3": 54,
+   "frac_eta_below_0p3": 0.22784810126582278
+  },
+  "peak_samples": 4391,
+  "control_modes": {}
+ }
+}

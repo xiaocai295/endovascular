@@ -1,0 +1,300 @@
+{
+ "T1_shared_endpoint": {
+  "pass": true,
+  "states": [
+   "transition",
+   "transition",
+   "transition",
+   "transition",
+   "transition"
+  ],
+  "note": "两分支共享端点，d_target≈d_sibling；深度<0.5mm 不确认进入"
+ },
+ "T2_sampling_invariance": {
+  "pass": true,
+  "rows": [
+   {
+    "p": [
+     0.3,
+     0.05,
+     0
+    ],
+    "d_seg": 0.05,
+    "depth": 0.3,
+    "d_seg_dense": 0.05,
+    "d_vertex_sparse": 0.30413812651491096,
+    "vertex_minus_seg": 0.25413812651491097
+   },
+   {
+    "p": [
+     1.7,
+     -0.1,
+     0
+    ],
+    "d_seg": 0.1,
+    "depth": 1.7000000000000002,
+    "d_seg_dense": 0.1,
+    "d_vertex_sparse": 1.70293863659264,
+    "vertex_minus_seg": 1.60293863659264
+   },
+   {
+    "p": [
+     5.2,
+     0.2,
+     0
+    ],
+    "d_seg": 0.2,
+    "depth": 5.2,
+    "d_seg_dense": 0.2,
+    "d_vertex_sparse": 4.804164859785725,
+    "vertex_minus_seg": 4.604164859785725
+   },
+   {
+    "p": [
+     8.9,
+     0.0,
+     0
+    ],
+    "d_seg": 0.0,
+    "depth": 8.9,
+    "d_seg_dense": 0.0,
+    "d_vertex_sparse": 1.0999999999999996,
+    "vertex_minus_seg": 1.0999999999999996
+   },
+   {
+    "p": [
+     0.0,
+     2.5,
+     0
+    ],
+    "d_seg": 2.5,
+    "depth": 0.0,
+    "d_seg_dense": 2.5,
+    "d_vertex_sparse": 2.5,
+    "vertex_minus_seg": 0.0
+   }
+  ],
+  "note": "连续投影在 2 点/密采样下逐位一致；旧顶点口径在段中部会高估"
+ },
+ "T3_target_entry": {
+  "pass": true,
+  "states": [
+   "transition",
+   "transition",
+   "transition",
+   "transition",
+   "entered_target"
+  ],
+  "final": "entered_target"
+ },
+ "T4_competitor_entry": {
+  "pass": true,
+  "states": [
+   "transition",
+   "transition",
+   "transition",
+   "transition",
+   "entered_competitor"
+  ],
+  "final": "entered_competitor"
+ },
+ "T5_no_single_frame": {
+  "pass": true,
+  "states": [
+   "transition",
+   "transition",
+   "transition",
+   "transition",
+   "transition"
+  ],
+  "note": "单帧进入不足以确认；需连续 3 帧"
+ },
+ "T6_bounded_retry": {
+  "pass": true,
+  "attempts_stop": "junction_entry_failed:J1_attempts_exhausted",
+  "no_progress_stop": "no_net_progress",
+  "starts": 7
+ },
+ "T7_real_trajectories": {
+  "v5_branch_131": {
+   "pass": true,
+   "counts": {
+    "J1": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    },
+    "J2": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    },
+    "J3": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    }
+   },
+   "first_competitor": {},
+   "expect_wrong_entry": false
+  },
+  "C_branch_75": {
+   "pass": true,
+   "counts": {
+    "J1": {
+     "entered_target": 13,
+     "entered_competitor": 0,
+     "transition": 18,
+     "approach": 91
+    },
+    "J2": {
+     "entered_target": 15,
+     "entered_competitor": 0,
+     "transition": 30,
+     "approach": 27
+    },
+    "J3": {
+     "entered_target": 22,
+     "entered_competitor": 0,
+     "transition": 34,
+     "approach": 24
+    },
+    "J4": {
+     "entered_target": 18,
+     "entered_competitor": 0,
+     "transition": 29,
+     "approach": 27
+    },
+    "J5": {
+     "entered_target": 12,
+     "entered_competitor": 0,
+     "transition": 18,
+     "approach": 36
+    }
+   },
+   "first_competitor": {},
+   "expect_wrong_entry": false
+  },
+  "A_branch_137": {
+   "pass": true,
+   "counts": {
+    "J1": {
+     "entered_target": 0,
+     "entered_competitor": 86,
+     "transition": 198,
+     "approach": 55
+    },
+    "J2": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 179
+    },
+    "J3": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    }
+   },
+   "first_competitor": {
+    "J1": {
+     "step": 129,
+     "s_w": 67.32348521968423,
+     "depth_target": 0.464912874180352,
+     "competitors": [
+      "b155"
+     ]
+    }
+   },
+   "expect_wrong_entry": true
+  },
+  "B_branch_37": {
+   "pass": true,
+   "counts": {
+    "J1": {
+     "entered_target": 0,
+     "entered_competitor": 51,
+     "transition": 231,
+     "approach": 45
+    },
+    "J2": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 98
+    },
+    "J3": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    },
+    "J4": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    },
+    "J5": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    },
+    "J6": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    },
+    "J7": {
+     "entered_target": 0,
+     "entered_competitor": 0,
+     "transition": 0,
+     "approach": 0
+    }
+   },
+   "first_competitor": {
+    "J1": {
+     "step": 129,
+     "s_w": 67.15834145967423,
+     "depth_target": 0.3747820490801572,
+     "competitors": [
+      "b155"
+     ]
+    }
+   },
+   "expect_wrong_entry": true
+  },
+  "v5_full_branch_131": {
+   "pass": true,
+   "counts": {
+    "J1": {
+     "entered_target": 11,
+     "entered_competitor": 0,
+     "transition": 26,
+     "approach": 50
+    },
+    "J2": {
+     "entered_target": 22,
+     "entered_competitor": 0,
+     "transition": 28,
+     "approach": 15
+    },
+    "J3": {
+     "entered_target": 68,
+     "entered_competitor": 0,
+     "transition": 26,
+     "approach": 19
+    }
+   },
+   "first_competitor": {},
+   "expect_wrong_entry": false
+  }
+ },
+ "ALL_PASS": true
+}

@@ -1,0 +1,61 @@
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux
+---------------------------------------
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.AnimationLoop.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Algorithm.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Intersection.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Response.Contact.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.LinearSolver.Direct.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.IO.Mesh.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.ODESolver.Backward.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Constraint.Lagrangian.Correction.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Topology.Mapping.so
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] found topology named meshLines_micro_guidewire
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] WireRestShape end init
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] found topology named meshLines_micro_catheter
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] WireRestShape end init
+[INFO]    [InterventionalRadiologyController(m_ircontroller)] 2 instrument(s) found (WireBeamInterpolation)
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[preflight] task=REG_branch_131 route=b1->b155->b154->b131 L=99.704 goal=[85.184, 126.972, 45.471] junctions=[('J1', 66.682), ('J2', 71.968), ('J3', 77.948)] path_clear_min=0.488mm init_rot=[4.002148315014479, 1.6951199159934145]
+[nav] 冷启动 arc=0.001 carc=0.000 goal_dist=63.229 max_steps=30 max_wall_min=470.0
+[nav 001] push                       arc=  0.290 lat= 0.11 carc=  0.000 v=7.0 w=0.0 xw=   0.10 xc=   0.00 gap=1.8293 cap=None gd=63.092 wall= 43.9s
+[nav 002] push                       arc=  0.728 lat= 0.43 carc=  0.000 v=7.0 w=0.0 xw=   1.02 xc=   0.00 gap=1.5937 cap=None gd=62.918 wall= 43.6s
+[nav 003] push                       arc=  1.425 lat= 0.60 carc=  0.000 v=7.0 w=0.0 xw=   1.95 xc=   0.00 gap=1.4357 cap=None gd=62.561 wall= 44.7s
+[nav 004] push                       arc=  2.257 lat= 0.71 carc=  0.000 v=7.0 w=0.0 xw=   2.87 xc=   0.00 gap=1.3503 cap=None gd=62.100 wall= 44.1s
+[nav 005] push                       arc=  3.079 lat= 0.74 carc=  0.000 v=7.0 w=0.0 xw=   3.80 xc=   0.00 gap=1.2990 cap=None gd=61.588 wall= 44.2s
+[nav 006] push                       arc=  4.034 lat= 0.74 carc=  0.000 v=7.0 w=0.0 xw=   4.72 xc=   0.00 gap=1.2656 cap=None gd=61.054 wall= 44.2s
+[nav 007] push                       arc=  4.694 lat= 0.73 carc=  0.000 v=2.0 w=1.5 xw=   5.64 xc=   0.00 gap=1.2446 cap=None gd=60.595 wall= 44.2s
+[nav 008] push                       arc=  5.179 lat= 0.74 carc=  0.000 v=2.0 w=1.5 xw=   5.91 xc=   0.00 gap=1.2514 cap=None gd=60.234 wall= 44.3s
+[nav 009] push                       arc=  5.578 lat= 0.74 carc=  0.000 v=2.0 w=1.5 xw=   6.17 xc=   0.00 gap=1.2786 cap=None gd=59.919 wall= 44.5s
+[nav 010] push                       arc=  6.122 lat= 0.71 carc=  0.000 v=7.0 w=1.5 xw=   6.44 xc=   0.00 gap=1.3206 cap=None gd=59.522 wall= 44.9s
+[nav 011] push                       arc=  6.847 lat= 0.65 carc=  0.000 v=7.0 w=1.5 xw=   7.36 xc=   0.00 gap=1.3376 cap=None gd=59.003 wall= 44.7s
+[nav 012] push                       arc=  7.578 lat= 0.66 carc=  0.000 v=7.0 w=1.5 xw=   8.28 xc=   0.00 gap=1.3274 cap=None gd=58.428 wall= 44.8s
+[nav 013] push                       arc=  8.219 lat= 1.34 carc=  0.716 v=7.0 w=1.5 xw=   9.21 xc=   0.00 gap=0.1791 cap=1.621 gd=58.000 wall= 45.2s
+[probe] step=14 arc=8.73 纯滚转标定
+[probe] roll_sign=+1 meas={'measured_rotation_rad': 0.09578218120844466, 'roll_sign': 1.0, 'arc_mm': 8.733546501754832}
+[nav 015] push                       arc=  9.139 lat= 1.41 carc=  1.023 v=6.3 w=0.0 xw=  10.13 xc=   1.18 gap=0.0200 cap=0.01 gd=56.834 wall= 45.7s
+[nav 016] push                       arc=  9.618 lat= 1.33 carc=  1.789 v=6.3 w=0.0 xw=  10.96 xc=   1.18 gap=0.0178 cap=0.008 gd=56.317 wall= 45.9s
+[checkpoint] arc_10.0mm step=17 arc=10.023 goal_dist=55.995
+[nav 017] push                       arc= 10.023 lat= 1.44 carc=  2.756 v=6.3 w=0.0 xw=  11.80 xc=   2.39 gap=0.0173 cap=0.008 gd=55.995 wall= 47.2s
+[nav 018] push                       arc= 10.614 lat= 1.55 carc=  3.621 v=6.3 w=0.0 xw=  12.63 xc=   3.52 gap=0.0199 cap=0.01 gd=55.202 wall= 47.1s
+[nav 019] push                       arc= 11.294 lat= 1.66 carc=  3.964 v=6.3 w=0.0 xw=  13.46 xc=   4.58 gap=0.0198 cap=0.01 gd=54.353 wall= 47.1s
+[nav 020] push                       arc= 12.207 lat= 1.67 carc=  4.996 v=6.3 w=0.0 xw=  14.29 xc=   4.58 gap=0.0200 cap=0.01 gd=53.339 wall= 47.9s
+[nav 021] push                       arc= 13.399 lat= 1.58 carc=  6.282 v=6.3 w=0.0 xw=  15.12 xc=   5.77 gap=0.0201 cap=0.01 gd=51.897 wall= 48.2s
+[nav 022] push                       arc= 14.215 lat= 1.53 carc=  7.370 v=6.3 w=0.0 xw=  15.95 xc=   6.89 gap=0.0201 cap=0.011 gd=51.006 wall= 48.7s
+[nav 023] push                       arc= 14.935 lat= 1.50 carc=  7.596 v=6.3 w=0.0 xw=  16.78 xc=   7.95 gap=0.0198 cap=0.01 gd=50.420 wall= 50.2s
+[nav 024] push                       arc= 15.630 lat= 1.47 carc=  8.525 v=6.3 w=0.0 xw=  17.62 xc=   7.95 gap=0.0200 cap=0.01 gd=49.819 wall= 48.6s
+[nav 025] push                       arc= 16.713 lat= 1.47 carc=  9.697 v=6.3 w=0.0 xw=  18.45 xc=   9.13 gap=0.0198 cap=0.01 gd=48.949 wall= 48.8s
+[nav 026] push                       arc= 17.426 lat= 1.50 carc= 10.607 v=6.3 w=0.0 xw=  19.28 xc=  10.24 gap=0.0178 cap=0.009 gd=48.559 wall= 50.7s
+[nav 027] push                       arc= 17.787 lat= 1.52 carc= 10.682 v=6.3 w=0.0 xw=  20.11 xc=  11.29 gap=0.0181 cap=0.008 gd=48.312 wall= 51.4s
+[nav 028] push                       arc= 18.267 lat= 1.58 carc= 11.413 v=6.3 w=0.0 xw=  20.94 xc=  11.29 gap=0.0200 cap=0.01 gd=47.970 wall= 51.3s
+[nav 029] push                       arc= 19.270 lat= 1.63 carc= 12.406 v=6.3 w=0.0 xw=  21.77 xc=  12.47 gap=0.0178 cap=0.009 gd=47.470 wall= 51.3s
+[nav 030] push                       arc= 19.945 lat= 1.58 carc= 13.144 v=6.3 w=0.0 xw=  22.61 xc=  13.58 gap=0.0167 cap=0.007 gd=47.228 wall= 50.2s
+{"task_id": "REG_branch_131", "n_env_steps": 31, "n_substeps": 1320, "stop_reason": "max_nav_steps", "arrived": false, "max_arc_mm": 19.944574710651533, "final_arc_mm": 19.944574710651533, "final_cath_arc_mm": 13.144165261941628, "final_goal_distance_mm": 47.22774337679839, "min_surface_gap_all_substeps_mm": 0.01526091054829816, "n_substeps_below_minus_tol": 0, "n_refinement_failed_substeps": 0}
