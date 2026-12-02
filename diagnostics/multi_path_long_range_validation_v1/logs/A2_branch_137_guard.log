@@ -185,3 +185,63 @@ Using environment variable SOFA_ROOT: /data1/wangtao/lerobot_training/endovascul
 [nav 150] jr_backout[J1]             arc= 67.264 lat= 4.70 carc= 67.132 v=-2.5 w=0.0 xw=  70.65 xc=  72.25 gap=0.0171 cap=-0.034 gd=39.055 wall= 66.1s
 [nav 151] jr_backout[J1]             arc= 67.272 lat= 4.94 carc= 67.048 v=-2.5 w=0.0 xw=  70.32 xc=  72.25 gap=0.0152 cap=0.006 gd=39.020 wall= 66.5s
 [nav 152] jr_backout[J1]             arc= 67.265 lat= 4.73 carc= 67.047 v=-2.5 w=0.0 xw=  69.99 xc=  72.25 gap=0.0023 cap=-0.008 gd=39.121 wall= 67.0s
+[nav 153] jr_backout[J1]             arc= 67.245 lat= 4.99 carc= 67.045 v=-2.5 w=0.0 xw=  69.66 xc=  72.25 gap=0.0116 cap=0.001 gd=39.123 wall= 67.6s
+[nav 154] jr_backout_done            arc= 67.213 lat= 5.24 carc= 66.948 v=0.0 w=0.0 xw=  69.33 xc=  72.25 gap=0.0088 cap=-0.001 gd=39.159 wall= 67.1s
+[nav 155] jr_roll[J1#0]              arc= 67.149 lat= 5.35 carc= 66.948 v=0.0 w=0.0 xw=  69.33 xc=  72.25 gap=0.0145 cap=0.005 gd=39.191 wall= 67.5s
+[nav 156] jr_roll[J1#0]              arc= 67.146 lat= 5.48 carc= 66.948 v=0.0 w=0.0 xw=  69.33 xc=  72.25 gap=0.0142 cap=0.003 gd=39.190 wall= 68.2s
+[nav 157] jr_roll[J1#0]              arc= 67.146 lat= 5.64 carc= 66.948 v=0.0 w=0.0 xw=  69.33 xc=  72.25 gap=0.0123 cap=0.0 gd=39.187 wall= 68.2s
+[nav 158] jr_push[J1#0]              arc= 67.146 lat= 5.68 carc= 66.948 v=1.4 w=1.5 xw=  69.33 xc=  72.25 gap=0.0161 cap=0.004 gd=39.186 wall= 68.2s
+[nav 159] jr_push[J1#0]              arc= 67.146 lat= 5.77 carc= 66.948 v=1.4 w=1.5 xw=  69.51 xc=  72.25 gap=0.0192 cap=0.006 gd=39.183 wall= 67.8s
+[nav 160] jr_push[J1#0]              arc= 67.146 lat= 5.93 carc= 66.948 v=1.4 w=1.5 xw=  69.70 xc=  72.25 gap=0.0159 cap=-0.001 gd=39.187 wall= 67.9s
+[nav 161] jr_push[J1#0]              arc= 67.146 lat= 6.09 carc= 66.948 v=1.4 w=-1.5 xw=  69.88 xc=  72.25 gap=0.0142 cap=-0.01 gd=39.190 wall= 67.9s
+[nav 162] jr_retry[J1#1]             arc= 67.146 lat= 6.21 carc= 66.948 v=0.0 w=0.0 xw=  70.07 xc=  72.25 gap=0.0161 cap=-0.0 gd=39.184 wall= 67.8s
+[nav 163] jr_backout[J1]             arc= 67.146 lat= 6.06 carc= 66.922 v=-2.5 w=0.0 xw=  70.07 xc=  72.25 gap=0.0160 cap=0.008 gd=39.191 wall= 68.8s
+[nav 164] jr_backout[J1]             arc= 67.115 lat= 6.19 carc= 66.849 v=-2.5 w=0.0 xw=  69.74 xc=  72.25 gap=0.0135 cap=0.005 gd=39.230 wall= 69.5s
+[nav 165] jr_backout[J1]             arc= 67.047 lat= 6.30 carc= 66.849 v=-2.5 w=0.0 xw=  69.41 xc=  72.25 gap=0.0121 cap=0.002 gd=39.274 wall= 69.0s
+[nav 166] jr_backout[J1]             arc= 67.047 lat= 6.37 carc= 66.849 v=-2.5 w=0.0 xw=  69.08 xc=  72.25 gap=0.0183 cap=0.009 gd=39.285 wall= 67.1s
+[nav 167] jr_backout[J1]             arc= 67.047 lat= 6.32 carc= 66.849 v=-2.5 w=0.0 xw=  68.75 xc=  72.25 gap=0.0168 cap=0.005 gd=39.317 wall= 68.2s
+[nav 168] jr_backout[J1]             arc= 67.047 lat= 6.29 carc= 66.849 v=-2.5 w=0.0 xw=  68.42 xc=  72.25 gap=0.0061 cap=-0.002 gd=39.289 wall= 68.5s
+[nav 169] jr_backout[J1]             arc= 67.047 lat= 6.22 carc= 66.782 v=-2.5 w=0.0 xw=  68.09 xc=  72.25 gap=0.0104 cap=0.001 gd=39.269 wall= 68.1s
+[nav 170] jr_backout[J1]             arc= 67.055 lat= 6.09 carc= 66.751 v=-2.5 w=0.0 xw=  67.76 xc=  72.25 gap=0.0160 cap=0.006 gd=39.276 wall= 68.6s
+[nav 171] jr_backout[J1]             arc= 67.109 lat= 5.91 carc= 66.751 v=-2.5 w=0.0 xw=  67.43 xc=  72.25 gap=0.0179 cap=0.008 gd=39.255 wall= 68.0s
+[nav 172] jr_backout[J1]             arc= 67.134 lat= 5.75 carc= 66.751 v=-2.5 w=0.0 xw=  67.10 xc=  72.25 gap=0.0149 cap=0.006 gd=39.263 wall= 66.7s
+[nav 173] jr_backout[J1]             arc= 67.146 lat= 5.57 carc= 66.751 v=-2.5 w=0.0 xw=  66.77 xc=  72.25 gap=0.0127 cap=0.005 gd=39.274 wall= 66.5s
+[nav 174] jr_backout[J1]             arc= 67.146 lat= 5.31 carc= 66.751 v=-2.5 w=0.0 xw=  66.44 xc=  72.25 gap=0.0105 cap=-0.001 gd=39.300 wall= 66.3s
+[nav 175] jr_backout[J1]             arc= 67.146 lat= 5.04 carc= 66.751 v=-2.5 w=0.0 xw=  66.11 xc=  72.25 gap=0.0035 cap=-0.006 gd=39.297 wall= 65.8s
+[nav 176] jr_backout[J1]             arc= 67.146 lat= 4.76 carc= 66.751 v=-2.5 w=0.0 xw=  65.78 xc=  72.25 gap=0.0192 cap=0.01 gd=39.337 wall= 65.1s
+[nav 177] jr_backout[J1]             arc= 67.146 lat= 4.52 carc= 66.751 v=-2.5 w=0.0 xw=  65.45 xc=  72.25 gap=0.0159 cap=0.007 gd=39.372 wall= 65.5s
+[nav 178] jr_backout[J1]             arc= 67.160 lat= 4.23 carc= 66.751 v=-2.5 w=0.0 xw=  65.12 xc=  72.25 gap=0.0176 cap=0.009 gd=39.417 wall= 65.3s
+
+########## SIG 2 - SIGINT: interactive attention signal, probably a ctrl+c ##########
+  sofa::helper::BackTrace::sig(int)
+  _PyObject_GenericGetAttrWithDict
+  _PyEval_EvalFrameDefault
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyEval_EvalCodeWithName
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyEval_EvalCodeWithName
+  _PyEval_EvalFrameDefault
+  _PyEval_EvalCodeWithName
+  _PyObject_FastCallDict
+  _PyObject_Call_Prepend
+  _PyObject_MakeTpCall
+  _PyEval_EvalFrameDefault
+  _PyEval_EvalCodeWithName
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyFunction_Vectorcall
+  _PyEval_EvalFrameDefault
+  _PyEval_EvalCodeWithName
+  PyEval_EvalCodeEx
+  PyEval_EvalCode
+  PyRun_SimpleFileExFlags
+  Py_BytesMain
+  __libc_start_main

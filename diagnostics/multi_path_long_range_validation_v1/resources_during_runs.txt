@@ -1,0 +1,34 @@
+== time ==
+2026-12-01 13:31:33 CST
+== uptime/load ==
+ 13:31:33 up 98 days,  2:36,  6 users,  load average: 14.94, 12.68, 12.21
+== nproc ==
+128
+== memory ==
+               total        used        free      shared  buff/cache   available
+Mem:         1031692      114354      189907        4393      727430      906839
+Swap:              0           0           0
+== my sofa/runner processes ==
+  85726       1    1  104  0.0 630468      00:09 python diagnostics/multi_path_long_range_validation_v1/runner_mp.py --task /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/tasks/task_C_branch_75.json --outdir /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75 --seed 0 --tip B
+3525204       1    1  100  0.0 667560      21:17 python diagnostics/multi_path_long_range_validation_v1/runner_mp.py --task /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/tasks/task_A_branch_137.json --outdir /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/A_branch_137 --seed 0 --tip B
+3525215       1    1  100  0.0 666244      21:17 python diagnostics/multi_path_long_range_validation_v1/runner_mp.py --task /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/tasks/task_B_branch_37.json --outdir /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/B_branch_37 --seed 0 --tip B
+3251576       1    1  0.0  0.0  4324 48-20:40:17 bash /tmp/cleanup_orphan_sofa.sh 600
+== top 8 cpu processes (all users, read-only) ==
+    PID USER     NLWP %CPU %MEM   RSS COMMAND
+  85726 wangtao     1  104  0.0 631312 python diagnostics/multi_path_long_range_validation_v1/runner_mp.py --task /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/tasks/task_C_branch_75.json --outdir /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75 --seed 0 --tip B
+4040605 wangwen+   32  100  0.8 9222932 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4040606 wangwen+   32  100  0.8 9301892 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4040607 wangwen+   32  100  0.8 9499904 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4040608 wangwen+   32  100  0.8 9235120 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+3525204 wangtao     1  100  0.0 667560 python diagnostics/multi_path_long_range_validation_v1/runner_mp.py --task /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/tasks/task_A_branch_137.json --outdir /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/A_branch_137 --seed 0 --tip B
+3525215 wangtao     1  100  0.0 666244 python diagnostics/multi_path_long_range_validation_v1/runner_mp.py --task /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/tasks/task_B_branch_37.json --outdir /data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/B_branch_37 --seed 0 --tip B
+4045179 wangwen+    4 13.5  0.1 1922992 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=109, pipe_handle=119) --multiprocessing-fork
+== gpu ==
+0, NVIDIA A800-SXM4-80GB, 9773 MiB, 81920 MiB, 0 %
+1, NVIDIA A800-SXM4-80GB, 4 MiB, 81920 MiB, 0 %
+2, NVIDIA A800-SXM4-80GB, 4 MiB, 81920 MiB, 0 %
+3, NVIDIA A800-SXM4-80GB, 4 MiB, 81920 MiB, 0 %
+4, NVIDIA A800-SXM4-80GB, 63325 MiB, 81920 MiB, 98 %
+5, NVIDIA A800-SXM4-80GB, 63321 MiB, 81920 MiB, 98 %
+6, NVIDIA A800-SXM4-80GB, 63321 MiB, 81920 MiB, 100 %
+7, NVIDIA A800-SXM4-80GB, 63329 MiB, 81920 MiB, 97 %

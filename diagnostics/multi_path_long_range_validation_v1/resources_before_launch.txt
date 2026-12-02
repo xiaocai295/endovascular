@@ -1,0 +1,31 @@
+== time ==
+2026-12-01 13:06:06 CST
+== uptime/load ==
+ 13:06:06 up 98 days,  2:11,  6 users,  load average: 14.95, 12.94, 11.83
+== nproc ==
+128
+== memory ==
+               total        used        free      shared  buff/cache   available
+Mem:         1031692      112716      215728        4393      703247      908476
+Swap:              0           0           0
+== my sofa/runner processes ==
+3251576       1    1  0.0  0.0  4324 48-20:14:50 bash /tmp/cleanup_orphan_sofa.sh 600
+== top 8 cpu processes (all users, read-only) ==
+    PID USER     NLWP %CPU %MEM   RSS COMMAND
+4040605 wangwen+   32  100  0.8 9222932 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4040606 wangwen+   32  100  0.8 9301828 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4040607 wangwen+   32  100  0.8 9499904 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4040608 wangwen+   32  100  0.8 9235120 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -u /home/wangwenlong/Project/pi05-g1/.venv/bin/lerobot-train --config_path=/home/wangwenlong/Project/PI05_G1/010/pi05_g1_010.yaml --output_dir=/data1/wangwenlong/pi05_g1/010-full/train --job_name=010-full --steps=6000 --batch_size=8 --save_freq=1000 --log_freq=50 --policy.path=/home/wangwenlong/Project/models/pi05_base --policy.gradient_checkpointing=true
+4045194 wangwen+    4 13.6  0.1 1831388 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=109, pipe_handle=135) --multiprocessing-fork
+4045179 wangwen+    4 13.5  0.1 1908668 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=109, pipe_handle=119) --multiprocessing-fork
+4045184 wangwen+    4 13.5  0.1 1924748 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=109, pipe_handle=123) --multiprocessing-fork
+4045185 wangwen+    4 13.5  0.1 2063936 /home/wangwenlong/Project/pi05-g1/.venv/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=109, pipe_handle=123) --multiprocessing-fork
+== gpu ==
+0, NVIDIA A800-SXM4-80GB, 9773 MiB, 81920 MiB, 0 %
+1, NVIDIA A800-SXM4-80GB, 4 MiB, 81920 MiB, 0 %
+2, NVIDIA A800-SXM4-80GB, 4 MiB, 81920 MiB, 0 %
+3, NVIDIA A800-SXM4-80GB, 4 MiB, 81920 MiB, 0 %
+4, NVIDIA A800-SXM4-80GB, 63325 MiB, 81920 MiB, 100 %
+5, NVIDIA A800-SXM4-80GB, 63321 MiB, 81920 MiB, 100 %
+6, NVIDIA A800-SXM4-80GB, 63321 MiB, 81920 MiB, 100 %
+7, NVIDIA A800-SXM4-80GB, 63329 MiB, 81920 MiB, 100 %

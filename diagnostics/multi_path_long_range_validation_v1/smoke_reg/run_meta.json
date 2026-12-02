@@ -1,0 +1,63 @@
+{
+ "pid": 2674882,
+ "ppid": 2674879,
+ "argv": [
+  "diagnostics/multi_path_long_range_validation_v1/runner_mp.py",
+  "--task",
+  "diagnostics/multi_path_long_range_validation_v1/tasks/task_REG_branch_131.json",
+  "--outdir",
+  "diagnostics/multi_path_long_range_validation_v1/smoke_reg",
+  "--seed",
+  "0",
+  "--tip",
+  "B",
+  "--max-nav-steps",
+  "3"
+ ],
+ "cwd": "/data1/wangtao/lerobot_training/endovascular",
+ "hostname": "10-123-208-59",
+ "n_cpu": 128,
+ "seed": 0,
+ "tip": "B",
+ "task_file": "diagnostics/multi_path_long_range_validation_v1/tasks/task_REG_branch_131.json",
+ "task_sha256": "f25b4600b1a5faed02beefcdf3554568f3e373953cbb4c5ab82f894fa4fe7596",
+ "task_id": "REG_branch_131",
+ "reference_path": {
+  "branch": "brain_branch_131",
+  "file": "data/ica_paths/brain_ca_dfr/brain_branch_131_smoothed.npy",
+  "units": "m",
+  "sha256": "c22dc2424552ab659cc61faa952df51aa634421125ade98d99e8eb2b57eea4a5",
+  "n_points": 1008,
+  "length_mm": 99.70422382597008,
+  "start_mm": [
+   57.28000029921532,
+   86.30000054836273,
+   5.909999832510948
+  ],
+  "end_mm": [
+   85.18409729003906,
+   126.97209417819977,
+   45.471400022506714
+  ],
+  "goal_mm": [
+   85.1841,
+   126.9721,
+   45.4714
+  ]
+ },
+ "device_profile": "simplified_research_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "tol_mm": 0.02,
+ "safety_step_mm": 0.02,
+ "step_dt": 0.132,
+ "max_nav_steps": 3,
+ "max_wall_min": 470.0,
+ "started_at": "2026-12-01 13:02:18",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "DISPLAY": ":99"
+ }
+}
