@@ -1,0 +1,72 @@
+{
+ "jx_mode": "script",
+ "prefix_steps": 13,
+ "protocol": "e1",
+ "g2_depth_mm": 2.0,
+ "phases": [
+  {
+   "name": "hold_zero",
+   "n": 4,
+   "v_w": 0.0,
+   "w_w": 0.0,
+   "v_c": 0.0
+  },
+  {
+   "name": "roll_pos",
+   "n": 2,
+   "v_w": 0.0,
+   "w_w": 2.0,
+   "v_c": 0.0
+  },
+  {
+   "name": "roll_neg",
+   "n": 2,
+   "v_w": 0.0,
+   "w_w": -2.0,
+   "v_c": 0.0
+  },
+  {
+   "name": "roll_pos2",
+   "n": 2,
+   "v_w": 0.0,
+   "w_w": 2.0,
+   "v_c": 0.0
+  },
+  {
+   "name": "push_low",
+   "n": 3,
+   "v_w": 1.4,
+   "w_w": 0.0,
+   "v_c": 0.0
+  },
+  {
+   "name": "settle",
+   "n": 1,
+   "v_w": 0.0,
+   "w_w": 0.0,
+   "v_c": 0.0
+  }
+ ],
+ "tip_length_mm": 1.2566370614359244,
+ "argv": [
+  "diagnostics/junction_coupled_control_v1/runner_jx.py",
+  "--task",
+  "diagnostics/junction_coupled_control_v1/tasks/task_A_branch_137.json",
+  "--outdir",
+  "diagnostics/junction_coupled_control_v1/runs/prefix_check13",
+  "--seed",
+  "0",
+  "--tip",
+  "B",
+  "--jx-mode",
+  "script",
+  "--prefix-steps",
+  "13",
+  "--protocol",
+  "e1",
+  "--max-nav-steps",
+  "15",
+  "--max-wall-min",
+  "25"
+ ]
+}

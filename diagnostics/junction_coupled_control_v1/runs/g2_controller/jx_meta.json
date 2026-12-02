@@ -1,0 +1,27 @@
+{
+ "jx_mode": "controller",
+ "prefix_steps": 124,
+ "protocol": "none",
+ "g2_depth_mm": 2.0,
+ "phases": null,
+ "tip_length_mm": 1.2566370614359244,
+ "argv": [
+  "diagnostics/junction_coupled_control_v1/runner_jx.py",
+  "--task",
+  "/data1/wangtao/lerobot_training/endovascular/diagnostics/junction_coupled_control_v1/tasks/task_A_branch_137.json",
+  "--outdir",
+  "/data1/wangtao/lerobot_training/endovascular/diagnostics/junction_coupled_control_v1/runs/g2_controller",
+  "--seed",
+  "0",
+  "--tip",
+  "B",
+  "--jx-mode",
+  "controller",
+  "--max-nav-steps",
+  "200",
+  "--max-wall-min",
+  "280",
+  "--g2-depth",
+  "2.0"
+ ]
+}

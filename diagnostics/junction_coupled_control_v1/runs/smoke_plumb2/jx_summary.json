@@ -1,0 +1,277 @@
+{
+ "jx_mode": "script",
+ "protocol": "e1",
+ "prefix_steps": 2,
+ "stop_reason": "max_nav_steps",
+ "n_env_steps": 3,
+ "n_substeps": 176,
+ "phases": [
+  {
+   "name": "hold_zero",
+   "step0": 2,
+   "step1": 4,
+   "n": 3,
+   "arc0": 0.5303878717583843,
+   "arc1": 0.7414315612601262,
+   "expo0": 1.0240000000000005,
+   "expo1": 1.0240000000000005,
+   "depths": [
+    {
+     "b156": 10.073886303791816,
+     "b155": 1.8209523703326744
+    },
+    {
+     "b156": 10.073886303791816,
+     "b155": 1.8209523703326744
+    },
+    {
+     "b156": 10.073886303791816,
+     "b155": 1.8209523703326744
+    }
+   ],
+   "d_arc_mm": 0.2110436895017419,
+   "d_expo_mm": 0.0,
+   "tip_move_mm": 0.249693498970095
+  }
+ ],
+ "phase_events": [],
+ "g2": {
+  "junction": "J1",
+  "target": null,
+  "depth_min": 2.0,
+  "confirmed_step": null,
+  "max_depth_mm": 0.0,
+  "verified": false,
+  "hold_count": 0,
+  "lost_after_confirm": 0,
+  "events": []
+ },
+ "align_events": [],
+ "calib_events": [],
+ "calib_summary": null,
+ "jr_events": [],
+ "roll_steps_used": null,
+ "jr_attempts": null,
+ "final": {
+  "step": 4,
+  "phase": "nav",
+  "mode": "script:hold_zero",
+  "action": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "xtips_mm": [
+   1.0240000000000005,
+   0.0
+  ],
+  "rotations_rad": [
+   4.002148315014479,
+   1.6951199159934145
+  ],
+  "tip_pos_mm": [
+   56.91879014935907,
+   86.22980343246631,
+   6.71859922439788
+  ],
+  "tip_tangent": [
+   -0.3933331943037494,
+   -0.4755673458690617,
+   0.7868447736382731
+  ],
+  "cath_tip_pos_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "cath_tip_tangent": [
+   -0.3300825309503963,
+   0.4101025384535226,
+   0.8502125797207176
+  ],
+  "arc_mm": 0.7414315612601262,
+  "lateral_mm": 0.48072165263864725,
+  "cath_arc_mm": 2.7349857887206133e-08,
+  "cath_lateral_mm": 6.461703095486876e-07,
+  "material_mm": 1.0240000000000005,
+  "cath_material_mm": 0.0,
+  "rotation_rad": 4.002148315014479,
+  "cath_rotation_rad": 1.6951199159934145,
+  "exposure_material_mm": 1.0240000000000005,
+  "tip_spatial_distance_mm": 0.8883877644308306,
+  "tip_angle_vs_path_deg": 43.9293903357662,
+  "tip_motion": {
+   "tip_motion_mm": 0.249693498970095,
+   "tip_motion_dir": [
+    -0.409614389227598,
+    -0.15950373379551694,
+    0.8982063298836135
+   ],
+   "tip_motion_angle_vs_path_deg": 37.87955612793792
+  },
+  "free_segment": {
+   "free_rest_mm": 1.0240000000000005,
+   "valid": false,
+   "reason": "insertion_too_shallow_for_free_segment",
+   "free_arc_mm": null,
+   "free_arc_minus_rest_mm": null,
+   "free_chord_mm": null,
+   "free_arc_over_chord": null,
+   "free_turn_total_deg": null,
+   "free_max_kappa_1_per_mm": null
+  },
+  "curvature_1_per_mm": 0.42689369519850806,
+  "goal_distance_mm": 52.10108537305504,
+  "branch": {
+   "distances_mm": {
+    "b1": 0.4632,
+    "b156": 42.6371,
+    "b153": 35.1249,
+    "b137": 36.7282,
+    "b155": 42.9145,
+    "b48": 43.0898,
+    "b85": 31.2598,
+    "b8": 51.1371,
+    "b81": 52.2575
+   },
+   "nearest": "b1",
+   "margin_mm": 30.7966
+  },
+  "safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 1.5507094413496942,
+   "n_active": 11,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.09385594208321231,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null,
+   "worst_material_mm": 1.024000000000001,
+   "worst_point": [
+    56.91879014935854,
+    86.22980343246614,
+    6.718599224398112
+   ]
+  },
+  "capsule": null,
+  "capsule_slack_mm": 0.0,
+  "capsule_curve_stretch": 1.000000000000002,
+  "sign_audit": {
+   "n_calls": 2,
+   "n_points": 12,
+   "n_face": 11,
+   "n_edge": 1,
+   "n_vertex": 0,
+   "n_degenerate": 0,
+   "n_ray_checked": 0,
+   "n_ray_inside": 0,
+   "n_ray_outside": 0,
+   "n_ray_undecided": 0,
+   "n_ambiguous": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 0.0012884140014648438,
+   "examples": []
+  },
+  "mapping_consistency": {
+   "max_abs_radius_diff": 0.0,
+   "n_radius_mismatch": 0,
+   "max_abs_xpl_diff_vs_python_reconstruction": 0.0,
+   "n_id_mismatch_vs_python": 0,
+   "n_active": 11,
+   "n_inactive": 2991
+  },
+  "lcp": {
+   "iterations": null,
+   "residual": null,
+   "available": false,
+   "note": "SOFA v23.06 未暴露逐次迭代数/残差（null=不可取得，不是0）"
+  },
+  "controller": {
+   "mode": "script:hold_zero",
+   "tip_angle_vs_path_deg": 43.9293903357662,
+   "goal_distance_mm": 52.1547999219901
+  },
+  "step_wall_s": 43.055322885513306,
+  "safety_stopped": false,
+  "jx": {
+   "hook_chord_mm": 0.8883877644308362,
+   "tip_turn_vs_axis_deg": null,
+   "hook_perp": null,
+   "hook_angle_vs_desired_rad": null,
+   "axis": null,
+   "wire_tip_to_cath_axis_mm": null,
+   "tip_pair_distance_mm": 0.8883877644308306,
+   "entry": {
+    "J1": {
+     "state": "approach",
+     "proj": {
+      "b156": {
+       "d_mm": 42.637107055172024,
+       "depth_mm": 10.073886303791816,
+       "inside": false,
+       "radius_mm": 0.7950953245162964
+      },
+      "b155": {
+       "d_mm": 42.914488720625876,
+       "depth_mm": 1.8209523703326744,
+       "inside": false,
+       "radius_mm": 0.8014875054359436
+      }
+     }
+    },
+    "J2": {
+     "state": "approach",
+     "proj": {
+      "b153": {
+       "d_mm": 35.12492959310163,
+       "depth_mm": 14.185173304606256,
+       "inside": false,
+       "radius_mm": 0.506263256072998
+      },
+      "b48": {
+       "d_mm": 43.08976866449153,
+       "depth_mm": 0.0,
+       "inside": false,
+       "radius_mm": 0.7889078259468079
+      }
+     }
+    },
+    "J3": {
+     "state": "approach",
+     "proj": {
+      "b137": {
+       "d_mm": 36.72817320017757,
+       "depth_mm": 0.0,
+       "inside": false,
+       "radius_mm": 0.5551930069923401
+      },
+      "b85": {
+       "d_mm": 31.259784464687023,
+       "depth_mm": 15.36822747952731,
+       "inside": false,
+       "radius_mm": 0.4163985848426819
+      }
+     }
+    }
+   },
+   "wire_tip_to_cath_axis_error": "IndexError: index -1 is out of bounds for axis 0 with size 0",
+   "requested_action": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "executed_action_last_substep": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "action_modified_by_sim": false,
+   "script_phase": "hold_zero"
+  }
+ }
+}

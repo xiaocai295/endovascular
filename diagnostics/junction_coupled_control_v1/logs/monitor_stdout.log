@@ -1,0 +1,2 @@
+mkdir: /home/wangtao/.trae-cn-server/bin/stable-7e0c0085ff782a64b30b0d5ce204a53492751f15-debian10/modules/ai-agent/libselinux.so.1: no version information available (required by mkdir)
+monitor_start ts=20261202_001440 runs=e1_coupling e2_support e3e4_entry_recovery out=/data1/wangtao/lerobot_training/endovascular/diagnostics/junction_coupled_control_v1/logs/monitor_20261202_001440.jsonl

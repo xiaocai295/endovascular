@@ -1,0 +1,942 @@
+{
+ "v5_branch_131": {
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/long_range_dual_nav_v5/run_goal",
+  "stop_reason": "goal_reached",
+  "arrived": true,
+  "n_env_steps": 259,
+  "n_substeps": 11352,
+  "final_arc_mm": 97.83974651488279,
+  "reference_length_mm": 99.70422382597008,
+  "final_goal_distance_mm": 1.9967730639035732,
+  "final_tip_mm": [
+   84.91507364588634,
+   125.01261376976016,
+   45.197281042203095
+  ],
+  "final_cath_tip_mm": [
+   83.6090031854911,
+   115.12854071724918,
+   39.80925722604061
+  ],
+  "final_lateral_mm": 0.632365689320487,
+  "final_branch": {
+   "distances_mm": {
+    "b1": 18.7831,
+    "b155": 19.065,
+    "b156": 19.065,
+    "b154": 15.4071,
+    "b96": 19.4053,
+    "b131": 0.6532,
+    "b141": 3.2745,
+    "b126": 1.9967,
+    "b132": 1.9967
+   },
+   "nearest": "b131",
+   "margin_mm": 1.3435
+  },
+  "arrival": {
+   "step": 258,
+   "arc_mm": 97.83974651488279,
+   "goal_distance_mm": 1.9967730639035732,
+   "lateral_mm": 0.632365689320487,
+   "branch": {
+    "distances_mm": {
+     "b1": 18.7831,
+     "b155": 19.065,
+     "b156": 19.065,
+     "b154": 15.4071,
+     "b96": 19.4053,
+     "b131": 0.6532,
+     "b141": 3.2745,
+     "b126": 1.9967,
+     "b132": 1.9967
+    },
+    "nearest": "b131",
+    "margin_mm": 1.3435
+   },
+   "criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "definition": "导丝真实尖端到 manifest goal 的欧氏距离 <= 2.0 mm，同时参考路径弧长 >= length-2.0 mm 且横向偏差 <= 1.0 mm，且当步安全检查通过、无安全锁存；到达前不得更换目标点。"
+   }
+  },
+  "topology_route": [
+   {
+    "branch": "b1",
+    "n": 119,
+    "step0": 0,
+    "step1": 118,
+    "s0": 0.0014772498927324098,
+    "s1": 65.81402968233292
+   },
+   {
+    "branch": "b155",
+    "n": 7,
+    "step0": 119,
+    "step1": 125,
+    "s0": 67.19202526441235,
+    "s1": 71.28898158419337
+   },
+   {
+    "branch": "b154",
+    "n": 2,
+    "step0": 126,
+    "step1": 127,
+    "s0": 71.89085564750468,
+    "s1": 72.17728946759621
+   },
+   {
+    "branch": "b155",
+    "n": 1,
+    "step0": 128,
+    "step1": 128,
+    "s0": 72.41990583687661,
+    "s1": 72.41990583687661
+   },
+   {
+    "branch": "b154",
+    "n": 18,
+    "step0": 129,
+    "step1": 146,
+    "s0": 72.72007279364453,
+    "s1": 77.94747101861991
+   },
+   {
+    "branch": "b131",
+    "n": 112,
+    "step0": 147,
+    "step1": 258,
+    "s0": 78.09012453418104,
+    "s1": 97.83974651488279
+   }
+  ],
+  "junctions": [
+   {
+    "name": "J1",
+    "junction_arc_mm": 66.6819157380075,
+    "target": "b155",
+    "sibling": "b156",
+    "first_projection_cross": {
+     "step": 119,
+     "arc_mm": 67.19202526441235,
+     "lateral_mm": 0.8046657399239991,
+     "nearest": "b155",
+     "min_gap_mm": 0.012281915831055479
+    },
+    "sustained_entry": {
+     "index": 120,
+     "step": 120,
+     "arc_mm": 67.79001135250098,
+     "lateral_mm": 0.6900505989489703,
+     "d_target_mm": 0.7696,
+     "d_sibling_mm": 1.2863,
+     "lead_mm": 0.5167,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 7,
+    "target_max_arc_mm": 72.41990583687661,
+    "left_target_after": {
+     "step": 126,
+     "arc_mm": 71.89085564750468,
+     "nearest": "b154"
+    }
+   },
+   {
+    "name": "J2",
+    "junction_arc_mm": 71.96803623199908,
+    "target": "b154",
+    "sibling": "b96",
+    "first_projection_cross": {
+     "step": 127,
+     "arc_mm": 72.17728946759621,
+     "lateral_mm": 0.49854963734369523,
+     "nearest": "b154",
+     "min_gap_mm": 0.017441720209961098
+    },
+    "sustained_entry": {
+     "index": 129,
+     "step": 129,
+     "arc_mm": 72.72007279364453,
+     "lateral_mm": 0.7004658968966824,
+     "d_target_mm": 0.7397,
+     "d_sibling_mm": 1.0306,
+     "lead_mm": 0.29089999999999994,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 18,
+    "target_max_arc_mm": 77.94747101861991,
+    "left_target_after": {
+     "step": 147,
+     "arc_mm": 78.09012453418104,
+     "nearest": "b131"
+    }
+   },
+   {
+    "name": "J3",
+    "junction_arc_mm": 77.94823244753584,
+    "target": "b131",
+    "sibling": "b141",
+    "first_projection_cross": {
+     "step": 147,
+     "arc_mm": 78.09012453418104,
+     "lateral_mm": 0.7182902969360406,
+     "nearest": "b131",
+     "min_gap_mm": 0.011532290252124211
+    },
+    "sustained_entry": {
+     "index": 149,
+     "step": 149,
+     "arc_mm": 78.32952027246706,
+     "lateral_mm": 0.6966148327433314,
+     "d_target_mm": 0.6936,
+     "d_sibling_mm": 0.8588,
+     "lead_mm": 0.1652,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 110,
+    "target_max_arc_mm": 97.83974651488279,
+    "left_target_after": null
+   }
+  ],
+  "final_exposure_material_mm": 13.815097759991303,
+  "min_surface_gap_all_substeps_mm": -0.005439199224427732,
+  "n_substeps_below_minus_tol": 0,
+  "n_refinement_failed_substeps": 0,
+  "sign_fix": {
+   "n_calls": 4745144,
+   "n_points": 30450369,
+   "n_face": 29723100,
+   "n_edge": 727265,
+   "n_vertex": 4,
+   "n_degenerate": 0,
+   "n_ray_checked": 65,
+   "n_ray_inside": 65,
+   "n_ray_outside": 0,
+   "n_ray_undecided": 0,
+   "n_ambiguous": 0,
+   "n_flipped_vs_face_normal": 65,
+   "elapsed_s": 1770.6578373908997,
+   "examples": [
+    {
+     "point": [
+      80.06668862444715,
+      111.73077751133705,
+      42.88839791764775
+     ],
+     "unsigned_mm": 0.3771156338659466,
+     "sd_face_normal_mm": -0.3771156338659466,
+     "sd_final_mm": 0.3771156338659466,
+     "feature_kind": 1,
+     "ratio": 0.47666429767651985,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.07084165078663,
+      111.73075060658255,
+      42.88670139755139
+     ],
+     "unsigned_mm": 0.3742890331865181,
+     "sd_face_normal_mm": -0.3742890331865181,
+     "sd_final_mm": 0.3742890331865181,
+     "feature_kind": 1,
+     "ratio": 0.46913909494490147,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.0772539904613,
+      111.73045318831709,
+      42.88417185259088
+     ],
+     "unsigned_mm": 0.3698019209526972,
+     "sd_face_normal_mm": -0.3698019209526972,
+     "sd_final_mm": 0.3698019209526972,
+     "feature_kind": 1,
+     "ratio": 0.45771728307045084,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.08724583847562,
+      111.7301445824032,
+      42.87873239314279
+     ],
+     "unsigned_mm": 0.36338540791507384,
+     "sd_face_normal_mm": -0.36338540791507384,
+     "sd_final_mm": 0.36338540791507384,
+     "feature_kind": 1,
+     "ratio": 0.4377296448483106,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.1129997384813,
+      111.67910198614084,
+      42.87953977266595
+     ],
+     "unsigned_mm": 0.31249338647527036,
+     "sd_face_normal_mm": -0.31249338647527036,
+     "sd_final_mm": 0.31249338647527036,
+     "feature_kind": 1,
+     "ratio": 0.48617528871646204,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.1292716871706,
+      111.67892820529767,
+      42.8767389425838
+     ],
+     "unsigned_mm": 0.30055804448961226,
+     "sd_face_normal_mm": -0.30055804448961226,
+     "sd_final_mm": 0.30055804448961226,
+     "feature_kind": 1,
+     "ratio": 0.45373560081956876,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.131200998237,
+      111.67550099074452,
+      42.876363335900805
+     ],
+     "unsigned_mm": 0.29707994154753525,
+     "sd_face_normal_mm": -0.29707994154753525,
+     "sd_final_mm": 0.29707994154753525,
+     "feature_kind": 1,
+     "ratio": 0.456532409967687,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    },
+    {
+     "point": [
+      80.13462496855308,
+      111.67838973043806,
+      42.87613490383673
+     ],
+     "unsigned_mm": 0.29635038362451926,
+     "sd_face_normal_mm": -0.29635038362451926,
+     "sd_final_mm": 0.29635038362451926,
+     "feature_kind": 1,
+     "ratio": 0.44364521172019905,
+     "ray_votes": [
+      1,
+      3,
+      1,
+      1
+     ],
+     "basis": "ray_parity_inside"
+    }
+   ]
+  },
+  "safety_layer": {
+   "class": "VesselSafetyV4",
+   "sign_rule": "edge: equal-weight mean of two adjacent unit face normals; vertex: angle-weighted; |ratio|<0.5 -> ray parity (>=4 unanimous votes, 300 mm rays); undecidable -> ambiguous -> fail-safe latch",
+   "unsigned_distance_source": "vtkStaticCellLocator (unchanged)",
+   "tol_mm": 0.02,
+   "capsule_refine": "unchanged (local_continuous_refine)",
+   "ratio_threshold": 0.5,
+   "capsule_budget": {
+    "class": "VesselSafetyV4",
+    "configured_sample_cap": 4000,
+    "per_segment_max_internal_samples": 15,
+    "hard_cap_samples": 45015,
+    "budget_rule": "min(hard_cap, max(configured_cap, 15*(n_active-1)))",
+    "step_mm": 0.02,
+    "tol_mm": 0.02
+   },
+   "capsule_budget_audit": {
+    "n_calls": 11353,
+    "max_segments": 1130,
+    "max_budget": 16950,
+    "max_samples_used": 4391,
+    "max_required_theoretical": 16950,
+    "n_budget_binding": 0,
+    "n_aborted": 0,
+    "peak_capsule_samples": 4391,
+    "peak_capsule_segments_checked": 926
+   }
+  },
+  "physics": {
+   "collision_model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "dt_simulation_s": 0.003,
+   "friction": 0.1,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "vessel_both_side": false
+  },
+  "devices": {
+   "micro_guidewire": {
+    "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+    "length": 300.0,
+    "tip_length": 1.2566370614359172,
+    "tip_radius": 1.0,
+    "tip_angle_rad": 1.2566370614359172,
+    "straight_tip_length": 1.2566370614359172,
+    "tip_outer_diameter": 0.203,
+    "straight_outer_diameter": 0.203,
+    "tip_inner_diameter": 0.0,
+    "straight_inner_diameter": 0.0,
+    "young_modulus_tip": 423600.0,
+    "young_modulus_straight": 423600.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   },
+   "micro_catheter": {
+    "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+    "length": 300.0,
+    "tip_length": 2.5132741228718345,
+    "tip_radius": 2.0,
+    "tip_angle_rad": 1.2566370614359172,
+    "straight_tip_length": 15.0,
+    "tip_outer_diameter": 0.5,
+    "straight_outer_diameter": 0.5,
+    "tip_inner_diameter": 0.0,
+    "straight_inner_diameter": 0.0,
+    "young_modulus_tip": 79400.0,
+    "young_modulus_straight": 79400.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   }
+  },
+  "collision_mesh_faces": 181848,
+  "n_collision_points": 3002,
+  "safety_trace": {
+   "n_substeps": 11352,
+   "n_ok": 11352,
+   "min_gap_mm": -0.005439199224427732,
+   "n_gap_below_minus_0p02": 0,
+   "n_gap_negative": 13,
+   "capsule_min_gap_mm": -0.7926168474837276,
+   "n_refined": 219,
+   "n_refined_pass": 219
+  },
+  "timing": {
+   "build_s": 8.230188846588135,
+   "replay_s": 0.0,
+   "run_s": 19502.900923490524,
+   "step_wall_s": {
+    "n": 258,
+    "mean": 75.58280537664429,
+    "p95": 111.5300241947174,
+    "max": 168.82536149024963
+   },
+   "sim_internal": {
+    "animate_s": 15332.395821945742,
+    "python_distribution_s": 168.19257953763008,
+    "safety_s": 3961.7238827496767,
+    "safety_sphere_s": 274.34651494026184,
+    "safety_capsule_s": 3662.8045222759247,
+    "safety_inactive_s": 19.938461303710938,
+    "tip_reconstruct_s": 5.8953953590244055,
+    "n_substeps": 11352
+   }
+  },
+  "resources": null
+ },
+ "C_branch_75": {
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75",
+  "stop_reason": "goal_reached",
+  "arrived": true,
+  "n_env_steps": 361,
+  "n_substeps": 15840,
+  "final_arc_mm": 99.65544665543851,
+  "reference_length_mm": 101.45686052055522,
+  "final_goal_distance_mm": 1.8395013132169475,
+  "final_tip_mm": [
+   53.71975931368547,
+   119.56498484054481,
+   36.946579292654185
+  ],
+  "final_cath_tip_mm": [
+   63.49156435972161,
+   113.73122741002742,
+   36.40369511564394
+  ],
+  "final_lateral_mm": 0.4934021477232977,
+  "final_branch": {
+   "distances_mm": {
+    "b1": 26.099,
+    "b155": 24.2078,
+    "b96": 13.8524,
+    "b24": 8.6143,
+    "b22": 4.2132,
+    "b75": 0.494,
+    "b156": 27.875,
+    "b154": 24.2078,
+    "b41": 6.0652,
+    "b23": 3.7273,
+    "b106": 3.9254,
+    "b73": 1.8395,
+    "b74": 1.8395
+   },
+   "nearest": "b75",
+   "margin_mm": 1.3455
+  },
+  "arrival": {
+   "step": 360,
+   "arc_mm": 99.65544665543851,
+   "goal_distance_mm": 1.8395013132169475,
+   "lateral_mm": 0.4934021477232977,
+   "branch": {
+    "distances_mm": {
+     "b1": 26.099,
+     "b155": 24.2078,
+     "b96": 13.8524,
+     "b24": 8.6143,
+     "b22": 4.2132,
+     "b75": 0.494,
+     "b156": 27.875,
+     "b154": 24.2078,
+     "b41": 6.0652,
+     "b23": 3.7273,
+     "b106": 3.9254,
+     "b73": 1.8395,
+     "b74": 1.8395
+    },
+    "nearest": "b75",
+    "margin_mm": 1.3455
+   },
+   "topology_evidence": {
+    "target_branch": "b75",
+    "d_target_mm": 0.494,
+    "nearest": "b75",
+    "nearest_other": "b73",
+    "d_nearest_other_mm": 1.8395,
+    "margin_mm": 1.3455,
+    "goal_adjacent_branches": [
+     "b73",
+     "b74"
+    ],
+    "all_distances_mm": {
+     "b1": 26.099,
+     "b155": 24.2078,
+     "b96": 13.8524,
+     "b24": 8.6143,
+     "b22": 4.2132,
+     "b75": 0.494,
+     "b156": 27.875,
+     "b154": 24.2078,
+     "b41": 6.0652,
+     "b23": 3.7273,
+     "b106": 3.9254,
+     "b73": 1.8395,
+     "b74": 1.8395
+    }
+   },
+   "criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_75",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   }
+  },
+  "topology_route": [
+   {
+    "branch": "b1",
+    "n": 264,
+    "step0": 0,
+    "step1": 263,
+    "s0": 0.0014735889738973001,
+    "s1": 68.44629238496177
+   },
+   {
+    "branch": "b155",
+    "n": 9,
+    "step0": 264,
+    "step1": 272,
+    "s0": 69.50988532242806,
+    "s1": 74.15411150641076
+   },
+   {
+    "branch": "b96",
+    "n": 25,
+    "step0": 273,
+    "step1": 297,
+    "s0": 74.27010988377222,
+    "s1": 84.2432465120043
+   },
+   {
+    "branch": "b24",
+    "n": 22,
+    "step0": 298,
+    "step1": 319,
+    "s0": 84.49414089328573,
+    "s1": 90.51949124539267
+   },
+   {
+    "branch": "b22",
+    "n": 21,
+    "step0": 320,
+    "step1": 340,
+    "s0": 90.82751286821424,
+    "s1": 95.8711182381058
+   },
+   {
+    "branch": "b75",
+    "n": 20,
+    "step0": 341,
+    "step1": 360,
+    "s0": 95.95909494868351,
+    "s1": 99.65544665543851
+   }
+  ],
+  "junctions": [
+   {
+    "name": "J1",
+    "junction_arc_mm": 68.52410129256317,
+    "target": "b155",
+    "sibling": "b156",
+    "competitors": [
+     "b156"
+    ],
+    "first_projection_cross": {
+     "step": 264,
+     "arc_mm": 69.50988532242806,
+     "lateral_mm": 0.4359293693473598,
+     "nearest": "b155",
+     "min_gap_mm": 0.016299043336590935
+    },
+    "sustained_entry": {
+     "index": 264,
+     "step": 264,
+     "arc_mm": 69.50988532242806,
+     "lateral_mm": 0.4359293693473598,
+     "d_target_mm": 0.4834,
+     "d_sibling_mm": 1.0863,
+     "lead_mm": 0.6029,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 9,
+    "target_max_arc_mm": 74.15411150641076,
+    "left_target_after": {
+     "step": 273,
+     "arc_mm": 74.27010988377222,
+     "nearest": "b96"
+    }
+   },
+   {
+    "name": "J2",
+    "junction_arc_mm": 73.8614866863079,
+    "target": "b96",
+    "sibling": "b154",
+    "competitors": [
+     "b154"
+    ],
+    "first_projection_cross": {
+     "step": 271,
+     "arc_mm": 73.86712988867487,
+     "lateral_mm": 0.4863317780747388,
+     "nearest": "b155",
+     "min_gap_mm": 0.012922299209078891
+    },
+    "sustained_entry": {
+     "index": 274,
+     "step": 274,
+     "arc_mm": 74.43227259596664,
+     "lateral_mm": 0.44257246691927754,
+     "d_target_mm": 0.4593,
+     "d_sibling_mm": 0.7209,
+     "lead_mm": 0.2616,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 24,
+    "target_max_arc_mm": 84.2432465120043,
+    "left_target_after": {
+     "step": 298,
+     "arc_mm": 84.49414089328573,
+     "nearest": "b24"
+    }
+   },
+   {
+    "name": "J3",
+    "junction_arc_mm": 84.8066787485519,
+    "target": "b24",
+    "sibling": "b41",
+    "competitors": [
+     "b41"
+    ],
+    "first_projection_cross": {
+     "step": 300,
+     "arc_mm": 84.9039004078547,
+     "lateral_mm": 0.892104729730589,
+     "nearest": "b24",
+     "min_gap_mm": 0.017320025230211034
+    },
+    "sustained_entry": {
+     "index": 298,
+     "step": 298,
+     "arc_mm": 84.49414089328573,
+     "lateral_mm": 1.0546644976615904,
+     "d_target_mm": 1.1018,
+     "d_sibling_mm": 1.451,
+     "lead_mm": 0.3492000000000002,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 22,
+    "target_max_arc_mm": 90.51949124539267,
+    "left_target_after": {
+     "step": 320,
+     "arc_mm": 90.82751286821424,
+     "nearest": "b22"
+    }
+   },
+   {
+    "name": "J4",
+    "junction_arc_mm": 90.51214456024961,
+    "target": "b22",
+    "sibling": "b23",
+    "competitors": [
+     "b23"
+    ],
+    "first_projection_cross": {
+     "step": 319,
+     "arc_mm": 90.51949124539267,
+     "lateral_mm": 0.7913976988123429,
+     "nearest": "b24",
+     "min_gap_mm": 0.009947004367166223
+    },
+    "sustained_entry": {
+     "index": 321,
+     "step": 321,
+     "arc_mm": 90.98684928454864,
+     "lateral_mm": 0.7370274884574006,
+     "d_target_mm": 0.7716,
+     "d_sibling_mm": 0.927,
+     "lead_mm": 0.1554000000000001,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 20,
+    "target_max_arc_mm": 95.8711182381058,
+    "left_target_after": {
+     "step": 341,
+     "arc_mm": 95.95909494868351,
+     "nearest": "b75"
+    }
+   },
+   {
+    "name": "J5",
+    "junction_arc_mm": 95.41040292401213,
+    "target": "b75",
+    "sibling": "b106",
+    "competitors": [
+     "b106"
+    ],
+    "first_projection_cross": {
+     "step": 340,
+     "arc_mm": 95.8711182381058,
+     "lateral_mm": 0.9541604905410617,
+     "nearest": "b22",
+     "min_gap_mm": 0.01163162672396817
+    },
+    "sustained_entry": {
+     "index": 340,
+     "step": 340,
+     "arc_mm": 95.8711182381058,
+     "lateral_mm": 0.9541604905410617,
+     "d_target_mm": 1.0537,
+     "d_sibling_mm": 1.3891,
+     "lead_mm": 0.3353999999999999,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 20,
+    "target_max_arc_mm": 99.65544665543851,
+    "left_target_after": {
+     "step": 340,
+     "arc_mm": 95.8711182381058,
+     "nearest": "b22"
+    }
+   }
+  ],
+  "final_exposure_material_mm": 12.769211196187129,
+  "min_surface_gap_all_substeps_mm": -0.007683372685583445,
+  "n_substeps_below_minus_tol": 0,
+  "n_refinement_failed_substeps": 0,
+  "sign_fix": {
+   "n_calls": 3633554,
+   "n_points": 25470628,
+   "n_face": 24652787,
+   "n_edge": 814707,
+   "n_vertex": 3134,
+   "n_degenerate": 0,
+   "n_ray_checked": 0,
+   "n_ray_inside": 0,
+   "n_ray_outside": 0,
+   "n_ray_undecided": 0,
+   "n_ambiguous": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 1567.6168522834778
+  },
+  "safety_layer": {
+   "class": "VesselSafetyV4",
+   "sign_rule": "edge: equal-weight mean of two adjacent unit face normals; vertex: angle-weighted; |ratio|<0.5 -> ray parity (>=4 unanimous votes, 300 mm rays); undecidable -> fail-safe",
+   "tol_mm": 0.02,
+   "capsule_refine": "unchanged (local_continuous_refine)",
+   "capsule_budget": {
+    "class": "VesselSafetyV4",
+    "configured_sample_cap": 4000,
+    "per_segment_max_internal_samples": 15,
+    "hard_cap_samples": 45015,
+    "budget_rule": "min(hard_cap, max(configured_cap, 15*(n_active-1)))",
+    "step_mm": 0.02,
+    "tol_mm": 0.02
+   },
+   "capsule_budget_audit": {
+    "n_calls": 15841,
+    "max_segments": 1053,
+    "max_budget": 15795,
+    "max_samples_used": 2738,
+    "max_required_theoretical": 15795,
+    "n_budget_binding": 0,
+    "n_aborted": 0,
+    "peak_capsule_samples": 2738,
+    "peak_capsule_segments_checked": 575
+   }
+  },
+  "physics": {
+   "collision_model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "dt_simulation_s": 0.003,
+   "friction": 0.1,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "vessel_both_side": false
+  },
+  "devices": {
+   "micro_guidewire": {
+    "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+    "length": 300.0,
+    "tip_length": 1.2566370614359172,
+    "tip_radius": 1.0,
+    "tip_angle_rad": 1.2566370614359172,
+    "straight_tip_length": 1.2566370614359172,
+    "tip_outer_diameter": 0.203,
+    "straight_outer_diameter": 0.203,
+    "tip_inner_diameter": 0.0,
+    "straight_inner_diameter": 0.0,
+    "young_modulus_tip": 423600.0,
+    "young_modulus_straight": 423600.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   },
+   "micro_catheter": {
+    "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+    "length": 300.0,
+    "tip_length": 2.5132741228718345,
+    "tip_radius": 2.0,
+    "tip_angle_rad": 1.2566370614359172,
+    "straight_tip_length": 15.0,
+    "tip_outer_diameter": 0.5,
+    "straight_outer_diameter": 0.5,
+    "tip_inner_diameter": 0.0,
+    "straight_inner_diameter": 0.0,
+    "young_modulus_tip": 79400.0,
+    "young_modulus_straight": 79400.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   }
+  },
+  "collision_mesh_faces": 181848,
+  "n_collision_points": 3002,
+  "safety_trace": {
+   "n_substeps": 15840,
+   "n_ok": 15840,
+   "min_gap_mm": -0.007683372685583445,
+   "n_gap_below_minus_0p02": 0,
+   "n_gap_negative": 39,
+   "capsule_min_gap_mm": -0.7443678529152117,
+   "n_refined": 264,
+   "n_refined_pass": 264
+  },
+  "timing": {
+   "build_s": 8.477785587310791,
+   "run_s": 22836.32573056221,
+   "step_wall_s": {
+    "n": 360,
+    "mean": 63.42212226986885,
+    "p95": 86.90447396039963,
+    "max": 88.84805417060852
+   },
+   "sim_internal": {
+    "animate_s": 19155.613878700882,
+    "python_distribution_s": 234.0560483597219,
+    "safety_s": 3388.1099934652448,
+    "safety_sphere_s": 319.39987778663635,
+    "safety_capsule_s": 3032.0523319244385,
+    "safety_inactive_s": 30.28939390182495,
+    "tip_reconstruct_s": 8.361339163035154,
+    "n_substeps": 15840
+   }
+  },
+  "resources": {
+   "pid": 85726,
+   "peak_threads": 1,
+   "peak_rss_mb": 988.96484375,
+   "n_cpu": 128
+  }
+ }
+}

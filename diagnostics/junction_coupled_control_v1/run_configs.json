@@ -1,0 +1,97 @@
+{
+ "schema": "junction_coupled_control_v1/run_configs",
+ "frozen_physics": {
+  "collision_mesh": "repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj (181848 faces)",
+  "vessel_collision": "Triangle + Line + Point, bothSide=false",
+  "instrument_collision": "Sphere + Line (逐点真实半径 0.1015 / 0.25 mm)",
+  "device_profile": "simplified_research_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "tip_variant": "B (R=1.0 mm, 72 deg)",
+  "dt_s": 0.003,
+  "substeps_per_env_step": 44,
+  "env_step_s": 0.132,
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "lcp_tolerance": 1e-4,
+  "lcp_max_iterations": 3000,
+  "lcp_build": false,
+  "safety": "VesselSafetyV4: tol -0.02 mm, step 0.02 mm, continuous capsule + local refine, budget 15*(n_active-1)",
+  "controller_base": "diagnostics/long_range_dual_nav_v3/controller_v4.py (SHA256 30c8d9c6…, 未修改)",
+  "prefix_controller": "diagnostics/multi_path_long_range_validation_v1/controller_mp.py (未修改)",
+  "task_json": "tasks/task_A_branch_137.json (SHA256 897e4f6e…，逐字节与上一轮冻结任务一致)"
+ },
+ "resource_limits": {
+  "host": "128 logical / 64 physical cores, 1007 GB RAM, 0 swap, /data1 521 GB free",
+  "max_concurrent_sofa": 3,
+  "threads_per_process": 1,
+  "env": {"OMP_NUM_THREADS": 1, "OPENBLAS_NUM_THREADS": 1, "MKL_NUM_THREADS": 1,
+          "NUMEXPR_NUM_THREADS": 1, "DISPLAY": ":99"},
+  "rss_soft_cap_mb": 8192,
+  "thread_cap": 8,
+  "system_avail_floor_gb": 64,
+  "swap_floor_mb": 512,
+  "global_wall_budget_h": 8,
+  "global_process_budget_h": 16,
+  "monitor": "monitor_jx.sh 每 30 s 采样一次，超阈值只对本轮 run 发 SIGINT",
+  "gpu": "不使用（本账号 GPU 显存 0 MiB）"
+ },
+ "runs": [
+  {
+   "name": "e1_coupling",
+   "phase": "wave1",
+   "mode": "script",
+   "protocol": "e1",
+   "prefix_steps": 124,
+   "max_nav_steps": 150,
+   "max_wall_min": 240,
+   "hypothesis": "分叉前零输入会自然松弛（尖端位移≈0）；纯滚转使远端推进 0.4–0.6 mm/步并与 roll_error 反向；滚转方向由局部误差响应判定",
+   "question": "E1 推进-旋转耦合"
+  },
+  {
+   "name": "e2_support",
+   "phase": "wave1",
+   "mode": "script",
+   "protocol": "e2",
+   "prefix_steps": 124,
+   "max_nav_steps": 150,
+   "max_wall_min": 240,
+   "hypothesis": "导管支撑改变自由段长度与尖端可动性；导管前推可能带动导丝尖端、后撤可恢复伸出与转向空间",
+   "question": "E2 导管支撑/释放"
+  },
+  {
+   "name": "e3e4_entry_recovery",
+   "phase": "wave1",
+   "mode": "script",
+   "protocol": "e3e4",
+   "prefix_steps": 124,
+   "max_nav_steps": 170,
+   "max_wall_min": 250,
+   "hypothesis": "用局部双向探针判定滚转符号后，有限对准可改变选支倾向；若仍误入 b155，协同回撤可在保持伸出的前提下退出错误支",
+   "question": "E3 目标支选择 + E4 错误支恢复"
+  },
+  {
+   "name": "g2_controller",
+   "phase": "wave2",
+   "mode": "controller",
+   "protocol": "none",
+   "prefix_steps": 0,
+   "max_nav_steps": 180,
+   "max_wall_min": 260,
+   "g2_depth_mm": 2.0,
+   "hypothesis": "JXController 的局部标定 + 有限对准 + 协同恢复可让 b156 真实进入 ≥2 mm 持续深度，同时不破坏 b155 方向的可用性",
+   "question": "G2 J1 双出口验证"
+  }
+ ],
+ "acceptance": {
+  "G0": ["offline regression 15/15", "budget not reset by passive advance",
+         "calibration three-state", "exposure guard", "recovery exit criterion",
+         "requested vs executed action recorded", "safety latch unchanged",
+         "branch_131 / branch_75 历史成功记录不受影响"],
+  "G1": ["zero-input vs roll response separated", "catheter intervention repeated",
+         "wrong entry vs transition distinguishable"],
+  "G2": ["真实尖端进入 b156", "连续投影 + 实际位置 + 运动方向确认",
+         "进入后 ≥2 mm 持续局部深度（连续 2 步）", "无虚假进入确认",
+         "器械连续构型正常", "全子步安全检查通过", "有限时间/动作预算内完成"],
+  "G3": ["优先 A_branch_137", "冻结到达标准：≤2.0 mm / arc ≥ L-2.0 / lateral ≤1.0 / 拓扑正确 / 全程安全"]
+ }
+}

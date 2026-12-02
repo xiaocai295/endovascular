@@ -1,0 +1,13 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014770855154538484,
+  "cath_arc_mm": 2.7349857887206133e-08
+ },
+ "final": {
+  "step": 5,
+  "arc_mm": 0.7759090134214172,
+  "goal_distance_mm": 52.073249309742145,
+  "stop_reason": "max_nav_steps"
+ }
+}

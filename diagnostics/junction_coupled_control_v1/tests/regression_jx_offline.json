@@ -1,0 +1,86 @@
+{
+ "n_pass": 16,
+ "n_total": 16,
+ "results": [
+  {
+   "test": "T1a 纯滚转预算不被被动推进清零",
+   "ok": true,
+   "detail": "actions=5 used=5 cap=5"
+  },
+  {
+   "test": "T1b 第二次事件继续消耗同一分叉累计预算",
+   "ok": true,
+   "detail": "acts2=3 used_total=8 cap=8"
+  },
+  {
+   "test": "T2a 双向差分一致 → valid / sign=-1",
+   "ok": true,
+   "detail": "status=valid sign=-1.0 gain=-0.7575757575757576 drift=0.0"
+  },
+  {
+   "test": "T2b 两步同向（被动漂移主导）→ uncertain",
+   "ok": true,
+   "detail": "status=uncertain reason=differential_below_threshold"
+  },
+  {
+   "test": "T2c 远端几乎不随基端转动 → uncertain",
+   "ok": true,
+   "detail": "status=uncertain reason=differential_below_threshold"
+  },
+  {
+   "test": "T2d A2 量级差分可被识别为 sign=-1",
+   "ok": true,
+   "detail": "status=valid sign=-1.0 gain=-1.29"
+  },
+  {
+   "test": "T2e 被动漂移被双向差分抵消",
+   "ok": true,
+   "detail": "status=valid sign=-1.0 drift=0.55"
+  },
+  {
+   "test": "T3a 伸出充足时只回撤导丝",
+   "ok": true,
+   "detail": "[[-2.0, 0.0], [0.0, 0.0]]"
+  },
+  {
+   "test": "T3b 伸出接近下限时导管同速回撤（协同）",
+   "ok": true,
+   "detail": "[[-2.0, 0.0], [-2.0, 0.0]]"
+  },
+  {
+   "test": "T3c 伸出已反转时仍协同回撤、不继续缩自由段",
+   "ok": true,
+   "detail": "[[-2.0, 0.0], [-2.0, 0.0]]"
+  },
+  {
+   "test": "T4a 深度 3.56/0.00 → 未退出",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T4b 深度 4.81/0.31 → 未退出",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T4c 深度 0.30/0.40 → 退出",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T5 超过恢复尝试上限即收口",
+   "ok": true,
+   "detail": "attempts=4 stop=junction_recovery_failed:J1_attempts"
+  },
+  {
+   "test": "T6 请求动作与实际执行动作可区分",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "T6b 未修改时标记为 False",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
