@@ -1,0 +1,176 @@
+{
+ "p1_early_align": {
+  "n_steps": 280,
+  "max_arc_mm": 78.80720436172592,
+  "junctions": [
+   {
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "target": "b156",
+    "competitor": "b155",
+    "max_along_target_mm": 13.902121859592393,
+    "max_along_comp_mm": 3.126978467627765,
+    "sustained_enter": {
+     "step": 135,
+     "arc_mm": 67.81920046373881,
+     "d_target": 0.821,
+     "d_comp": 1.298,
+     "along_target_mm": 1.008,
+     "along_comp_mm": 0.0,
+     "target_radius_mm": 0.972,
+     "lateral_mm": 0.8556525287998167
+    }
+   },
+   {
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "target": "b153",
+    "competitor": "b48",
+    "max_along_target_mm": 0.8300381402188242,
+    "max_along_comp_mm": 3.653989054663132,
+    "sustained_enter": null
+   }
+  ]
+ },
+ "p2_cath_coupled": {
+  "n_steps": 258,
+  "max_arc_mm": 79.48236185684436,
+  "junctions": [
+   {
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "target": "b156",
+    "competitor": "b155",
+    "max_along_target_mm": 13.977511730924439,
+    "max_along_comp_mm": 3.3256436606420494,
+    "sustained_enter": {
+     "step": 138,
+     "arc_mm": 69.16350504786587,
+     "d_target": 0.884,
+     "d_comp": 2.19,
+     "along_target_mm": 2.119,
+     "along_comp_mm": 0.675,
+     "target_radius_mm": 0.833,
+     "lateral_mm": 0.7383011748754288
+    }
+   },
+   {
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "target": "b153",
+    "competitor": "b48",
+    "max_along_target_mm": 1.5273181968771656,
+    "max_along_comp_mm": 3.4230831476902015,
+    "sustained_enter": {
+     "step": 178,
+     "arc_mm": 78.94175886708666,
+     "d_target": 0.515,
+     "d_comp": 0.779,
+     "along_target_mm": 0.612,
+     "along_comp_mm": 0.0,
+     "target_radius_mm": 0.694,
+     "lateral_mm": 0.40163596712468724
+    }
+   }
+  ]
+ },
+ "p3_straight_tip": {
+  "n_steps": 190,
+  "max_arc_mm": 67.66682747155384,
+  "junctions": [
+   {
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "target": "b156",
+    "competitor": "b155",
+    "max_along_target_mm": 0.9209799076606492,
+    "max_along_comp_mm": 10.101895116426908,
+    "sustained_enter": null
+   },
+   {
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "target": "b153",
+    "competitor": "b48",
+    "max_along_target_mm": 5.866422573429177,
+    "max_along_comp_mm": 0.0,
+    "sustained_enter": {
+     "step": 136,
+     "arc_mm": 67.08576948947164,
+     "d_target": 11.16,
+     "d_comp": 11.412,
+     "along_target_mm": 2.385,
+     "along_comp_mm": 0.0,
+     "target_radius_mm": 0.665,
+     "lateral_mm": 5.692186388999779
+    }
+   }
+  ]
+ },
+ "p4_cathfirst": {
+  "n_steps": 247,
+  "max_arc_mm": 78.90114395977551,
+  "junctions": [
+   {
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "target": "b156",
+    "competitor": "b155",
+    "max_along_target_mm": 11.54623629238063,
+    "max_along_comp_mm": 2.928370825623986,
+    "sustained_enter": {
+     "step": 169,
+     "arc_mm": 67.78745879730836,
+     "d_target": 0.621,
+     "d_comp": 1.098,
+     "along_target_mm": 0.964,
+     "along_comp_mm": 0.46,
+     "target_radius_mm": 0.972,
+     "lateral_mm": 0.6164491203141805
+    }
+   },
+   {
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "target": "b153",
+    "competitor": "b48",
+    "max_along_target_mm": 0.5055344707307657,
+    "max_along_comp_mm": 0.9839551332799099,
+    "sustained_enter": null
+   }
+  ]
+ },
+ "p5_stiff10": {
+  "n_steps": 237,
+  "max_arc_mm": 78.95462917072157,
+  "junctions": [
+   {
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "target": "b156",
+    "competitor": "b155",
+    "max_along_target_mm": 14.030469891489874,
+    "max_along_comp_mm": 3.362647814519545,
+    "sustained_enter": {
+     "step": 157,
+     "arc_mm": 69.11165495485923,
+     "d_target": 0.941,
+     "d_comp": 2.157,
+     "along_target_mm": 2.1,
+     "along_comp_mm": 0.784,
+     "target_radius_mm": 0.833,
+     "lateral_mm": 0.8423365384072274
+    }
+   },
+   {
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "target": "b153",
+    "competitor": "b48",
+    "max_along_target_mm": 0.601701359990322,
+    "max_along_comp_mm": 4.26646198522455,
+    "sustained_enter": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{"event": "begin", "junction": "J1", "arc": 66.82286466814588, "s_w": 59.34585810625224, "run": 1, "score0": -0.5927009582447398, "init_rotation": null}
+{"event": "calibration", "junction": "J1", "s_w": 60.69453075363794, "err_pos": -0.30890285467867495, "err_neg": -0.33200289146948847, "d_err": 0.023100036790813516, "g": 0.03645839139964254, "sgn": 0.0, "eff": false, "src": "ineffective", "d_score": -0.03549673692253391}
+{"event": "end", "junction": "J1", "ok": true, "tag": "passed", "s_w": 69.66884368951825, "g": 0.03645839139964254, "eff": false, "aligned": 0, "pauses": 0}
+{"event": "begin", "junction": "J2", "arc": 78.52821915521783, "s_w": 70.89409719567311, "run": 1, "score0": 0.3896629717545271, "init_rotation": null}
+{"event": "calibration", "junction": "J2", "s_w": 73.03511120121746, "err_pos": -0.6591799359279454, "err_neg": -0.2747921903335625, "d_err": -0.38438774559438293, "g": -0.6066725782739629, "sgn": 1.0, "eff": true, "src": "roll_error", "d_score": 0.38603327010846233}
+{"event": "align_end", "junction": "J2", "s_w": 73.30720059878772, "err": -0.08447765900201738, "steps_used": 1, "converged": true}
+{"event": "end", "junction": "J2", "ok": false, "tag": "step_budget", "s_w": 79.1881221296151, "g": -0.6066725782739629, "eff": true, "aligned": 1, "pauses": 0}

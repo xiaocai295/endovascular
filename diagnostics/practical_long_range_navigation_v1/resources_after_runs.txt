@@ -1,0 +1,12 @@
+== 收口时系统状态 ==
+2026-12-02T20:01:13+08:00
+ 20:01:12 up 99 days,  9:06,  6 users,  load average: 11.05, 12.64, 12.16
+               total        used        free      shared  buff/cache   available
+Mem:            1007         102          34           4         870         895
+index, memory.used [MiB]
+0, 0 MiB
+1, 857 MiB
+/dev/nvme1n1    3.5T  2.9T  445G  87% /data1
+
+== 本轮进程 ==
+无（全部已退出）

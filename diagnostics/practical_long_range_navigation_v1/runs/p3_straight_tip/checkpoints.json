@@ -1,0 +1,43 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014756304681689122,
+  "cath_arc_mm": 2.7349857887206133e-08
+ },
+ "arc_10.0mm": {
+  "step": 15,
+  "arc_mm": 10.226640787794139,
+  "goal_distance_mm": 48.47871159274626
+ },
+ "arc_20.0mm": {
+  "step": 28,
+  "arc_mm": 20.10530858106028,
+  "goal_distance_mm": 46.26286107638818
+ },
+ "arc_30.0mm": {
+  "step": 37,
+  "arc_mm": 30.18625044989679,
+  "goal_distance_mm": 49.890662981016256
+ },
+ "arc_40.0mm": {
+  "step": 49,
+  "arc_mm": 40.91551379665949,
+  "goal_distance_mm": 43.03547613729517
+ },
+ "arc_50.0mm": {
+  "step": 60,
+  "arc_mm": 50.20912739684931,
+  "goal_distance_mm": 44.897389083636334
+ },
+ "arc_60.0mm": {
+  "step": 105,
+  "arc_mm": 60.372502865446215,
+  "goal_distance_mm": 46.80267533722363
+ },
+ "final": {
+  "step": 189,
+  "arc_mm": 66.55337244886935,
+  "goal_distance_mm": 41.79275311685368,
+  "stop_reason": "local_infeasible_after_all_levels"
+ }
+}

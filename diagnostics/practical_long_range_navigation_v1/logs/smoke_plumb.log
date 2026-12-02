@@ -1,0 +1,43 @@
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux
+---------------------------------------
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.AnimationLoop.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Algorithm.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Intersection.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Response.Contact.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.LinearSolver.Direct.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.IO.Mesh.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.ODESolver.Backward.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Constraint.Lagrangian.Correction.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Topology.Mapping.so
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] found topology named meshLines_micro_guidewire
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] WireRestShape end init
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] found topology named meshLines_micro_catheter
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] WireRestShape end init
+[INFO]    [InterventionalRadiologyController(m_ircontroller)] 2 instrument(s) found (WireBeamInterpolation)
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[preflight] task=A_branch_137 route=b1->b156->b153->b137 L=119.084 goal=[79.91, 72.146, 51.301] junctions=[('J1', 66.823), ('J2', 78.528), ('J3', 97.862)] path_clear_min=0.520mm init_rot=[4.002148315014479, 1.6951199159934145]
+[nav] 冷启动 arc=0.001 carc=0.000 goal_dist=52.656 max_steps=14 max_wall_min=40.0
+[nav 001] prac[J1]:settle            arc=  0.049 lat= 0.00 carc=  0.000 v=0.0 w=0.0 xw=   0.10 xc=   0.00 gap=1.8275 cap=None gd=52.633 wall= 44.6s
+[nav 002] prac[J1]:probe_pos         arc=  0.073 lat= 0.00 carc=  0.000 v=0.0 w=2.4 xw=   0.10 xc=   0.00 gap=1.8276 cap=None gd=52.620 wall= 46.2s
+[nav 003] prac[J1]:probe_pos         arc=  0.086 lat= 0.00 carc=  0.000 v=0.0 w=2.4 xw=   0.10 xc=   0.00 gap=1.8276 cap=None gd=52.613 wall= 44.7s
+[nav 004] prac[J1]:measure_pos       arc=  0.093 lat= 0.00 carc=  0.000 v=0.0 w=0.0 xw=   0.10 xc=   0.00 gap=1.8276 cap=None gd=52.609 wall= 44.5s
+[nav 005] prac[J1]:probe_neg         arc=  0.096 lat= 0.00 carc=  0.000 v=0.0 w=-2.4 xw=   0.10 xc=   0.00 gap=1.8276 cap=None gd=52.608 wall= 44.4s
+[nav 006] prac[J1]:probe_neg         arc=  0.098 lat= 0.00 carc=  0.000 v=0.0 w=-2.4 xw=   0.10 xc=   0.00 gap=1.8276 cap=None gd=52.607 wall= 44.5s
+[nav 007] prac[J1]:measure_neg       arc=  0.099 lat= 0.00 carc=  0.000 v=0.0 w=0.0 xw=   0.10 xc=   0.00 gap=1.8276 cap=None gd=52.607 wall= 44.6s
+[nav 008] prac[J1]:creep             arc=  0.170 lat= 0.02 carc=  0.000 v=2.0 w=0.0 xw=   0.10 xc=   0.00 gap=1.8313 cap=None gd=52.567 wall= 44.6s
+[nav 009] prac[J1]:creep             arc=  0.317 lat= 0.08 carc=  0.000 v=2.0 w=0.0 xw=   0.36 xc=   0.00 gap=1.8307 cap=None gd=52.471 wall= 44.1s
+[nav 010] prac[J1]:creep             arc=  0.483 lat= 0.20 carc=  0.000 v=2.0 w=0.0 xw=   0.63 xc=   0.00 gap=1.7917 cap=None gd=52.338 wall= 44.4s
+[nav 011] prac[J1]:creep             arc=  0.643 lat= 0.38 carc=  0.000 v=2.0 w=0.0 xw=   0.89 xc=   0.00 gap=1.6444 cap=None gd=52.186 wall= 44.7s
+[nav 012] prac[J1]:creep             arc=  0.824 lat= 0.56 carc=  0.000 v=2.0 w=0.0 xw=   1.16 xc=   0.00 gap=1.4731 cap=None gd=52.036 wall= 44.5s
+[nav 013] prac[J1]:creep             arc=  1.058 lat= 0.66 carc=  0.000 v=2.0 w=0.0 xw=   1.42 xc=   0.00 gap=1.3792 cap=None gd=51.903 wall= 44.8s
+[nav 014] prac[J1]:creep             arc=  1.282 lat= 0.70 carc=  0.000 v=2.0 w=0.0 xw=   1.68 xc=   0.00 gap=1.3271 cap=None gd=51.775 wall= 45.0s
+{"task_id": "A_branch_137", "n_env_steps": 15, "n_substeps": 616, "stop_reason": "max_nav_steps", "arrived": false, "max_arc_mm": 1.282271091474985, "final_arc_mm": 1.282271091474985, "final_cath_arc_mm": 2.7349857887206133e-08, "final_goal_distance_mm": 51.77523300219968, "min_surface_gap_all_substeps_mm": 1.327074842241521, "n_substeps_below_minus_tol": 0, "n_refinement_failed_substeps": 0}

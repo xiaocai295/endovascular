@@ -1,0 +1,1153 @@
+{
+ "p1_early_align": {
+  "name": "p1_early_align",
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v1/runs/p1_early_align",
+  "n_steps": 280,
+  "stop_reason": "junction_entry_failed:J2",
+  "arrived": false,
+  "final_arc_mm": 76.11714460062421,
+  "final_goal_distance_mm": 32.0320896162288,
+  "max_arc_mm": 78.80720436172592,
+  "min_gap_mm": -0.0033660236058472015,
+  "n_below_tol": 0,
+  "n_neg_gap": 4,
+  "n_substeps": 12232,
+  "n_refine": 91,
+  "n_refine_fail": 0,
+  "tip": "B",
+  "junctions": [
+   {
+    "name": "J1",
+    "junction_arc_mm": 66.82286466814588,
+    "target": "b156",
+    "sibling": "b155",
+    "competitors": [
+     "b155"
+    ],
+    "first_projection_cross": {
+     "step": 132,
+     "arc_mm": 66.89428153064527,
+     "lateral_mm": 0.8792057730650515,
+     "nearest": "b1",
+     "min_gap_mm": 0.015060452929761159
+    },
+    "sustained_entry": {
+     "index": 133,
+     "step": 133,
+     "arc_mm": 67.42543407038363,
+     "lateral_mm": 0.7499002489043263,
+     "d_target_mm": 0.7971,
+     "d_sibling_mm": 0.9697,
+     "lead_mm": 0.17259999999999998,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 95,
+    "target_max_arc_mm": 78.58719882221514,
+    "left_target_after": {
+     "step": 190,
+     "arc_mm": 78.61459032551298,
+     "nearest": "b48"
+    }
+   },
+   {
+    "name": "J2",
+    "junction_arc_mm": 78.52821915521783,
+    "target": "b153",
+    "sibling": "b48",
+    "competitors": [
+     "b48"
+    ],
+    "first_projection_cross": {
+     "step": 188,
+     "arc_mm": 78.5496172378476,
+     "lateral_mm": 0.7957495274769275,
+     "nearest": "b156",
+     "min_gap_mm": 0.011505768907844882
+    },
+    "sustained_entry": null,
+    "target_hold_steps": 0,
+    "target_max_arc_mm": null,
+    "left_target_after": null
+   },
+   {
+    "name": "J3",
+    "junction_arc_mm": 97.86154383616471,
+    "target": "b137",
+    "sibling": "b85",
+    "competitors": [
+     "b85"
+    ],
+    "first_projection_cross": null,
+    "sustained_entry": null,
+    "target_hold_steps": 0,
+    "target_max_arc_mm": null,
+    "left_target_after": null
+   }
+  ],
+  "events": [
+   {
+    "event": "prac_begin[J1]",
+    "s_w": 59.34585810625224,
+    "run": 1
+   },
+   {
+    "event": "entry_confirmed",
+    "junction": "J1",
+    "step": 134,
+    "s_w": 67.81920046373881,
+    "depth_target_mm": 1.0586473818385618
+   },
+   {
+    "event": "prac_end[J1]",
+    "ok": true,
+    "tag": "passed",
+    "s_w": 69.54344896377384
+   },
+   {
+    "event": "prac_begin[J2]",
+    "s_w": 70.55213747252107,
+    "run": 1
+   },
+   {
+    "event": "prac_end[J2]",
+    "ok": false,
+    "tag": "entered_competitor",
+    "s_w": 78.62110174710922
+   }
+  ],
+  "jr_events": [
+   {
+    "event": "start",
+    "junction": "J2",
+    "s_w": 78.62110174710922,
+    "lateral_mm": 1.965018027837953,
+    "d_target": 1.6783,
+    "d_sibling": 0.5749
+   },
+   {
+    "event": "eval",
+    "junction": "J2",
+    "attempt": 0,
+    "s_w": 78.62110174710922,
+    "gain_mm": 0.0,
+    "d_target": 2.318,
+    "d_sibling": 0.4081,
+    "entry_state": "entered_competitor",
+    "depth_target_mm": 0.0,
+    "confirmed": false,
+    "cum_starts": 1,
+    "cum_steps": 33
+   },
+   {
+    "event": "eval",
+    "junction": "J2",
+    "attempt": 1,
+    "s_w": 76.75396874447793,
+    "gain_mm": -0.3758575886880635,
+    "d_target": 1.9101,
+    "d_sibling": 1.9101,
+    "entry_state": "transition",
+    "depth_target_mm": 0.0,
+    "confirmed": false,
+    "cum_starts": 1,
+    "cum_steps": 57
+   },
+   {
+    "event": "eval",
+    "junction": "J2",
+    "attempt": 2,
+    "s_w": 76.71094306806377,
+    "gain_mm": 0.21580293264491957,
+    "d_target": 1.9846,
+    "d_sibling": 1.9846,
+    "entry_state": "transition",
+    "depth_target_mm": 0.0,
+    "confirmed": false,
+    "cum_starts": 1,
+    "cum_steps": 69
+   },
+   {
+    "event": "eval",
+    "junction": "J2",
+    "attempt": 3,
+    "s_w": 76.11714460062421,
+    "gain_mm": -0.186519709872627,
+    "d_target": 2.5458,
+    "d_sibling": 2.5458,
+    "entry_state": "approach",
+    "depth_target_mm": 0.0,
+    "confirmed": false,
+    "cum_starts": 1,
+    "cum_steps": 81
+   }
+  ],
+  "roll_total_rad": 25.89840000000002,
+  "roll_by_stage_rad": {
+   "push": 3.9599999999999995,
+   "micro_retract": 0.0,
+   "hold": 0.0,
+   "realign": 1.188,
+   "retry_push": 0.0,
+   "prac_settle": 0.0,
+   "prac_probe_pos": 1.2672,
+   "prac_measure_pos": 0.0,
+   "prac_probe_neg": 1.2672,
+   "prac_measure_neg": 0.0,
+   "prac_align": 1.5839999999999999,
+   "prac_align_done": 0.0,
+   "prac_creep": 8.316000000000008,
+   "prac_pause_realign": 1.188,
+   "jr_backout": 0.0,
+   "jr_transition": 0.0,
+   "jr_roll": 3.9600000000000017,
+   "jr_push": 3.1679999999999997
+  },
+  "final_lateral_mm": 0.7434824957449684,
+  "timing": {
+   "build_s": 9.271464109420776,
+   "run_s": 19214.040593862534,
+   "step_wall_s": {
+    "n": 278,
+    "mean": 69.10489156263338,
+    "p95": 79.4951897740364,
+    "max": 83.13249444961548
+   },
+   "sim_internal": {
+    "animate_s": 15835.103303030133,
+    "python_distribution_s": 177.00504985451698,
+    "safety_s": 3154.597499001771,
+    "safety_sphere_s": 314.11824107170105,
+    "safety_capsule_s": 2811.7198526859283,
+    "safety_inactive_s": 23.716699361801147,
+    "tip_reconstruct_s": 6.648974224925041,
+    "n_substeps": 12232
+   }
+  },
+  "safety_trace": {
+   "rows": 12232,
+   "parse_errors": 0,
+   "monotonic": true,
+   "n_index_jumps": 0,
+   "min_gap_csv": -0.0033660236058472015
+  },
+  "prac_trace": [
+   {
+    "event": "begin",
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "s_w": 59.34585810625224,
+    "run": 1,
+    "score0": -0.5927009582447398,
+    "init_rotation": null
+   },
+   {
+    "event": "calibration",
+    "junction": "J1",
+    "s_w": 61.8618309568093,
+    "err_pos": -0.3828135574672569,
+    "err_neg": -0.35118754291575854,
+    "d_err": -0.03162601455149838,
+    "g": 0.15,
+    "sgn": -1.0,
+    "eff": true,
+    "src": "lateral_score",
+    "d_score": -0.09733277107467331
+   },
+   {
+    "event": "align_end",
+    "junction": "J1",
+    "s_w": 62.870020676173944,
+    "err": -0.08165539402850633,
+    "steps_used": 2,
+    "converged": true
+   },
+   {
+    "event": "pause_realign",
+    "junction": "J1",
+    "s_w": 65.69980944528459,
+    "err": 1.0215240784869488,
+    "pause": 1
+   },
+   {
+    "event": "pause_realign",
+    "junction": "J1",
+    "s_w": 66.22667630545425,
+    "err": 1.1612464342884428,
+    "pause": 2
+   },
+   {
+    "event": "pause_realign",
+    "junction": "J1",
+    "s_w": 66.89428153064527,
+    "err": 1.1939219531437684,
+    "pause": 3
+   },
+   {
+    "event": "end",
+    "junction": "J1",
+    "ok": true,
+    "tag": "passed",
+    "s_w": 69.54344896377384,
+    "g": 0.15,
+    "eff": true,
+    "aligned": 1,
+    "pauses": 3
+   },
+   {
+    "event": "begin",
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "s_w": 70.55213747252107,
+    "run": 1,
+    "score0": 0.6681647860409384,
+    "init_rotation": null
+   },
+   {
+    "event": "calibration",
+    "junction": "J2",
+    "s_w": 71.50930159984382,
+    "err_pos": -0.5877927263525025,
+    "err_neg": -0.6294965000247895,
+    "d_err": 0.04170377367228706,
+    "g": 0.15,
+    "sgn": -1.0,
+    "eff": true,
+    "src": "lateral_score",
+    "d_score": -0.14242913433187993
+   },
+   {
+    "event": "align_end",
+    "junction": "J2",
+    "s_w": 72.43391682180999,
+    "err": -1.2216734793635804,
+    "steps_used": 8,
+    "converged": false
+   },
+   {
+    "event": "pause_realign",
+    "junction": "J2",
+    "s_w": 72.51927021004954,
+    "err": -1.2276324053212015,
+    "pause": 1
+   },
+   {
+    "event": "pause_realign",
+    "junction": "J2",
+    "s_w": 72.66966955750163,
+    "err": -1.0154547598011852,
+    "pause": 2
+   },
+   {
+    "event": "pause_realign",
+    "junction": "J2",
+    "s_w": 77.2366936501299,
+    "err": -0.9312379480091927,
+    "pause": 3
+   },
+   {
+    "event": "end",
+    "junction": "J2",
+    "ok": false,
+    "tag": "entered_competitor",
+    "s_w": 78.62110174710922,
+    "g": 0.15,
+    "eff": true,
+    "aligned": 0,
+    "pauses": 3
+   }
+  ],
+  "junction_table": [
+   {
+    "junction": "J1",
+    "raw": {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 132,
+      "arc_mm": 66.89428153064527,
+      "lateral_mm": 0.8792057730650515,
+      "nearest": "b1",
+      "min_gap_mm": 0.015060452929761159
+     },
+     "sustained_entry": {
+      "index": 133,
+      "step": 133,
+      "arc_mm": 67.42543407038363,
+      "lateral_mm": 0.7499002489043263,
+      "d_target_mm": 0.7971,
+      "d_sibling_mm": 0.9697,
+      "lead_mm": 0.17259999999999998,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 95,
+     "target_max_arc_mm": 78.58719882221514,
+     "left_target_after": {
+      "step": 190,
+      "arc_mm": 78.61459032551298,
+      "nearest": "b48"
+     }
+    }
+   },
+   {
+    "junction": "J2",
+    "raw": {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 188,
+      "arc_mm": 78.5496172378476,
+      "lateral_mm": 0.7957495274769275,
+      "nearest": "b156",
+      "min_gap_mm": 0.011505768907844882
+     },
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   },
+   {
+    "junction": "J3",
+    "raw": {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   }
+  ]
+ },
+ "p2_cath_coupled": {
+  "name": "p2_cath_coupled",
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v1/runs/p2_cath_coupled",
+  "n_steps": 258,
+  "stop_reason": "no_net_progress",
+  "arrived": false,
+  "final_arc_mm": 78.71395568868675,
+  "final_goal_distance_mm": 27.96381967852439,
+  "max_arc_mm": 79.48236185684436,
+  "min_gap_mm": -0.005733354319613554,
+  "n_below_tol": 0,
+  "n_neg_gap": 49,
+  "n_substeps": 11264,
+  "n_refine": 192,
+  "n_refine_fail": 0,
+  "tip": "B",
+  "junctions": [
+   {
+    "name": "J1",
+    "junction_arc_mm": 66.82286466814588,
+    "target": "b156",
+    "sibling": "b155",
+    "competitors": [
+     "b155"
+    ],
+    "first_projection_cross": {
+     "step": 135,
+     "arc_mm": 67.58702987766901,
+     "lateral_mm": 0.6577995902929108,
+     "nearest": "b156",
+     "min_gap_mm": 0.017172342997516868
+    },
+    "sustained_entry": {
+     "index": 136,
+     "step": 136,
+     "arc_mm": 68.37076861534386,
+     "lateral_mm": 0.8323599514179315,
+     "d_target_mm": 0.9441,
+     "d_sibling_mm": 1.5875,
+     "lead_mm": 0.6433999999999999,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 40,
+    "target_max_arc_mm": 77.98698222317972,
+    "left_target_after": {
+     "step": 176,
+     "arc_mm": 78.29650625096384,
+     "nearest": "b153"
+    }
+   },
+   {
+    "name": "J2",
+    "junction_arc_mm": 78.52821915521783,
+    "target": "b153",
+    "sibling": "b48",
+    "competitors": [
+     "b48"
+    ],
+    "first_projection_cross": {
+     "step": 177,
+     "arc_mm": 78.86641414884454,
+     "lateral_mm": 0.5553205253993246,
+     "nearest": "b153",
+     "min_gap_mm": 0.01682680724127522
+    },
+    "sustained_entry": {
+     "index": 176,
+     "step": 176,
+     "arc_mm": 78.29650625096384,
+     "lateral_mm": 0.653790780818902,
+     "d_target_mm": 0.7925,
+     "d_sibling_mm": 0.9521,
+     "lead_mm": 0.15959999999999996,
+     "consecutive_steps": 3,
+     "criterion": "lead>=0.15mm x3, after first cross"
+    },
+    "target_hold_steps": 69,
+    "target_max_arc_mm": 79.48236185684436,
+    "left_target_after": {
+     "step": 245,
+     "arc_mm": 78.99590866242009,
+     "nearest": "b48"
+    }
+   },
+   {
+    "name": "J3",
+    "junction_arc_mm": 97.86154383616471,
+    "target": "b137",
+    "sibling": "b85",
+    "competitors": [
+     "b85"
+    ],
+    "first_projection_cross": null,
+    "sustained_entry": null,
+    "target_hold_steps": 0,
+    "target_max_arc_mm": null,
+    "left_target_after": null
+   }
+  ],
+  "events": [
+   {
+    "event": "prac_begin[J1]",
+    "s_w": 59.34585810625224,
+    "run": 1
+   },
+   {
+    "event": "entry_confirmed",
+    "junction": "J1",
+    "step": 137,
+    "s_w": 69.16350504786587,
+    "depth_target_mm": 2.384514375061103
+   },
+   {
+    "event": "prac_end[J1]",
+    "ok": true,
+    "tag": "passed",
+    "s_w": 69.66884368951825
+   },
+   {
+    "event": "prac_begin[J2]",
+    "s_w": 70.89409719567311,
+    "run": 1
+   },
+   {
+    "event": "entry_confirmed",
+    "junction": "J2",
+    "step": 178,
+    "s_w": 78.9383667433734,
+    "depth_target_mm": 0.6054274779275793
+   },
+   {
+    "event": "prac_end[J2]",
+    "ok": false,
+    "tag": "step_budget",
+    "s_w": 79.1881221296151
+   }
+  ],
+  "jr_events": [],
+  "roll_total_rad": 11.048400000000006,
+  "roll_by_stage_rad": {
+   "push": 4.554,
+   "micro_retract": 0.0,
+   "hold": 0.0,
+   "realign": 1.386,
+   "retry_push": 0.0,
+   "prac_settle": 0.0,
+   "prac_probe_pos": 1.2672,
+   "prac_measure_pos": 0.0,
+   "prac_probe_neg": 1.2672,
+   "prac_measure_neg": 0.0,
+   "prac_creep": 2.574,
+   "prac_align_done": 0.0,
+   "cath_support": 0.0,
+   "deep_retract": 0.0
+  },
+  "final_lateral_mm": 3.8072212934892518,
+  "timing": {
+   "build_s": 9.266704559326172,
+   "run_s": 18079.79504966736,
+   "step_wall_s": {
+    "n": 256,
+    "mean": 70.61368217226118,
+    "p95": 84.1978394985199,
+    "max": 88.07347130775452
+   },
+   "sim_internal": {
+    "animate_s": 14535.419469982386,
+    "python_distribution_s": 169.721742734313,
+    "safety_s": 3330.3896507490426,
+    "safety_sphere_s": 267.1105811595917,
+    "safety_capsule_s": 3036.309839487076,
+    "safety_inactive_s": 22.085940837860107,
+    "tip_reconstruct_s": 6.172465991228819,
+    "n_substeps": 11264
+   }
+  },
+  "safety_trace": {
+   "rows": 11264,
+   "parse_errors": 0,
+   "monotonic": true,
+   "n_index_jumps": 0,
+   "min_gap_csv": -0.005733354319613554
+  },
+  "prac_trace": [
+   {
+    "event": "begin",
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "s_w": 59.34585810625224,
+    "run": 1,
+    "score0": -0.5927009582447398,
+    "init_rotation": null
+   },
+   {
+    "event": "calibration",
+    "junction": "J1",
+    "s_w": 60.69453075363794,
+    "err_pos": -0.30890285467867495,
+    "err_neg": -0.33200289146948847,
+    "d_err": 0.023100036790813516,
+    "g": 0.03645839139964254,
+    "sgn": 0.0,
+    "eff": false,
+    "src": "ineffective",
+    "d_score": -0.03549673692253391
+   },
+   {
+    "event": "end",
+    "junction": "J1",
+    "ok": true,
+    "tag": "passed",
+    "s_w": 69.66884368951825,
+    "g": 0.03645839139964254,
+    "eff": false,
+    "aligned": 0,
+    "pauses": 0
+   },
+   {
+    "event": "begin",
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "s_w": 70.89409719567311,
+    "run": 1,
+    "score0": 0.3896629717545271,
+    "init_rotation": null
+   },
+   {
+    "event": "calibration",
+    "junction": "J2",
+    "s_w": 73.03511120121746,
+    "err_pos": -0.6591799359279454,
+    "err_neg": -0.2747921903335625,
+    "d_err": -0.38438774559438293,
+    "g": -0.6066725782739629,
+    "sgn": 1.0,
+    "eff": true,
+    "src": "roll_error",
+    "d_score": 0.38603327010846233
+   },
+   {
+    "event": "align_end",
+    "junction": "J2",
+    "s_w": 73.30720059878772,
+    "err": -0.08447765900201738,
+    "steps_used": 1,
+    "converged": true
+   },
+   {
+    "event": "end",
+    "junction": "J2",
+    "ok": false,
+    "tag": "step_budget",
+    "s_w": 79.1881221296151,
+    "g": -0.6066725782739629,
+    "eff": true,
+    "aligned": 1,
+    "pauses": 0
+   }
+  ],
+  "junction_table": [
+   {
+    "junction": "J1",
+    "raw": {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 135,
+      "arc_mm": 67.58702987766901,
+      "lateral_mm": 0.6577995902929108,
+      "nearest": "b156",
+      "min_gap_mm": 0.017172342997516868
+     },
+     "sustained_entry": {
+      "index": 136,
+      "step": 136,
+      "arc_mm": 68.37076861534386,
+      "lateral_mm": 0.8323599514179315,
+      "d_target_mm": 0.9441,
+      "d_sibling_mm": 1.5875,
+      "lead_mm": 0.6433999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 40,
+     "target_max_arc_mm": 77.98698222317972,
+     "left_target_after": {
+      "step": 176,
+      "arc_mm": 78.29650625096384,
+      "nearest": "b153"
+     }
+    }
+   },
+   {
+    "junction": "J2",
+    "raw": {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 177,
+      "arc_mm": 78.86641414884454,
+      "lateral_mm": 0.5553205253993246,
+      "nearest": "b153",
+      "min_gap_mm": 0.01682680724127522
+     },
+     "sustained_entry": {
+      "index": 176,
+      "step": 176,
+      "arc_mm": 78.29650625096384,
+      "lateral_mm": 0.653790780818902,
+      "d_target_mm": 0.7925,
+      "d_sibling_mm": 0.9521,
+      "lead_mm": 0.15959999999999996,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 69,
+     "target_max_arc_mm": 79.48236185684436,
+     "left_target_after": {
+      "step": 245,
+      "arc_mm": 78.99590866242009,
+      "nearest": "b48"
+     }
+    }
+   },
+   {
+    "junction": "J3",
+    "raw": {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   }
+  ]
+ },
+ "p3_straight_tip": {
+  "name": "p3_straight_tip",
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v1/runs/p3_straight_tip",
+  "n_steps": 190,
+  "stop_reason": "local_infeasible_after_all_levels",
+  "arrived": false,
+  "final_arc_mm": 66.55337244886935,
+  "final_goal_distance_mm": 41.79275311685368,
+  "max_arc_mm": 67.66682747155384,
+  "min_gap_mm": -0.0025984797951058847,
+  "n_below_tol": 0,
+  "n_neg_gap": 4,
+  "n_substeps": 8272,
+  "n_refine": 86,
+  "n_refine_fail": 0,
+  "tip": "C",
+  "junctions": [
+   {
+    "name": "J1",
+    "junction_arc_mm": 66.82286466814588,
+    "target": "b156",
+    "sibling": "b155",
+    "competitors": [
+     "b155"
+    ],
+    "first_projection_cross": {
+     "step": 125,
+     "arc_mm": 67.05828808499842,
+     "lateral_mm": 0.27927951398232076,
+     "nearest": "b156",
+     "min_gap_mm": 0.014641282694686286
+    },
+    "sustained_entry": null,
+    "target_hold_steps": 0,
+    "target_max_arc_mm": null,
+    "left_target_after": null
+   },
+   {
+    "name": "J2",
+    "junction_arc_mm": 78.52821915521783,
+    "target": "b153",
+    "sibling": "b48",
+    "competitors": [
+     "b48"
+    ],
+    "first_projection_cross": null,
+    "sustained_entry": null,
+    "target_hold_steps": 0,
+    "target_max_arc_mm": null,
+    "left_target_after": null
+   },
+   {
+    "name": "J3",
+    "junction_arc_mm": 97.86154383616471,
+    "target": "b137",
+    "sibling": "b85",
+    "competitors": [
+     "b85"
+    ],
+    "first_projection_cross": null,
+    "sustained_entry": null,
+    "target_hold_steps": 0,
+    "target_max_arc_mm": null,
+    "left_target_after": null
+   }
+  ],
+  "events": [],
+  "jr_events": [],
+  "roll_total_rad": 6.8640000000000025,
+  "roll_by_stage_rad": {
+   "push": 2.376,
+   "micro_retract": 0.0,
+   "hold": 0.0,
+   "realign": 2.376,
+   "retry_push": 0.0,
+   "cath_support": 0.0,
+   "deep_retract": 0.0,
+   "retry_push_deep": 0.0,
+   "reset_retract": 0.0,
+   "sweep0_roll": 0.528,
+   "sweep0_push": 0.0,
+   "sweep1_roll": 0.528,
+   "sweep1_push": 0.0,
+   "sweep2_roll": 0.528,
+   "sweep2_push": 0.0,
+   "sweep3_roll": 0.528,
+   "sweep3_push": 0.0
+  },
+  "final_lateral_mm": 11.011611912948823,
+  "timing": {
+   "build_s": 9.233701229095459,
+   "run_s": 12261.158075332642,
+   "step_wall_s": {
+    "n": 188,
+    "mean": 65.20954938010966,
+    "p95": 82.25715587139129,
+    "max": 88.2095034122467
+   },
+   "sim_internal": {
+    "animate_s": 10223.66673712805,
+    "python_distribution_s": 119.77693660743535,
+    "safety_s": 1885.9879665542394,
+    "safety_sphere_s": 180.5833237171173,
+    "safety_capsule_s": 1685.2671089172363,
+    "safety_inactive_s": 16.55232548713684,
+    "tip_reconstruct_s": 4.639174535870552,
+    "n_substeps": 8272
+   }
+  },
+  "safety_trace": {
+   "rows": 8272,
+   "parse_errors": 0,
+   "monotonic": true,
+   "n_index_jumps": 0,
+   "min_gap_csv": -0.0025984797951058847
+  },
+  "prac_trace": [],
+  "junction_table": [
+   {
+    "junction": "J1",
+    "raw": {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 125,
+      "arc_mm": 67.05828808499842,
+      "lateral_mm": 0.27927951398232076,
+      "nearest": "b156",
+      "min_gap_mm": 0.014641282694686286
+     },
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   },
+   {
+    "junction": "J2",
+    "raw": {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   },
+   {
+    "junction": "J3",
+    "raw": {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   }
+  ]
+ },
+ "p4_cathfirst": {
+  "name": "p4_cathfirst",
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v1/runs/p4_cathfirst",
+  "partial": true,
+  "n_steps": 247,
+  "stop_reason": null,
+  "arrived": false,
+  "final_arc_mm": null,
+  "final_goal_distance_mm": null,
+  "max_arc_mm": 78.90114395977551,
+  "min_gap_mm": null,
+  "n_below_tol": null,
+  "n_neg_gap": null,
+  "n_substeps": null,
+  "n_refine": null,
+  "n_refine_fail": null,
+  "tip": null,
+  "junctions": null,
+  "events": [],
+  "jr_events": null,
+  "roll_total_rad": null,
+  "roll_by_stage_rad": null,
+  "final_lateral_mm": 1.3503205776464255,
+  "safety_trace": {
+   "rows": 11000,
+   "parse_errors": 0,
+   "monotonic": true,
+   "n_index_jumps": 0,
+   "min_gap_csv": -0.0021505191325496276
+  },
+  "prac_trace": [
+   {
+    "event": "begin",
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "s_w": 56.82350053117268,
+    "run": 1,
+    "score0": -0.8031593773477046,
+    "init_rotation": null
+   },
+   {
+    "event": "cf_cath_done",
+    "junction": "J1",
+    "s_w": 59.999619724143905,
+    "cath_arc_mm": 54.79757917987992,
+    "target_arc_mm": 64.82286466814588
+   },
+   {
+    "event": "cf_push_done",
+    "junction": "J1",
+    "s_w": 62.3302021492603,
+    "cath_arc_mm": 57.20674713219224
+   },
+   {
+    "event": "end",
+    "junction": "J1",
+    "ok": true,
+    "tag": "cf_released",
+    "s_w": 62.362921602130164,
+    "g": null,
+    "eff": false,
+    "aligned": 0,
+    "pauses": 0
+   },
+   {
+    "event": "begin",
+    "junction": "J1",
+    "arc": 66.82286466814588,
+    "s_w": 62.48147170229754,
+    "run": 2,
+    "score0": 0.3232327081112031,
+    "init_rotation": null
+   },
+   {
+    "event": "cf_cath_done",
+    "junction": "J1",
+    "s_w": 62.76162671890588,
+    "cath_arc_mm": 59.999619724143905,
+    "target_arc_mm": 64.82286466814588
+   },
+   {
+    "event": "cf_push_done",
+    "junction": "J1",
+    "s_w": 68.44837069911128,
+    "cath_arc_mm": 65.34684028108087
+   },
+   {
+    "event": "end",
+    "junction": "J1",
+    "ok": true,
+    "tag": "cf_released",
+    "s_w": 69.96304770509566,
+    "g": null,
+    "eff": false,
+    "aligned": 0,
+    "pauses": 0
+   },
+   {
+    "event": "begin",
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "s_w": 70.21530684155843,
+    "run": 1,
+    "score0": 0.34379901446834205,
+    "init_rotation": null
+   },
+   {
+    "event": "cf_cath_done",
+    "junction": "J2",
+    "s_w": 71.90602431877566,
+    "cath_arc_mm": 69.07112023811682,
+    "target_arc_mm": 76.52821915521783
+   },
+   {
+    "event": "cf_push_done",
+    "junction": "J2",
+    "s_w": 75.21153206644243,
+    "cath_arc_mm": 72.98704742302952
+   },
+   {
+    "event": "end",
+    "junction": "J2",
+    "ok": true,
+    "tag": "cf_released",
+    "s_w": 76.4222308997078,
+    "g": null,
+    "eff": false,
+    "aligned": 0,
+    "pauses": 0
+   },
+   {
+    "event": "begin",
+    "junction": "J2",
+    "arc": 78.52821915521783,
+    "s_w": 76.56485755623383,
+    "run": 2,
+    "score0": 0.20180337625575887,
+    "init_rotation": null
+   },
+   {
+    "event": "cf_cath_done",
+    "junction": "J2",
+    "s_w": 77.33237170581243,
+    "cath_arc_mm": 75.3427290875569,
+    "target_arc_mm": 76.52821915521783
+   }
+  ],
+  "junction_table": []
+ },
+ "p5_stiff10": {
+  "name": "p5_stiff10",
+  "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v1/runs/p5_stiff10",
+  "partial": true,
+  "n_steps": 237,
+  "stop_reason": null,
+  "arrived": false,
+  "final_arc_mm": null,
+  "final_goal_distance_mm": null,
+  "max_arc_mm": 78.95462917072157,
+  "min_gap_mm": null,
+  "n_below_tol": null,
+  "n_neg_gap": null,
+  "n_substeps": null,
+  "n_refine": null,
+  "n_refine_fail": null,
+  "tip": null,
+  "junctions": null,
+  "events": [],
+  "jr_events": null,
+  "roll_total_rad": null,
+  "roll_by_stage_rad": null,
+  "final_lateral_mm": 4.538333660251619,
+  "safety_trace": {
+   "rows": 10384,
+   "parse_errors": 0,
+   "monotonic": true,
+   "n_index_jumps": 0,
+   "min_gap_csv": -0.0032270544294160375
+  },
+  "prac_trace": [],
+  "junction_table": []
+ }
+}

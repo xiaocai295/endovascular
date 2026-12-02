@@ -1,0 +1,14 @@
+{"event": "begin", "junction": "J1", "arc": 66.82286466814588, "s_w": 56.82350053117268, "run": 1, "score0": -0.8031593773477046, "init_rotation": null}
+{"event": "cf_cath_done", "junction": "J1", "s_w": 59.999619724143905, "cath_arc_mm": 54.79757917987992, "target_arc_mm": 64.82286466814588}
+{"event": "cf_push_done", "junction": "J1", "s_w": 62.3302021492603, "cath_arc_mm": 57.20674713219224}
+{"event": "end", "junction": "J1", "ok": true, "tag": "cf_released", "s_w": 62.362921602130164, "g": null, "eff": false, "aligned": 0, "pauses": 0}
+{"event": "begin", "junction": "J1", "arc": 66.82286466814588, "s_w": 62.48147170229754, "run": 2, "score0": 0.3232327081112031, "init_rotation": null}
+{"event": "cf_cath_done", "junction": "J1", "s_w": 62.76162671890588, "cath_arc_mm": 59.999619724143905, "target_arc_mm": 64.82286466814588}
+{"event": "cf_push_done", "junction": "J1", "s_w": 68.44837069911128, "cath_arc_mm": 65.34684028108087}
+{"event": "end", "junction": "J1", "ok": true, "tag": "cf_released", "s_w": 69.96304770509566, "g": null, "eff": false, "aligned": 0, "pauses": 0}
+{"event": "begin", "junction": "J2", "arc": 78.52821915521783, "s_w": 70.21530684155843, "run": 1, "score0": 0.34379901446834205, "init_rotation": null}
+{"event": "cf_cath_done", "junction": "J2", "s_w": 71.90602431877566, "cath_arc_mm": 69.07112023811682, "target_arc_mm": 76.52821915521783}
+{"event": "cf_push_done", "junction": "J2", "s_w": 75.21153206644243, "cath_arc_mm": 72.98704742302952}
+{"event": "end", "junction": "J2", "ok": true, "tag": "cf_released", "s_w": 76.4222308997078, "g": null, "eff": false, "aligned": 0, "pauses": 0}
+{"event": "begin", "junction": "J2", "arc": 78.52821915521783, "s_w": 76.56485755623383, "run": 2, "score0": 0.20180337625575887, "init_rotation": null}
+{"event": "cf_cath_done", "junction": "J2", "s_w": 77.33237170581243, "cath_arc_mm": 75.3427290875569, "target_arc_mm": 76.52821915521783}

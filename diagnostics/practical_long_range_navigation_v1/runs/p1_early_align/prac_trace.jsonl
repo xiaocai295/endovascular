@@ -1,0 +1,14 @@
+{"event": "begin", "junction": "J1", "arc": 66.82286466814588, "s_w": 59.34585810625224, "run": 1, "score0": -0.5927009582447398, "init_rotation": null}
+{"event": "calibration", "junction": "J1", "s_w": 61.8618309568093, "err_pos": -0.3828135574672569, "err_neg": -0.35118754291575854, "d_err": -0.03162601455149838, "g": 0.15, "sgn": -1.0, "eff": true, "src": "lateral_score", "d_score": -0.09733277107467331}
+{"event": "align_end", "junction": "J1", "s_w": 62.870020676173944, "err": -0.08165539402850633, "steps_used": 2, "converged": true}
+{"event": "pause_realign", "junction": "J1", "s_w": 65.69980944528459, "err": 1.0215240784869488, "pause": 1}
+{"event": "pause_realign", "junction": "J1", "s_w": 66.22667630545425, "err": 1.1612464342884428, "pause": 2}
+{"event": "pause_realign", "junction": "J1", "s_w": 66.89428153064527, "err": 1.1939219531437684, "pause": 3}
+{"event": "end", "junction": "J1", "ok": true, "tag": "passed", "s_w": 69.54344896377384, "g": 0.15, "eff": true, "aligned": 1, "pauses": 3}
+{"event": "begin", "junction": "J2", "arc": 78.52821915521783, "s_w": 70.55213747252107, "run": 1, "score0": 0.6681647860409384, "init_rotation": null}
+{"event": "calibration", "junction": "J2", "s_w": 71.50930159984382, "err_pos": -0.5877927263525025, "err_neg": -0.6294965000247895, "d_err": 0.04170377367228706, "g": 0.15, "sgn": -1.0, "eff": true, "src": "lateral_score", "d_score": -0.14242913433187993}
+{"event": "align_end", "junction": "J2", "s_w": 72.43391682180999, "err": -1.2216734793635804, "steps_used": 8, "converged": false}
+{"event": "pause_realign", "junction": "J2", "s_w": 72.51927021004954, "err": -1.2276324053212015, "pause": 1}
+{"event": "pause_realign", "junction": "J2", "s_w": 72.66966955750163, "err": -1.0154547598011852, "pause": 2}
+{"event": "pause_realign", "junction": "J2", "s_w": 77.2366936501299, "err": -0.9312379480091927, "pause": 3}
+{"event": "end", "junction": "J2", "ok": false, "tag": "entered_competitor", "s_w": 78.62110174710922, "g": 0.15, "eff": true, "aligned": 0, "pauses": 3}
