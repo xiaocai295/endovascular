@@ -1,0 +1,550 @@
+{
+ "criterion": {
+  "enter_depth_mm": 0.5,
+  "enter_steps": 3,
+  "lead_mm": 0.15,
+  "advance_mm": 0.3,
+  "corridor_tol_mm": 0.25,
+  "note": "连续中心线段投影 + 自真实分叉端点的局部弧长；必须前序分叉已通过；不以参考路径投影越过分叉点作为依据"
+ },
+ "runs": [
+  {
+   "run": "A_phase",
+   "n_steps": 221,
+   "stop_reason": "interrupted",
+   "max_arc_mm": 78.71395568868675,
+   "final_goal_distance_mm": 28.39778159240328,
+   "min_surface_gap_mm": -0.004900624205029153,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 11.956708848934356,
+     "max_lead_mm": 10.859155762713732,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 36
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 14.185173304606256,
+     "max_lead_mm": 8.302508496951123,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": 0.0,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    }
+   }
+  },
+  {
+   "run": "B_long",
+   "n_steps": 303,
+   "stop_reason": "j2_search_exhausted:J2",
+   "max_arc_mm": 86.25728333110025,
+   "final_goal_distance_mm": 26.51986370110169,
+   "min_surface_gap_mm": -0.016059191039980325,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 11.956708848934356,
+     "max_lead_mm": 10.535820688278594,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 37
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": {
+      "step": 189,
+      "arc": 78.85708301892075,
+      "depth0": 0.5097872007585729,
+      "depth1": 1.1220638008772226,
+      "adv_mm": 0.6122766001186497,
+      "lead": 0.5765393197425972
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 14.185173304606256,
+     "max_lead_mm": 8.302508496951123,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 11
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": 0.0,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    }
+   }
+  },
+  {
+   "run": "C_ratchet",
+   "n_steps": 221,
+   "stop_reason": "interrupted",
+   "max_arc_mm": 78.71395568868675,
+   "final_goal_distance_mm": 28.407704578031886,
+   "min_surface_gap_mm": -0.004900624205029153,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 11.956708848934356,
+     "max_lead_mm": 10.859155762713732,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 36
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 14.185173304606256,
+     "max_lead_mm": 8.302508496951123,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": 0.0,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    }
+   }
+  },
+  {
+   "run": "D_p2exact",
+   "n_steps": 334,
+   "stop_reason": "wall_budget",
+   "max_arc_mm": 96.134713320637,
+   "final_goal_distance_mm": 19.86842489350191,
+   "min_surface_gap_mm": -0.007267616179829073,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 136,
+      "arc": 68.37076861534386,
+      "depth0": 1.5441532792529316,
+      "depth1": 2.384514375061103,
+      "adv_mm": 0.8403610958081713,
+      "lead": 1.4173375157345567,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 136,
+      "arc": 68.37076861534386,
+      "depth0": 1.5441532792529316,
+      "depth1": 2.384514375061103,
+      "adv_mm": 0.8403610958081713,
+      "lead": 1.4173375157345567
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 11.956708848934356,
+     "max_lead_mm": 10.782399272563772,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 45
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": {
+      "step": 260,
+      "arc": 84.70397979184065,
+      "depth0": 6.388533387518542,
+      "depth1": 6.808784266158535,
+      "adv_mm": 0.420250878639993,
+      "lead": 6.419965803405463,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 182,
+      "arc": 79.2228414682198,
+      "depth0": 0.8337211359051346,
+      "depth1": 1.1551265604614245,
+      "adv_mm": 0.32140542455628984,
+      "lead": 0.6816835207034656
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 17.873473887169627,
+     "max_lead_mm": 15.21134209489241,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 60
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": 0.0,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    }
+   }
+  },
+  {
+   "run": "E_tol",
+   "n_steps": 237,
+   "stop_reason": "wall_budget",
+   "max_arc_mm": 90.60803787451046,
+   "final_goal_distance_mm": 24.570093816427903,
+   "min_surface_gap_mm": -0.008401517439848405,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 11.956708848934356,
+     "max_lead_mm": 10.535820688278594,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 37
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": {
+      "step": 211,
+      "arc": 81.65982711598909,
+      "depth0": 3.303092849314737,
+      "depth1": 4.440456070963544,
+      "adv_mm": 1.1373632216488065,
+      "lead": 3.899220042386869,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 189,
+      "arc": 78.85708301892075,
+      "depth0": 0.5097872007585729,
+      "depth1": 1.1220638008772226,
+      "adv_mm": 0.6122766001186497,
+      "lead": 0.5765393197425972
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 14.185173304606256,
+     "max_lead_mm": 11.381095417925678,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 23
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": 0.0,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    }
+   }
+  },
+  {
+   "run": "F_goal",
+   "n_steps": 252,
+   "stop_reason": "wall_budget",
+   "max_arc_mm": 90.60803787451046,
+   "final_goal_distance_mm": 24.606752442313883,
+   "min_surface_gap_mm": -0.008401517439848405,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 133,
+      "arc": 67.66373369632072,
+      "depth0": 0.9135939850720205,
+      "depth1": 1.4727988541219654,
+      "adv_mm": 0.5592048690499449,
+      "lead": 0.9284223261881026
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 11.956708848934356,
+     "max_lead_mm": 10.535820688278594,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 37
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": {
+      "step": 211,
+      "arc": 81.65982711598909,
+      "depth0": 3.303092849314737,
+      "depth1": 4.440456070963544,
+      "adv_mm": 1.1373632216488065,
+      "lead": 3.899220042386869,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "sustained_entry_tol": {
+      "step": 189,
+      "arc": 78.85708301892075,
+      "depth0": 0.5097872007585729,
+      "depth1": 1.1220638008772226,
+      "adv_mm": 0.6122766001186497,
+      "lead": 0.5765393197425972
+     },
+     "passed_tol": true,
+     "max_target_depth_mm": 14.185173304606256,
+     "max_lead_mm": 11.381095417925678,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 38
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": 0.0,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    }
+   }
+  },
+  {
+   "run": "smoke_det",
+   "error": "missing run_nav.json"
+  },
+  {
+   "run": "smoke_int2",
+   "n_steps": 4,
+   "stop_reason": "interrupted",
+   "max_arc_mm": 0.7362116748741321,
+   "final_goal_distance_mm": 52.12395989555039,
+   "min_surface_gap_mm": 1.5937241111993963,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 10.073886303791816,
+     "max_lead_mm": 0.2695797748911559,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 14.185173304606256,
+     "max_lead_mm": 7.952749108361537,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "sustained_entry_tol": null,
+     "passed_tol": false,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": -5.382589488630398,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    }
+   }
+  }
+ ]
+}

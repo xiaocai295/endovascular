@@ -1,0 +1,2 @@
+bash: /data1/envs/rl_sim/lib/libtinfo.so.6: no version information available (required by bash)
+wrote /data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/SHA256SUMS.txt (191 lines)

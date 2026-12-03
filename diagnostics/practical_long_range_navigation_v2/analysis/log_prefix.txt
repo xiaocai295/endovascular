@@ -1,0 +1,8 @@
+A_phase: steps=221 stop=interrupted identical_until=107 maxdiff={'arc': 3.229, 'xw': 5.227, 'xc': 4.994, 'rot': 8.646, 'tip': 4.389, 'ctip': 3.167}
+B_long: steps=303 stop=j2_search_exhausted:J2 identical_until=107 maxdiff={'arc': 3.817, 'xw': 7.966, 'xc': 11.14, 'rot': 5.32, 'tip': 5.667, 'ctip': 3.648}
+C_ratchet: steps=221 stop=interrupted identical_until=107 maxdiff={'arc': 3.229, 'xw': 5.603, 'xc': 5.324, 'rot': 8.804, 'tip': 4.395, 'ctip': 3.167}
+D_p2exact: steps=334 stop=wall_budget identical_until=188 maxdiff={'arc': 6.546, 'xw': 9.445, 'xc': 7.97, 'rot': 3.59, 'tip': 7.793, 'ctip': 3.711}
+E_tol: steps=237 stop=wall_budget identical_until=107 maxdiff={'arc': 11.49, 'xw': 6.838, 'xc': 6.034, 'rot': 4.158, 'tip': 7.916, 'ctip': 4.04}
+F_goal: steps=250 stop=wall_budget identical_until=107 maxdiff={'arc': 11.61, 'xw': 7.141, 'xc': 7.728, 'rot': 4.158, 'tip': 8.607, 'ctip': 7.767}
+smoke_int2: steps=4 stop=interrupted identical_until=3 maxdiff={'arc': 0.6781, 'xw': 0.924, 'xc': 0.0, 'rot': 0.0, 'tip': 0.6221, 'ctip': 0.0}
+→ /data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/analysis/prefix_consistency.json

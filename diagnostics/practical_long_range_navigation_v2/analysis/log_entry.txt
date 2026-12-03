@@ -1,0 +1,9 @@
+A_phase: stop=interrupted max_arc=78.71395568868675 J1=PASS/tol=PASS(depth=11.96,ok=36) J2=no/tol=no(depth=14.19,ok=0) J3=no/tol=no(depth=0.00,ok=0)
+B_long: stop=j2_search_exhausted:J2 max_arc=86.25728333110025 J1=PASS/tol=PASS(depth=11.96,ok=37) J2=no/tol=PASS(depth=14.19,ok=11) J3=no/tol=no(depth=0.00,ok=0)
+C_ratchet: stop=interrupted max_arc=78.71395568868675 J1=PASS/tol=PASS(depth=11.96,ok=36) J2=no/tol=no(depth=14.19,ok=0) J3=no/tol=no(depth=0.00,ok=0)
+D_p2exact: stop=wall_budget max_arc=96.134713320637 J1=PASS/tol=PASS(depth=11.96,ok=45) J2=PASS/tol=PASS(depth=17.87,ok=60) J3=no/tol=no(depth=0.00,ok=0)
+E_tol: stop=wall_budget max_arc=90.60803787451046 J1=PASS/tol=PASS(depth=11.96,ok=37) J2=PASS/tol=PASS(depth=14.19,ok=23) J3=no/tol=no(depth=0.00,ok=0)
+F_goal: stop=wall_budget max_arc=90.60803787451046 J1=PASS/tol=PASS(depth=11.96,ok=37) J2=PASS/tol=PASS(depth=14.19,ok=36) J3=no/tol=no(depth=0.00,ok=0)
+smoke_det: missing run_nav.json
+smoke_int2: stop=interrupted max_arc=0.7362116748741321 J1=no/tol=no(depth=10.07,ok=0) J2=no/tol=no(depth=14.19,ok=0) J3=no/tol=no(depth=0.00,ok=0)
+→ /data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/analysis/entry_evidence_v2.json
