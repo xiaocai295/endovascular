@@ -1,0 +1,135 @@
+{
+ "criterion": {
+  "enter_depth_mm": 0.5,
+  "enter_steps": 3,
+  "lead_mm": 0.15,
+  "advance_mm": 0.3,
+  "note": "连续中心线段投影 + 自真实分叉端点的局部弧长；必须前序分叉已通过；不以参考路径投影越过分叉点作为依据"
+ },
+ "runs": [
+  {
+   "run": "D2_goal",
+   "n_steps": 405,
+   "stop_reason": "goal_reached",
+   "max_arc_mm": 117.22281968789105,
+   "final_goal_distance_mm": 1.9742009142070993,
+   "min_surface_gap_mm": -0.013471464207837042,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": {
+      "step": 136,
+      "arc": 68.37076861534386,
+      "depth0": 1.5441532792529316,
+      "depth1": 2.384514375061103,
+      "adv_mm": 0.8403610958081713,
+      "lead": 1.4173375157345567,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "max_target_depth_mm": 11.353513554069028,
+     "max_lead_mm": 10.000436253500288,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 41
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": {
+      "step": 260,
+      "arc": 84.70397979184065,
+      "depth0": 6.388533387518542,
+      "depth1": 6.808784266158535,
+      "adv_mm": 0.420250878639993,
+      "lead": 6.419965803405463,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "max_target_depth_mm": 12.21009902817405,
+     "max_lead_mm": 11.28865124739793,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 58
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": {
+      "step": 387,
+      "arc": 107.9820031524967,
+      "depth0": 10.159892194839994,
+      "depth1": 11.684189230787151,
+      "adv_mm": 1.524297035947157,
+      "lead": 10.338276895322387,
+      "criterion": "3x(depth>=0.5,inside,lead>=0.15),adv>=0.3"
+     },
+     "max_target_depth_mm": 11.684189230787151,
+     "max_lead_mm": 10.338276895322387,
+     "passed": true,
+     "prior_passed": true,
+     "n_ok_frames": 5
+    }
+   }
+  },
+  {
+   "run": "smoke_v3",
+   "n_steps": 4,
+   "stop_reason": "max_nav_steps",
+   "max_arc_mm": 1.414277665507958,
+   "final_goal_distance_mm": 51.746996423193224,
+   "min_surface_gap_mm": 1.4356709935777827,
+   "n_below_tol": 0,
+   "junctions": {
+    "J1": {
+     "arc": 66.82286466814588,
+     "target": "b156",
+     "competitors": [
+      "b155"
+     ],
+     "sustained_entry": null,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": null,
+     "passed": false,
+     "prior_passed": true,
+     "n_ok_frames": 0
+    },
+    "J2": {
+     "arc": 78.52821915521783,
+     "target": "b153",
+     "competitors": [
+      "b48"
+     ],
+     "sustained_entry": null,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": null,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    },
+    "J3": {
+     "arc": 97.86154383616471,
+     "target": "b137",
+     "competitors": [
+      "b85"
+     ],
+     "sustained_entry": null,
+     "max_target_depth_mm": 0.0,
+     "max_lead_mm": null,
+     "passed": false,
+     "prior_passed": false,
+     "n_ok_frames": 0
+    }
+   }
+  }
+ ]
+}
