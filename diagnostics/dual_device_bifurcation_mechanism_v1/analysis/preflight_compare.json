@@ -1,0 +1,109 @@
+{
+ "goal_branch131_v5": {
+  "physics": {
+   "collision_model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "dt_simulation_s": 0.003,
+   "friction": 0.1,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "vessel_both_side": false
+  },
+  "effective_tip_geometry": {
+   "straight_length_mm": 298.7433629385641,
+   "key_points": [
+    0.0,
+    298.7433629385641,
+    300.0
+   ],
+   "num_edges_collis": [
+    2988,
+    13
+   ],
+   "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+   "tip_radius_mm": 1.0,
+   "tip_angle_deg": 72.0,
+   "free_sagitta_mm": 0.6909830056250525,
+   "rest_curvature_1_per_mm": 1.0,
+   "note": "straight_length 与 key_points 由实际 WireRestShape 读出；spireDiameter=2*tip_radius、tip 段长度=length-straight_length 即实际预弯段"
+  },
+  "initial_xtips_mm": [
+   0.1,
+   0.0
+  ],
+  "initial_rotations_rad": [
+   4.002148315014479,
+   1.6951199159934145
+  ],
+  "n_collision_points": 3002,
+  "n_active": 2,
+  "lcp_solver": {
+   "tolerance": 0.0001,
+   "maxIt": 3000,
+   "mu": 0.1,
+   "build_lcp": 0
+  },
+  "safety_layer": null,
+  "n_devices": 2,
+  "reference_path_length_mm": 99.70422382597008,
+  "goal_mm": [
+   85.1841,
+   126.9721,
+   45.4714
+  ]
+ },
+ "D2_goal_branch137": {
+  "physics": {
+   "collision_model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "dt_simulation_s": 0.003,
+   "friction": 0.1,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "vessel_both_side": false
+  },
+  "effective_tip_geometry": {
+   "straight_length_mm": 298.7433629385641,
+   "key_points": [
+    0.0,
+    298.7433629385641,
+    300.0
+   ],
+   "num_edges_collis": [
+    2988,
+    13
+   ],
+   "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+   "tip_radius_mm": 1.0,
+   "tip_angle_deg": 72.0,
+   "free_sagitta_mm": 0.6909830056250525,
+   "rest_curvature_1_per_mm": 1.0
+  },
+  "initial_xtips_mm": [
+   0.1,
+   0.0
+  ],
+  "initial_rotations_rad": [
+   4.002148315014479,
+   1.6951199159934145
+  ],
+  "n_collision_points": 3002,
+  "n_active": 2,
+  "lcp_solver": {
+   "tolerance": 0.0001,
+   "maxIt": 3000,
+   "mu": 0.1,
+   "build_lcp": 0
+  },
+  "safety_layer": null,
+  "n_devices": 2,
+  "reference_path_length_mm": 119.0842232882729,
+  "goal_mm": [
+   79.9097,
+   72.1461,
+   51.301
+  ]
+ }
+}

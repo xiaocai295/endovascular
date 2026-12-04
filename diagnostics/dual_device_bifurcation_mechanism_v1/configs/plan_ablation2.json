@@ -1,0 +1,32 @@
+{
+ "name": "ablation2_J2",
+ "junction": "J2",
+ "seed": 0,
+ "intent": "研究二补充：C=仅滚转（不撤导丝，唯一从原始受阻点直接开始的滚转组）、A2/A3=回撤后再推（无滚转，重复性）、D2=回撤+1.32 rad 滚转（重复性）、D3=回撤+0.66 rad 半角滚转（幅度效应）。",
+ "note": "与 plan_ablation 互补：把“仅滚转”和“仅回撤”分别放在从受阻点直接开始的位置，避免两者互相污染。",
+ "segments": [
+  {"kind": "mark", "label": "jam_baseline"},
+
+  {"kind": "roll", "psi": 1.32, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "C_roll_only"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "A2_repush_after_roll"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "A3_repush_repeat"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "roll", "psi": 1.32, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "D2_retract_roll_repeat"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "roll", "psi": 0.66, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "D3_half_roll"}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "name": "ablation_J2",
+ "junction": "J2",
+ "seed": 0,
+ "intent": "研究二：有限回撤 / 基端滚转 / 导管后置的消融。A=直接重推（真实受阻起点），B=仅协同回撤，D=回撤+滚转，E=导管后置+滚转，F=回撤+滚转+长推（观察是否持续进入）。",
+ "note": "各组顺序执行；A 组是唯一从原始受阻点直接开始的组，其余组起点均被前一组改变，必须在分析中显式标注（不当作严格配对）。",
+ "segments": [
+  {"kind": "mark", "label": "jam_baseline"},
+
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "A_repush_only"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "B_retract_only"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "roll", "psi": 1.32, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "D_retract_roll"},
+
+  {"kind": "cath_retract", "v": 4.0, "target_expo": 6.5, "max_steps": 5},
+  {"kind": "roll", "psi": 1.32, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "E_cathretract_roll"},
+
+  {"kind": "retract_joint", "v": 2.0, "until_ds": 1.30, "max_steps": 6},
+  {"kind": "roll", "psi": 1.32, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 10, "cath": 0},
+  {"kind": "mark", "label": "F_retract_roll_longpush"}
+ ]
+}

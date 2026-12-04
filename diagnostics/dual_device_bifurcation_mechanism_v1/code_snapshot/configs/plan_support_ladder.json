@@ -1,0 +1,32 @@
+{
+ "name": "support_ladder_J2",
+ "junction": "J2",
+ "seed": 0,
+ "intent": "研究一：导管支撑位置（材料露出量 l_e = x_w - x_c）对导丝推进传递的影响。从 J2 真实受阻点接管，仅后置导管（不撤导丝），每个露出量下执行固定 6 步 0.9 mm/s 推进窗口，测 eta_s / eta_T / c_theta。",
+ "note": "只后置导管=增加自由段；不接受把导管前推到导丝尖端之前（禁止导丝缩入导管）。所有量纲 mm / mm/s / rad。",
+ "segments": [
+  {"kind": "mark", "label": "jam_baseline"},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "T0_expo_jam"},
+
+  {"kind": "cath_retract", "v": 4.0, "target_expo": 4.5, "max_steps": 4},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "T1_expo4.5"},
+
+  {"kind": "cath_retract", "v": 4.0, "target_expo": 5.5, "max_steps": 4},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "T2_expo5.5"},
+
+  {"kind": "cath_retract", "v": 4.0, "target_expo": 6.5, "max_steps": 4},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "T3_expo6.5"},
+
+  {"kind": "cath_retract", "v": 4.0, "target_expo": 8.0, "max_steps": 5},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "T4_expo8.0"},
+
+  {"kind": "cath_retract", "v": 4.0, "target_expo": 10.0, "max_steps": 6},
+  {"kind": "push", "v": 0.9, "n": 6, "cath": 0},
+  {"kind": "mark", "label": "T5_expo10.0"}
+ ]
+}
