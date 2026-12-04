@@ -1,0 +1,12 @@
+{
+ "name": "D_small_retract_roll",
+ "junction": "J2",
+ "intent": "2x2 消融 D 组：与 B 完全相同的回撤策略与预算 + 1.32 rad 滚转 + 推进 6 步。独立 run 的第一干预组。",
+ "segments": [
+  {"kind": "mark", "label": "jam_baseline"},
+  {"kind": "retract_material", "v": 2.5, "max_mm": 2.5, "max_steps": 8},
+  {"kind": "roll", "psi": 1.32, "omega": 2.5},
+  {"kind": "push", "v": 0.9, "n": 6},
+  {"kind": "mark", "label": "D_smallretract_roll"}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "tal_wrong_branch",
+ "psi": 1.32, "omega": 2.5, "push_v": 0.9, "push_steps": 5,
+ "release_v": -2.5, "release_steps_max": 8, "release_material_max_mm": 2.5,
+ "release_exit_frames": 3, "release_depth_max_mm": 0.55,
+ "phase_max": 3, "max_steps": 90,
+ "confirm_frames": 4, "confirm_adv_mm": 0.20, "confirm_depth_mm": 1.0,
+ "enter_tol": 0.10, "support_enable": false,
+ "perturb": {
+   "from_s": 77.0,
+   "note": "错误状态生成：仅导丝反向滚转 0.66 rad + 0.7 mm/s 推进 8 步（导管不滚），模拟历史 A_phase 的诱发条件；此阶段不读归属、不做恢复决策。",
+   "segments": [
+     {"kind": "roll", "psi": -0.66, "omega": 2.5},
+     {"kind": "push", "v": 0.7, "n": 8}
+   ]
+ }
+}

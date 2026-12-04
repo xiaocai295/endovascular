@@ -1,0 +1,202 @@
+{
+ "run": "V2_TAL3",
+ "summary": {
+  "stop_reason": "wall_budget",
+  "n_env_steps": 279,
+  "n_substeps": 12232,
+  "max_safe_arc_mm": 95.62411409184622,
+  "final_goal_distance_mm": 20.243873552178055,
+  "min_surface_gap_all_substeps_mm": -0.003967968683934536,
+  "n_substeps_below_minus_tol": 0,
+  "n_refinement_failed_substeps": 0
+ },
+ "junctions": {
+  "J1": {
+   "arc": 66.82286466814588,
+   "target": "b156",
+   "competitors": [
+    "b155"
+   ],
+   "n_frames": 110,
+   "strict_pass": {
+    "step": 138,
+    "depth": 2.384514375061103,
+    "adv": 1.6637492095448523
+   },
+   "control_pass": {
+    "step": 138,
+    "depth": 2.384514375061103,
+    "adv": 1.6637492095448523
+   },
+   "max_depth_target": 11.294137268685894,
+   "max_depth_competitor": 2.659101706944294,
+   "states": {
+    "TARGET": 43,
+    "COMPETITOR": 0,
+    "JUNCTION_UNKNOWN": 1,
+    "OUTSIDE_LOCAL_REGION": 0,
+    "OBSERVATION_INVALID": 0
+   }
+  },
+  "J2": {
+   "arc": 78.52821915521783,
+   "target": "b153",
+   "competitors": [
+    "b48"
+   ],
+   "n_frames": 115,
+   "strict_pass": {
+    "step": 181,
+    "depth": 0.9501765648778249,
+    "adv": 0.2788338092578554
+   },
+   "control_pass": {
+    "step": 180,
+    "depth": 0.9018300100377205,
+    "adv": 0.264903618737491
+   },
+   "max_depth_target": 12.18164769578996,
+   "max_depth_competitor": 0.4752854795480189,
+   "states": {
+    "TARGET": 72,
+    "COMPETITOR": 0,
+    "JUNCTION_UNKNOWN": 13,
+    "OUTSIDE_LOCAL_REGION": 0,
+    "OBSERVATION_INVALID": 0
+   }
+  },
+  "J3": {
+   "arc": 97.86154383616471,
+   "target": "b137",
+   "competitors": [
+    "b85"
+   ],
+   "n_frames": 71,
+   "strict_pass": null,
+   "control_pass": null,
+   "max_depth_target": 0.0,
+   "max_depth_competitor": 0.0,
+   "states": {
+    "TARGET": 0,
+    "COMPETITOR": 0,
+    "JUNCTION_UNKNOWN": 0,
+    "OUTSIDE_LOCAL_REGION": 0,
+    "OBSERVATION_INVALID": 0
+   }
+  }
+ },
+ "tal_events": [
+  "tal_begin",
+  "release_budget_end",
+  "tal_eval",
+  "tal_eval",
+  "tal_success"
+ ],
+ "event_detail": [
+  {
+   "event": "tal_begin",
+   "junction": "J2",
+   "reason": "direction_divergence",
+   "step": 170,
+   "s_w": 77.5625820059172,
+   "state": "JUNCTION_UNKNOWN",
+   "depth_target": 0.5239917393435888,
+   "d_target": 1.280408955719934,
+   "d_comp": 1.3834791060179183,
+   "expo": 3.416387028372995,
+   "theta_deg": 84.82124415887546,
+   "R_T": 0.6583229303359985,
+   "expo_target": 5.099552888967153,
+   "cfg": {
+    "psi": 1.32,
+    "push_v": 0.9,
+    "release_steps_max": 8,
+    "release_material_max_mm": 2.5,
+    "phase_max": 3
+   }
+  },
+  {
+   "event": "release_budget_end",
+   "junction": "J2",
+   "reason": "direction_divergence",
+   "used_material_mm": 2.64,
+   "rel_steps": 8,
+   "exited": false,
+   "s_w": 79.11107255867891,
+   "state": "TARGET"
+  },
+  {
+   "event": "tal_eval",
+   "junction": "J2",
+   "step": 188,
+   "trial": 1,
+   "state": "TARGET",
+   "depth_target": 1.8100089831851676,
+   "d_depth": 0.5376860630007976,
+   "d_target": 0.590354208062761,
+   "d_comp": 1.9920857825450256,
+   "c_theta": 0.5393419595549068,
+   "expo": 3.6803870283742555,
+   "confirm": {
+    "ok": false,
+    "why": "insufficient_advance",
+    "adv": 0.18927410874349349
+   },
+   "roll_cmd": 1.32,
+   "aux_release": "direction_divergence"
+  },
+  {
+   "event": "tal_eval",
+   "junction": "J2",
+   "step": 198,
+   "trial": 2,
+   "state": "TARGET",
+   "depth_target": 4.027220705979862,
+   "d_depth": 1.5859789095648522,
+   "d_target": 0.4968364538944705,
+   "d_comp": 3.8085293142494665,
+   "c_theta": 0.967286593928543,
+   "expo": 4.274387028375216,
+   "confirm": {
+    "ok": true,
+    "adv": 0.8776214585042652,
+    "window": [
+     195,
+     196,
+     197,
+     198
+    ]
+   },
+   "roll_cmd": 2.64,
+   "aux_release": "direction_divergence"
+  },
+  {
+   "event": "tal_success",
+   "junction": "J2",
+   "how": "confirm_after_trial",
+   "step": 198,
+   "depth": 4.027220705979862,
+   "d_target": 0.4968364538944705,
+   "d_comp": 3.8085293142494665,
+   "trials": 2,
+   "roll_cmd": 2.64,
+   "chain": {
+    "t_enter_competitor": null,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": 198
+   },
+   "ordered": true,
+   "expo": 4.274387028375216
+  }
+ ],
+ "chain": {
+  "J2": {
+   "t_enter_competitor": null,
+   "t_exit_competitor": null,
+   "t_enter_target": null,
+   "t_recovery_confirmed": 198,
+   "ordered": true
+  }
+ }
+}

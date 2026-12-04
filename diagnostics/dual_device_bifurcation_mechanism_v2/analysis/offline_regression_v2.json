@@ -1,0 +1,101 @@
+{
+ "n": 19,
+ "n_ok": 19,
+ "items": [
+  {
+   "id": "T1",
+   "ok": true,
+   "detail": "j2_names=() plan=off jx_names={'J2': []}"
+  },
+  {
+   "id": "T1b",
+   "ok": true,
+   "detail": "_j2_start 抛错=True legacy_calls={'j2_start': 1, 'j2_step': 0, 'jr_start': 0, 'jr_step': 0, 'wrong_branch': 0, 'stall': 0}"
+  },
+  {
+   "id": "T2",
+   "ok": true,
+   "detail": "J1 触发次数=0"
+  },
+  {
+   "id": "T3",
+   "ok": true,
+   "detail": "J2 首次异常触发=(171, 'direction_divergence')（TAL 允许两种异常类型）"
+  },
+  {
+   "id": "T4",
+   "ok": true,
+   "detail": "J2 触发步=171（历史受阻步 187，允许提前识别）"
+  },
+  {
+   "id": "T3b",
+   "ok": true,
+   "detail": "屏蔽 divergence 后 jam 触发=(187, 'jam')（期望 ~187）"
+  },
+  {
+   "id": "T6",
+   "ok": true,
+   "detail": "FSM_b137 step153: state=TARGET d_T=0.800 d_C=5.265 depth_C=1.010194257948805（竞争支投影深但距离远）"
+  },
+  {
+   "id": "T7",
+   "ok": true,
+   "detail": "缺失几何→state=OUTSIDE_LOCAL_REGION; 空窗口确认 ok=False"
+  },
+  {
+   "id": "T8",
+   "ok": true,
+   "detail": "1 帧窗口确认={'ok': False, 'why': 'window_too_short'}"
+  },
+  {
+   "id": "T9",
+   "ok": true,
+   "detail": "前序 J1 未通过时确认={'ok': False, 'why': 'prior_junction_not_passed:J1'}"
+  },
+  {
+   "id": "T10",
+   "ok": true,
+   "detail": "J1 历史长度=1（J2 的帧未混入）"
+  },
+  {
+   "id": "T11",
+   "ok": true,
+   "detail": "已恢复分叉再次进入邻域仍被监测: near=J2"
+  },
+  {
+   "id": "T12",
+   "ok": true,
+   "detail": "trial=3 再失败 → stop=tal_failed:J2:phase_budget（不得进入第 4 次滚转）"
+  },
+  {
+   "id": "T16",
+   "ok": true,
+   "detail": "安全失败 → stop=tal_failed:J2:safety_blocked"
+  },
+  {
+   "id": "T5",
+   "ok": true,
+   "detail": "方向偏离触发=direction_divergence"
+  },
+  {
+   "id": "T17",
+   "ok": true,
+   "detail": "S0/PRAC 调用链无异常 （捕获 _begin 等父类方法名冲突）"
+  },
+  {
+   "id": "T13",
+   "ok": true,
+   "detail": "事件记录数=1"
+  },
+  {
+   "id": "T14",
+   "ok": true,
+   "detail": "历史轨迹可用: D2_goal steps=405"
+  },
+  {
+   "id": "T15",
+   "ok": true,
+   "detail": "roll=8 push=24 seg_end=9 mark=5（期望 roll=8 push=24 mark=5）"
+  }
+ ]
+}

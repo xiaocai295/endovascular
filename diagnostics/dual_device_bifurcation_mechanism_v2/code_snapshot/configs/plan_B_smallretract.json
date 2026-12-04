@@ -1,0 +1,11 @@
+{
+ "name": "B_small_retract_only",
+ "junction": "J2",
+ "intent": "2x2 消融 B 组：小回撤（材料上限 2.5 mm / 8 步，双上限）后直接推进 6 步，无滚转。独立 run 的第一干预组。",
+ "segments": [
+  {"kind": "mark", "label": "jam_baseline"},
+  {"kind": "retract_material", "v": 2.5, "max_mm": 2.5, "max_steps": 8},
+  {"kind": "push", "v": 0.9, "n": 6},
+  {"kind": "mark", "label": "B_smallretract_only"}
+ ]
+}
