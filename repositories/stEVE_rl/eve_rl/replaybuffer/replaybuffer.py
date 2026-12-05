@@ -28,6 +28,10 @@ class Episode:
         self.flat_state_to_state = flat_obs_to_obs
         self.seed = seed
         self.options = options
+        # 基础设施故障（MP worker 超时/崩溃）导致 episode 提前中止时记录原因。
+        # 此时 self 中只包含故障之前的有效 transition，可直接写入 replay；
+        # 故障步本身从未 add_transition，不存在"无效 transition 混入"。
+        self.aborted_reason: Optional[str] = None
 
     def add_transition(
         self,

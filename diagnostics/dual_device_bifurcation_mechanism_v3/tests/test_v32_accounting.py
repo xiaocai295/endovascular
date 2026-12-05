@@ -94,13 +94,37 @@ def seq(depth0=0.62, d0=0.30, dep_step=-0.25, d_step=0.20, n=8,
     return out
 
 
-def drive_x(c, frames, material=True, x0=138.6, s_w=78.6):
-    """驱动时让 st['xtip_w'] 随步数变化，模拟真实材料位移。"""
+def drive_x(c, frames, material=True, x0=138.6, s_w=78.6, action_consistent=False):
+    """驱动时让 st['xtip_w'] 随步数变化，模拟真实材料位移。
+
+    action_consistent=False（历史用例）：xtip 随**观测帧**固定下降，用于验证
+    "cum_material 取实际 xtip 而不是指令积分"。
+
+    action_consistent=True：xtip 只随控制器**实际下发的导丝平移速度**变化，
+    零动作步（观察/滚转/调整）材料不动。这是真实物理的记账方式，涉及单段
+    回撤预算的用例必须使用该模式；否则零动作帧会伪造材料位移、把单段预算
+    在没有任何回撤动作的情况下提前耗尽。
+    """
     def st_fn(js):
         k = int(js.get("_k", 0))
         x = x0 - (0.33 * k if material else 0.0)
         return T.make_st(None, c.ref, T.load_task(), s_w, xtip_w=x)
-    return T.drive(c, frames, st_fn)
+    if not action_consistent:
+        return T.drive(c, frames, st_fn)
+
+    outs = []
+    x = float(x0)
+    for js in frames:
+        c._step_idx = int(js["step"])
+        st = T.make_st(None, c.ref, T.load_task(), s_w, xtip_w=x)
+        c._eval = lambda _st, _name, _js=js: _js
+        out = c._prac_step(st)
+        outs.append(out)
+        if out is None or out.get("action") is None:
+            break
+        a = np.asarray(out["action"], float)
+        x += float(a[0, 0]) * float(c.step_dt)
+    return outs
 
 
 def evs(c, name):
@@ -223,23 +247,42 @@ def t32_f1c_seg_len_fixed():
     """每段回撤步数必须恰好等于 exit_seg_steps_max（不被调整步污染）。
 
     v3.1 的 `adjust_end` 不重置 `rel_steps`，导致调整后的下一段"少走一步"；
-    本断言用两段（每段 2 步）验证总回撤步 = 4（而非 v3.1 的 3）。
+    本断言用两段（每段 2 步）验证总回撤步 = 6（而非 v3.1 的 4）。
+
+    材料位移必须 action-consistent：零动作的调整/观察步不得移动 xtip，
+    否则单段预算会被零动作伪造的位移提前耗尽（v3.2 起单段预算硬限幅）。
     """
     res = {}
+    seg_ok = {}
     for cls, tag in ((TALControllerV31, "v31"), (TALControllerV32, "v32")):
         c, task, ref = build(cls, "roll", exit_adjust_max=2)
         enter(c, task, ref, depth=0.90)          # depth 恒定 → 不会提前认证
-        outs = drive_x(c, seq(depth0=0.90, dep_step=0.0, n=30))
+        outs = drive_x(c, seq(depth0=0.90, dep_step=0.0, n=40),
+                       action_consistent=True)
         subs = [str((o.get("log") or {}).get("fsm_substate")) for o in outs]
+        # 单段实际材料位移必须 ≤ exit_seg_material_mm（0.66 mm）。
+        # v3.1 的 exit_seg_eval 事件没有 cum_material_mm 字段，只对 v3.2 强断言。
+        seg_cum = [e.get("cum_material_mm") for e in evs(c, "exit_seg_eval")]
+        if seg_cum and all(v is not None for v in seg_cum):
+            vals = [float(v) for v in seg_cum]
+            deltas = [vals[0]] + [b - a for a, b in zip(vals[:-1], vals[1:])]
+            seg_ok[tag] = all(d <= 0.66 + 1e-6 for d in deltas)
+        else:
+            seg_ok[tag] = None
         res[tag] = {
             "retract": sum(1 for s in subs if s.startswith("retract")),
             "adjust": sum(1 for s in subs if s == "adjust_roll"),
             "adj_end": sum(1 for s in subs if s == "adjust_end"),
+            "seg_deltas": ([round(d, 4) for d in deltas]
+                           if seg_ok[tag] is not None else None),
         }
     check("T32-F1c 每段回撤步数=2（v3.1 因 rel_steps 未重置而少走，v3.2 修正）",
           res["v32"]["retract"] == 6 and res["v31"]["retract"] == 4
           and res["v32"]["adjust"] == 8 and res["v32"]["adj_end"] == 2,
           f"v31={res['v31']} v32={res['v32']}")
+    check("T32-F1d 单段实际材料位移严格 ≤ exit_seg_material_mm",
+          seg_ok["v32"] is True,
+          f"v31={res['v31']['seg_deltas']} v32={res['v32']['seg_deltas']}")
 
 
 def main():

@@ -1,0 +1,278 @@
+{
+ "schema": "offline_test_results_v1",
+ "generated_at": "2026-12-05T22:50:30+0800",
+ "git_head": "b2ceb4cae7111f97a5bd38664e99b0adaa43e4f0",
+ "python": "3.8.20 (/data1/wangtao/envs/rl_sim)",
+ "sofa_started": false,
+ "historical_dirs_written": false,
+ "suites": [
+  {
+   "name": "engineering_consolidation",
+   "command": "python diagnostics/engineering_consolidation_v1/tests/test_consolidation.py",
+   "pass": 28,
+   "fail": 0,
+   "not_run": 3,
+   "evidence": "VERIFIED_OFFLINE",
+   "checks": [
+    {
+     "id": "T01",
+     "name": "旧 Point/Line 生产 profile 默认不可加载",
+     "status": "PASS",
+     "detail": ""
+    },
+    {
+     "id": "T01b",
+     "name": "旧训练 env 拒绝 sphere_line 标签（防假迁移）",
+     "status": "PASS",
+     "detail": ""
+    },
+    {
+     "id": "T02",
+     "name": "mirage_marathon_v1 + sphere_line 被拒绝（球间空洞）",
+     "status": "PASS",
+     "detail": ""
+    },
+    {
+     "id": "T02b",
+     "name": "研究 profile + B 型变体为合法配对",
+     "status": "PASS",
+     "detail": ""
+    },
+    {
+     "id": "T03",
+     "name": "B 型导丝（R1.0/72°）由静态变体显式解析，导管不被误改",
+     "status": "PASS",
+     "detail": "wire_tip=1.0 cath_tip=2.0"
+    },
+    {
+     "id": "T03b",
+     "name": "JShaped 构造器消费变体：导丝 R1.0、导管 R2.0、基础 profile 不变",
+     "status": "PASS",
+     "detail": "wire=1.0 cath=2.0 base_wire=2.0"
+    },
+    {
+     "id": "T04",
+     "name": "resolved config 可复现且不修改历史 profile 语义",
+     "status": "PASS",
+     "detail": "hash=8966ca52f69d n_sub=44"
+    },
+    {
+     "id": "T04b",
+     "name": "B 型变体与历史 apply_tip('B') 覆盖逐字段等价",
+     "status": "PASS",
+     "detail": "diff=[]"
+    },
+    {
+     "id": "T04c",
+     "name": "resolved config 记录 SOFA/BeamAdapter/诊断插件路径与版本",
+     "status": "PASS",
+     "detail": "sofa=23.06.00 beam=8fd88f1b"
+    },
+    {
+     "id": "T05",
+     "name": "新研究入口无 monkey patch；历史 runner 保持只读隔离",
+     "status": "PASS",
+     "detail": "new_patches=[]"
+    },
+    {
+     "id": "T06",
+     "name": "同位置不同切向时 alignment 缓存必须更新",
+     "status": "PASS",
+     "detail": "align_tangent=1.000 align_normal=-0.051"
+    },
+    {
+     "id": "T07",
+     "name": "ReferencePathFinder.reset 清除投影缓存",
+     "status": "PASS",
+     "detail": ""
+    },
+    {
+     "id": "T08",
+     "name": "缺失/未知/安全失败/竞争支几何缺失均不伪造归属",
+     "status": "PASS",
+     "detail": "OBSERVATION_INVALID,OBSERVATION_INVALID,OBSERVATION_INVALID,OBSERVATION_INVALID"
+    },
+    {
+     "id": "T20",
+     "name": "共享交汇点等距不得确认进入目标支",
+     "status": "PASS",
+     "detail": "state=JUNCTION_UNKNOWN reasons=['shared_carina_ambiguous']"
+    },
+    {
+     "id": "T09",
+     "name": "MP 超时后置错、失效队列不再访问、属性置 None",
+     "status": "PASS",
+     "detail": "reason=mp_worker_failure:Empty"
+    },
+    {
+     "id": "T10",
+     "name": "无效物理状态/安全失败/拓扑不满足均不得判到达",
+     "status": "PASS",
+     "detail": "valid=True invalid=[False, False, False, False, False, False, False]"
+    },
+    {
+     "id": "T11",
+     "name": "安全失败优先于目标成功（即使其它几何量满足）",
+     "status": "PASS",
+     "detail": ""
+    },
+    {
+     "id": "T12",
+     "name": "单段实际回撤严格 ≤ exit_seg_material_mm（0.66）",
+     "status": "PASS",
+     "detail": "deltas=[0.66, 0.66, 0.66]"
+    },
+    {
+     "id": "T13",
+     "name": "累计实际回撤严格 ≤ exit_material_max_mm，且达限后不再下发动作",
+     "status": "PASS",
+     "detail": "total=0.5000 why=competitor_exit_timeout last_action=None"
+    },
+    {
+     "id": "T14",
+     "name": "达到回撤预算后不再多发一次回撤动作",
+     "status": "PASS",
+     "detail": "n_actions=1 n_retracts=1"
+    },
+    {
+     "id": "T16",
+     "name": "请求动作统计（cum_cmd）与实际材料位移（cum_material）分离",
+     "status": "PASS",
+     "detail": "material=2.310 cmd=0.990"
+    },
+    {
+     "id": "T17",
+     "name": "每个环境动作只记一个控制权来源（不重复累计）",
+     "status": "PASS",
+     "detail": "owners=15 actions=15 {'TAL_RELEASE': 5, 'TAL_ROLL': 10}"
+    },
+    {
+     "id": "T17b",
+     "name": "经 ctrl.step() 真实入口控制权不重复累计",
+     "status": "PASS",
+     "detail": "owners=12 actions=12 {'TAL_RELEASE': 4, 'TAL_ROLL': 8}"
+    },
+    {
+     "id": "T22",
+     "name": "路径单位 m→mm 转换正确，非法单位被拒绝",
+     "status": "PASS",
+     "detail": "end_x=10.0000"
+    },
+    {
+     "id": "T23",
+     "name": "D2_goal 历史成功到达可由原始记录离线复算",
+     "status": "PASS",
+     "detail": "arrived=True step=404 gd=1.974 arc=117.223"
+    },
+    {
+     "id": "T24",
+     "name": "run manifest 记录真实 HEAD/脏状态/源码哈希/结束原因",
+     "status": "PASS",
+     "detail": "head=b4c1e6f9 dirty=['a.py']"
+    },
+    {
+     "id": "T25",
+     "name": "MP 失效后 Env 抛无效 transition，且不计算观测/奖励",
+     "status": "PASS",
+     "detail": "raised=True obs_calls=0"
+    },
+    {
+     "id": "T25b",
+     "name": "非有限动作不进入物理步，直接判为无效 transition",
+     "status": "PASS",
+     "detail": "raised=True intervention_calls=1"
+    },
+    {
+     "id": "T15",
+     "name": "分段计数正确重置",
+     "status": "NOT_RUN",
+     "detail": "已由 test_v32_accounting T32-F1/F1c 覆盖"
+    },
+    {
+     "id": "T18",
+     "name": "历史恢复控制权正确隔离",
+     "status": "NOT_RUN",
+     "detail": "已由 test_v3_regression T1/T2/T13 覆盖"
+    },
+    {
+     "id": "T19",
+     "name": "分叉切换后临时守卫参数恢复",
+     "status": "NOT_RUN",
+     "detail": "已由 test_v33_guide T33-F/F2 覆盖"
+    }
+   ]
+  },
+  {
+   "name": "tal_v31_exit_adjust",
+   "command": "python diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v31_exit_adjust.py",
+   "pass": 7,
+   "fail": 0,
+   "not_run": 0,
+   "evidence": "VERIFIED_OFFLINE"
+  },
+  {
+   "name": "tal_v32_accounting",
+   "command": "python diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v32_accounting.py",
+   "pass": 8,
+   "fail": 0,
+   "not_run": 0,
+   "evidence": "VERIFIED_OFFLINE"
+  },
+  {
+   "name": "tal_v33_guide",
+   "command": "python diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v33_guide.py",
+   "pass": 8,
+   "fail": 0,
+   "not_run": 0,
+   "evidence": "VERIFIED_OFFLINE"
+  },
+  {
+   "name": "tal_v3_regression",
+   "command": "python diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v3_regression.py",
+   "pass": 23,
+   "fail": 0,
+   "not_run": 0,
+   "evidence": "VERIFIED_OFFLINE"
+  },
+  {
+   "name": "frozen_baseline",
+   "command": "python diagnostics/engineering_consolidation_v1/tools/frozen_baseline_check.py",
+   "pass": 20,
+   "fail": 0,
+   "not_run": 0,
+   "evidence": "VERIFIED_OFFLINE"
+  }
+ ],
+ "totals": {
+  "pass": 94,
+  "fail": 0,
+  "not_run": 3
+ },
+ "not_run": [
+  {
+   "id": "T15",
+   "reason": "由 tal_v32 T32-F1/F1c/F1d 覆盖"
+  },
+  {
+   "id": "T18",
+   "reason": "由 tal_v3_regression T1/T2/T13 覆盖"
+  },
+  {
+   "id": "T19",
+   "reason": "由 tal_v33_guide T33-F/F2 覆盖"
+  },
+  {
+   "id": "REAL_PHYSICS_EQUIVALENCE",
+   "reason": "本轮禁止启动真实 SOFA 场景"
+  },
+  {
+   "id": "TRAINING_SMOKE",
+   "reason": "本轮禁止启动 SAC/PPO 训练"
+  }
+ ],
+ "limitations": [
+  "所有 PASS 均为离线/静态证据，不代表真实物理等价",
+  "未运行任何 SOFA 场景或 RL 训练",
+  "历史成功率未重新验证"
+ ]
+}

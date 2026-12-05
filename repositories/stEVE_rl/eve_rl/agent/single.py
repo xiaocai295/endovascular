@@ -12,6 +12,12 @@ from ..algo import Algo, AlgoPlayOnly
 from ..replaybuffer import ReplayBuffer, Episode
 from ..util import ConfigHandler, flatten_obs
 
+try:  # 避免 eve_rl 在独立使用时强依赖 eve 的 env 模块
+    from eve.env import SimulationInvalidError
+except Exception:  # pragma: no cover - 旧版 eve 兼容
+    class SimulationInvalidError(RuntimeError):
+        pass
+
 
 class SingleEvalOnly(AgentEvalOnly):
     def __init__(
@@ -122,7 +128,17 @@ class SingleEvalOnly(AgentEvalOnly):
                     env_action = (env_action + 1) / 2 * (
                         env.action_space.high - env.action_space.low
                     ) + env.action_space.low
-                obs, reward, terminal, truncation, info = env.step(env_action)
+                try:
+                    obs, reward, terminal, truncation, info = env.step(env_action)
+                except SimulationInvalidError as exc:
+                    # 基础设施故障（worker 超时/崩溃/非有限动作）：该步物理状态
+                    # 未知，不能写入 replay buffer。保留本 episode 已完成的
+                    # **有效前缀**，只丢弃故障之后的无效后缀。
+                    episode.aborted_reason = str(exc)
+                    self.logger.warning(
+                        "episode aborted by invalid simulation state: %s", exc)
+                    terminal, truncation = False, True
+                    break
                 flat_obs, _ = flatten_obs(obs)
                 step_counter += 1
                 env.render()

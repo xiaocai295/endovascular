@@ -35,9 +35,14 @@ EARLY_STOP_PATIENCE = 10
 
 DEBUG_LEVEL = logging.DEBUG
 
-# 论文（arXiv:2503.24140）：episode timeout 200 步（≈27s @ 7.5Hz）
+# 论文（arXiv:2503.24140）：episode timeout 200 步（≈27s @ 7.5Hz）。
+# 风险提示（本轮工程收口记录，不改变默认值）：脑血管长程成功轨迹实际需要
+# 258–405 个环境步（branch_131 / branch_75 / branch_137 历史记录）。默认 200
+# 会系统性截断长任务；训练步数预算必须由 --train-max-steps / --eval-max-steps
+# 显式配置，正式训练步数不在本轮决定。
 TRAIN_MAX_STEPS = 200
 EVAL_MAX_STEPS = 200
+BRAIN_LONG_RANGE_STEPS_OBSERVED = (258, 405)
 
 
 if __name__ == "__main__":
@@ -392,6 +397,18 @@ if __name__ == "__main__":
         help="SOFA time step in seconds. None = physics profile (0.003).",
     )
     args = parser.parse_args()
+
+    # 步数预算风险只提示、不改默认：长程脑血管任务需要 ≥258 步，
+    # 正式训练值由调用者通过 CLI 显式决定。
+    _lo = BRAIN_LONG_RANGE_STEPS_OBSERVED[0]
+    if min(int(args.train_max_steps), int(args.eval_max_steps)) < _lo:
+        print(
+            f"!! 注意：train/eval max_steps={args.train_max_steps}/"
+            f"{args.eval_max_steps} < 历史长程成功所需 {_lo}–"
+            f"{BRAIN_LONG_RANGE_STEPS_OBSERVED[1]} 步；长任务会被提前截断。"
+            " 本轮不修改默认值，请用 --train-max-steps/--eval-max-steps 显式配置。",
+            flush=True,
+        )
 
     trainer_device = torch.device(args.device)
     n_worker = args.n_worker

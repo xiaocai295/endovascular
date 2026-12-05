@@ -459,11 +459,12 @@ class TALControllerV33(V3Controller):
              substate: str, extra: Optional[Dict] = None) -> Dict:
         tal = self.tal
         self._account(f"tal_{substate}", float(w_w), float(v_w), float(v_c))
-        self._count_owner(owner)
         if tal is not None:
             tal["steps"] = int(tal["steps"]) + 1
             if int(tal["steps"]) > int(self.tal_cfg["max_steps"]):
                 return self._fail("step_budget")
+        # 只统计真正下发动作的控制权；预算耗尽返回 _fail（action=None）不计。
+        self._count_owner(owner)
         if v_w < 0:
             if tal is not None:
                 tal["cum_retract_mm"] = float(tal["cum_retract_mm"]) + abs(
@@ -803,10 +804,16 @@ class TALControllerV33(V3Controller):
                     return self._act(st, 0.0, 0.0, 0.0, OWNER_ROLL, "adjust_end")
                 return self._act(st, 0.0, w, 0.0, OWNER_ROLL, "adjust_roll")
 
-            # ---- ⑤ 分段回撤（末步按实际剩余材料裁剪）----
-            remain = float(c["exit_material_max_mm"]) - float(tal["cum_material_mm"])
-            if remain <= 1e-6:
+            # ---- ⑤ 分段回撤（总预算与**单段**预算同时生效，末步按剩余量裁剪）----
+            remain_total = float(c["exit_material_max_mm"]) - float(tal["cum_material_mm"])
+            remain_seg = float(c["exit_seg_material_mm"]) - float(tal.get("seg_material", 0.0))
+            if remain_total <= 1e-6:
                 return self._fail("competitor_exit_timeout")
+            if remain_seg <= 1e-6:
+                # 单段预算已用尽：不再多发一个回撤动作，进入段末零动作评价
+                tal["phase"] = "s1_seg_eval"
+                return self._act(st, 0.0, 0.0, 0.0, OWNER_RELEASE, "seg_budget_end")
+            remain = min(remain_total, remain_seg)
             v_w = float(c["release_v"])
             if abs(v_w) * float(self.step_dt) > remain:
                 v_w = -remain / float(self.step_dt)
@@ -1168,15 +1175,26 @@ class TALControllerV33(V3Controller):
                 self._tal_begin(st, js, trg)
                 return self._tal_step(st, js)
         self._guide_observe(st)
-        # v3.3：分叉近区禁用 pause_realign（v=0 纯滚转；默认关闭）
+        # v3.3：分叉近区临时抑制 pause_realign（v=0 纯滚转；默认关闭）。
+        # 抑制只在本函数调用期间生效，try/finally 保证正常返回、提前返回、
+        # 异常以及 prac/arc 缺失时 err_pause 都恢复到初始阈值，避免 1e9
+        # 永久污染对象参数（v3.2 等价行为）。
+        suppress = False
         if bool(self.tal_cfg.get("guide_pause_guard", False)):
             p = getattr(self, "prac", None)
             if p is not None and p.get("arc") is not None:
                 d_j = float(p["arc"]) - float(st["s_w"])
                 near = float(self.tal_cfg["guide_no_pause_near_mm"])
-                self.err_pause = (1e9 if 0.0 <= d_j <= near
-                                  else self._err_pause_base)
-        out = super()._prac_step(st)
+                suppress = bool(0.0 <= d_j <= near)
+        prev = self.err_pause
+        self.err_pause = (1e9 if suppress else self._err_pause_base)
+        try:
+            out = super()._prac_step(st)
+        finally:
+            # 恢复调用前的合法阈值；若调用前已被历史缺陷写成 1e9，
+            # 则回退到初始阈值（清理污染），不把 1e9 继续保留。
+            self.err_pause = (prev if float(prev) < 1e8
+                              else self._err_pause_base)
         if isinstance(out, dict):
             log = out.setdefault("log", {})
             log.setdefault("owner", OWNER_NORMAL)
@@ -1187,13 +1205,16 @@ class TALControllerV33(V3Controller):
             log.setdefault("trigger_reason", None)
             log.setdefault("action_reason", log.get("mode"))
             log.setdefault("legacy_recovery_active", False)
-            self._count_owner(log["owner"])
+            if out.get("action") is not None:
+                self._count_owner(log["owner"])
         return out
 
     def step(self, st: Dict) -> Dict:
         out = super().step(st)
         log = out.get("log")
         if isinstance(log, dict):
+            # 已经由 _prac_step/_act 统计过的动作不得再计一次。
+            already_counted = "owner" in log
             log.setdefault("owner", OWNER_NORMAL)
             log.setdefault("controller_class", type(self).__name__)
             log.setdefault("legacy_recovery_active", False)
@@ -1207,7 +1228,8 @@ class TALControllerV33(V3Controller):
                 log["owner"] = OWNER_LEGACY
                 log["legacy_recovery_active"] = True
                 self.legacy_calls["script"] = self.legacy_calls.get("script", 0) + 1
-            self._count_owner(log["owner"])
+            if not already_counted:
+                self._count_owner(log["owner"])
         return out
 
     # ------------------------------------------------------------------ 硬隔离

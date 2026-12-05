@@ -75,8 +75,8 @@ def build_device(name: str, d: dict, color) -> JShaped:
     )
 
 
-def build_devices(device_profile: str, wire_only: bool):
-    dev = resolve_devices(device_profile)
+def build_devices(device_profile: str, wire_only: bool, device_variant=None):
+    dev = resolve_devices(device_profile, device_variant)
     gw = dev["micro_guidewire"]
     ct = dev["micro_catheter"]
     devices = [build_device("micro_guidewire", gw, (0.0, 0.0, 1.0))]
@@ -88,7 +88,8 @@ def build_devices(device_profile: str, wire_only: bool):
 def build_scene(device_profile: str, physics_profile: str, wire_only: bool,
                 seed: int, tol_mm: float = 0.02,
                 require_curve_bound: bool = True,
-                safety_step_mm: float = 0.04):
+                safety_step_mm: float = 0.04,
+                device_variant=None, safety_cls=None):
     scene = scene_paths(verify=True)
     phy = load_physics_profile(physics_profile)
     if phy["collision_model"] != "sphere_line":
@@ -98,9 +99,9 @@ def build_scene(device_profile: str, physics_profile: str, wire_only: bool,
     if abs(phy["contact_distance_mm"] - 0.02) > 1e-12:
         raise RuntimeError("候选基线 contactDistance 必须为 0.02 mm")
     # 器械离散密度必须支撑连续球包络（否则球间存在空洞，器械可穿壁）
-    validate_pairing(device_profile, physics_profile)
+    validate_pairing(device_profile, physics_profile, device_variant)
 
-    devices, dev = build_devices(device_profile, wire_only)
+    devices, dev = build_devices(device_profile, wire_only, device_variant)
     branches = _load_branches(scene["branches"])
     vessel_tree = FromMesh(
         str(scene["collision_mesh"]),
@@ -114,9 +115,12 @@ def build_scene(device_profile: str, physics_profile: str, wire_only: bool,
         visu_mesh=str(scene["visual_mesh"]),
     )
 
-    safety = VesselSafetyV2(scene["collision_mesh"], tol=tol_mm,
-                            require_curve_bound=require_curve_bound,
-                            step_mm=safety_step_mm)
+    # 显式安全后端：默认保持历史行为（VesselSafetyV2），新研究入口必须显式传入
+    # VesselSafetyV4，不再依赖 runner 对 scene.VesselSafetyV2 的 monkey patch。
+    cls = safety_cls or VesselSafetyV2
+    safety = cls(scene["collision_mesh"], tol=tol_mm,
+                 require_curve_bound=require_curve_bound,
+                 step_mm=safety_step_mm)
     sim = SofaBeamAdapter(
         friction=float(phy["friction"]),
         dt_simulation=float(phy["dt_simulation_s"]),
@@ -141,7 +145,13 @@ def build_scene(device_profile: str, physics_profile: str, wire_only: bool,
     )
     meta = {
         "device_profile": device_profile,
+        "device_variant": device_variant,
         "physics_profile": physics_profile,
+        "safety_backend": {
+            "class": cls.__name__,
+            "module": cls.__module__,
+            "explicit": safety_cls is not None,
+        },
         "physics": {k: phy[k] for k in (
             "collision_model", "contact_distance_mm", "alarm_distance_mm",
             "dt_simulation_s", "friction", "lcp_build", "lcp_max_iterations",

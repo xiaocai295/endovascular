@@ -100,7 +100,20 @@ class V3Controller(PracticalController):
     def __init__(self, *args, j2: Optional[Dict] = None, jx: Optional[Dict] = None,
                  **kw):
         super().__init__(*args, **kw)
-        jx = jx or {}
+        jx = dict(jx or {})
+        # `j2=` 是 `jx["J2"]` 的等价入口。历史实现只在签名里保留该形参、
+        # 函数体从未读取，导致 `j2={"names": ()}` 静默无效。这里显式合并；
+        # 同一 key 被两处赋不同值时直接报错，避免再次静默覆盖。
+        if j2:
+            merged = dict(jx.get("J2") or {})
+            for k, v in j2.items():
+                if (k in merged and merged[k] is not None and v is not None
+                        and merged[k] != v):
+                    raise ValueError(
+                        f"j2 与 jx['J2'] 对 {k!r} 给出冲突值: "
+                        f"{merged[k]!r} vs {v!r}")
+                merged[k] = v
+            jx["J2"] = merged
         base = dict(J2_DEFAULTS)
         for k, v in (jx.get("J2") or {}).items():
             if v is not None:

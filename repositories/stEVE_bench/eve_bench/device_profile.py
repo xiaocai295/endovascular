@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 from pathlib import Path
@@ -55,12 +56,58 @@ def _require(d: Dict[str, Any], key: str, where: str) -> Any:
     return d[key]
 
 
-def load_device_profile(name: str = DEVICE_PROFILE_DEFAULT) -> Dict[str, Any]:
+def _deep_merge(dst: Dict[str, Any], src: Dict[str, Any]) -> None:
+    for k, v in src.items():
+        if isinstance(v, dict) and isinstance(dst.get(k), dict):
+            _deep_merge(dst[k], v)
+        else:
+            dst[k] = copy.deepcopy(v)
+
+
+def _apply_variant(prof: Dict[str, Any], name: str, variant: str) -> Dict[str, Any]:
+    """把 profile.variants[variant] 的 overrides 合并进深拷贝后的 profile。
+
+    变体只允许覆盖已存在的 profile 字段（新增字段直接报错），避免变体
+    悄悄引入历史 profile 中不存在的语义。
+    """
+    variants = prof.get("variants") or {}
+    if variant not in variants:
+        raise DeviceProfileError(
+            f"device profile {name!r} 没有变体 {variant!r}; 可用: {sorted(variants)}")
+    overrides = (variants[variant].get("overrides") or {})
+    for dev_name, dev_ov in overrides.items():
+        if dev_name not in (prof.get("devices") or {}):
+            raise DeviceProfileError(
+                f"变体 {name}.{variant} 覆盖了不存在的器械 {dev_name!r}")
+        dev = prof["devices"][dev_name]
+        for sec, sec_ov in dev_ov.items():
+            if sec not in dev:
+                raise DeviceProfileError(
+                    f"变体 {name}.{variant} 覆盖了不存在的字段 {dev_name}.{sec}")
+            _deep_merge(dev[sec], sec_ov)
+        sim = dev["simulation_geometry"]
+        # 半径/角度被覆盖而 tip_length 未显式给出时，按弧长公式重算，
+        # 禁止沿用旧半径对应的 stale tip_length。
+        if (("tip_radius_mm" in (dev_ov.get("simulation_geometry") or {})
+             or "tip_angle_deg" in (dev_ov.get("simulation_geometry") or {}))
+                and "tip_length_mm" not in (dev_ov.get("simulation_geometry") or {})):
+            sim["tip_length_mm"] = (
+                float(sim["tip_radius_mm"]) * float(sim["tip_angle_deg"])
+                * 3.141592653589793 / 180.0)
+    prof["_variant"] = variant
+    prof["_variant_note"] = str(variants[variant].get("note", ""))
+    return prof
+
+
+def load_device_profile(name: str = DEVICE_PROFILE_DEFAULT,
+                        variant: Optional[str] = None) -> Dict[str, Any]:
     raw = _load_raw()
     profiles = _require(raw, "profiles", "device_profile")
     if name not in profiles:
         raise DeviceProfileError(f"未知 device profile {name!r}; 可用: {sorted(profiles)}")
-    prof = profiles[name]
+    prof = copy.deepcopy(profiles[name])
+    if variant is not None:
+        prof = _apply_variant(prof, name, variant)
     devices = _require(prof, "devices", f"profile {name}")
     for dev_name, dev in devices.items():
         for sec in _REQUIRED_DEVICE_SECTIONS:
@@ -136,9 +183,10 @@ def load_physics_profile(name: str = PHYSICS_PROFILE_DEFAULT) -> Dict[str, Any]:
     }
 
 
-def resolve_devices(device_profile: str = DEVICE_PROFILE_DEFAULT) -> Dict[str, Dict[str, Any]]:
+def resolve_devices(device_profile: str = DEVICE_PROFILE_DEFAULT,
+                    variant: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
     """返回扁平化的两台器械参数（env 直接消费）。"""
-    prof = load_device_profile(device_profile)
+    prof = load_device_profile(device_profile, variant)
     out = {}
     for name, dev in prof["devices"].items():
         nom, sim, mech, num = (dev["manufacturer_nominal"], dev["simulation_geometry"],
@@ -184,13 +232,40 @@ def profile_summary() -> Dict[str, Any]:
         "path": str(PROFILE_PATH),
         "sha256": __import__("hashlib").sha256(PROFILE_PATH.read_bytes()).hexdigest(),
         "device_profiles": sorted(raw["profiles"]),
+        "device_variants": {k: sorted((v.get("variants") or {}))
+                            for k, v in raw["profiles"].items()
+                            if v.get("variants")},
         "collision_profiles": sorted(raw["collision_profiles"]),
         "physics_profiles": sorted(raw["physics_profiles"]),
     }
 
 
+def device_profile_meta(device_profile: str = DEVICE_PROFILE_DEFAULT,
+                        variant: Optional[str] = None) -> Dict[str, Any]:
+    """记录实际解析到的 device profile / 变体及其状态（不参与物理构造）。"""
+    raw = _load_raw()
+    if device_profile not in raw["profiles"]:
+        raise DeviceProfileError(f"未知 device profile {device_profile!r}")
+    base = raw["profiles"][device_profile]
+    variants = base.get("variants") or {}
+    if variant is not None and variant not in variants:
+        raise DeviceProfileError(
+            f"device profile {device_profile!r} 没有变体 {variant!r}")
+    return {
+        "name": device_profile,
+        "variant": variant,
+        "status": (variants[variant].get("status") if variant else base.get("status")),
+        "base_status": base.get("status"),
+        "variant_note": (variants[variant].get("note") if variant else None),
+        "profile_path": str(PROFILE_PATH),
+        "profile_sha256": __import__("hashlib").sha256(
+            PROFILE_PATH.read_bytes()).hexdigest(),
+    }
+
+
 def validate_pairing(device_profile: str = DEVICE_PROFILE_DEFAULT,
-                     physics_profile: str = PHYSICS_PROFILE_DEFAULT):
+                     physics_profile: str = PHYSICS_PROFILE_DEFAULT,
+                     variant: Optional[str] = None):
     """强制 device profile 与 collision model 的相容性，返回 (phy, devices)。
 
     规则（球包络连续性）：sphere_line 模型下，同一器械相邻碰撞球必须重叠，
@@ -203,7 +278,7 @@ def validate_pairing(device_profile: str = DEVICE_PROFILE_DEFAULT,
     与 sphere_line 的错误配对。
     """
     phy = load_physics_profile(physics_profile)
-    devices = resolve_devices(device_profile)
+    devices = resolve_devices(device_profile, variant)
     if phy["collision_model"] != "sphere_line":
         return phy, devices
     bad = []

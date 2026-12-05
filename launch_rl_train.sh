@@ -5,6 +5,26 @@
 #   - 输出/日志: results/mt_cerebral/_launch/<name>.out / <name>.pid
 set -euo pipefail
 
+# ---------------------------------------------------------------------------
+# 状态（2026-12 工程收口）：正式训练入口尚未迁移到研究物理后端。
+# 本脚本仍显式使用 mirage_marathon_v1 + production_point_line_v1，即被禁止
+# 用于新研究任务的旧 Point/Line 物理环境；训练 env 也仍实例化旧 Adapter。
+# 因此默认拒绝启动。仅历史复现允许同时显式设置：
+#   EVE_ALLOW_LEGACY_TRAINING=1  （本脚本闸门）
+#   EVE_ALLOW_LEGACY_POINT_LINE=1（device_profile 层闸门）
+# 研究物理后端入口（本轮只做配置解析，不跑训练）：
+#   diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py
+# ---------------------------------------------------------------------------
+if [[ "${EVE_ALLOW_LEGACY_TRAINING:-0}" != "1" ]]; then
+  cat >&2 <<'MSG'
+!! 拒绝启动：launch_rl_train.sh 是历史 Point/Line 训练入口，未迁移到研究物理后端。
+   研究后端尚未通过真实物理等价性验证，禁止直接放行大规模训练。
+   仅历史复现：EVE_ALLOW_LEGACY_TRAINING=1 EVE_ALLOW_LEGACY_POINT_LINE=1 \
+                bash launch_rl_train.sh <name> [n_worker] [gpu]
+MSG
+  exit 9
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NAME="${1:?用法: launch_rl_train.sh <name> [n_worker] [cuda_visible_dev]}"
 NW="${2:-110}"

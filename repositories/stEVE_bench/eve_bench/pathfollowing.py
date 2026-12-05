@@ -104,19 +104,28 @@ def _deviation_features(
 
 
 def _device_path_features(intervention: Intervention):
-    """双器械共享同一步局部投影；观测更新后，奖励和 info 复用缓存。"""
+    """双器械共享同一步局部投影；观测更新后，奖励和 info 复用缓存。
+
+    缓存键必须同时包含**尖端位置**与**尖端朝向**：纯基端滚转可以在尖端
+    空间位置几乎不变的情况下改变首段方向，只用位置作键会让 alignment /
+    offset 等方向特征停留在上一步（历史缺陷）。
+    """
     target = _pathfinder_of(intervention)
     tip_w, dir_w, tip_c, dir_c = _device_tip_and_direction(intervention)
     positions = np.stack([tip_w, tip_c])
+    directions = np.stack([dir_w, dir_c])
     cache = getattr(target, "_pathfollow_projection", None)
-    if cache is None or not np.array_equal(cache["positions"], positions):
+    if (cache is None
+            or not np.array_equal(cache["positions"], positions)
+            or not np.array_equal(cache.get("directions"), directions)):
         previous = None if cache is None else cache["indices"]
         indices = target.closest_index_continuous(positions, previous)
         features = (
             _deviation_features(target, tip_w, dir_w, indices[0]),
             _deviation_features(target, tip_c, dir_c, indices[1]),
         )
-        cache = {"positions": positions.copy(), "indices": indices, "features": features}
+        cache = {"positions": positions.copy(), "directions": directions.copy(),
+                 "indices": indices, "features": features}
         target._pathfollow_projection = cache
     return tip_w, dir_w, tip_c, dir_c, cache["features"]
 

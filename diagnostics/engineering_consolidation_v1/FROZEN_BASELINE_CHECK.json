@@ -1,0 +1,234 @@
+{
+ "expected": {
+  "collision_mesh_faces": 181848,
+  "collision_mesh_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+  "dt_simulation_s": 0.003,
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "lcp_tolerance": 0.0001,
+  "lmd_angle_cone": 0.02,
+  "guidewire_tip_outer_diameter_mm": 0.203,
+  "catheter_tip_outer_diameter_mm": 0.5,
+  "guidewire_collision_radius_mm": 0.1015,
+  "catheter_collision_radius_mm": 0.25,
+  "wire_tip_radius_mm": 1.0,
+  "wire_tip_angle_deg": 72.0,
+  "safety_tol_mm": -0.02,
+  "action_duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "action_duration_effective_s": 0.132
+ },
+ "actual": {
+  "collision_mesh_faces": 181848,
+  "collision_mesh_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+  "dt_simulation_s": 0.003,
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "lcp_tolerance": 0.0001,
+  "lmd_angle_cone": 0.02,
+  "guidewire_tip_outer_diameter_mm": 0.203,
+  "catheter_tip_outer_diameter_mm": 0.5,
+  "guidewire_collision_radius_mm": 0.1015,
+  "catheter_collision_radius_mm": 0.25,
+  "wire_tip_radius_mm": 1.0,
+  "wire_tip_angle_deg": 72.0,
+  "safety_tol_mm": -0.02,
+  "action_duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "action_duration_effective_s": 0.132
+ },
+ "checks": [
+  {
+   "field": "collision_mesh_faces",
+   "expected": 181848,
+   "actual": 181848,
+   "pass": true
+  },
+  {
+   "field": "collision_mesh_sha256",
+   "expected": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "actual": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "pass": true
+  },
+  {
+   "field": "dt_simulation_s",
+   "expected": 0.003,
+   "actual": 0.003,
+   "pass": true
+  },
+  {
+   "field": "contact_distance_mm",
+   "expected": 0.02,
+   "actual": 0.02,
+   "pass": true
+  },
+  {
+   "field": "alarm_distance_mm",
+   "expected": 0.5,
+   "actual": 0.5,
+   "pass": true
+  },
+  {
+   "field": "friction",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "field": "lcp_build",
+   "expected": false,
+   "actual": false,
+   "pass": true
+  },
+  {
+   "field": "lcp_max_iterations",
+   "expected": 3000,
+   "actual": 3000,
+   "pass": true
+  },
+  {
+   "field": "lcp_tolerance",
+   "expected": 0.0001,
+   "actual": 0.0001,
+   "pass": true
+  },
+  {
+   "field": "lmd_angle_cone",
+   "expected": 0.02,
+   "actual": 0.02,
+   "pass": true
+  },
+  {
+   "field": "guidewire_tip_outer_diameter_mm",
+   "expected": 0.203,
+   "actual": 0.203,
+   "pass": true
+  },
+  {
+   "field": "catheter_tip_outer_diameter_mm",
+   "expected": 0.5,
+   "actual": 0.5,
+   "pass": true
+  },
+  {
+   "field": "guidewire_collision_radius_mm",
+   "expected": 0.1015,
+   "actual": 0.1015,
+   "pass": true
+  },
+  {
+   "field": "catheter_collision_radius_mm",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "field": "wire_tip_radius_mm",
+   "expected": 1.0,
+   "actual": 1.0,
+   "pass": true
+  },
+  {
+   "field": "wire_tip_angle_deg",
+   "expected": 72.0,
+   "actual": 72.0,
+   "pass": true
+  },
+  {
+   "field": "safety_tol_mm",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "field": "action_duration_requested_s",
+   "expected": 0.13333333333333333,
+   "actual": 0.13333333333333333,
+   "pass": true
+  },
+  {
+   "field": "n_substeps",
+   "expected": 44,
+   "actual": 44,
+   "pass": true
+  },
+  {
+   "field": "action_duration_effective_s",
+   "expected": 0.132,
+   "actual": 0.132,
+   "pass": true
+  }
+ ],
+ "all_pass": true,
+ "n_pass": 20,
+ "n_fail": 0,
+ "historical_artifacts": [
+  {
+   "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/run_nav.json",
+   "exists": true,
+   "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+   "modified_by_this_round": false
+  },
+  {
+   "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/task_used.json",
+   "exists": true,
+   "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+   "modified_by_this_round": false
+  },
+  {
+   "file": "diagnostics/long_range_dual_nav_v5/run_goal/run_nav.json",
+   "exists": true,
+   "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "modified_by_this_round": false
+  },
+  {
+   "file": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75/run_nav.json",
+   "exists": true,
+   "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+   "modified_by_this_round": false
+  },
+  {
+   "file": "diagnostics/multi_path_long_range_validation_v1/runs/regression_branch131/run_nav.json",
+   "exists": true,
+   "sha256": "326121c06f99f421c578101a2301e07076971b6dcf9e2a11bd836e40471b8fd7",
+   "modified_by_this_round": false
+  },
+  {
+   "file": "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/run_nav.json",
+   "exists": true,
+   "sha256": "119ce08f3fc1da64215858ec3de254e5d2732aa82f9b1af7d90110bf36e594ba",
+   "modified_by_this_round": false
+  },
+  {
+   "file": "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/run_nav.json",
+   "exists": true,
+   "sha256": "5415392dc2055c32301f65f7993b82068184dcfd197398f351bffdb8f8dae33b",
+   "modified_by_this_round": false
+  }
+ ],
+ "dirty_files_this_round": [
+  "config/device_profile.json",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py",
+  "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v32.py",
+  "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v33.py",
+  "diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v32_accounting.py",
+  "diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v33_guide.py",
+  "diagnostics/practical_long_range_navigation_v3/controller_v3.py",
+  "launch_rl_train.sh",
+  "repositories/stEVE/eve/env.py",
+  "repositories/stEVE_bench/eve_bench/cerebrovascular.py",
+  "repositories/stEVE_bench/eve_bench/device_profile.py",
+  "repositories/stEVE_bench/eve_bench/pathfollowing.py",
+  "repositories/stEVE_rl/eve_rl/agent/single.py",
+  "repositories/stEVE_rl/eve_rl/replaybuffer/replaybuffer.py",
+  "repositories/stEVE_training/training_scripts/MechanicalThrombectomy_train.py",
+  "train.sh"
+ ],
+ "note": "物理等价性=配置值/资产哈希一致；不表示已做真实物理重跑。历史产物 modified_by_this_round 必须全部为 false。"
+}

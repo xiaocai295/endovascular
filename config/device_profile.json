@@ -83,6 +83,22 @@
             "beams_per_mm_straight": 0.6
           }
         }
+      },
+      "variants": {
+        "wire_tip_b_v1": {
+          "status": "research_baseline_unvalidated",
+          "note": "B 型自然预弯（R1.0 mm / 72 deg）的显式变体。branch_131 / branch_75 / branch_137 三条真实长程成功记录使用该几何；历史实现在 runner 中通过 apply_tip('B') 运行时覆盖 resolve_devices，本变体把同一覆盖改为静态、可解析、可审计的配置。只改导丝自然预弯几何，不改直径、长度、材料、刚度、摩擦、离散密度；不改变 simplified_research_v1 的历史语义。",
+          "applies_to": "micro_guidewire",
+          "overrides": {
+            "micro_guidewire": {
+              "simulation_geometry": {
+                "tip_radius_mm": 1.0,
+                "tip_angle_deg": 72.0,
+                "note": "B 型短弯尖端：R1.0 mm / 72 deg（历史成功长程实验所用）。"
+              }
+            }
+          }
+        }
       }
     },
     "mirage_marathon_v1": {

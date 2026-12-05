@@ -84,20 +84,46 @@ def main():
     n_off = sum(len(v) for v in off.values())
     check("T33-E guide_enable=False 时零 approach_* 事件（v3.2 等价）",
           n_off == 0, f"n={n_off}")
-    # ---- pause guard：只在分叉近区临时抑制 pause_realign ----
+    # ---- pause guard：只在分叉近区**调用期间**临时抑制 pause_realign ----
+    # v3.3 修复后守卫必须使用局部作用域：抑制值只能在 _prac_step 内部可见，
+    # 调用结束（正常/提前返回/异常）后 err_pause 必须恢复初始阈值。
+    from controller_practical import PracticalController
+    orig_prac = PracticalController._prac_step
+    seen = []
+
+    def _rec(self, st):
+        seen.append(float(self.err_pause))
+        return orig_prac(self, st)
+
     T.TALControllerV3 = TALControllerV33
     c, task, ref, _ = T.build_ctrl(T.TAL_FULL)
     base = float(c._err_pause_base)
     c.tal_cfg["guide_pause_guard"] = True
     st0 = T.make_st(c, ref, task, 96.5)
     c._begin("J3", 97.86154383616471, 96.5, st0)
-    c._prac_step(T.make_st(c, ref, task, 96.5))      # d_j=1.36 ≤ 1.5
-    near = float(c.err_pause)
-    c._prac_step(T.make_st(c, ref, task, 95.0))      # d_j=2.86 > 1.5
-    far = float(c.err_pause)
-    check("T33-F guard=True 时仅在 d_j≤1.5 抑制 pause_realign",
-          near >= 1e8 and abs(far - base) < 1e-12,
-          f"near={near:.3g} far={far:.3g} base={base:.3g}")
+    PracticalController._prac_step = _rec
+    try:
+        c._prac_step(T.make_st(c, ref, task, 96.5))      # d_j=1.36 ≤ 1.5
+        near = seen[-1]
+        c._prac_step(T.make_st(c, ref, task, 95.0))      # d_j=2.86 > 1.5
+        far = seen[-1]
+    finally:
+        PracticalController._prac_step = orig_prac
+    after = float(c.err_pause)
+    check("T33-F guard=True 时仅在 d_j≤1.5 抑制 pause_realign，且调用后恢复",
+          near >= 1e8 and abs(far - base) < 1e-12
+          and abs(after - base) < 1e-12,
+          f"near={near:.3g} far={far:.3g} after={after:.3g} base={base:.3g}")
+    # prac 缺失时也必须恢复（历史缺陷：p is None 会把 1e9 永久留在对象上）
+    c3, task3, ref3, _ = T.build_ctrl(T.TAL_FULL)
+    c3.tal_cfg["guide_pause_guard"] = True
+    c3._begin("J3", 97.86154383616471, 96.5,
+              T.make_st(c3, ref3, task3, 96.5))
+    c3.prac = None
+    c3._prac_step(T.make_st(c3, ref3, task3, 96.5))
+    check("T33-F2 prac 缺失后 err_pause 恢复初始阈值",
+          abs(float(c3.err_pause) - float(c3._err_pause_base)) < 1e-12,
+          f"err_pause={c3.err_pause:.3g}")
     c2, task2, ref2, _ = T.build_ctrl(T.TAL_FULL)
     st1 = T.make_st(c2, ref2, task2, 96.5)
     c2._begin("J3", 97.86154383616471, 96.5, st1)

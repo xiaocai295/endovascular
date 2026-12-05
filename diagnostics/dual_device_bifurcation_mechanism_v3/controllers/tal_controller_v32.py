@@ -427,11 +427,12 @@ class TALControllerV32(V3Controller):
              substate: str, extra: Optional[Dict] = None) -> Dict:
         tal = self.tal
         self._account(f"tal_{substate}", float(w_w), float(v_w), float(v_c))
-        self._count_owner(owner)
         if tal is not None:
             tal["steps"] = int(tal["steps"]) + 1
             if int(tal["steps"]) > int(self.tal_cfg["max_steps"]):
                 return self._fail("step_budget")
+        # 只统计真正下发动作的控制权；预算耗尽返回 _fail（action=None）不计。
+        self._count_owner(owner)
         if v_w < 0:
             if tal is not None:
                 tal["cum_retract_mm"] = float(tal["cum_retract_mm"]) + abs(
@@ -771,10 +772,16 @@ class TALControllerV32(V3Controller):
                     return self._act(st, 0.0, 0.0, 0.0, OWNER_ROLL, "adjust_end")
                 return self._act(st, 0.0, w, 0.0, OWNER_ROLL, "adjust_roll")
 
-            # ---- ⑤ 分段回撤（末步按实际剩余材料裁剪）----
-            remain = float(c["exit_material_max_mm"]) - float(tal["cum_material_mm"])
-            if remain <= 1e-6:
+            # ---- ⑤ 分段回撤（总预算与**单段**预算同时生效，末步按剩余量裁剪）----
+            remain_total = float(c["exit_material_max_mm"]) - float(tal["cum_material_mm"])
+            remain_seg = float(c["exit_seg_material_mm"]) - float(tal.get("seg_material", 0.0))
+            if remain_total <= 1e-6:
                 return self._fail("competitor_exit_timeout")
+            if remain_seg <= 1e-6:
+                # 单段预算已用尽：不再多发一个回撤动作，进入段末零动作评价
+                tal["phase"] = "s1_seg_eval"
+                return self._act(st, 0.0, 0.0, 0.0, OWNER_RELEASE, "seg_budget_end")
+            remain = min(remain_total, remain_seg)
             v_w = float(c["release_v"])
             if abs(v_w) * float(self.step_dt) > remain:
                 v_w = -remain / float(self.step_dt)
@@ -1084,13 +1091,17 @@ class TALControllerV32(V3Controller):
             log.setdefault("trigger_reason", None)
             log.setdefault("action_reason", log.get("mode"))
             log.setdefault("legacy_recovery_active", False)
-            self._count_owner(log["owner"])
+            if out.get("action") is not None:
+                self._count_owner(log["owner"])
         return out
 
     def step(self, st: Dict) -> Dict:
         out = super().step(st)
         log = out.get("log")
         if isinstance(log, dict):
+            # _prac_step/_act 已经统计过动作控制权；只有完全未经过它们的
+            # 兜底路径（如 prac 关闭时的 LongRangeController.step）才补记一次。
+            already_counted = "owner" in log
             log.setdefault("owner", OWNER_NORMAL)
             log.setdefault("controller_class", type(self).__name__)
             log.setdefault("legacy_recovery_active", False)
@@ -1104,7 +1115,8 @@ class TALControllerV32(V3Controller):
                 log["owner"] = OWNER_LEGACY
                 log["legacy_recovery_active"] = True
                 self.legacy_calls["script"] = self.legacy_calls.get("script", 0) + 1
-            self._count_owner(log["owner"])
+            if not already_counted:
+                self._count_owner(log["owner"])
         return out
 
     # ------------------------------------------------------------------ 硬隔离

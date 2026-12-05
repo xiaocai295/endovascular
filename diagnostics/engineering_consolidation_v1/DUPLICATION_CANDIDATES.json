@@ -1,0 +1,1799 @@
+{
+ "exact_duplicate_groups": {
+  "a3a9849b2e73e86f7b1e537aea7ba6edae70a27c8fa9fbce0334d0748250fb75": [
+   "data/brain/manifests/scene_manifest_source.json",
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/scene_manifest.json"
+  ],
+  "28f38c3c3b93c96ba046c651f0e7cfc93524ff0eb8de061c9cd8f616fef912a6": [
+   "data/brain/processed/meta.yaml",
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/meta.yaml"
+  ],
+  "0910f60fefe4aa838017b3735843e43b86b9225b5ef3b561b998dc5a2f877233": [
+   "data/ica_paths/brain/.batch_config_noobs.json",
+   "diagnostics/cadfr_physical_validation_v3/config_snapshot/formal_infer_config_noobs.json",
+   "diagnostics/cadfr_physical_validation_v4/config_snapshot/formal_infer_config_noobs.json"
+  ],
+  "0591e0b6007119cd9311a6b5dc54072a25c21be370cd27a37103b46d51fc4fef": [
+   "data/ica_paths/brain/brain_branch_0.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_0.npy"
+  ],
+  "23488425a7799001bf5a49e2472217906c6897ef4a9930f0ea7c256c0dfa1e14": [
+   "data/ica_paths/brain/brain_branch_0_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_0_smoothed.npy"
+  ],
+  "d49a0f597f3e555d5be41026d93f1cf2e92fd58964620d4d6aea4cd3f66dc2a3": [
+   "data/ica_paths/brain/brain_branch_1.npy",
+   "data/ica_paths/brain/brain_branch_156.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_1.npy"
+  ],
+  "46c681f716fc8275fd4e2fbfc3fd34c937ff4fcf7f57e0600aa951fad338760d": [
+   "data/ica_paths/brain/brain_branch_109.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_109.npy"
+  ],
+  "710e77eefe9b218561dfbd0d96e6f8444ae3e152904c09da6b04d7b7520e5eb9": [
+   "data/ica_paths/brain/brain_branch_109_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_109_smoothed.npy"
+  ],
+  "3d225b38264b493dc3da88d1f817d86c1089da068dcd6714d4ef11d54261842e": [
+   "data/ica_paths/brain/brain_branch_116.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_116.npy"
+  ],
+  "47e7e6df2c68cc7e74929c58d739872a2e3329dd50df49d12f917a19990c00c2": [
+   "data/ica_paths/brain/brain_branch_116_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_116_smoothed.npy"
+  ],
+  "0f2408034d230e5ac72b9c824a934d4badc5d6e066bf181c8eaa3ff4ddd0e9b4": [
+   "data/ica_paths/brain/brain_branch_119.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_119.npy"
+  ],
+  "4c248094848e892c8d22be0654db3d934cb4414f9fbfd5f882c297c459a8171c": [
+   "data/ica_paths/brain/brain_branch_119_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_119_smoothed.npy"
+  ],
+  "dee92b4dbc25f0bbe1e8b267f53196bb6bb6f085a20f598fd64489be407baa30": [
+   "data/ica_paths/brain/brain_branch_12.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_12.npy"
+  ],
+  "0d3b1be1f8590985e272bc7a72628f9c78dcb14c0e91971f499e536b311c3bed": [
+   "data/ica_paths/brain/brain_branch_120.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_120.npy"
+  ],
+  "c90458ec227492b89505ca4a4ad20a662c333d44fc88d8bf2c5f24b15acddb67": [
+   "data/ica_paths/brain/brain_branch_120_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_120_smoothed.npy"
+  ],
+  "16cd25b1def1e4841fa6bf6007468f755af99b80cd5e861cf91aef4d595c5fdd": [
+   "data/ica_paths/brain/brain_branch_123.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_123.npy"
+  ],
+  "fbb0ee9ae3c5cc873181cdde2566ff61d528e4fb173f36b1cab55034dbff2985": [
+   "data/ica_paths/brain/brain_branch_123_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_123_smoothed.npy"
+  ],
+  "1a31a53b2d8146863ce86450812e19c291378d5274f7b2d56cabd8d9005a0157": [
+   "data/ica_paths/brain/brain_branch_126.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_126.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b126/cadfr_raw.npy"
+  ],
+  "4739a8a52cf0beb3509be243e365e69315d205f4d5a27d216a26b60d37e13936": [
+   "data/ica_paths/brain/brain_branch_126_coarse.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b126/coarse_raw.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b126/runtime/path_coarse.npy"
+  ],
+  "28c20c987aca70daa82a8381fb82b964868d0fff6659e916e774c4d476f8c4ec": [
+   "data/ica_paths/brain/brain_branch_126_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_126_smoothed.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b126/cadfr.npy"
+  ],
+  "14ee48bca1e9be22e1b91346015ac69dfcd3c0f3d49d4b46670fc899fbfd21e5": [
+   "data/ica_paths/brain/brain_branch_126_start_goal.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b126/runtime/path_start_goal.npy"
+  ],
+  "d0b74183ce38bbd4b1f62f94774ec4f1fe36468720d191983b6daba6807db81e": [
+   "data/ica_paths/brain/brain_branch_12_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_12_smoothed.npy"
+  ],
+  "9d03e8507847d1dedbf862148ff27823d1ec33d22ea56b5e10adde2356252d58": [
+   "data/ica_paths/brain/brain_branch_131.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_131.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b131/cadfr_raw.npy"
+  ],
+  "549f0ca0295d8bbd34c5337719ee0f80faac14b5c69c2b3e3a8eaadda454d59e": [
+   "data/ica_paths/brain/brain_branch_131_coarse.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b131/coarse_raw.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b131/runtime/path_coarse.npy"
+  ],
+  "c22dc2424552ab659cc61faa952df51aa634421125ade98d99e8eb2b57eea4a5": [
+   "data/ica_paths/brain/brain_branch_131_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_131_smoothed.npy",
+   "diagnostics/brain_first_bifurcation_navigation/config_snapshot/brain_branch_131_smoothed.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b131/cadfr.npy",
+   "diagnostics/long_range_dual_nav_v1/reference_path/brain_branch_131_smoothed.npy"
+  ],
+  "9350d6517b797c94b86c3600cdfa4a0a3048aed2b439651567c0bf928aa19b10": [
+   "data/ica_paths/brain/brain_branch_131_start_goal.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b131/runtime/path_start_goal.npy"
+  ],
+  "a30bba210c94e688d3bc1bd4ded29a64ff8e2f32b3a4f324738da3a50be022b0": [
+   "data/ica_paths/brain/brain_branch_137.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_137.npy"
+  ],
+  "4881773e79109f6b2486dd4bee86afc200c447c036c75e725ba0131eb0bbfad0": [
+   "data/ica_paths/brain/brain_branch_137_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_137_smoothed.npy"
+  ],
+  "8762d7fbb4025cee68c92f0d09d6eae3f55d519c4a1c4006a687971aff75df51": [
+   "data/ica_paths/brain/brain_branch_149_profile_map.npz",
+   "data/ica_paths/brain/brain_branch_99_profile_map.npz"
+  ],
+  "a205043b64b2e0dcda5c25ab92a0b03b6817fe2b93b0341ca936a709ff587235": [
+   "data/ica_paths/brain/brain_branch_155_profile_map.npz",
+   "data/ica_paths/brain/brain_branch_96_profile_map.npz"
+  ],
+  "a6b1fca48be95e6b60b7357c1b89ba3b362e620440df124e658e7c949f78ff42": [
+   "data/ica_paths/brain/brain_branch_156_actions.json",
+   "data/ica_paths/brain/brain_branch_1_actions.json"
+  ],
+  "7e9875482280d6925fc69b42d55bf8c564ad40bfd9bc267b7e8484c310d0be55": [
+   "data/ica_paths/brain/brain_branch_156_coarse.npy",
+   "data/ica_paths/brain/brain_branch_1_coarse.npy"
+  ],
+  "efae1c82bd77a0545fcb39b51d0bae3d7945cafa721f9059cf11c001e99bd119": [
+   "data/ica_paths/brain/brain_branch_156_profile_map.npz",
+   "data/ica_paths/brain/brain_branch_1_profile_map.npz"
+  ],
+  "629ba2be90b7214f279b8f384d1d7a9c6db2252ea000caeddba50ec24169356d": [
+   "data/ica_paths/brain/brain_branch_156_smoothed.npy",
+   "data/ica_paths/brain/brain_branch_1_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_1_smoothed.npy",
+   "diagnostics/brain_first_bifurcation_navigation/config_snapshot/brain_branch_1_smoothed.npy"
+  ],
+  "3f936e4b6f91d93c63f3bd4a725239a51a290e0fcce548187311391f4731d29e": [
+   "data/ica_paths/brain/brain_branch_156_start_goal.npy",
+   "data/ica_paths/brain/brain_branch_1_start_goal.npy"
+  ],
+  "a4f98217e695c3c95dfcb92b6d6d99d7601dfe1700edcdddcf0004fc1e8ad789": [
+   "data/ica_paths/brain/brain_branch_17.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_17.npy"
+  ],
+  "39fb5f9bf1491a1cd2c2d1767bf90443effc400d10630401a2707151d5424d7c": [
+   "data/ica_paths/brain/brain_branch_17_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_17_smoothed.npy"
+  ],
+  "43da3dff89c5f9df9cc52085351036449c8a34cb5b916a919f7052ca079ae0cb": [
+   "data/ica_paths/brain/brain_branch_22.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_22.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b22/cadfr_raw.npy"
+  ],
+  "8d1e5f6ae0f78eb57a8c348848638e54e596e126ca58511e0c27bad4f5929a7f": [
+   "data/ica_paths/brain/brain_branch_22_coarse.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b22/coarse_raw.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b22/runtime/path_coarse.npy"
+  ],
+  "71e9ca5b2662a118506960d4b96b1142c773423e4c396aa3e398d1969436d40c": [
+   "data/ica_paths/brain/brain_branch_22_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_22_smoothed.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b22/cadfr.npy"
+  ],
+  "1eb926737f6f4a210787aba09fbbbd2091e2ed543727ddaff971a4b31b3650f2": [
+   "data/ica_paths/brain/brain_branch_22_start_goal.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b22/runtime/path_start_goal.npy"
+  ],
+  "cf6fbd9ebcd9cd23e569b99faccdd6d9adec2229694d36503b4b041430cdee66": [
+   "data/ica_paths/brain/brain_branch_23.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_23.npy"
+  ],
+  "a112428f8616362e9256ebe16f6184e941efb1d7d87b74b4d1a58f9ac283f492": [
+   "data/ica_paths/brain/brain_branch_23_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_23_smoothed.npy"
+  ],
+  "8cffdb87a33c15a9c0af2b9d19929c7387505a159cc4fd7ecb8deace4f7c1f44": [
+   "data/ica_paths/brain/brain_branch_32.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_32.npy"
+  ],
+  "6121edde03c5a389e68e5378d6d5e8c9d43ee1f89716b82e226e6597d51243de": [
+   "data/ica_paths/brain/brain_branch_32_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_32_smoothed.npy"
+  ],
+  "8152187bbea2d7e540193892ef2dd0b2ee06c0ced5979ffc2ba09f62d2477857": [
+   "data/ica_paths/brain/brain_branch_33.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_33.npy"
+  ],
+  "085cd7ea49661f7e494c5b38b0bf6419d101d77a82d65d4829aa865cbc4951a3": [
+   "data/ica_paths/brain/brain_branch_33_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_33_smoothed.npy"
+  ],
+  "566428ecb9a01a0174df4c9a5ebb29e95996bb7c06705e3f3cc9ac0d4c8a723b": [
+   "data/ica_paths/brain/brain_branch_37.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_37.npy"
+  ],
+  "05c89fb005de99b0a89d8a28e54a11fc1d8dd83b85eaeba0a6a0e0952ffedcb2": [
+   "data/ica_paths/brain/brain_branch_37_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_37_smoothed.npy"
+  ],
+  "50ef4ac7ef3a07fd129b9b70da0f30160ac7266049bb6b76c5fef0576d1a318f": [
+   "data/ica_paths/brain/brain_branch_4.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_4.npy"
+  ],
+  "6749ec2232ea561dd55d65bf78f71c63bdd20409606e6014af975052663b96f7": [
+   "data/ica_paths/brain/brain_branch_47.npy",
+   "data/ica_paths/brain/brain_branch_48.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_48.npy"
+  ],
+  "0bf77681dcb8f470f08a90f8052dd6f38d5057478643ff6fbff9d3feba7aa553": [
+   "data/ica_paths/brain/brain_branch_47_actions.json",
+   "data/ica_paths/brain/brain_branch_48_actions.json"
+  ],
+  "4f200c2559cbf78a024f42bf8ad40cf918e7a6cd4acb690f20e40dbf11c77208": [
+   "data/ica_paths/brain/brain_branch_47_coarse.npy",
+   "data/ica_paths/brain/brain_branch_48_coarse.npy"
+  ],
+  "e2568789bc3e1d28667b90bfdf3ac6f0b5d4dffe97d584e375efea83ead0fe6d": [
+   "data/ica_paths/brain/brain_branch_47_profile_map.npz",
+   "data/ica_paths/brain/brain_branch_48_profile_map.npz"
+  ],
+  "bbd7c3ada40c62b0189a735246ce7704682598a4a74871ac164bc1330b36e195": [
+   "data/ica_paths/brain/brain_branch_47_smoothed.npy",
+   "data/ica_paths/brain/brain_branch_48_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_48_smoothed.npy"
+  ],
+  "01bf1cad2b11a36aaa2a8fa520f5bceedbe954c830fdef50adaead960645f207": [
+   "data/ica_paths/brain/brain_branch_47_start_goal.npy",
+   "data/ica_paths/brain/brain_branch_48_start_goal.npy"
+  ],
+  "23109c3b719c6d43dde12a9924a145c3c08fadc3137e175bac2b674be79a156a": [
+   "data/ica_paths/brain/brain_branch_49.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_49.npy"
+  ],
+  "1b56b02edc8d800233762501e4536853581cd20dcde1fad513f247e91208e513": [
+   "data/ica_paths/brain/brain_branch_49_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_49_smoothed.npy"
+  ],
+  "f787276ee0d00b194537a7118a743170c3d64155ada589eaf34be321ddbaf929": [
+   "data/ica_paths/brain/brain_branch_4_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_4_smoothed.npy"
+  ],
+  "1f459f9949893f9fe5fc8bf5ebeb88f0ef678025d8033d761cde06f2facdf7ff": [
+   "data/ica_paths/brain/brain_branch_5.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_5.npy"
+  ],
+  "da00262034589d0a83d266c0e467dd581b892674eb7c60a04efb7b3030a13b88": [
+   "data/ica_paths/brain/brain_branch_51.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_51.npy"
+  ],
+  "97b19405ad9e0086108c7341745aa74bc0b05194922c7a3f83fa7a7c3cb26f1d": [
+   "data/ica_paths/brain/brain_branch_51_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_51_smoothed.npy"
+  ],
+  "95eb2dcf8201e66c5705e226dba5f01a160b014133046fcb0cea51bcc6ae33a3": [
+   "data/ica_paths/brain/brain_branch_5_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_5_smoothed.npy"
+  ],
+  "1d2e3301fcbc919077699e4fc9d9c4bf094b2dab899e3036d08fa0208f08dca1": [
+   "data/ica_paths/brain/brain_branch_65.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_65.npy"
+  ],
+  "6a05af09a6ef34f85e3cc499ead354299f37f5371f68b9b493733b03d2195352": [
+   "data/ica_paths/brain/brain_branch_65_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_65_smoothed.npy"
+  ],
+  "9ab26deb2dbd775b83bf02f8fd10a661f3263d6c783c963c6e8feab829121156": [
+   "data/ica_paths/brain/brain_branch_74.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_74.npy"
+  ],
+  "5e2c1c31d175b836328e4cad013c899258f8c050bff5428bfa60dde687c55f6e": [
+   "data/ica_paths/brain/brain_branch_74_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_74_smoothed.npy"
+  ],
+  "1cdbaf6b69b0b7c35d6998b39201a319b403db98b672b1951af7e4ce6d315185": [
+   "data/ica_paths/brain/brain_branch_75.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_75.npy"
+  ],
+  "a07861c67ddf3c7f71330bcc11970b3c28760b46eb7a686690799b28152e3e1f": [
+   "data/ica_paths/brain/brain_branch_75_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_75_smoothed.npy"
+  ],
+  "2953519b36ce4e2f9e56189d902223909986348312d31d04ee62904f37d575e2": [
+   "data/ica_paths/brain/brain_branch_77.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_77.npy"
+  ],
+  "352462fb8720564c7cea1d1d76589b73e36246b9a5e49e18d7207a2915d72df4": [
+   "data/ica_paths/brain/brain_branch_77_smoothed.npy",
+   "data/ica_paths/brain_ca_dfr/brain_branch_77_smoothed.npy"
+  ],
+  "f97726561863de069c9bdcbab45fa9f5c018cae699600bcf3ddb607e2ea5b8a2": [
+   "data/ica_paths/brain_ca_dfr/manifest.json",
+   "diagnostics/long_range_dual_nav_v1/reference_path/manifest_ca_dfr.json"
+  ],
+  "a19f82dafe9bd6ca24a2624df6f512a9f501d5054f3f2e8a41197c17f6052325": [
+   "data/ica_paths/brain_feasible/brain_branch_156.npy",
+   "data/ica_paths/brain_stitched/brain_branch_156.npy",
+   "data/ica_paths/brain_stitched/brain_branch_156_smoothed.npy"
+  ],
+  "88b6d98d143450c64200793b6e844a5a0545718e670a72f64ace00416844c863": [
+   "data/ica_paths/brain_feasible/brain_branch_48.npy",
+   "data/ica_paths/brain_stitched/brain_branch_48.npy",
+   "data/ica_paths/brain_stitched/brain_branch_48_smoothed.npy"
+  ],
+  "a0052ccd42110e34998e04fdec3013678db7742ae1af8bac4813f6fd5823339d": [
+   "data/ica_paths/brain_stitched/brain_branch_0.npy",
+   "data/ica_paths/brain_stitched/brain_branch_0_smoothed.npy"
+  ],
+  "391bb6261451871f0a39725722ebc6ce12675357fc83bd35e4abe1dfb5d12740": [
+   "data/ica_paths/brain_stitched/brain_branch_1.npy",
+   "data/ica_paths/brain_stitched/brain_branch_1_smoothed.npy"
+  ],
+  "e7a9e85542160faa02b3c7859c8d82631a53961b2df2930dba33eb24c9e03813": [
+   "data/ica_paths/brain_stitched/brain_branch_106.npy",
+   "data/ica_paths/brain_stitched/brain_branch_106_smoothed.npy"
+  ],
+  "92ca2b9865df9068fae355fbed2a84ea9ec5cf93d77e7ff62b9abdcff83ce04a": [
+   "data/ica_paths/brain_stitched/brain_branch_109.npy",
+   "data/ica_paths/brain_stitched/brain_branch_109_smoothed.npy"
+  ],
+  "b80ced5a3e90c20741601ecb9499edffcb9ffaa7f8d4fd6ce4f58d54a8f980eb": [
+   "data/ica_paths/brain_stitched/brain_branch_115.npy",
+   "data/ica_paths/brain_stitched/brain_branch_115_smoothed.npy"
+  ],
+  "436c0e0cd1ae665db7602f3aff1b708fd3b5a7355e2244da9016723b6b7025ed": [
+   "data/ica_paths/brain_stitched/brain_branch_116.npy",
+   "data/ica_paths/brain_stitched/brain_branch_116_smoothed.npy"
+  ],
+  "777ed2dc8348adb48721fbe056da28d6ce65636198f888ee436f3c1f945c31b7": [
+   "data/ica_paths/brain_stitched/brain_branch_119.npy",
+   "data/ica_paths/brain_stitched/brain_branch_119_smoothed.npy"
+  ],
+  "6fbdb18142a6ce4e0fdc26a88207eb22af4cfe0c76d8f34d6e6bc27d34be7c80": [
+   "data/ica_paths/brain_stitched/brain_branch_12.npy",
+   "data/ica_paths/brain_stitched/brain_branch_12_smoothed.npy"
+  ],
+  "9718601b0ef2e63db99bfb90dd452eb24c8a08e73404156d28790068ab2ff9a4": [
+   "data/ica_paths/brain_stitched/brain_branch_120.npy",
+   "data/ica_paths/brain_stitched/brain_branch_120_smoothed.npy"
+  ],
+  "6863579dd1df81b1da6f79ce0b83d99a7876ee6164c2d869f43e4d620c1ea769": [
+   "data/ica_paths/brain_stitched/brain_branch_123.npy",
+   "data/ica_paths/brain_stitched/brain_branch_123_smoothed.npy"
+  ],
+  "45ece7f4436c202f9d2b4bc6a7cf9cf34c542ba8e322390949bc5e56d2036e5b": [
+   "data/ica_paths/brain_stitched/brain_branch_126.npy",
+   "data/ica_paths/brain_stitched/brain_branch_126_smoothed.npy"
+  ],
+  "a9abb86b2bf2fe73108b8dd3b7636c16188c150c11bfa2e9a965bc75a55f5f0c": [
+   "data/ica_paths/brain_stitched/brain_branch_131.npy",
+   "data/ica_paths/brain_stitched/brain_branch_131_smoothed.npy"
+  ],
+  "91c20e1014f24caef6d2fec5e195bb0a3726fb63e1cc48fef14a3e7a4173f876": [
+   "data/ica_paths/brain_stitched/brain_branch_132.npy",
+   "data/ica_paths/brain_stitched/brain_branch_132_smoothed.npy"
+  ],
+  "adb127f84948e5a60b55adb338b3a7ac45505a49b48b302279b32dc38ccaefc6": [
+   "data/ica_paths/brain_stitched/brain_branch_137.npy",
+   "data/ica_paths/brain_stitched/brain_branch_137_smoothed.npy"
+  ],
+  "5bc9b02c9f66c773e4b72c69e8e0b802cc83186d9b594a502f50c8f870747dee": [
+   "data/ica_paths/brain_stitched/brain_branch_141.npy",
+   "data/ica_paths/brain_stitched/brain_branch_141_smoothed.npy"
+  ],
+  "236be3853a765f7125734b7656a78d3f00edaafe80ec83245caac87213c3bcd3": [
+   "data/ica_paths/brain_stitched/brain_branch_149.npy",
+   "data/ica_paths/brain_stitched/brain_branch_149_smoothed.npy"
+  ],
+  "b255dc5fea25467fc582e1b930df07c482be494bcf7ee02e58e69131f9de458f": [
+   "data/ica_paths/brain_stitched/brain_branch_153.npy",
+   "data/ica_paths/brain_stitched/brain_branch_153_smoothed.npy"
+  ],
+  "cf70a7cef59f96ebc43b25371c2df7d2aa3ca8b152a9397b2964e845bc274317": [
+   "data/ica_paths/brain_stitched/brain_branch_154.npy",
+   "data/ica_paths/brain_stitched/brain_branch_154_smoothed.npy"
+  ],
+  "92ac31047da551a2be299dfbb1b12e6be02156a76894e38318539c9c09fef257": [
+   "data/ica_paths/brain_stitched/brain_branch_155.npy",
+   "data/ica_paths/brain_stitched/brain_branch_155_smoothed.npy"
+  ],
+  "77e04469df3935172fdf4efc0ab07ceaf73fe794b14975e1b844847c761a2268": [
+   "data/ica_paths/brain_stitched/brain_branch_17.npy",
+   "data/ica_paths/brain_stitched/brain_branch_17_smoothed.npy"
+  ],
+  "b8b04000997b18ad0003229704c104fca2cd0266bb3ec06f98aeaac569ca042b": [
+   "data/ica_paths/brain_stitched/brain_branch_22.npy",
+   "data/ica_paths/brain_stitched/brain_branch_22_smoothed.npy"
+  ],
+  "c97c483324b6dd683423539458dacbc35acfcf692ab8b009cb6497d263b93c5e": [
+   "data/ica_paths/brain_stitched/brain_branch_23.npy",
+   "data/ica_paths/brain_stitched/brain_branch_23_smoothed.npy"
+  ],
+  "a846c138f8ccc7d8be5dd60b212644c25b5d46a71ee648ff15a9252702b166eb": [
+   "data/ica_paths/brain_stitched/brain_branch_24.npy",
+   "data/ica_paths/brain_stitched/brain_branch_24_smoothed.npy"
+  ],
+  "1ea172c98efa2e49f6dc6f419d85c7bc71db6cd82d9ca59b71c361e4825dd79d": [
+   "data/ica_paths/brain_stitched/brain_branch_32.npy",
+   "data/ica_paths/brain_stitched/brain_branch_32_smoothed.npy"
+  ],
+  "4814b0127bb52924ad1a42ad6f37d4882b1f37d4393c2d06a640460b9c3e57ee": [
+   "data/ica_paths/brain_stitched/brain_branch_33.npy",
+   "data/ica_paths/brain_stitched/brain_branch_33_smoothed.npy"
+  ],
+  "ca080080cbf2772f504facff89acfcffc8f8a85b86d5a2c7a8d54b89a0e1603f": [
+   "data/ica_paths/brain_stitched/brain_branch_37.npy",
+   "data/ica_paths/brain_stitched/brain_branch_37_smoothed.npy"
+  ],
+  "2c78eaf72651b105cec8d9e117f1f73b4f0c14bf0f85ef4a1be0539d5171e1cf": [
+   "data/ica_paths/brain_stitched/brain_branch_4.npy",
+   "data/ica_paths/brain_stitched/brain_branch_4_smoothed.npy"
+  ],
+  "52eb8f1e7190f4f3680834d060e552ec9b1b92d2c577e1af27bdb711ff249c53": [
+   "data/ica_paths/brain_stitched/brain_branch_41.npy",
+   "data/ica_paths/brain_stitched/brain_branch_41_smoothed.npy"
+  ],
+  "7e09ec606c037700f279591d67bff0cc07d467ccc2013ed456b24048c2addc06": [
+   "data/ica_paths/brain_stitched/brain_branch_47.npy",
+   "data/ica_paths/brain_stitched/brain_branch_47_smoothed.npy"
+  ],
+  "86f185997812cf491bc57fce4e32f2a83a5d464fb1e830609aaa561ec0e0f0c5": [
+   "data/ica_paths/brain_stitched/brain_branch_49.npy",
+   "data/ica_paths/brain_stitched/brain_branch_49_smoothed.npy"
+  ],
+  "09f28c0e83454a50f7437134c17c0b885e032d72f318d0c9e9c5add6deb076da": [
+   "data/ica_paths/brain_stitched/brain_branch_5.npy",
+   "data/ica_paths/brain_stitched/brain_branch_5_smoothed.npy"
+  ],
+  "3fee8caa02e07a44fc053ed6f9ebbc308d7668efd6e0dd6257f6da7ef91e0e71": [
+   "data/ica_paths/brain_stitched/brain_branch_50.npy",
+   "data/ica_paths/brain_stitched/brain_branch_50_smoothed.npy"
+  ],
+  "d5fc57ad76d703a687b350a438a85bda0262597aca44d893fce9d0f29853493e": [
+   "data/ica_paths/brain_stitched/brain_branch_51.npy",
+   "data/ica_paths/brain_stitched/brain_branch_51_smoothed.npy"
+  ],
+  "8138997e7107b1365b1006c443f8378acd6d8504cd473dcbc13efa370270d9b1": [
+   "data/ica_paths/brain_stitched/brain_branch_64.npy",
+   "data/ica_paths/brain_stitched/brain_branch_64_smoothed.npy"
+  ],
+  "29e58e5553716d5fdfabb3fb29c760328dd3e31f7ea982a6bd8b3f559bfbaa6e": [
+   "data/ica_paths/brain_stitched/brain_branch_65.npy",
+   "data/ica_paths/brain_stitched/brain_branch_65_smoothed.npy"
+  ],
+  "d0928aa316ed55945703953247be1635fac9b3152d5ce579206b47b20843fdca": [
+   "data/ica_paths/brain_stitched/brain_branch_73.npy",
+   "data/ica_paths/brain_stitched/brain_branch_73_smoothed.npy"
+  ],
+  "c95044c5b7dc81ce8d6be718f1ad37622a019493ac31a1f76ec7f136ff074ced": [
+   "data/ica_paths/brain_stitched/brain_branch_74.npy",
+   "data/ica_paths/brain_stitched/brain_branch_74_smoothed.npy"
+  ],
+  "2a49ebf92763774e0e75b498cced50c73f79db7893fe9050e7405d76567e4614": [
+   "data/ica_paths/brain_stitched/brain_branch_75.npy",
+   "data/ica_paths/brain_stitched/brain_branch_75_smoothed.npy"
+  ],
+  "a0b15cbc096fe3b3cccf911dde11f28ca0e4ce8e265ecc099aa1940cdf1f7a2e": [
+   "data/ica_paths/brain_stitched/brain_branch_77.npy",
+   "data/ica_paths/brain_stitched/brain_branch_77_smoothed.npy"
+  ],
+  "3540505c3e193805c8f71210b799010b5c28a020a4923afdc17fe278c275f307": [
+   "data/ica_paths/brain_stitched/brain_branch_85.npy",
+   "data/ica_paths/brain_stitched/brain_branch_85_smoothed.npy"
+  ],
+  "beea91450b689adfdb6ec023f4434af8bd86423d0e602c19dcbe346d96e30a33": [
+   "data/ica_paths/brain_stitched/brain_branch_96.npy",
+   "data/ica_paths/brain_stitched/brain_branch_96_smoothed.npy"
+  ],
+  "f618a8d1e6eb480c177cc39792ebd065898aad9eecbcc41bdc79fd0ec23b6b7e": [
+   "data/ica_paths/brain_stitched/brain_branch_99.npy",
+   "data/ica_paths/brain_stitched/brain_branch_99_smoothed.npy"
+  ],
+  "0b71d2b16369119f8491c01c663840c2d7816e3986a7918d5cf58baac67bae9d": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/build_plugin.sh",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/build_plugin.sh",
+   "diagnostics/brain_model_consolidation/candidate/build_plugin.sh",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/build_plugin.sh",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/build_plugin.sh",
+   "diagnostics/device_collision_resolution_v3/cpp/build_plugin.sh"
+  ],
+  "c02b1ad992d165a34a8c751472518c7cbc07e3a20161f257a1e1d6c31a1acd16": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/profile_substep.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/profile_substep.py"
+  ],
+  "aacf82a54f20788ea563041342ed081f837659c587064eb35bcce84edd03f4cf": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/run_dual.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/run_dual.py"
+  ],
+  "205ea53db3a5ae85546275682b7e4aa81110a0448127b8a19a68e7afd79b3223": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/run_navigation.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/run_navigation.py"
+  ],
+  "a72b0a213dd73169826559ea3273228e2975080a9ccf6491079362cb756405b4": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene_v32_ref.py",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/scene.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/scene.py"
+  ],
+  "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb": [
+   "diagnostics/brain_first_bifurcation_navigation/config_snapshot/device_profile.json",
+   "diagnostics/brain_navigation_physical_baseline/config_snapshot/device_profile.json",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/device_profile.json",
+   "diagnostics/cadfr_physical_validation_v3/config_snapshot/device_profile.json",
+   "diagnostics/cadfr_physical_validation_v4/config_snapshot/device_profile.json"
+  ],
+  "7279556c69d4ecb3b0f37148a6963deaa74440a82b8cb249d9fef435eb84a70a": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/analyze_run.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/analyze_run.py"
+  ],
+  "05d284657fb7d3b8a2da83d04760adb05ed9db1d09eefe4d39d1c6709c06746e": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/export_checkpoints.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/export_checkpoints.py"
+  ],
+  "6dde227fdcc19d4f7e2a79b9fe49a902181c1df068143e7c93fd3207c134ac99": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/make_manifest.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/make_manifest.py"
+  ],
+  "788b938fa8b220ab258885af404e1161c0ec11d3794614930ffb061efcdacbb2": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/validate_assets.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/validate_assets.py"
+  ],
+  "29408aa8b7db23a52d6abc3534e81987299578c46f5634996faa45a2c67c954d": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_model_consolidation/candidate/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/device_collision_resolution_v3/cpp/DiagMultiAdaptiveBeamMapping.cpp"
+  ],
+  "9656f2b443a47002272f6903a0ba10f733465842993d7d9c1427cbedb48d47bf": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/brain_assets.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/brain_assets_live.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/brain_assets.py",
+   "repositories/stEVE_bench/eve_bench/brain_assets.py"
+  ],
+  "8b8713c66138d0f9c1af20d4b4e12a8dbd60f2938fe8aea18571e60e2041ca64": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/cerebrovascular.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/cerebrovascular.py"
+  ],
+  "7672582cb0829e27afd50afb4eda12ac16b8a9d16329c26bbb0c3a14c6761912": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/collision_radius.py",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/collision_radius.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/collision_radius.py"
+  ],
+  "01eabc0fac1e4dccbbf270ceac20b8ebe747988ff555b9fdad14d270088ab274": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/device_profile.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/device_profile_live.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/device_profile.py"
+  ],
+  "d1bb42853517f72023da896754499225467164f5db30dd74e8bfdef9631c3cfa": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/libDiagBeamMapping.so",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/libDiagBeamMapping.so"
+  ],
+  "88e12dc58606c86807b0f858477b82a9a9a8541a7c30a54f4052e95ce48fa6d4": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/pathfinder.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/pathfinder.py",
+   "repositories/stEVE_bench/eve_bench/pathfinder.py"
+  ],
+  "90514a3019d1f0e42bc901d0109580d7ca583cfc7226fa055bbdf7d40817823a": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/cerebrovascular.py",
+   "diagnostics/branch37_junction51_prerotation/baseline_code/cerebrovascular.py"
+  ],
+  "009a7630bab94937d3122a8a9ac963ddce0f854532a5f4477651184d942f2885": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/gen_stitched_paths.py",
+   "gen_stitched_paths.py"
+  ],
+  "19eb6b4a92d0ebd7b7fdf2ea2fc9375d8cd27822b9b06a41b8b3ef5ec8f754bf": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/monoplanestatic.py",
+   "diagnostics/branch37_junction51_prerotation/baseline_code/monoplanestatic.py",
+   "repositories/stEVE/eve/intervention/monoplanestatic.py"
+  ],
+  "bab7a01fda4ee4e0c67678ee091ee9d2bc30918fca9c3b9fa2f9803485bde5da": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/sofabeamadapter.py",
+   "diagnostics/branch37_junction51_prerotation/baseline_code/sofabeamadapter.py",
+   "repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py"
+  ],
+  "36be9bc09bb107e24dacfe1abb42d7c0e4a2a740e4a260c13fc5359cf202b794": [
+   "diagnostics/brain_model_consolidation/candidate/collision_radius.py",
+   "diagnostics/device_collision_resolution_v3/src/collision_radius.py"
+  ],
+  "12ec32ec145ff3b42ca797bdb8fa40a645d46009bd0871cd5487d4af3d885a6b": [
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/sofabeamadapter_v32.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/sofabeamadapter_v32.py"
+  ],
+  "4ffcffd8b4d19888919013f4f7cbf2e5ac8471cb5507e35576d7249489fb1410": [
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/vessel_safety.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/vessel_safety.py"
+  ],
+  "193ae96a784e12af3c4fa34e9d850a283eeade8c857d5ab8b8b9e8364619a027": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/config_frozen.json",
+   "diagnostics/branch37_scripted_feasibility/config_frozen.json"
+  ],
+  "8347ed60f9bfde07f397ee01576533aecd042c6f5894e2edf2aab336fe5c35b2": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/diag_lib.py",
+   "diagnostics/branch37_scripted_feasibility/diag_lib.py"
+  ],
+  "b63da271eed381514045fb13553c3a57d27f67754f07e9fc9aa84eeff15a1bc1": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/run_case.py",
+   "diagnostics/branch37_scripted_feasibility/run_case.py"
+  ],
+  "f02da79c3c9f2eb971b90081fb2b9f2215eea47af34b94a07c29cdc981a763ca": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/simulationmp.py",
+   "repositories/stEVE/eve/intervention/simulation/simulationmp.py"
+  ],
+  "7809a80533b78f6ce4a561866c5b92be94b4b395e42f30be4359a1c5afbb2ee3": [
+   "diagnostics/branch37_junction51_prerotation/invalid_late_roll/er_a87.npz",
+   "diagnostics/branch37_junction51_prerotation/invalid_late_roll/er_a88.npz",
+   "diagnostics/branch37_junction51_prerotation/invalid_late_roll/er_a91.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_a91.npz"
+  ],
+  "ff1642b7ce40c5006e5dd07f4163c7a768aad4e180b1a94fb8ae483140be5fd9": [
+   "diagnostics/branch37_junction51_prerotation/invalid_late_roll/er_b87.npz",
+   "diagnostics/branch37_junction51_prerotation/invalid_late_roll/er_b88.npz",
+   "diagnostics/branch37_junction51_prerotation/invalid_late_roll/er_b91.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_b91.npz"
+  ],
+  "b5c8f332636a8f5eabec9257ac4958886b99decf3a6e8d003c55fefafa03a0a2": [
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_a87.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_a87_r1.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_a87_r2.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_a87_r3.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_a88.npz"
+  ],
+  "a5bf8ae5938f6848511a747fd2939a0389a77b06c93b461c7cde9d23274cacb3": [
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_b87.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_b87_r1.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_b87_r2.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_b87_r3.npz",
+   "diagnostics/branch37_junction51_prerotation/trajectories/er_b88.npz"
+  ],
+  "61561852fa4035f0a04bc49e6722a1130214745cb89df41b4c452bcfbcaec07a": [
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d2_c1_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d3_a_m90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d3_a_p90.npz"
+  ],
+  "74bb4f8f8f7b921d81bffbfee8935a4d19fe2c52b0413a8d9c1e6bf789230911": [
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d2_c1_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d3_b_m90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d3_b_p90.npz"
+  ],
+  "9623c88bbd7bc1d3bd8d2eb5c1aba82e289ecb8cf90ff38c3cc1ecb7e7f24d0e": [
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d2_c1_c.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d3_c_m90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d3_c_p90.npz"
+  ],
+  "aa9c02d2cd228e093407b59d16cae23ee397855203e25d21e834e5b27d46fe87": [
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d2_c2_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d2_c2_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_forward_bug/d2_c2_c.npz"
+  ],
+  "bbb1e844f987712ca0b2e01db6528f086da51c72809383b92b6ca9976bf01491": [
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d2_c1_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d2_c1_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d2_c1_c.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d3_a_m90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d3_a_p90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d3_b_m90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d3_b_p90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d3_c_m90.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d3_c_p90.npz"
+  ],
+  "c66b9871fd04f699ac665db6858d4638a5c90365043f6e1fe5d29d3f4ba297da": [
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d2_c2_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d2_c2_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_global_guard/d2_c2_c.npz"
+  ],
+  "1cfe3baaad5e80ed29bf370cc443397a19a15ddf60e4d5989006157ec9dcbaa7": [
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c0_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c0_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c0_c.npz"
+  ],
+  "28ea3ba6106d8c751667c8f2cc05b022b58ecc1bf269ec70cc75b5b8331015dd": [
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c1_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c1_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c1_c.npz"
+  ],
+  "7fa51031b7840ad624ba7fd325381dce411b894edf6f0ed1eacc76a9d3ba3ee7": [
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c2_a.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c2_b.npz",
+   "diagnostics/branch37_junction51_resolution/invalid_v2/d2_c2_c.npz"
+  ],
+  "bef7fb821c42ce039a3b3eaafda1ccbfbec132d3d18fecee40c51881ec1c215b": [
+   "diagnostics/branch37_junction51_resolution/trajectories/d2_c0_a.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/g2_j3_m135.npz"
+  ],
+  "37669eb449d694a07a96190974337a42b5564571aae24fadb3b15366b7a0e96a": [
+   "diagnostics/branch37_junction51_resolution/trajectories/d2_c0_b.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/g2_j3_m090.npz"
+  ],
+  "61600b2d945fb4a282e61edf4d9e685c675338519a3921e467363f8af5e65470": [
+   "diagnostics/branch37_junction51_resolution/trajectories/d2_c0_c.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/g2_j3_p000.npz"
+  ],
+  "d6ae88046a3a7f3f7f2f6b726bafc56f751db12c536c62833df7bf5f2ea82a2d": [
+   "diagnostics/branch37_junction51_resolution/trajectories/d2_c1_c.npz",
+   "diagnostics/branch37_junction51_resolution/trajectories/d3_c_m90.npz",
+   "diagnostics/branch37_junction51_resolution/trajectories/d3_c_p90.npz"
+  ],
+  "65bb1b0b8a78bf92aa0f2381e39feb08a3d5ae7173688e868efebb7fe5a604b7": [
+   "diagnostics/branch37_junction51_resolution/trajectories/d3_a_m90.npz",
+   "diagnostics/branch37_junction51_resolution/trajectories/d3_b_m90.npz"
+  ],
+  "5c844d89c2cfa8b7c09680b4b63e845456ffa65cf79f637657a3e65927970332": [
+   "diagnostics/branch37_junction51_resolution/trajectories/d3_a_p90.npz",
+   "diagnostics/branch37_junction51_resolution/trajectories/d3_b_p90.npz"
+  ],
+  "c598ab97499fca2d773d5bdd9df9bfe9b5a105623c33b8e4ea004628288c13a4": [
+   "diagnostics/branch37_scripted_feasibility/trajectories/g0a_r0.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/g0a_r1.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/g0a_r2.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/lcp_g0_fixed.npz"
+  ],
+  "3213b6e378ef961130877136b506f9d0c11c4db4776618732feb4c700866cf61": [
+   "diagnostics/branch37_scripted_feasibility/trajectories/g1_steer_s2_r1.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/g1_steer_s2_r2.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/lcp_g1_s2.npz"
+  ],
+  "f9dac3d39bcd3c43cd64f92d248618b878590b228a772d75d67cf64b39238f33": [
+   "diagnostics/branch37_scripted_feasibility/trajectories/g2_j2_m180.npz",
+   "diagnostics/branch37_scripted_feasibility/trajectories/lcp_g2_j2_m180.npz"
+  ],
+  "ebd160bb41e4200251d136f2c84038f6440e5459d2dc108341e44746d78a2401": [
+   "diagnostics/cadfr_physical_validation_v1/paths/brain_branch_126_fixed_ltto.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b126/fixed_raw.npy"
+  ],
+  "7efc35e4be684885e3605e9fb1aa4b5d8b8e5c5f09cf6eedd82e8ad8ac0250a7": [
+   "diagnostics/cadfr_physical_validation_v1/paths/brain_branch_131_fixed_ltto.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b131/fixed_raw.npy"
+  ],
+  "141e42ae2e370fb6fc57e2dbc6c09f5f5dfff4faa5db24e75a9a2cff3e129921": [
+   "diagnostics/cadfr_physical_validation_v1/paths/brain_branch_22_fixed_ltto.npy",
+   "diagnostics/cadfr_physical_validation_v4/paths/V4_b22/fixed_raw.npy"
+  ],
+  "d3dc37272f6a5e21db32b72e5757bb1a8123af42cc8e0d4278cbc0b0520ed455": [
+   "diagnostics/cadfr_physical_validation_v1/paths/runtime/path_coarse.npy",
+   "diagnostics/cadfr_physical_validation_v2/paths/runtime/path_coarse.npy"
+  ],
+  "b1c76adbc2dd262339a3e31fa50c68f4fdb7e71ce164cdb174bbcd7a17c1e466": [
+   "diagnostics/cadfr_physical_validation_v1/paths/runtime/path_start_goal.npy",
+   "diagnostics/cadfr_physical_validation_v2/paths/runtime/path_start_goal.npy"
+  ],
+  "da863094d59174d745935c645ef9a68362d7fce0e6529f9c3c395634b6e33d16": [
+   "diagnostics/cadfr_physical_validation_v3/config_snapshot/query_manifest_frozen.json",
+   "diagnostics/cadfr_physical_validation_v3/query_manifest.json"
+  ],
+  "a74ebb706ffe4bcf7cde45d910f083d8f1f84b793ea85a242ccdc21b2db1abf4": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q1_b155_12/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q1_b155_12/fixed.npy"
+  ],
+  "a1500ee928838167ef9526db7925e92418283ba56caa0c16dbabbd127bb81e9a": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q1_b155_12/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q1_b155_12/fixed_profile_map.npz"
+  ],
+  "bc42339e8f8aefb82b90179aae8ac729dfcb715802ff14c86080ebdc4d885563": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q1_b155_12/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q1_b155_12/fixed_report.json"
+  ],
+  "24bf0c460ed8fa2bd13c20ad4591ab15fdabd5f2b876828f311a871252c3fcaa": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q2_b156_18/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q2_b156_18/fixed.npy"
+  ],
+  "5445ebddbc205cb4a72505cd19f3c0b70ae6bf888e523d7e0e415b6b20c70a73": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q2_b156_18/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q2_b156_18/fixed_profile_map.npz"
+  ],
+  "e5744a747f72c28d6b1192ed465e2ecd0f9b14da3b7b4962f7c0bc5713c4b394": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q2_b156_18/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q2_b156_18/fixed_report.json"
+  ],
+  "37dec574cd0ed64ab35da067ae1be3f2645349f3757fc6620c157d4445c53048": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q3_96_22/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q3_96_22/fixed.npy"
+  ],
+  "15a6a7e8385e9cd353a7eaa5309670a20287096bbb14fbe220858ee5bcf9a787": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q3_96_22/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q3_96_22/fixed_profile_map.npz"
+  ],
+  "91b2710818d920b086c48d981e196a253a6ebbdad67f99cba70cca526daaa023": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q3_96_22/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q3_96_22/fixed_report.json"
+  ],
+  "d4e231f4b12bf817301abb56f8dc4ba8b6ac4b1656cfa5da8515d697a4a1ce5f": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q4_154_18/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q4_154_18/fixed.npy"
+  ],
+  "af4566fee4f8fcacebf7259e058256668ec82694ebccdc6f349c04fc05c87131": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q4_154_18/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q4_154_18/fixed_profile_map.npz"
+  ],
+  "caf44441d001c0dfbfc20597d0d4e6bc8ece18c9136bef84035140144aae8c85": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q4_154_18/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q4_154_18/fixed_report.json"
+  ],
+  "9fb5a20d4196108fd4b48bd8b7601b88ed6ccf57d7af79f3fda1072354898008": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q5_48_26/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q5_48_26/fixed.npy"
+  ],
+  "04c9979db88e34c033d8574010316ef44c91f1c2fb345368da3e5756616cd8b1": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q5_48_26/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q5_48_26/fixed_profile_map.npz"
+  ],
+  "7561c6d5f245b833e381d1714a01931790d73a8ebe7a86ee60029ce41bec0c72": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q5_48_26/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q5_48_26/fixed_report.json"
+  ],
+  "50199883e9e4d5fd9e0b0973db733e40514a39257e356cba699c104b4b76d7a4": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q6_153_26/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q6_153_26/fixed.npy"
+  ],
+  "9402544ec58d7cf8659f796e082c7879e25aaef453709c9aecd380a70d199725": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q6_153_26/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q6_153_26/fixed_profile_map.npz"
+  ],
+  "f39efdc8bdcf328520ddeceb2ce8498358ec0bacbd0d25fc694bbe20adbfe9b3": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q6_153_26/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q6_153_26/fixed_report.json"
+  ],
+  "e0dc9da6d4b06794268133a0e9ee9ddb7c843a74c99dd07d5892c16f9196eaa2": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q7_24_26/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q7_24_26/fixed.npy"
+  ],
+  "0f3bb536d566dd8fce490a6123a89bfa67f6be4cfb9d178abbb64ba285bf01aa": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q7_24_26/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q7_24_26/fixed_profile_map.npz"
+  ],
+  "ef51ba84206839b28c25fd7769953f7b17652e0eb804fbdc0d8d6e977945f371": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q7_24_26/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q7_24_26/fixed_report.json"
+  ],
+  "736c524eca6df0ca122d5519cda234c92dd998fda54a49aaa6b0cdb59fa6c711": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q8_131_26/cadfr.npy",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q8_131_26/fixed.npy"
+  ],
+  "19c4541b4a757320cb927567bdbed3a02cc7c2cf0723b88f9ef0ffeed8dce7f3": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q8_131_26/cadfr_profile_map.npz",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q8_131_26/fixed_profile_map.npz"
+  ],
+  "ddb3893c580679d3d0b5deab0776c064f2979d468eec2d1c9354038d179cd77f": [
+   "diagnostics/cadfr_physical_validation_v3/paths/Q8_131_26/cadfr_report.json",
+   "diagnostics/cadfr_physical_validation_v3/paths/Q8_131_26/fixed_report.json"
+  ],
+  "46a9418ab5116358978677497b93801e9df5647c200f8c63f5995e1f36a01617": [
+   "diagnostics/cadfr_physical_validation_v4/config_snapshot/query_manifest_frozen.csv",
+   "diagnostics/cadfr_physical_validation_v4/query_manifest.csv"
+  ],
+  "7a56c508604aea984f5521b5d799718e6b50c569b4e2a5cbb1eec3e551e52679": [
+   "diagnostics/device_collision_resolution_v3/src/tube_geometry.py",
+   "diagnostics/sofa_physics_validation_v1/geom_tube.py"
+  ],
+  "45c3dbf8b27faaea05e1ad1ca01a91025629457eb317ea9a0f7cecf2a159a358": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/entry_eval.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/entry_eval.py"
+  ],
+  "bab1d383ffe3f5ba5779c65081abcd302da437afbbf0ce3bb631b0643e09b68f": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/geometry_audit.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/geometry_audit.py"
+  ],
+  "94657f4d47d6d1224ddb3b1c0e13ccc27adaa4713819853ea063dbe0a73a76ba": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/mech_metrics.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/mech_metrics.py"
+  ],
+  "e9503b1a93a18e9bb9aa8a77ed271088d359d621cd2d7746225afda08df8a46c": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/phase_decomp.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/phase_decomp.py"
+  ],
+  "832cc69be8d9c9a5760e8c252a6eb81d791ce66c940d29f1a3380e31bd2a2d18": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/summarize_mech.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/summarize_mech.py"
+  ],
+  "bf071cf6a0e10bdb9094f78d672a93f3b9eba05693689f40c12e2ddaa4a776c8": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/transmission_profile.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/transmission_profile.py"
+  ],
+  "a79e7d245583683fc8ffaa63f576d02872956e0abf4c94de0a916940b9d7de35": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/INHERITED_SHA256.txt",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/INHERITED_SHA256.txt"
+  ],
+  "0ea6665656e45b9dac1a1afc6de73c5910e90ca5ab06330cce697d4d41ed43c5": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/configs/plan_ablation.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/configs/plan_ablation.json"
+  ],
+  "b8456a4b390c05d3fdd413d2e80c29bdb4ec7c5229d71ed212e37dc1aec7772d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/configs/plan_ablation2.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/configs/plan_ablation2.json"
+  ],
+  "bc64d2844337a93c767ce3c4431801cbd8310d2d4e2a81febfccfba534de1c2c": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/configs/plan_support_ladder.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/configs/plan_support_ladder.json"
+  ],
+  "69b05b9536fdddd66b55f4ae0c9febe0b140e765960518260aea903557d32aaa": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/controllers/fsm_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/controllers/fsm_controller.py"
+  ],
+  "d702396590e6448ec0e1617d9cd71c24f3d923683a310182360280a39d8c3e75": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/controllers/mech_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/controllers/mech_controller.py"
+  ],
+  "c21443ef3f2700fb14a50223da55d07b77cd49bb3fa01c14e1349d8b9f63b7eb": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/launch_fsm.sh",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/launch_fsm.sh"
+  ],
+  "d51315d03eedbfb93ddf43dcc00d7d887aba3567878fdb3850811ea09248dd06": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/launch_mech.sh",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/launch_mech.sh"
+  ],
+  "009db6808c2fc3d0ed4db875dedccd695266b1e6e3d963df5a1765015824f647": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/monitor_mech.sh",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/monitor_mech.sh"
+  ],
+  "54a5e576309eabf138231900704306f99bcc2d66405f1d79c68182e581f8182a": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/runner_mech.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/runner_mech.py"
+  ],
+  "a3f005be3a38e2b8937ae757e56185274b4976fe78dc883e806a39899e34a07f": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/scripts/freeze_baseline.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/scripts/freeze_baseline.py"
+  ],
+  "84fafa19625bc05440c0b1e3eec460e92ff627210a1c1a6bf66bc7dd601f24c3": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/scripts/launch_fsm_when_ready.sh",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/scripts/launch_fsm_when_ready.sh"
+  ],
+  "1a0cd2d3c48281df12be322a4ff2afba35014574287728efab41044a571ea774": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/scripts/postrun.sh",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/scripts/postrun.sh"
+  ],
+  "c691a372224420438f25c17ebe7e34a19af2c65fb6aaebe7b39afe86049a234d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/scripts/prefix_fullcheck.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/scripts/prefix_fullcheck.py"
+  ],
+  "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/tasks/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/tasks/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/tasks/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/tasks/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/task_A_branch_137.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/task_used.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/tasks/task_A_branch_137.json",
+   "diagnostics/junction_coupled_control_v1/runs/e1_coupling/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/e2_support/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/e3e4_entry_recovery/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/e3e4_retry/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/g2_controller/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/prefix_check13/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/smoke_plumb/task_used.json",
+   "diagnostics/junction_coupled_control_v1/runs/smoke_plumb2/task_used.json",
+   "diagnostics/junction_coupled_control_v1/tasks/task_A_branch_137.json",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_guard/task_used.json",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_noguard/task_used.json",
+   "diagnostics/multi_path_long_range_validation_v1/tasks/task_A_branch_137.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p1_early_align/task_used.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p2_cath_coupled/task_used.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p3_straight_tip/task_used.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p4_cathfirst/task_used.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p5_stiff10/task_used.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/smoke_plumb/task_used.json",
+   "diagnostics/practical_long_range_navigation_v1/tasks/task_A_branch_137.json",
+   "diagnostics/practical_long_range_navigation_v2/tasks/task_A_branch_137.json",
+   "diagnostics/practical_long_range_navigation_v3/tasks/task_A_branch_137.json"
+  ],
+  "dab80815a1bcf553815c1669910db54fb78c442aa6547e4890169bcae911b862": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/tests/test_fsm_offline.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/tests/test_fsm_offline.py"
+  ],
+  "dc5e6be6a5e14b25af950403102ec4c93981fd8e24656086e205e664b3259dfe": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/frozen_baseline.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/frozen_baseline.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/frozen_baseline.json"
+  ],
+  "fe68f1d61b1e855dac372ee5e5af3b32c4e298a56636cdd77b06ab26269c8a10": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/analysis/analyze_ablation_v2.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/analysis/analyze_ablation_v2.py"
+  ],
+  "ee031c9c71a00aa8d5ac262dd0db0be634b67c3bd13ead32e98f82f05153d9eb": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/analysis/analyze_tal.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/analysis/analyze_tal.py"
+  ],
+  "c01d86c2562824294e4b4c0a7a8f419fb8dc895bf3b83645a5c03559cc081da1": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/analysis/rebuild_mech_summary.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/analysis/rebuild_mech_summary.py"
+  ],
+  "d0507ad61414546fd34d92e8f20efb13e8538dbcef8ad74e2396ce404114eda2": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/configs/plan_B_smallretract.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/configs/plan_B_smallretract.json"
+  ],
+  "e49aec5237eea51bf4df8d5671cbbf3659dd12d16176f8fd6b14e5c583c98c15": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/configs/plan_D_smallretract_roll.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/configs/plan_D_smallretract_roll.json"
+  ],
+  "82a5f5bed356aee2fdceb543440b7d57f2cc6cf37c115ef13e53db3b87456365": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/configs/tal_J2.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/configs/tal_J2.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_J2.json"
+  ],
+  "7dbe01c5b40ad15c2923daec0584b1051883453a64e055558caf8522cb467e36": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/configs/tal_wrongbranch.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/configs/tal_wrongbranch.json"
+  ],
+  "05c2e706c0a1dc4d9c80d20e73cb46fb7e2756db7ea1245f2de29133c64938ba": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/controllers/ablation_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/controllers/ablation_controller.py"
+  ],
+  "af39c253e80933050b59850c281f4dcf7fba6f1e99f236a82d263267853123cc": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/controllers/branch_state.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/controllers/branch_state.py"
+  ],
+  "9014410ed31a839aa308cc8c7f3175b2ed8539c2a196c9ab14033bc45ec47259": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/controllers/tal_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/controllers/tal_controller.py"
+  ],
+  "070620834786c53e13622a207835d24cfe4aa53779a0ae1722ab9b76b0520b0c": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/launch_v2.sh",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/launch_v2.sh"
+  ],
+  "7de9fe51123cad71ef3d40ee6b434780450f0f615de1ae98a9bb5ba19eeb3bd8": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/runner_mech_v2.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/runner_mech_v2.py"
+  ],
+  "695c0bf9aff9725ef9c75cd3a7e2a72a56725a910179add78c6a1c405f86d50e": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/scripts/monitor_v2.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/scripts/monitor_v2.py"
+  ],
+  "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/tasks/task_C_branch_75.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/tasks/task_C_branch_75.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/tasks/task_C_branch_75.json",
+   "diagnostics/junction_coupled_control_v1/tasks/task_C_branch_75.json",
+   "diagnostics/multi_path_long_range_validation_v1/tasks/task_C_branch_75.json"
+  ],
+  "e23647ae42e1d7307edce783d88b2e3133085b07708e662dfba0b738e5513879": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/tests/test_v2_regression.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/tests/test_v2_regression.py"
+  ],
+  "6f0199b77f8f9d4d0a36551de9e985433f0b6e26c5943c794480de101f4031fb": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_B2/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/branch_state_v3.py"
+  ],
+  "a691b3e98f935128d51960bee3ffd1c24d98d4fb92d4c9a9fa020283589544ee": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/monitor_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/monitor_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/scripts/monitor_v3.py"
+  ],
+  "a6831c94a0a7c6fed1157859934ca9f42c0cc04430b03cea08c835c96ce54af3": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/runner_mech_v31.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v31.py"
+  ],
+  "59be35a2f92c10fdc1ea668e9deb504df787e441ec6548616af32ddcc9db92b7": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/tal_controller_v31.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v31.py"
+  ],
+  "ca760b09aa4cbcba38b9cef7116214fc5ad6919bbc37b07da57613e4a51da52d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/tal_wrong_exit_v31.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_wrong_exit_v31.json"
+  ],
+  "95ba7329a2d639259bd169cf5f4903eee50d499aa60e9bba8f6e8ddbf95df043": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/runner_mech_v32.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v32.py"
+  ],
+  "3f59ac41cd9b2b3c7421aafe050a67d88abdb8a1d321b6b3176572d52cd021e9": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/tal_shallow_exit_v32.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_shallow_exit_v32.json"
+  ],
+  "17fa3f1782133a59dd390d3e7be15a78ef81b033dab14393a113e57f358e531b": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/tal_b137_full.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_b137_full.json"
+  ],
+  "6657f63ac1c4a692000ef99ec073e8abbaca89f1bb0acc39177ff4d1451da8e2": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/tal_wrong_exit.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_wrong_exit.json"
+  ],
+  "8b1458e2305c8fff383c4c2cc0701005004f411d2af6c631342941c85b0a0ead": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_B2/tal_controller_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v3.py"
+  ],
+  "8fc188ed0197e2844f3c144f9a537793a0efcf85a04b0d89cbd048080bd8d211": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/j2_final_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/j2_final_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/j2_final_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/j2_final_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/j2_final_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/j2_final_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/j2_final_state.json"
+  ],
+  "92c7eb90d4c84af6045630d8510cecdec3bd7a592d9342cf1cccaecd1e7bc113": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/preflight.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/preflight.json"
+  ],
+  "082ef1449c36cc212b78658f90d8518afe987d68fe00bb20f21883e35194916b": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/recovery_events.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/tal_episodes.json"
+  ],
+  "2e552ed820c973c1a9de389b70a02e84361de153ab71905e306599d6e7704b53": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/handoff_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/handoff_state.json"
+  ],
+  "dd9bc8b8615dc8736d68673682a6794e2435b1f31becdcff7e8f7e1a00079f3d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/recovery_events.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/tal_episodes.json"
+  ],
+  "4b9bf64a5c2dd824336b3b07a0c88271e9a6a0af811c0ec43f95319c4a872f15": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/recovery_events.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/tal_episodes.json"
+  ],
+  "62571c46491c6004d3d71e1fe34f02647ca8680924e8602bbc0e576bfa4b640f": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/resolved_config.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/resolved_config.json"
+  ],
+  "93d451e4e527bf204fce522b7e61618d064cb25eb7d556dde7d634cac4829a1d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/versions_v3.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/versions_v3.json"
+  ],
+  "1484d4af3c9bcf71d7c32b2d9792e17c327838f76578b1c8af38f6696c950fb7": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/recovery_events.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/tal_episodes.json"
+  ],
+  "5abc7c109a58d1fcf13068362e5da34d73120239c2a8030251bda37f0c411284": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/handoff_state.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/handoff_state.json"
+  ],
+  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/tal_events.json",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/tal_events.json"
+  ],
+  "dbd07a88bf55a796ed135bb9c959c175bc232a79a501955c47b601b21fa4d24a": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/actions.csv",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_guard/actions.csv"
+  ],
+  "f1affd6e7f1f029ab0164eeeceda3b6936dd30f28593db248d43f7a6f608558d": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/checkpoints.json",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_guard/checkpoints.json"
+  ],
+  "0427b8146e6bb030fbbca33f00469839ae258f46e678702f6d48c2c62993e5e8": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/progress.npz",
+   "diagnostics/junction_coupled_control_v1/runs/prefix_check13/progress.npz",
+   "diagnostics/junction_coupled_control_v1/runs/smoke_plumb/progress.npz",
+   "diagnostics/junction_coupled_control_v1/runs/smoke_plumb2/progress.npz",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_guard/progress.npz",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_noguard/progress.npz"
+  ],
+  "b34c3635512010fd37929f2125bf4222fefc24ae4f4f8f66001ece40473f0b92": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/run_nav.npz",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_guard/run_nav.npz"
+  ],
+  "2bada778d33389ae65ccdb1896037d8e23d1af5c97d7e0acacba22209e836b03": [
+   "diagnostics/engineering_audit_v1/collision_backend_comparison/scenes/chk1_quad.obj",
+   "diagnostics/engineering_audit_v1/collision_backend_comparison/scenes/t0_quad.obj"
+  ],
+  "abae8a09d01fc9e146cd4faa0d0e46fb31501dfc10daf3f6b4eee06fe8c256ee": [
+   "diagnostics/junction_coupled_control_v1/runs/e1_coupling/preflight.json",
+   "diagnostics/junction_coupled_control_v1/runs/e2_support/preflight.json",
+   "diagnostics/junction_coupled_control_v1/runs/e3e4_entry_recovery/preflight.json",
+   "diagnostics/junction_coupled_control_v1/runs/e3e4_retry/preflight.json",
+   "diagnostics/junction_coupled_control_v1/runs/g2_controller/preflight.json"
+  ],
+  "3dd65051a940d50b8b678f8c966c751796f1c39bde6e16e04801151ceff0efaa": [
+   "diagnostics/junction_coupled_control_v1/runs/prefix_check13/preflight.json",
+   "diagnostics/junction_coupled_control_v1/runs/smoke_plumb/preflight.json",
+   "diagnostics/junction_coupled_control_v1/runs/smoke_plumb2/preflight.json"
+  ],
+  "a059a01a220faef5eb9f5ee7874c5f83bb4d5efb8ded20a4cce8d1b720f1aa80": [
+   "diagnostics/long_range_dual_nav_v1/run1/preflight.json",
+   "diagnostics/long_range_dual_nav_v1/smoke/preflight.json"
+  ],
+  "ff9da04c78da5feadfec005692a21755e58f7345bbaf5316d0296e8ba014e65c": [
+   "diagnostics/long_range_dual_nav_v2/probe_B/checkpoints.json",
+   "diagnostics/long_range_dual_nav_v2/probe_B2/checkpoints.json"
+  ],
+  "b0fc75e236237fad8a15d64a20a2d2fc07c6276ac604059b8dfd851259ddc64b": [
+   "diagnostics/long_range_dual_nav_v2/probe_B2/preflight.json",
+   "diagnostics/long_range_dual_nav_v2/runB/preflight.json",
+   "diagnostics/long_range_dual_nav_v2/runB2/preflight.json",
+   "diagnostics/long_range_dual_nav_v2/runB_attempt1/preflight.json",
+   "diagnostics/long_range_dual_nav_v2/runB_attempt2/preflight.json",
+   "diagnostics/long_range_dual_nav_v2/runC/preflight.json"
+  ],
+  "ddf94864c05165d8908b7bcb11a0b3e29c9d24fa5eb2f90b9b258086d2e0e54c": [
+   "diagnostics/long_range_dual_nav_v2/runA/preflight.json",
+   "diagnostics/long_range_dual_nav_v2/runA_attempt1/preflight.json"
+  ],
+  "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808": [
+   "diagnostics/long_range_dual_nav_v3/run_goal/preflight.json",
+   "diagnostics/long_range_dual_nav_v3/smoke/preflight.json",
+   "diagnostics/long_range_dual_nav_v4/run_goal/preflight.json",
+   "diagnostics/long_range_dual_nav_v4/smoke/preflight.json",
+   "diagnostics/long_range_dual_nav_v5/run_goal/preflight.json",
+   "diagnostics/long_range_dual_nav_v5/smoke/preflight.json"
+  ],
+  "ae090fa46e511300e55232ecd69792bc0bdad3b542809a3d4b7c87b2ddfe515a": [
+   "diagnostics/long_range_dual_nav_v3/smoke/progress.npz",
+   "diagnostics/long_range_dual_nav_v4/smoke/progress.npz",
+   "diagnostics/long_range_dual_nav_v5/smoke/progress.npz",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_reg/progress.npz"
+  ],
+  "b3af08b05022cb537ce97bd467876759fece6c8774c586b9d77e91680d70678f": [
+   "diagnostics/long_range_dual_nav_v4/analyze_run_v4.py",
+   "diagnostics/long_range_dual_nav_v5/analyze_run_v5.py"
+  ],
+  "47f706d6481c884a2c62a562cdc85587b99119f634730e893a464b576a257d20": [
+   "diagnostics/long_range_dual_nav_v4/smoke/actions.csv",
+   "diagnostics/long_range_dual_nav_v5/smoke/actions.csv",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_reg/actions.csv"
+  ],
+  "a5dbd21382e358f1fcd7df52a3311ccfb201781c1c472d96f475f630c2c6cdce": [
+   "diagnostics/long_range_dual_nav_v4/smoke/checkpoints.json",
+   "diagnostics/long_range_dual_nav_v5/smoke/checkpoints.json"
+  ],
+  "5796e28754b277b108a10f49dfdb794eeb564ab920deebba6f03042484a1055c": [
+   "diagnostics/long_range_dual_nav_v4/smoke/run_nav.npz",
+   "diagnostics/long_range_dual_nav_v5/smoke/run_nav.npz"
+  ],
+  "71f4317d0d8cc06ebe8dc75d13076d0f7b7a07c2930bcb943bafed73faa2e8f6": [
+   "diagnostics/multi_path_long_range_validation_v1/analyze_mechanisms.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/analyze_mechanisms.py"
+  ],
+  "a0a2da8f147cece558740846310d60b2d583e2fa028ee607ecba3e44cb227a0b": [
+   "diagnostics/multi_path_long_range_validation_v1/archive_partial_runs.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/archive_partial_runs.py"
+  ],
+  "64595bf2f1d9b74dee3959005480bc476ee3907fcdb7e8c34371cbd00c3a8a15": [
+   "diagnostics/multi_path_long_range_validation_v1/branch_entry.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/branch_entry.py"
+  ],
+  "43dc6c00f90be58ce3574fc4885245c8ca016b1f0e1f8a9a388f5736fd6cd8bf": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/controller_mp.py",
+   "diagnostics/multi_path_long_range_validation_v1/controller_mp.py"
+  ],
+  "59a4d4b03cfef2f10712dba20f3a8844f9596e3e685773633b878aa5af4219a8": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/diagnose_j1.py",
+   "diagnostics/multi_path_long_range_validation_v1/diagnose_j1.py"
+  ],
+  "06664da2f17e66568994ea089b8579d87241bd01c5323144ccaef69efae2d80f": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/launch_task.sh",
+   "diagnostics/multi_path_long_range_validation_v1/launch_task.sh"
+  ],
+  "5f6077321def264bf1fcb6190c135fbf80a616524bcb07735e062ab18ed593fe": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/resource_snapshot.sh",
+   "diagnostics/multi_path_long_range_validation_v1/resource_snapshot.sh"
+  ],
+  "bf99077f0747258b874cdc085757f43cd4267bbbb1cb11bdb14e490f32ca0395": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/runner_mp.py",
+   "diagnostics/multi_path_long_range_validation_v1/runner_mp.py"
+  ],
+  "3e13f00ec54647ea530b457295eeff9d966080577d1501b4d5f9e45a1c863cc0": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/select_paths.py",
+   "diagnostics/multi_path_long_range_validation_v1/select_paths.py"
+  ],
+  "8accb3391ec2b32e3533bd548e16bd069b273f0d7b3bde93defc6fe69e58ea2f": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/test_branch_entry.py",
+   "diagnostics/multi_path_long_range_validation_v1/test_branch_entry.py"
+  ],
+  "cb862df4b31dbaedf25685e1807df6026c9b7a56e49e3aaa8ea3dd5afaa4c9aa": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/test_controller_replay.py",
+   "diagnostics/multi_path_long_range_validation_v1/test_controller_replay.py"
+  ],
+  "6c4378267be9a6fa1bda96ceab437a31d32cab33c0cb7783f0871cf372dbc9ec": [
+   "diagnostics/multi_path_long_range_validation_v1/smoke_guard/preflight.json",
+   "diagnostics/multi_path_long_range_validation_v1/smoke_noguard/preflight.json"
+  ],
+  "f25b4600b1a5faed02beefcdf3554568f3e373953cbb4c5ab82f894fa4fe7596": [
+   "diagnostics/multi_path_long_range_validation_v1/smoke_reg/task_used.json",
+   "diagnostics/multi_path_long_range_validation_v1/tasks/task_REG_branch_131.json"
+  ],
+  "5ccccc4a7a00e6cf0873854a80669c7fd67626fbb789842648ff80b5f8c99bd4": [
+   "diagnostics/practical_long_range_navigation_v1/runs/p1_early_align/preflight.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p2_cath_coupled/preflight.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/p4_cathfirst/preflight.json",
+   "diagnostics/practical_long_range_navigation_v1/runs/smoke_plumb/preflight.json"
+  ],
+  "bab790209a3160b4b64eda6c72f3d5921e1e454f71c472a7f35125d7da708e5a": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/controller_v2.py",
+   "diagnostics/practical_long_range_navigation_v2/controller_v2.py"
+  ],
+  "318cfb8ca1868fb1f3320b5f65c8159b10c0ae0fd2749a6f44a5d524d9121ba1": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/launch_v2.sh",
+   "diagnostics/practical_long_range_navigation_v2/launch_v2.sh"
+  ],
+  "3581b57ed4257aeb49bdae3cbf5878eff2272467464ed0bf094c950acd575246": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/runner_v2.py",
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/runner_v2_asrun.py",
+   "diagnostics/practical_long_range_navigation_v2/runner_v2.py"
+  ],
+  "14ee8e702dd6c33fe038bf12fd1a53a0dd5f6c0bc95ccaa919c0b20d6256b0f3": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/start_monitor.sh",
+   "diagnostics/practical_long_range_navigation_v2/start_monitor.sh"
+  ],
+  "57e5217a059cfd3628ece5c1a0332bdd0664b0cd4ee5402812307b43a1ff6ce8": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/test_j2_machine_offline.py",
+   "diagnostics/practical_long_range_navigation_v2/tests/test_j2_machine_offline.py"
+  ],
+  "32eb10a8deb9ec20440f3deb13d7066d7d91112d5011bdef7276e87fe90b792f": [
+   "diagnostics/practical_long_range_navigation_v3/code_snapshot/monitor_v3.sh",
+   "diagnostics/practical_long_range_navigation_v3/monitor_v3.sh"
+  ],
+  "9cccbf748f5a4ecac95c302e0f6c76e89e7317cb0e371e4d6b0098da6df5b430": [
+   "diagnostics/practical_long_range_navigation_v3/code_snapshot/runner_v3.py",
+   "diagnostics/practical_long_range_navigation_v3/runner_v3.py"
+  ],
+  "fbcb0246b3872fcb79728c687a256833efd5c154d6e72355afa995e7f35ccde0": [
+   "diagnostics/practical_long_range_navigation_v3/code_snapshot/start_monitor.sh",
+   "diagnostics/practical_long_range_navigation_v3/start_monitor.sh"
+  ],
+  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+   "repositories/stEVE/eve/util/userinput/__init__.py",
+   "repositories/stEVE_training/training_scripts/util/__init__.py"
+  ]
+ },
+ "same_basename_groups": {
+  "convert_brain_scene.py": [
+   "convert_brain_scene.py",
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/convert_brain_scene.py"
+  ],
+  "DiagMultiAdaptiveBeamMapping.cpp": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_model_consolidation/candidate/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/DiagMultiAdaptiveBeamMapping.cpp",
+   "diagnostics/device_collision_resolution_v3/cpp/DiagMultiAdaptiveBeamMapping.cpp"
+  ],
+  "collision_radius.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/collision_radius.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/collision_radius.py",
+   "diagnostics/brain_model_consolidation/candidate/collision_radius.py",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/collision_radius.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/collision_radius.py",
+   "diagnostics/device_collision_resolution_v3/src/collision_radius.py"
+  ],
+  "controller.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/controller.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/controller.py",
+   "repositories/stEVE_rl/eve_rl/util/controller.py"
+  ],
+  "instrument_kinematics.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/instrument_kinematics.py"
+  ],
+  "profile_substep.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/profile_substep.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/profile_substep.py",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/profile_substep.py"
+  ],
+  "reference_path.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/reference_path.py"
+  ],
+  "run_dual.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/run_dual.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/run_dual.py"
+  ],
+  "run_navigation.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/run_navigation.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/run_navigation.py"
+  ],
+  "scene.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/scene.py",
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/scene.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/scene.py"
+  ],
+  "sofabeamadapter_v33.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/sofabeamadapter_v33.py"
+  ],
+  "vessel_safety_v2.py": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v2.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/vessel_safety_v2.py"
+  ],
+  "analyze_run.py": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/analyze_run.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/analyze_run.py",
+   "diagnostics/long_range_dual_nav_v2/analyze_run.py"
+  ],
+  "export_checkpoints.py": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/export_checkpoints.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/export_checkpoints.py"
+  ],
+  "make_manifest.py": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/make_manifest.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/make_manifest.py",
+   "diagnostics/brain_navigation_physical_baseline/scripts/make_manifest.py",
+   "diagnostics/branch37_scripted_feasibility/make_manifest.py"
+  ],
+  "validate_assets.py": [
+   "diagnostics/brain_first_bifurcation_navigation/scripts/validate_assets.py",
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/validate_assets.py"
+  ],
+  "brain_assets.py": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/brain_assets.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/brain_assets.py",
+   "repositories/stEVE_bench/eve_bench/brain_assets.py"
+  ],
+  "cerebrovascular.py": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/cerebrovascular.py",
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/cerebrovascular.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/cerebrovascular.py",
+   "diagnostics/branch37_junction51_prerotation/baseline_code/cerebrovascular.py",
+   "repositories/stEVE_bench/eve_bench/cerebrovascular.py"
+  ],
+  "device_profile.py": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/device_profile.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/device_profile.py",
+   "repositories/stEVE_bench/eve_bench/device_profile.py"
+  ],
+  "pathfinder.py": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/pathfinder.py",
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/pathfinder.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/pathfinder.py",
+   "repositories/stEVE/eve/pathfinder/pathfinder.py",
+   "repositories/stEVE_bench/eve_bench/pathfinder.py"
+  ],
+  "test_minimal_fixes.py": [
+   "diagnostics/brain_first_bifurcation_navigation/src_snapshot/test_minimal_fixes.py",
+   "diagnostics/brain_first_bifurcation_navigation/tests/test_minimal_fixes.py"
+  ],
+  "MechanicalThrombectomy_train.py": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/MechanicalThrombectomy_train.py",
+   "repositories/stEVE_training/training_scripts/MechanicalThrombectomy_train.py"
+  ],
+  "gen_stitched_paths.py": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/gen_stitched_paths.py",
+   "gen_stitched_paths.py"
+  ],
+  "monoplanestatic.py": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/monoplanestatic.py",
+   "diagnostics/branch37_junction51_prerotation/baseline_code/monoplanestatic.py",
+   "repositories/stEVE/eve/intervention/monoplanestatic.py"
+  ],
+  "sofabeamadapter.py": [
+   "diagnostics/brain_geometry_baseline/relevant_source_snapshot/sofabeamadapter.py",
+   "diagnostics/branch37_junction51_prerotation/baseline_code/sofabeamadapter.py",
+   "repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py"
+  ],
+  "make_deliverables.py": [
+   "diagnostics/brain_model_consolidation/scripts/make_deliverables.py",
+   "diagnostics/branch37_20261122/make_deliverables.py"
+  ],
+  "run_baseline_case.py": [
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/run_baseline_case.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/run_baseline_case.py"
+  ],
+  "sofabeamadapter_v32.py": [
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/sofabeamadapter_v32.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/sofabeamadapter_v32.py"
+  ],
+  "vessel_safety.py": [
+   "diagnostics/brain_navigation_physical_baseline/candidate_env/vessel_safety.py",
+   "diagnostics/brain_navigation_physical_baseline/src_snapshot/vessel_safety.py"
+  ],
+  "diag_lib.py": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/diag_lib.py",
+   "diagnostics/branch37_scripted_feasibility/diag_lib.py"
+  ],
+  "run_case.py": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/run_case.py",
+   "diagnostics/branch37_scripted_feasibility/run_case.py"
+  ],
+  "simulationmp.py": [
+   "diagnostics/branch37_junction51_prerotation/baseline_code/simulationmp.py",
+   "repositories/stEVE/eve/intervention/simulation/simulationmp.py"
+  ],
+  "freeze_baseline.py": [
+   "diagnostics/branch37_junction51_prerotation/freeze_baseline.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/scripts/freeze_baseline.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/scripts/freeze_baseline.py"
+  ],
+  "make_figures.py": [
+   "diagnostics/branch37_junction51_resolution/make_figures.py",
+   "diagnostics/branch37_scripted_feasibility/make_figures.py",
+   "diagnostics/cadfr_physical_validation_v1/scripts/make_figures.py",
+   "diagnostics/device_collision_resolution_v3/src/make_figures.py"
+  ],
+  "run_case_v3.py": [
+   "diagnostics/branch37_junction51_resolution/run_case_v3.py",
+   "diagnostics/device_collision_resolution_v3/src/run_case_v3.py"
+  ],
+  "entry_eval.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/entry_eval.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/entry_eval.py"
+  ],
+  "geometry_audit.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/geometry_audit.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/geometry_audit.py"
+  ],
+  "mech_metrics.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/mech_metrics.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/mech_metrics.py"
+  ],
+  "phase_decomp.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/phase_decomp.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/phase_decomp.py"
+  ],
+  "summarize_mech.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/summarize_mech.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/summarize_mech.py"
+  ],
+  "transmission_profile.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/analysis/transmission_profile.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/analysis/transmission_profile.py"
+  ],
+  "fsm_controller.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/controllers/fsm_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/controllers/fsm_controller.py"
+  ],
+  "mech_controller.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/controllers/mech_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/controllers/mech_controller.py"
+  ],
+  "runner_mech.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/runner_mech.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/runner_mech.py"
+  ],
+  "prefix_fullcheck.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/scripts/prefix_fullcheck.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/scripts/prefix_fullcheck.py"
+  ],
+  "test_fsm_offline.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v1/code_snapshot/tests/test_fsm_offline.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v1/tests/test_fsm_offline.py"
+  ],
+  "analyze_ablation_v2.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/analysis/analyze_ablation_v2.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/analysis/analyze_ablation_v2.py"
+  ],
+  "analyze_tal.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/analysis/analyze_tal.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/analysis/analyze_tal.py"
+  ],
+  "rebuild_mech_summary.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/analysis/rebuild_mech_summary.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/analysis/rebuild_mech_summary.py"
+  ],
+  "ablation_controller.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/controllers/ablation_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/controllers/ablation_controller.py"
+  ],
+  "branch_state.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/controllers/branch_state.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/controllers/branch_state.py"
+  ],
+  "tal_controller.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/controllers/tal_controller.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/controllers/tal_controller.py"
+  ],
+  "runner_mech_v2.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/runner_mech_v2.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/runner_mech_v2.py"
+  ],
+  "monitor_v2.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/scripts/monitor_v2.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/scripts/monitor_v2.py"
+  ],
+  "test_v2_regression.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v2/code_snapshot/tests/test_v2_regression.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v2/tests/test_v2_regression.py"
+  ],
+  "branch_state_v3.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_B2/branch_state_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/branch_state_v3.py"
+  ],
+  "monitor_v3.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/monitor_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/monitor_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/monitor_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/scripts/monitor_v3.py"
+  ],
+  "runner_mech_v31.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/runner_mech_v31.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v31.py"
+  ],
+  "tal_controller_v31.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A3_v31/tal_controller_v31.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v31.py"
+  ],
+  "runner_mech_v32.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/runner_mech_v32.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v32.py"
+  ],
+  "tal_controller_v32.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A4_v32/tal_controller_v32.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v32.py"
+  ],
+  "runner_mech_v3.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/runner_mech_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_B2/runner_mech_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v3.py"
+  ],
+  "tal_controller_v3.py": [
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_A_B/tal_controller_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/code_snapshot/asrun_B2/tal_controller_v3.py",
+   "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v3.py"
+  ],
+  "controller_v3.py": [
+   "diagnostics/long_range_dual_nav_v2/controller_v3.py",
+   "diagnostics/practical_long_range_navigation_v3/code_snapshot/controller_v3.py",
+   "diagnostics/practical_long_range_navigation_v3/controller_v3.py"
+  ],
+  "runner_v3.py": [
+   "diagnostics/long_range_dual_nav_v2/runner_v3.py",
+   "diagnostics/practical_long_range_navigation_v3/code_snapshot/runner_v3.py",
+   "diagnostics/practical_long_range_navigation_v3/runner_v3.py"
+  ],
+  "analyze_mechanisms.py": [
+   "diagnostics/multi_path_long_range_validation_v1/analyze_mechanisms.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/analyze_mechanisms.py"
+  ],
+  "analyze_new_runs.py": [
+   "diagnostics/multi_path_long_range_validation_v1/analyze_new_runs.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/analyze_new_runs.py"
+  ],
+  "analyze_runs.py": [
+   "diagnostics/multi_path_long_range_validation_v1/analyze_runs.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/analyze_runs.py"
+  ],
+  "archive_partial_runs.py": [
+   "diagnostics/multi_path_long_range_validation_v1/archive_partial_runs.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/archive_partial_runs.py"
+  ],
+  "branch_entry.py": [
+   "diagnostics/multi_path_long_range_validation_v1/branch_entry.py",
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/branch_entry.py"
+  ],
+  "controller_mp.py": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/controller_mp.py",
+   "diagnostics/multi_path_long_range_validation_v1/controller_mp.py"
+  ],
+  "diagnose_j1.py": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/diagnose_j1.py",
+   "diagnostics/multi_path_long_range_validation_v1/diagnose_j1.py"
+  ],
+  "runner_mp.py": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/runner_mp.py",
+   "diagnostics/multi_path_long_range_validation_v1/runner_mp.py"
+  ],
+  "select_paths.py": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/select_paths.py",
+   "diagnostics/multi_path_long_range_validation_v1/select_paths.py"
+  ],
+  "test_branch_entry.py": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/test_branch_entry.py",
+   "diagnostics/multi_path_long_range_validation_v1/test_branch_entry.py"
+  ],
+  "test_controller_replay.py": [
+   "diagnostics/multi_path_long_range_validation_v1/code_snapshot/test_controller_replay.py",
+   "diagnostics/multi_path_long_range_validation_v1/test_controller_replay.py"
+  ],
+  "controller_v2.py": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/controller_v2.py",
+   "diagnostics/practical_long_range_navigation_v2/controller_v2.py"
+  ],
+  "runner_v2.py": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/runner_v2.py",
+   "diagnostics/practical_long_range_navigation_v2/runner_v2.py"
+  ],
+  "test_j2_machine_offline.py": [
+   "diagnostics/practical_long_range_navigation_v2/code_snapshot/test_j2_machine_offline.py",
+   "diagnostics/practical_long_range_navigation_v2/tests/test_j2_machine_offline.py"
+  ],
+  "test_j3_machine_offline.py": [
+   "diagnostics/practical_long_range_navigation_v3/code_snapshot/test_j3_machine_offline.py",
+   "diagnostics/practical_long_range_navigation_v3/tests/test_j3_machine_offline.py"
+  ],
+  "__init__.py": [
+   "repositories/stEVE/eve/__init__.py",
+   "repositories/stEVE/eve/info/__init__.py",
+   "repositories/stEVE/eve/info/wrapper/__init__.py",
+   "repositories/stEVE/eve/interimtarget/__init__.py",
+   "repositories/stEVE/eve/intervention/__init__.py",
+   "repositories/stEVE/eve/intervention/device/__init__.py",
+   "repositories/stEVE/eve/intervention/fluoroscopy/__init__.py",
+   "repositories/stEVE/eve/intervention/simulation/__init__.py",
+   "repositories/stEVE/eve/intervention/target/__init__.py",
+   "repositories/stEVE/eve/intervention/vesseltree/__init__.py",
+   "repositories/stEVE/eve/intervention/vesseltree/aorticarcharteries/__init__.py",
+   "repositories/stEVE/eve/intervention/vesseltree/util/__init__.py",
+   "repositories/stEVE/eve/observation/__init__.py",
+   "repositories/stEVE/eve/observation/imagewrapper/__init__.py",
+   "repositories/stEVE/eve/observation/wrapper/__init__.py",
+   "repositories/stEVE/eve/pathfinder/__init__.py",
+   "repositories/stEVE/eve/reward/__init__.py",
+   "repositories/stEVE/eve/start/__init__.py",
+   "repositories/stEVE/eve/terminal/__init__.py",
+   "repositories/stEVE/eve/truncation/__init__.py",
+   "repositories/stEVE/eve/util/__init__.py",
+   "repositories/stEVE/eve/util/userinput/__init__.py",
+   "repositories/stEVE/eve/visualisation/__init__.py",
+   "repositories/stEVE_bench/eve_bench/__init__.py",
+   "repositories/stEVE_rl/eve_rl/__init__.py",
+   "repositories/stEVE_rl/eve_rl/agent/__init__.py",
+   "repositories/stEVE_rl/eve_rl/algo/__init__.py",
+   "repositories/stEVE_rl/eve_rl/model/__init__.py",
+   "repositories/stEVE_rl/eve_rl/network/__init__.py",
+   "repositories/stEVE_rl/eve_rl/network/component/__init__.py",
+   "repositories/stEVE_rl/eve_rl/optim/__init__.py",
+   "repositories/stEVE_rl/eve_rl/replaybuffer/__init__.py",
+   "repositories/stEVE_rl/eve_rl/runner/__init__.py",
+   "repositories/stEVE_rl/eve_rl/util/__init__.py",
+   "repositories/stEVE_training/training_scripts/util/__init__.py"
+  ],
+  "env.py": [
+   "repositories/stEVE/eve/env.py",
+   "repositories/stEVE_training/training_scripts/util/env.py"
+  ],
+  "combination.py": [
+   "repositories/stEVE/eve/info/combination.py",
+   "repositories/stEVE/eve/reward/combination.py",
+   "repositories/stEVE/eve/terminal/combination.py",
+   "repositories/stEVE/eve/truncation/combination.py"
+  ],
+  "dummy.py": [
+   "repositories/stEVE/eve/info/dummy.py",
+   "repositories/stEVE/eve/interimtarget/dummy.py",
+   "repositories/stEVE/eve/intervention/dummy.py",
+   "repositories/stEVE/eve/intervention/fluoroscopy/dummy.py",
+   "repositories/stEVE/eve/intervention/target/dummy.py",
+   "repositories/stEVE/eve/intervention/vesseltree/dummy.py",
+   "repositories/stEVE/eve/pathfinder/dummy.py",
+   "repositories/stEVE/eve/start/dummy.py",
+   "repositories/stEVE/eve/truncation/dummy.py",
+   "repositories/stEVE/eve/visualisation/dummy.py",
+   "repositories/stEVE_rl/eve_rl/network/component/dummy.py"
+  ],
+  "reward.py": [
+   "repositories/stEVE/eve/info/reward.py",
+   "repositories/stEVE/eve/reward/reward.py"
+  ],
+  "targetreached.py": [
+   "repositories/stEVE/eve/info/targetreached.py",
+   "repositories/stEVE/eve/reward/targetreached.py",
+   "repositories/stEVE/eve/terminal/targetreached.py"
+  ],
+  "terminal.py": [
+   "repositories/stEVE/eve/info/terminal.py",
+   "repositories/stEVE/eve/terminal/terminal.py"
+  ],
+  "insertionlengthrelative.py": [
+   "repositories/stEVE/eve/observation/insertionlengthrelative.py",
+   "repositories/stEVE/eve/reward/insertionlengthrelative.py"
+  ],
+  "lastaction.py": [
+   "repositories/stEVE/eve/observation/lastaction.py",
+   "repositories/stEVE/eve/reward/lastaction.py"
+  ],
+  "vesselend.py": [
+   "repositories/stEVE/eve/start/vesselend.py",
+   "repositories/stEVE/eve/truncation/vesselend.py"
+  ],
+  "confighandler.py": [
+   "repositories/stEVE/eve/util/confighandler.py",
+   "repositories/stEVE_rl/eve_rl/util/confighandler.py"
+  ],
+  "function_check.py": [
+   "repositories/stEVE/examples/function_check.py",
+   "repositories/stEVE_bench/example/function_check.py",
+   "repositories/stEVE_rl/examples/function_check.py"
+  ],
+  "setup.py": [
+   "repositories/stEVE/setup.py",
+   "repositories/stEVE_bench/setup.py",
+   "repositories/stEVE_rl/setup.py"
+  ],
+  "agent.py": [
+   "repositories/stEVE_rl/eve_rl/agent/agent.py",
+   "repositories/stEVE_training/training_scripts/util/agent.py"
+  ]
+ }
+}

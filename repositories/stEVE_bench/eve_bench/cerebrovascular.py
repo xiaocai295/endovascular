@@ -32,6 +32,7 @@ from .pathfinder import ReferencePathFinder, ReferencePathSet
 from .brain_assets import scene_paths as _brain_scene_paths
 from .device_profile import (
     DEVICE_PROFILE_DEFAULT,
+    DeviceProfileError,
     PHYSICS_PROFILE_DEFAULT,
     validate_pairing,
 )
@@ -61,6 +62,23 @@ TARGET_BRANCHES = [
 
 # 随机插入点距分叉出口的最小距离（mm）：插入点沿主支前段随机，但必须给器械留出转向空间
 INSERTION_JUNCTION_MARGIN_MM = 5.0
+
+
+def require_legacy_point_line_backend(phy: dict, physics_profile: str) -> None:
+    """本训练 env 只能兑现历史 Point/Line 物理语义。
+
+    旧 SofaBeamAdapter 没有逐点球半径映射；把 physics profile 改成 sphere_line
+    只是改标签，不会换 Adapter，属于假迁移。此处在构造任何几何之前 fail-fast。
+    """
+    if phy.get("collision_model") != "point_line":
+        raise DeviceProfileError(
+            f"MechanicalThrombectomy 只支持历史 Point/Line 物理后端，"
+            f"当前 physics_profile={physics_profile!r} 的 collision_model="
+            f"{phy.get('collision_model')!r}。把训练参数改成 sphere_line 并不会"
+            f"把旧 Adapter 换成半径感知 Adapter，属于假迁移。\n"
+            f"  研究物理后端入口：diagnostics/brain_first_bifurcation_navigation/"
+            f"candidate_env/research_entry.py（显式安全层 + 半径感知 Adapter）。"
+        )
 
 
 def _load_branches_json(path) -> list:
@@ -123,6 +141,7 @@ class MechanicalThrombectomy(eve.intervention.MonoPlaneStatic):
         # validate_pairing 额外强制“器械离散密度 × 外径 > 1”，避免 sphere_line
         # 模型与 2 edges/mm 的旧 profile 配出带空洞的碰撞包络。
         phy, devices = validate_pairing(device_profile, physics_profile)
+        require_legacy_point_line_backend(phy, physics_profile)
         gw = devices["micro_guidewire"]
         ct = devices["micro_catheter"]
 

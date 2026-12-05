@@ -1,0 +1,203 @@
+{
+ "schema": "active_source_registry_v1",
+ "git_head": "b2ceb4cae7111f97a5bd38664e99b0adaa43e4f0",
+ "research_backend": {
+  "physics_adapter": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py",
+   "role": "SOFA Adapter (Sphere+Line, radius-aware)",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435",
+   "note": "唯一推荐研究物理适配器；不得用历史 monkey patch 选择"
+  },
+  "scene_builder": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py",
+   "role": "scene construction",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "d6dac38878f8a84031cc9f9c0ee72ac4b64dd5594d11f7e6e15f637237334cc1",
+   "note": "新增 device_variant / safety_cls 显式参数；默认行为不变"
+  },
+  "config_entry": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py",
+   "role": "explicit resolved config",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "b1a1c14db5ad5919b1ec5f6b6897f58e5b143f61720250e1d14726181d929656",
+   "note": "本轮新增：显式解析 device/physics/safety/action/substep，输出 config_hash"
+  },
+  "entry": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py",
+   "role": "research entry (config-only by default)",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "fea2fbe545e46283595969d0808180c624e3083082d6759246c57f1766c1b5e5",
+   "note": "本轮新增：不默认启动物理；--build-scene 需 --confirm-physics"
+  },
+  "safety": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py",
+   "role": "continuous solid safety",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44",
+   "note": "V2→V3→V4 继承链；V4 为唯一推荐安全层"
+  },
+  "tip_observation": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py",
+   "role": "true tip/tangent reconstruction",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40",
+   "note": "BeamInterpolation 真实材料坐标；适配器 instrument_tips 消费"
+  },
+  "reference_path": {
+   "path": "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py",
+   "role": "research path tracker",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "8dd53f0f5ac8439be6b7144014e06229508866a4b8f9449c08bb02f39bfa042a",
+   "note": "连续局部投影 + 弧长；与训练 env 的 ReferencePathSet 不同"
+  }
+ },
+ "training_backend": {
+  "env": {
+   "path": "repositories/stEVE_bench/eve_bench/cerebrovascular.py",
+   "role": "legacy training env (Point/Line)",
+   "status": "LEGACY_NOT_MIGRATED",
+   "sha256": "fadd9360380b74a2801e1dc3ed10e9b7fbda41f5bd08c62a2238ca8583f6dc82",
+   "note": "新增 sphere_line fail-fast；仍使用上游 Point/Line Adapter"
+  },
+  "device_profile": {
+   "path": "repositories/stEVE_bench/eve_bench/device_profile.py",
+   "role": "device/physics config resolver",
+   "status": "ACTIVE_DEPENDENCY",
+   "sha256": "452c6dd9696e972044a75ed7401e12e35990f476301e5f14595bc0d336aa4a70",
+   "note": "新增 variant 支持与 device_profile_meta"
+  },
+  "pathfinder": {
+   "path": "repositories/stEVE_bench/eve_bench/pathfinder.py",
+   "role": "ReferencePathFinder/Set",
+   "status": "ACTIVE_DEPENDENCY",
+   "sha256": "88e12dc58606c86807b0f858477b82a9a9a8541a7c30a54f4052e95ce48fa6d4",
+   "note": "manifest v2 强校验（units/path_kind/sha）"
+  },
+  "pathfollowing": {
+   "path": "repositories/stEVE_bench/eve_bench/pathfollowing.py",
+   "role": "L2 obs/reward",
+   "status": "ACTIVE_DEPENDENCY",
+   "sha256": "56afe14eef99e7176300c19b364bf270f35c45daadbdcb58fa32caa32fb1ac31",
+   "note": "投影缓存键加入方向（本轮修复）"
+  },
+  "bench_env": {
+   "path": "repositories/stEVE_training/training_scripts/util/env.py",
+   "role": "BenchEnv",
+   "status": "ACTIVE_DEPENDENCY",
+   "sha256": "6a65d5c699eaf06cfc9f2f19d28e37a9f4ba90ddf2394189d7d236ccfa6ce044",
+   "note": "train/eval 统一 MaxSteps+SimError"
+  },
+  "train_entry": {
+   "path": "repositories/stEVE_training/training_scripts/MechanicalThrombectomy_train.py",
+   "role": "training entry",
+   "status": "LEGACY_NOT_MIGRATED",
+   "sha256": "1b695995eb80154bb39eb8d4e58ae36e5b0f878e1169c858f979929d112693da",
+   "note": "默认 200 步；新增步数预算风险提示"
+  },
+  "launcher": {
+   "path": "launch_rl_train.sh",
+   "role": "training launcher",
+   "status": "LEGACY_DISABLED_BY_DEFAULT",
+   "sha256": "c722aaa84c47c458c1f086a6536118861250a3dd72392d6006c68fb62185e3df",
+   "note": "默认拒绝启动；历史复现需两个显式 env 开关"
+  }
+ },
+ "controllers": {
+  "base": {
+   "path": "diagnostics/long_range_dual_nav_v3/controller_v4.py",
+   "role": "LongRangeController",
+   "status": "ACTIVE_DEPENDENCY",
+   "sha256": "30c8d9c64a5ad84e082dc4bae3eabfe163b1b48e432f8dd101a4c8c7dd2cd344",
+   "note": "被 controller_mp/controller_practical 继承；目录名为历史但文件被活动链引用"
+  },
+  "long_range": {
+   "path": "diagnostics/multi_path_long_range_validation_v1/controller_mp.py",
+   "role": "MPController",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "43dc6c00f90be58ce3574fc4885245c8ca016b1f0e1f8a9a388f5736fd6cd8bf",
+   "note": "runner_mp 默认控制器"
+  },
+  "practical": {
+   "path": "diagnostics/practical_long_range_navigation_v1/controller_practical.py",
+   "role": "PracticalController",
+   "status": "ACTIVE_DEPENDENCY",
+   "sha256": "3fde56c220795e8ae5e0fb7f3bdfcf2010a396a09698a9dd4fc3d14b8817b41c",
+   "note": "V3Controller 基类"
+  },
+  "v3": {
+   "path": "diagnostics/practical_long_range_navigation_v3/controller_v3.py",
+   "role": "V3Controller",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "4e0a2dcdcb75559f23f85ec013bb8ac580d023d57384b997a0ac730172d01ebe",
+   "note": "历史 J2 恢复能力；j2 形参本轮接通"
+  },
+  "tal_v32": {
+   "path": "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v32.py",
+   "role": "TAL v3.2",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "0d42af2e99f07b230bd9eff17320f1de586b26db4181ffdc0c4ebf90174031fc",
+   "note": "A4 as-run 版本；单段预算本轮修复"
+  },
+  "tal_v33": {
+   "path": "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v33.py",
+   "role": "TAL v3.3 (candidate)",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "095fe646a9a3e52f6d961a1bdf2d1e8c649431e908281016e2ab01d652d19946",
+   "note": "v3.2 + 接近观测/暂停守卫；与 v3.2 95% 重复，暂不合并"
+  },
+  "branch_state": {
+   "path": "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/branch_state_v3.py",
+   "role": "branch ownership evaluator",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "6f0199b77f8f9d4d0a36551de9e985433f0b6e26c5943c794480de101f4031fb",
+   "note": "六状态 fail-safe；在线/离线共用"
+  },
+  "branch_entry": {
+   "path": "diagnostics/multi_path_long_range_validation_v1/branch_entry.py",
+   "role": "junction entry monitor",
+   "status": "ACTIVE_RESEARCH",
+   "sha256": "64595bf2f1d9b74dee3959005480bc476ee3907fcdb7e8c34371cbd00c3a8a15",
+   "note": "连续投影 + 持续确认 + 重试预算"
+  }
+ },
+ "historical_entries": [
+  {
+   "path": "diagnostics/long_range_dual_nav_v5/runner_v5.py",
+   "scope": "branch_131 历史成功；与 runner_mp 71.6% 相似",
+   "policy": "只读保留"
+  },
+  {
+   "path": "diagnostics/practical_long_range_navigation_v3/runner_v3.py",
+   "scope": "branch_137 D2_goal 历史成功 as-run",
+   "policy": "只读保留"
+  },
+  {
+   "path": "diagnostics/branch37_*",
+   "scope": "branch_37 脚本化可行性（G2 未通过）",
+   "policy": "只读保留"
+  },
+  {
+   "path": "diagnostics/cadfr_physical_validation_v1-v4",
+   "scope": "CA-DFR 物理验证与论文图",
+   "policy": "只读保留"
+  },
+  {
+   "path": "diagnostics/dual_device_bifurcation_mechanism_v1-v2",
+   "scope": "双器械机制消融历史",
+   "policy": "只读保留"
+  },
+  {
+   "path": "repositories/stEVE/eve/intervention/simulation/sofabeamadapter.py",
+   "scope": "上游 Point/Line Adapter；历史训练/回归",
+   "policy": "不得删除；新研究入口禁止调用"
+  }
+ ],
+ "non_deletable": [
+  "所有 diagnostics/*/runs/**、actions.csv、run_nav.json、safety_trace.csv、progress.npz",
+  "data/ica_paths/**（原始路径与 manifest）",
+  "data/brain/**（几何/体素资产）",
+  "所有 code_snapshot/** 与 asrun_*/** 快照",
+  "repositories/stEVE/** 上游依赖与其历史 Adapter"
+ ]
+}

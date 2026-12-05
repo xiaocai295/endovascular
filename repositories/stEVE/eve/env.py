@@ -25,6 +25,15 @@ ObsType = TypeVar(
 RenderFrame = TypeVar("RenderFrame")
 
 
+class SimulationInvalidError(RuntimeError):
+    """物理后端失效（worker 超时/崩溃/非有限状态）导致当前 transition 无效。
+
+    与安全锁存不同：安全锁存是**真实物理失败**，应作为有效失败经验保留；
+    本异常表示基础设施故障，物理状态未知，调用方必须丢弃该步之后的后缀，
+    不得在无效状态上继续计算 observation / reward / terminal。
+    """
+
+
 class Env(gym.Env, EveObject):
     def __init__(
         self,
@@ -64,7 +73,13 @@ class Env(gym.Env, EveObject):
         self,
         action: np.ndarray,
     ) -> Tuple[ObsType, float, bool, bool, Dict[str, Any]]:
+        if not np.all(np.isfinite(np.asarray(action, dtype=float))):
+            raise SimulationInvalidError("non_finite_action")
         self.intervention.step(action)
+        sim = getattr(self.intervention, "simulation", None)
+        if sim is not None and bool(getattr(sim, "simulation_error", False)):
+            raise SimulationInvalidError(
+                f"physical_backend_failure:{getattr(sim, '_error_reason', None)}")
         self.pathfinder.step()
         self.interim_target.step()
         self.observation.step()
@@ -143,7 +158,13 @@ class EnvObsInfoOnly(gym.Env, EveObject):
         self,
         action: np.ndarray,
     ) -> Tuple[ObsType, Dict[str, Any]]:
+        if not np.all(np.isfinite(np.asarray(action, dtype=float))):
+            raise SimulationInvalidError("non_finite_action")
         self.intervention.step(action)
+        sim = getattr(self.intervention, "simulation", None)
+        if sim is not None and bool(getattr(sim, "simulation_error", False)):
+            raise SimulationInvalidError(
+                f"physical_backend_failure:{getattr(sim, '_error_reason', None)}")
         self.pathfinder.step()
         self.interim_target.step()
         self.observation.step()
