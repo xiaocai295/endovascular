@@ -78,3 +78,21 @@ git status -s   ?? diagnostics/dual_device_bifurcation_mechanism_v3/
 - 已清理：`runs/_t20`（T20 版本记录测试的临时产物，16 KB；测试断言在
   `OFFLINE_REGRESSION_REPORT.md`）。
 - 无遗留 SOFA / monitor 进程（最终 `ps` 检查为空）。
+
+## 6. 第二轮新增（研究范围修正后，2026-12-05 下午）
+
+```text
+controllers/tal_controller_v32.py   v3.2：S1_EXIT 记账/顺序修复（F1–F4）
+controllers/tal_controller_v33.py   v3.3：接近段早期偏离/过冲识别 + 可选 pause 守卫
+runner_mech_v32.py / runner_mech_v33.py
+launch_v32.sh / launch_v33.sh
+configs/tal_shallow_exit_v32.json
+tests/test_v32_accounting.py        7 项（含 v3.1 对照）
+tests/test_v33_guide.py             7 项（B2/D2_goal 记录重放）
+analysis/j3_approach_compare_v32.py + .json   J3 接近段对比
+ROUND2_REPORT.md                    本轮 P0/P1 执行记录
+```
+
+- 运行：`runs/A_shallow_exit_b137_v32`（v3.2 浅层真实退出，见 `ROUND2_REPORT.md` §4）。
+- 新增代码均不改冻结物理/器械/安全容差/参考路径/目标，且
+  `guide_pause_guard` 默认关闭（未真实验证前不改变已验证行为）。

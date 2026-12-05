@@ -1,0 +1,271 @@
+{
+ "schema": "dual_device_bifurcation_mechanism_v3_versions_v1",
+ "mode": "handoff",
+ "argv": [
+  "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v32.py",
+  "--task",
+  "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/tasks/task_A_branch_137.json",
+  "--outdir",
+  "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32",
+  "--seed",
+  "0",
+  "--max-nav-steps",
+  "320",
+  "--max-wall-min",
+  "520",
+  "--endgame-from",
+  "111.0842232882729"
+ ],
+ "cwd": "/data1/wangtao/lerobot_training/endovascular",
+ "python": "/data1/envs/rl_sim/bin/python",
+ "git": {
+  "head": "b49942153bcf00bc78cf48169f9219e2de5a3203",
+  "branch": "main",
+  "status_short": "A  diagnostics/dual_device_bifurcation_mechanism_v3/logs/A_wrong_exit_b137.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/A_wrong_exit_b137_r2.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/A_wrong_exit_b137_v31.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/B_full_b137.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/B_full_b137_r2.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/V3_smoke.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/V3_smoke2.log\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/monitor_v3.out\nA  diagnostics/dual_device_bifurcation_mechanism_v3/logs/monitor_v31.out\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/STOP\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/branch_state_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/controller_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/recovery_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/resource_usage.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/stop_reason.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/summary_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_r2/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/branch_state_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/controller_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/recovery_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/resource_usage.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/stop_reason.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/summary_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_wrong_exit_b137_v31/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/STOP\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/branch_state_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/controller_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/recovery_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/resource_usage.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/stop_reason.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/summary_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137_r2/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/V3_smoke2/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/actions.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/checkpoints.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/control_ownership_final.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/entry_states.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/handoff_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/health.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/heartbeat.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/j2_events.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/j2_final_state.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/j2_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/launch.pid\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/prac_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/preflight.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/progress.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/progress.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/replay_branch_observations.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/resolved_config.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/run_meta.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/run_nav.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/run_nav.npz\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/safety_trace.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/tal_episodes.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/tal_events.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/tal_trace.jsonl\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/task_used.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/timing.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/versions_final_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_aborted/A_v31_monitor_pid_bug_41steps/versions_v3.json\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_monitor/monitor_v3.csv\nA  diagnostics/dual_device_bifurcation_mechanism_v3/runs/_monitor/monitor_v3.log\n?? diagnostics/dual_device_bifurcation_mechanism_v3/analysis/j3_approach_compare_v32.json\n?? diagnostics/dual_device_bifurcation_mechanism_v3/analysis/j3_approach_compare_v32.py\n?? diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_shallow_exit_v32.json\n?? diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v32.py\n?? diagnostics/dual_device_bifurcation_mechanism_v3/launch_v32.sh\n?? diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v32.py\n?? diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v32_accounting.py",
+  "diff_stat": ""
+ },
+ "own_modules": {
+  "controllers/tal_controller_v32.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v32.py",
+   "sha256": "6eb6892afba5b6bb828bbc3c9919a57328ef2a95ef454c4a82513fb20a0e88ae"
+  },
+  "controllers/tal_controller_v31.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v31.py",
+   "sha256": "59be35a2f92c10fdc1ea668e9deb504df787e441ec6548616af32ddcc9db92b7"
+  },
+  "controllers/tal_controller_v3.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v3.py",
+   "sha256": "8b1458e2305c8fff383c4c2cc0701005004f411d2af6c631342941c85b0a0ead"
+  },
+  "controllers/branch_state_v3.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/controllers/branch_state_v3.py",
+   "sha256": "6f0199b77f8f9d4d0a36551de9e985433f0b6e26c5943c794480de101f4031fb"
+  },
+  "runner_mech_v32.py": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/runner_mech_v32.py",
+   "sha256": "95ba7329a2d639259bd169cf5f4903eee50d499aa60e9bba8f6e8ddbf95df043"
+  }
+ },
+ "inherited_modules": {
+  "diagnostics/practical_long_range_navigation_v3/controller_v3.py": {
+   "sha256": "b4205f92cda704777abfb74385277b2d8355364ad9f1236a3af634b1bb01f525"
+  },
+  "diagnostics/practical_long_range_navigation_v1/controller_practical.py": {
+   "sha256": "3fde56c220795e8ae5e0fb7f3bdfcf2010a396a09698a9dd4fc3d14b8817b41c"
+  },
+  "diagnostics/multi_path_long_range_validation_v1/controller_mp.py": {
+   "sha256": "43dc6c00f90be58ce3574fc4885245c8ca016b1f0e1f8a9a388f5736fd6cd8bf"
+  },
+  "diagnostics/multi_path_long_range_validation_v1/runner_mp.py": {
+   "sha256": "bf99077f0747258b874cdc085757f43cd4267bbbb1cb11bdb14e490f32ca0395"
+  },
+  "diagnostics/multi_path_long_range_validation_v1/branch_entry.py": {
+   "sha256": "64595bf2f1d9b74dee3959005480bc476ee3907fcdb7e8c34371cbd00c3a8a15"
+  },
+  "diagnostics/long_range_dual_nav_v3/controller_v4.py": {
+   "sha256": "30c8d9c64a5ad84e082dc4bae3eabfe163b1b48e432f8dd101a4c8c7dd2cd344"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py": {
+   "sha256": "1f38bd85cf524d3d0c9d96182ea717e6e0b8810cb2714d9d524bf6d92cec5b59"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py": {
+   "sha256": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py": {
+   "sha256": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py": {
+   "sha256": "8dd53f0f5ac8439be6b7144014e06229508866a4b8f9449c08bb02f39bfa042a"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py": {
+   "sha256": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40"
+  },
+  "config/device_profile.json": {
+   "sha256": "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb"
+  },
+  "repositories/stEVE_bench/eve_bench/device_profile.py": {
+   "sha256": "d29bd702f7059bb3b5046414c96f9787951800b93789f294a9e83ea766bc6b57"
+  }
+ },
+ "env": {
+  "V3_REPLAY_TOL_MM": "0.05",
+  "PRAC_OUTDIR": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32",
+  "PRAC_ACTUATOR": "both",
+  "PRAC_CATH_EXPO": "2.5",
+  "V3_TASK": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/tasks/task_A_branch_137.json",
+  "TAL_CFG": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/configs/tal_shallow_exit_v32.json",
+  "TAL_OUTDIR": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32",
+  "MECH_MODE": "handoff",
+  "V3_REPLAY_RUN": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/runs/A_phase"
+ },
+ "frozen_baseline_sha256": "dc5e6be6a5e14b25af950403102ec4c93981fd8e24656086e205e664b3259dfe",
+ "task_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+ "resolved_config": {
+  "max_nav_steps": 320,
+  "max_wall_min": 520.0,
+  "step_dt": 0.132,
+  "tip": "B",
+  "device_profile": "simplified_research_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "tol_mm": 0.02,
+  "safety_step_mm": 0.02,
+  "endgame_from_s": 111.0842232882729,
+  "v_open": 7.0,
+  "v_open_max_s": 57.0,
+  "seed": 0,
+  "prac": {
+   "prep_mm": 8.0,
+   "probe_omega": 2.4,
+   "probe_steps": 2,
+   "align_tol": 0.22,
+   "align_max": 8,
+   "creep_v": 2.0,
+   "creep_after_mm": 2.5,
+   "actuator": "both",
+   "cath_exposure_mm": 2.5,
+   "deadband": 0.2,
+   "g_min": 0.15,
+   "prac_max_steps": 90,
+   "servo": "roll_error",
+   "score_target": 0.35
+  },
+  "replay_run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/runs/A_phase",
+  "tal_cfg": {
+   "psi": 1.32,
+   "omega": 2.5,
+   "push_v": 0.9,
+   "push_steps": 5,
+   "confirm_v": 0.55,
+   "confirm_push_steps": 3,
+   "confirm_push_max": 2,
+   "release_v": -2.5,
+   "release_steps_max": 8,
+   "release_material_max_mm": 2.5,
+   "keep_expo": 3.2,
+   "exit_seg_material_mm": 2.5,
+   "exit_seg_steps_max": 12,
+   "exit_segments_max": 4,
+   "exit_material_max_mm": 10.0,
+   "exit_steps_max": 48,
+   "exit_depth_max_mm": 0.55,
+   "exit_frames": 3,
+   "exit_response_mm": 0.15,
+   "exit_adjust_max": 1,
+   "exit_reentry_max": 1,
+   "exit_adjust_mode": "roll",
+   "cath_support_v": 4.0,
+   "cath_support_steps": 3,
+   "cath_support_max_mm": 1.8,
+   "confirm_frames": 4,
+   "confirm_adv_mm": 0.2,
+   "confirm_depth_mm": 1.0,
+   "jam_win": 4,
+   "jam_feed_mm": 0.22,
+   "jam_gain_mm": 0.1,
+   "jam_depth_mm": 0.15,
+   "jam_min_depth_mm": 0.25,
+   "jam_pre_mm": 0.8,
+   "div_frames": 3,
+   "div_cos": 0.0,
+   "comp_frames": 3,
+   "err_enter_depth_mm": 1.4,
+   "phase_max": 4,
+   "max_steps": 140,
+   "cooldown_steps": 40,
+   "stall_unload_steps": 4,
+   "stall_hold_steps": 1,
+   "stall_realign_steps": 6,
+   "stall_push_steps": 4,
+   "stall_push_v": 2.5,
+   "stall_ok_gain_mm": 0.08,
+   "stall_support_steps": 3,
+   "stall_support_v": 4.0,
+   "stall_episodes_max": 4,
+   "k2_mm_per_rad": 3.0,
+   "expo_min": 2.5,
+   "expo_max": 8.0,
+   "support_enable": false,
+   "name": "tal_v32_shallow_exit",
+   "enter_tol": 0.1
+  }
+ },
+ "tal_cfg": {
+  "psi": 1.32,
+  "omega": 2.5,
+  "push_v": 0.9,
+  "push_steps": 5,
+  "confirm_v": 0.55,
+  "confirm_push_steps": 3,
+  "confirm_push_max": 2,
+  "release_v": -2.5,
+  "release_steps_max": 8,
+  "release_material_max_mm": 2.5,
+  "keep_expo": 3.2,
+  "exit_seg_material_mm": 2.5,
+  "exit_seg_steps_max": 12,
+  "exit_segments_max": 4,
+  "exit_material_max_mm": 10.0,
+  "exit_steps_max": 48,
+  "exit_depth_max_mm": 0.55,
+  "exit_frames": 3,
+  "exit_response_mm": 0.15,
+  "exit_adjust_max": 1,
+  "exit_reentry_max": 1,
+  "exit_adjust_mode": "roll",
+  "cath_support_v": 4.0,
+  "cath_support_steps": 3,
+  "cath_support_max_mm": 1.8,
+  "confirm_frames": 4,
+  "confirm_adv_mm": 0.2,
+  "confirm_depth_mm": 1.0,
+  "jam_win": 4,
+  "jam_feed_mm": 0.22,
+  "jam_gain_mm": 0.1,
+  "jam_depth_mm": 0.15,
+  "jam_min_depth_mm": 0.25,
+  "jam_pre_mm": 0.8,
+  "div_frames": 3,
+  "div_cos": 0.0,
+  "comp_frames": 3,
+  "err_enter_depth_mm": 1.4,
+  "phase_max": 4,
+  "max_steps": 140,
+  "cooldown_steps": 40,
+  "stall_unload_steps": 4,
+  "stall_hold_steps": 1,
+  "stall_realign_steps": 6,
+  "stall_push_steps": 4,
+  "stall_push_v": 2.5,
+  "stall_ok_gain_mm": 0.08,
+  "stall_support_steps": 3,
+  "stall_support_v": 4.0,
+  "stall_episodes_max": 4,
+  "k2_mm_per_rad": 3.0,
+  "expo_min": 2.5,
+  "expo_max": 8.0,
+  "support_enable": false,
+  "name": "tal_v32_shallow_exit",
+  "enter_tol": 0.1
+ },
+ "legacy_isolation": {
+  "j2_names": [],
+  "j2_plan": "off",
+  "jx_names": {
+   "J2": []
+  },
+  "legacy_calls_at_start": {
+   "j2_start": 0,
+   "j2_step": 0,
+   "jr_start": 0,
+   "jr_step": 0,
+   "wrong_branch": 0,
+   "stall": 0,
+   "script": 0,
+   "ego": 0
+  }
+ },
+ "replay_run": {
+  "path": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/runs/A_phase",
+  "run_nav_sha256": "ea936f276c3da8254dfa61c47de79f18920d40c3bd24a8551959bc96004d9c7b"
+ }
+}

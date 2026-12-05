@@ -1,0 +1,14 @@
+[23:33:28] monitor start runs=['A_wrong_exit_b137', 'B_full_b137'] wall_budget=17.0h ph_budget=34.0h
+[01:05:32] monitor start runs=['A_wrong_exit_b137', 'B_full_b137_r2'] wall_budget=15.5h ph_budget=32.0h
+[01:20:39] monitor start runs=['A_wrong_exit_b137_r2', 'B_full_b137_r2'] wall_budget=15.0h ph_budget=30.0h
+[05:29:45] monitor start runs=['A_wrong_exit_b137_v31'] wall_budget=11.0h ph_budget=20.0h
+[05:59:46] A_wrong_exit_b137_v31: STARTUP_FAILED (no pid)
+[06:00:06] A_wrong_exit_b137_v31: STARTUP_FAILED (no pid)
+[06:00:26] all runs finished → monitor exit
+[06:01:55] B_full_b137_r2: WARN no new max arc for 30 steps (arc=90.956)
+[06:08:13] monitor start runs=['A_wrong_exit_b137_v31'] wall_budget=10.0h ph_budget=18.0h
+[06:12:18] B_full_b137_r2: WARN no new max arc for 37 steps (arc=90.961)
+[08:02:12] all runs finished → monitor exit
+[10:09:51] all runs finished → monitor exit
+[12:28:00] monitor start runs=['A_shallow_exit_b137_v32'] wall_budget=5.0h ph_budget=8.0h
+[16:28:18] all runs finished → monitor exit

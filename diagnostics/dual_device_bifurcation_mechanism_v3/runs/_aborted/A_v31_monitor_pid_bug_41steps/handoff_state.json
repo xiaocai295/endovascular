@@ -1,0 +1,18 @@
+{
+ "mech_mode": "handoff",
+ "handoff": {
+  "replay_run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v2/runs/A_phase",
+  "n_actions": 219,
+  "verified_until": null,
+  "max_dev_mm": 0.0,
+  "first_divergence": null,
+  "handoff_step": null,
+  "t_enter_comp": null,
+  "c_star": null
+ },
+ "junction_progress": {
+  "J1": "NOT_VISITED",
+  "J2": "NOT_VISITED",
+  "J3": "NOT_VISITED"
+ }
+}

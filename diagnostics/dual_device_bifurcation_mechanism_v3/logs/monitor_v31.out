@@ -1,0 +1,6 @@
+[05:29:45] monitor start runs=['A_wrong_exit_b137_v31'] wall_budget=11.0h ph_budget=20.0h
+[05:59:46] A_wrong_exit_b137_v31: STARTUP_FAILED (no pid)
+[06:00:06] A_wrong_exit_b137_v31: STARTUP_FAILED (no pid)
+[06:00:26] all runs finished → monitor exit
+[06:08:13] monitor start runs=['A_wrong_exit_b137_v31'] wall_budget=10.0h ph_budget=18.0h
+[10:09:51] all runs finished → monitor exit

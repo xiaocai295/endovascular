@@ -1,0 +1,38 @@
+[
+ {
+  "event": "legacy_blocked",
+  "what": "on_stall_super",
+  "s_w": 55.51877854950837,
+  "gain_mm": 0.0,
+  "step": 73
+ },
+ {
+  "event": "stall_unload_begin",
+  "s_w": 55.51877854950837,
+  "gain_mm": 0.0,
+  "level": 1,
+  "step": 73
+ },
+ {
+  "event": "stall_eval",
+  "level": 1,
+  "gain_mm": -0.44060805439949036,
+  "steps": 16,
+  "ok": false,
+  "step": 89
+ },
+ {
+  "event": "legacy_blocked",
+  "what": "on_stall_super",
+  "s_w": 55.41988607343444,
+  "gain_mm": -0.09889247607392804,
+  "step": 92
+ },
+ {
+  "event": "stall_unload_begin",
+  "s_w": 55.41988607343444,
+  "gain_mm": -0.09889247607392804,
+  "level": 1,
+  "step": 92
+ }
+]

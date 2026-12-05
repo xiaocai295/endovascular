@@ -1,0 +1,6 @@
+[23:33:28] monitor start runs=['A_wrong_exit_b137', 'B_full_b137'] wall_budget=17.0h ph_budget=34.0h
+[01:05:32] monitor start runs=['A_wrong_exit_b137', 'B_full_b137_r2'] wall_budget=15.5h ph_budget=32.0h
+[01:20:39] monitor start runs=['A_wrong_exit_b137_r2', 'B_full_b137_r2'] wall_budget=15.0h ph_budget=30.0h
+[06:01:55] B_full_b137_r2: WARN no new max arc for 30 steps (arc=90.956)
+[06:12:18] B_full_b137_r2: WARN no new max arc for 37 steps (arc=90.961)
+[08:02:12] all runs finished → monitor exit

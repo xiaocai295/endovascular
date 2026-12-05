@@ -1,0 +1,125 @@
+{
+ "legacy_calls_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "wrong_branch": 111,
+  "stall": 1,
+  "script": 0,
+  "ego": 0
+ },
+ "owner_counts_final": {
+  "NORMAL_NAV": 406,
+  "TAL_RELEASE": 52,
+  "TAL_ROLL": 52,
+  "TAL_PROBE": 28,
+  "TAL_CONFIRM": 20,
+  "SAFETY_GUARD": 1
+ },
+ "junction_progress_final": {
+  "J1": "COMPLETED",
+  "J2": "COMPLETED",
+  "J3": "RECOVERING"
+ },
+ "episodes": [
+  {
+   "event": "begin",
+   "junction": "J2",
+   "reason": "direction_divergence",
+   "step": 170,
+   "t_enter_comp": null,
+   "c_star": null
+  },
+  {
+   "event": "success",
+   "junction": "J2",
+   "step": 208,
+   "ok": true,
+   "kind": "local_recovery",
+   "how": "confirm_after_trial",
+   "chain": {
+    "t_enter_competitor": null,
+    "t_exit_competitor": null,
+    "t_enter_target": 179,
+    "t_recovery_confirmed": 208
+   },
+   "ordered": true,
+   "trials": 2,
+   "depth": 5.180736445674011,
+   "c_star": null,
+   "c_lock": null,
+   "roll_cmd": 2.64,
+   "cum_retract_mm": 2.64
+  },
+  {
+   "event": "begin",
+   "junction": "J3",
+   "reason": "competitor_entry",
+   "step": 312,
+   "t_enter_comp": 312,
+   "c_star": "b85"
+  },
+  {
+   "event": "failed",
+   "junction": "J3",
+   "step": 335,
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b85",
+   "chain": {
+    "t_enter_competitor": 312,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 4.29
+  }
+ ],
+ "done": {
+  "J2": {
+   "ok": true,
+   "kind": "local_recovery",
+   "how": "confirm_after_trial",
+   "chain": {
+    "t_enter_competitor": null,
+    "t_exit_competitor": null,
+    "t_enter_target": 179,
+    "t_recovery_confirmed": 208
+   },
+   "ordered": true,
+   "trials": 2,
+   "depth": 5.180736445674011,
+   "c_star": null,
+   "c_lock": null,
+   "roll_cmd": 2.64,
+   "cum_retract_mm": 2.64
+  },
+  "J3": {
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b85",
+   "chain": {
+    "t_enter_competitor": 312,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 4.29
+  }
+ },
+ "handoff": null,
+ "legacy_isolation": {
+  "j2_names": [],
+  "j2_plan": "off",
+  "jx_names": {
+   "J2": []
+  }
+ },
+ "stop_reason": "stopped",
+ "n_env_steps": 338
+}

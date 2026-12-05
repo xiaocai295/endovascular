@@ -1,0 +1,160 @@
+{
+ "episodes": [
+  {
+   "event": "begin",
+   "junction": "J2",
+   "reason": "competitor_entry",
+   "step": 201,
+   "t_enter_comp": 199,
+   "c_star": "b48"
+  },
+  {
+   "event": "failed",
+   "junction": "J2",
+   "step": 225,
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b48",
+   "chain": {
+    "t_enter_competitor": 199,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 4.29
+  }
+ ],
+ "done": {
+  "J2": {
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b48",
+   "chain": {
+    "t_enter_competitor": 199,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 4.29
+  }
+ },
+ "progress": {
+  "J1": "COMPLETED",
+  "J2": "RECOVERING",
+  "J3": "NOT_VISITED"
+ },
+ "progress_events": [
+  {
+   "event": "progress",
+   "junction": "J1",
+   "from": "NOT_VISITED",
+   "to": "APPROACHING",
+   "step": 68,
+   "why": "approach"
+  },
+  {
+   "event": "progress",
+   "junction": "J1",
+   "from": "APPROACHING",
+   "to": "TARGET_CONFIRMED",
+   "step": 134,
+   "why": "monitor_entered_target"
+  },
+  {
+   "event": "progress",
+   "junction": "J1",
+   "from": "TARGET_CONFIRMED",
+   "to": "COMPLETED",
+   "step": 134,
+   "why": "monitor_depth_and_arc"
+  },
+  {
+   "event": "progress",
+   "junction": "J2",
+   "from": "NOT_VISITED",
+   "to": "APPROACHING",
+   "step": 196,
+   "why": "comp_seen_early"
+  },
+  {
+   "event": "progress",
+   "junction": "J2",
+   "from": "APPROACHING",
+   "to": "COMPETITOR_CONFIRMED",
+   "step": 196,
+   "why": "monitor_entered_competitor"
+  },
+  {
+   "event": "progress",
+   "junction": "J2",
+   "from": "COMPETITOR_CONFIRMED",
+   "to": "RECOVERING",
+   "step": 201,
+   "why": "tal_begin:competitor_entry"
+  }
+ ],
+ "cooldown": {},
+ "handoff": {
+  "step": 201,
+  "reason": "competitor_entry",
+  "t_enter_comp": 199
+ },
+ "tal_cfg": {
+  "psi": 1.32,
+  "omega": 2.5,
+  "push_v": 0.9,
+  "push_steps": 5,
+  "confirm_v": 0.55,
+  "confirm_push_steps": 3,
+  "confirm_push_max": 2,
+  "release_v": -2.5,
+  "release_steps_max": 8,
+  "release_material_max_mm": 2.5,
+  "keep_expo": 3.2,
+  "exit_seg_material_mm": 2.5,
+  "exit_seg_steps_max": 12,
+  "exit_segments_max": 4,
+  "exit_material_max_mm": 10.0,
+  "exit_steps_max": 48,
+  "exit_depth_max_mm": 0.55,
+  "exit_frames": 3,
+  "exit_response_mm": 0.15,
+  "exit_adjust_max": 2,
+  "exit_reentry_max": 1,
+  "confirm_frames": 4,
+  "confirm_adv_mm": 0.2,
+  "confirm_depth_mm": 1.0,
+  "jam_win": 4,
+  "jam_feed_mm": 0.22,
+  "jam_gain_mm": 0.1,
+  "jam_depth_mm": 0.15,
+  "jam_min_depth_mm": 0.25,
+  "jam_pre_mm": 0.8,
+  "div_frames": 3,
+  "div_cos": 0.0,
+  "comp_frames": 3,
+  "err_enter_depth_mm": 2.0,
+  "phase_max": 3,
+  "max_steps": 160,
+  "cooldown_steps": 40,
+  "stall_unload_steps": 4,
+  "stall_hold_steps": 1,
+  "stall_realign_steps": 6,
+  "stall_push_steps": 4,
+  "stall_push_v": 2.5,
+  "stall_ok_gain_mm": 0.08,
+  "stall_support_steps": 3,
+  "stall_support_v": 4.0,
+  "stall_episodes_max": 4,
+  "k2_mm_per_rad": 3.0,
+  "expo_min": 2.5,
+  "expo_max": 8.0,
+  "support_enable": false,
+  "name": "tal_v3_wrong_exit",
+  "enter_tol": 0.1
+ }
+}

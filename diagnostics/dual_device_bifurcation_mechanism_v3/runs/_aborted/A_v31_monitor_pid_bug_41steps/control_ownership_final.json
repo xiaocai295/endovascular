@@ -1,0 +1,36 @@
+{
+ "legacy_calls_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "wrong_branch": 0,
+  "stall": 0,
+  "script": 0,
+  "ego": 0
+ },
+ "legacy_effective_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "script": 0,
+  "ego": 0
+ },
+ "legacy_effective_total": 0,
+ "stall_log": [],
+ "owner_counts_final": {},
+ "legacy_isolation": {
+  "j2_names": [],
+  "j2_plan": "off",
+  "jx_names": {
+   "J2": []
+  }
+ },
+ "junction_progress_final": {
+  "J1": "NOT_VISITED",
+  "J2": "NOT_VISITED",
+  "J3": "NOT_VISITED"
+ },
+ "replay_observations": 0
+}

@@ -79,3 +79,29 @@ T11 退出反例、T12 四事件链、T17 回撤上限、T20 版本记录、T21 
 
 结论：v3.1 的改动是**单因素且可回归的**；它在真实物理中的效果见
 `WRONG_BRANCH_RECOVERY_REPORT.md` §6（机制对照阳性，但未实现退出）。
+
+## 4. v3.2 记账/顺序修复与 v3.3 引导观测（第二轮）
+
+```text
+tests/test_v32_accounting.py   7 PASS / 0 FAIL
+tests/test_v33_guide.py        7 PASS / 0 FAIL
+既有 23 项（v3.2 实现）        23 PASS / 0 FAIL
+既有 23 项（v3.3 实现）        23 PASS / 0 FAIL
+v3.1 7 项套件（v3.2/v3.3）      6 PASS / 1 FAIL（T31-A 的"与 v3 逐位一致"）
+```
+
+T31-A 的 1 项失败是**预期的正确行为变化**：F1 修复后每段回撤步数由 v3.1 的
+"2+1+1" 变为 "2+2+2"（`T32-F1c` 已量化），因此不再可能与 v3 动作逐位相同。
+其余 6 项（cath_support、1.8 mm 上限与裁剪、协同回撤、判据不放宽）保持通过。
+
+新增断言摘要：
+
+| 断言 | 内容 |
+|---|---|
+| T32-F1/F1b/F1c | `adjust_end` 后段内计数重置；`rel_steps_total` 仅计回撤步；三段回撤 4→6 步对照 |
+| T32-F2/F2b | 材料未动时 `cum_material=0`、`cum_cmd>0`；预算不因指令积分提前耗尽 |
+| T32-F3 | `cum_material` 精确等于 `xtip_w` 变化（2.31 mm），事件并列两列 |
+| T32-F4 | 同一浅层场景：v3.2 认证成功、v3.1 报 `competitor_exit_no_response` |
+| T33-A/B | B2 J3 发出 `approach_deviation`（lat 0.461，提前 3.41 mm）；D2_goal 发 `approach_ok`（0.673），零误报 |
+| T33-C/D/E | 事件仅在 `[arc−4, arc−0.2]`；每分叉每类一次；`guide_enable=False` 零事件 |
+| T33-F/G | `guide_pause_guard` 仅在 `d_j≤1.5 mm` 抑制 `pause_realign`；默认关闭不改行为 |

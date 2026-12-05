@@ -1,0 +1,9 @@
+{
+ "mech_mode": "tal",
+ "handoff": null,
+ "junction_progress": {
+  "J1": "COMPLETED",
+  "J2": "COMPLETED",
+  "J3": "RECOVERING"
+ }
+}

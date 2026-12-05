@@ -1,0 +1,48 @@
+{
+ "legacy_calls_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "wrong_branch": 77,
+  "stall": 2,
+  "script": 0,
+  "ego": 0
+ },
+ "legacy_effective_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "script": 0,
+  "ego": 0
+ },
+ "legacy_effective_total": 0,
+ "stall_log": [
+  {
+   "arc": 55.51877854950837,
+   "gain_mm": -0.44060805439949036,
+   "ok": false,
+   "step": 89
+  }
+ ],
+ "owner_counts_final": {
+  "NORMAL_NAV": 80,
+  "TAL_RELEASE": 16,
+  "TAL_ROLL": 18,
+  "TAL_PROBE": 8
+ },
+ "legacy_isolation": {
+  "j2_names": [],
+  "j2_plan": "off",
+  "jx_names": {
+   "J2": []
+  }
+ },
+ "junction_progress_final": {
+  "J1": "APPROACHING",
+  "J2": "NOT_VISITED",
+  "J3": "NOT_VISITED"
+ },
+ "replay_observations": 0
+}

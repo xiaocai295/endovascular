@@ -1,0 +1,14 @@
+{
+ "run": "B_full_b137_r2",
+ "stop_reason": "stopped",
+ "stop_file": null,
+ "n_env_steps": 338,
+ "max_arc_mm": 98.37770276035803,
+ "arrived": false,
+ "resource_snapshot": {
+  "rss_mb": "",
+  "threads": "",
+  "avail_gb": "967.0",
+  "disk_gb": "492.2"
+ }
+}

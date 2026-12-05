@@ -1,0 +1,172 @@
+{
+ "active": false,
+ "state": null,
+ "done": {},
+ "cfg": {
+  "plan": "phase",
+  "handover": "jam",
+  "act_s": 77.4,
+  "pre_enter_depth": 0.0,
+  "max_steps": 132,
+  "roll_max": 6,
+  "roll_rad": 1.31,
+  "roll_omega": 2.5,
+  "push_v": 1.0,
+  "push_steps": 5,
+  "probe_steps": 3,
+  "dither_w": 0.0,
+  "expo_target": 2.5,
+  "long_expo": 6.0,
+  "keep_expo": 3.2,
+  "cath_retract_v": -1.8,
+  "cath_retract_steps": 12,
+  "release_v": -2.5,
+  "release_depth": 0.55,
+  "release_retreat_mm": 0.55,
+  "release_steps": 8,
+  "enter_v": 0.55,
+  "enter_depth": 2.0,
+  "enter_steps": 3,
+  "enter_budget": 24,
+  "enter_dither_w": 0.3,
+  "deep_retry_steps": 26
+ },
+ "prac_events": [
+  {
+   "event": "begin",
+   "junction": "J1",
+   "arc": 66.82286466814588,
+   "s_w": 59.34585810625224,
+   "run": 1,
+   "score0": -0.5927009582447398,
+   "init_rotation": null
+  },
+  {
+   "event": "calibration",
+   "junction": "J1",
+   "s_w": 60.69453075363794,
+   "err_pos": -0.30890285467867495,
+   "err_neg": -0.33200289146948847,
+   "d_err": 0.023100036790813516,
+   "g": 0.03645839139964254,
+   "sgn": 0.0,
+   "eff": false,
+   "src": "ineffective",
+   "d_score": -0.03549673692253391
+  },
+  {
+   "event": "end",
+   "junction": "J1",
+   "ok": true,
+   "tag": "passed",
+   "s_w": 69.66884368951825,
+   "g": 0.03645839139964254,
+   "eff": false,
+   "aligned": 0,
+   "pauses": 0
+  },
+  {
+   "event": "begin",
+   "junction": "J2",
+   "arc": 78.52821915521783,
+   "s_w": 70.89409719567311,
+   "run": 1,
+   "score0": 0.3896629717545271,
+   "init_rotation": null
+  },
+  {
+   "event": "calibration",
+   "junction": "J2",
+   "s_w": 73.03511120121746,
+   "err_pos": -0.6591799359279454,
+   "err_neg": -0.2747921903335625,
+   "d_err": -0.38438774559438293,
+   "g": -0.6066725782739629,
+   "sgn": 1.0,
+   "eff": true,
+   "src": "roll_error",
+   "d_score": 0.38603327010846233
+  },
+  {
+   "event": "align_end",
+   "junction": "J2",
+   "s_w": 73.30720059878772,
+   "err": -0.08447765900201738,
+   "steps_used": 1,
+   "converged": true
+  },
+  {
+   "event": "end",
+   "junction": "J2",
+   "ok": false,
+   "tag": "tal_takeover:direction_divergence",
+   "s_w": 77.5625820059172,
+   "g": -0.6066725782739629,
+   "eff": true,
+   "aligned": 1,
+   "pauses": 0
+  },
+  {
+   "event": "begin",
+   "junction": "J3",
+   "arc": 97.86154383616471,
+   "s_w": 90.16415905699075,
+   "run": 1,
+   "score0": -0.24857690068548424,
+   "init_rotation": null
+  },
+  {
+   "event": "calibration",
+   "junction": "J3",
+   "s_w": 90.79785610874893,
+   "err_pos": 0.2018195260453757,
+   "err_neg": -0.002887951392902155,
+   "d_err": 0.20470747743827786,
+   "g": 0.32308629646192843,
+   "sgn": -1.0,
+   "eff": true,
+   "src": "roll_error",
+   "d_score": 0.20845865016064496
+  },
+  {
+   "event": "align_end",
+   "junction": "J3",
+   "s_w": 90.92653414785744,
+   "err": 0.1394280410338913,
+   "steps_used": 1,
+   "converged": true
+  },
+  {
+   "event": "pause_realign",
+   "junction": "J3",
+   "s_w": 96.97699325584503,
+   "err": -0.9919654709481357,
+   "pause": 1
+  },
+  {
+   "event": "pause_realign",
+   "junction": "J3",
+   "s_w": 97.27960109142231,
+   "err": 1.2244772608844499,
+   "pause": 2
+  },
+  {
+   "event": "pause_realign",
+   "junction": "J3",
+   "s_w": 97.51359687542264,
+   "err": 1.5362742186552532,
+   "pause": 3
+  },
+  {
+   "event": "end",
+   "junction": "J3",
+   "ok": false,
+   "tag": "tal_takeover:competitor_entry",
+   "s_w": 97.90617494448725,
+   "g": 0.32308629646192843,
+   "eff": true,
+   "aligned": 1,
+   "pauses": 3
+  }
+ ]
+}

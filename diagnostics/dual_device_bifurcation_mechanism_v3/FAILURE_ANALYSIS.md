@@ -151,3 +151,20 @@
 - **安全**：最低间隙 −0.0114 mm（> −0.02），0 子步越界，0 精化失败
 - **是否掩盖**：否。J2 以 `local_recovery` 如实区分；J3 未写 `EXITED`/`COMPLETED`；
   `legacy_effective_total=0`
+
+## F-13 B2 的 J3 误入由分叉近区 `pause_realign` 侧移过冲引起（本轮定位）
+
+- **现象**：B2 在 J3 口 lateral 由 0.54（s=97.28）升至 0.93（s=97.91），curv 0.50→0.86，
+  angle 62°→80.5°；D2_goal 同段 lateral 稳定 0.71、curv 0.71、angle 64.7°
+- **定位**：B2 在 s=97.28–97.68 执行了 3 步 `pause_realign`
+  （`practical_long_range_navigation_v1/controller_practical.py:440`）：
+  `|err| > err_pause` 时输出 `v=0` 的纯滚转，3 步内 lateral +0.24 mm；
+  随后 creep 继续放大至 0.93，冲入 b85（b85 与 b137 夹角 86.8°）
+- **反证**：B2 在 s=97.51 的 lateral 0.647 已与 D2_goal（0.66）相当，
+  因此"接近段 lateral 不足"不是充分解释；过冲才是直接原因
+- **影响**：这是执行层的真实缺陷，但属于"已注册的恢复动作在分叉近区的副作用"，
+  不是评价器/判据错误（v3 仍正确检出 b85 进入并尝试退出）
+- **处置**：v3.3 加入 `approach_overshoot` 识别与 `guide_pause_guard`
+  （分叉近区 `d_j≤1.5 mm` 抑制纯滚转），**默认关闭**；
+  物理效果需完整长程运行验证，本轮未验证
+- **不得声称**：该守卫已改善长程完成率

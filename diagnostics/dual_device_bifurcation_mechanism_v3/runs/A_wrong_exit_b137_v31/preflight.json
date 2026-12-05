@@ -1,0 +1,189 @@
+{
+ "task_id": "A_branch_137",
+ "task_file": "/data1/wangtao/lerobot_training/endovascular/diagnostics/dual_device_bifurcation_mechanism_v3/tasks/task_A_branch_137.json",
+ "task_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+ "n_devices": 2,
+ "initial_xtips_mm": [
+  0.1,
+  0.0
+ ],
+ "initial_rotations_rad": [
+  4.002148315014479,
+  1.6951199159934145
+ ],
+ "initial_tips": [
+  {
+   "device": "micro_guidewire",
+   "inserted_length_mm": 0.1,
+   "rest_tip_coordinate_mm": 300.0,
+   "tip_pos_mm": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "tip_tangent": [
+    -0.3304418905324827,
+    0.4087613817005218,
+    0.8507186901741368
+   ],
+   "beam": 0,
+   "bary": 1.0,
+   "beam_rest_length_mm": 0.10000000000002274,
+   "zero_insertion": false,
+   "tip_definition": "beam_interpolation",
+   "material_protrusion_vs_1_mm": 0.1,
+   "tip_spatial_distance_mm": 0.0014790637316250427
+  },
+  {
+   "device": "micro_catheter",
+   "inserted_length_mm": 0.0,
+   "rest_tip_coordinate_mm": 300.0,
+   "tip_pos_mm": [
+    57.28,
+    86.3,
+    5.91
+   ],
+   "tip_tangent": [
+    -0.3300825309503963,
+    0.4101025384535226,
+    0.8502125797207176
+   ],
+   "beam": -1,
+   "bary": 0.0,
+   "beam_rest_length_mm": 0.0,
+   "zero_insertion": true,
+   "tip_definition": "insertion_point",
+   "material_protrusion_vs_0_mm": -0.1,
+   "tip_spatial_distance_mm": 0.0014790637316250427
+  }
+ ],
+ "n_collision_points": 3002,
+ "n_active": 2,
+ "mapping_consistency": {
+  "max_abs_radius_diff": 0.0,
+  "n_radius_mismatch": 0,
+  "max_abs_xpl_diff_vs_python_reconstruction": 0.0,
+  "n_id_mismatch_vs_python": 0,
+  "n_active": 2,
+  "n_inactive": 3000
+ },
+ "reference_path_length_mm": 119.0842232882729,
+ "goal_mm": [
+  79.9097,
+  72.1461,
+  51.301
+ ],
+ "route": [
+  "brain_branch_1",
+  "brain_branch_156",
+  "brain_branch_153",
+  "brain_branch_137"
+ ],
+ "junctions": [
+  {
+   "name": "J1",
+   "arc_mm": 66.82286466814588
+  },
+  {
+   "name": "J2",
+   "arc_mm": 78.52821915521783
+  },
+  {
+   "name": "J3",
+   "arc_mm": 97.86154383616471
+  }
+ ],
+ "junction_checks": [
+  {
+   "name": "J1",
+   "arc": 66.82286466814588,
+   "target": "b156",
+   "sibling": "b155",
+   "incoming": "b1",
+   "competitors": [
+    "b155"
+   ]
+  },
+  {
+   "name": "J2",
+   "arc": 78.52821915521783,
+   "target": "b153",
+   "sibling": "b48",
+   "incoming": "b156",
+   "competitors": [
+    "b48"
+   ]
+  },
+  {
+   "name": "J3",
+   "arc": 97.86154383616471,
+   "target": "b137",
+   "sibling": "b85",
+   "incoming": "b153",
+   "competitors": [
+    "b85"
+   ]
+  }
+ ],
+ "branch_set": [
+  "brain_branch_1",
+  "brain_branch_156",
+  "brain_branch_153",
+  "brain_branch_137",
+  "brain_branch_155",
+  "brain_branch_48",
+  "brain_branch_85",
+  "brain_branch_8",
+  "brain_branch_81"
+ ],
+ "arrival_criteria": {
+  "radius_mm": 2.0,
+  "arc_back_mm": 2.0,
+  "lateral_max_mm": 1.0,
+  "target_branch": "brain_branch_137",
+  "topology_required": true,
+  "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+ },
+ "path_clearance_mm": {
+  "min": 0.520328618710812,
+  "at_arc_mm": 101.34914870049582,
+  "at_goal_mm": 0.5703698695569401
+ },
+ "physics": {
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_simulation_s": 0.003,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "vessel_both_side": false
+ },
+ "effective_tip_geometry": {
+  "straight_length_mm": 298.7433629385641,
+  "key_points": [
+   0.0,
+   298.7433629385641,
+   300.0
+  ],
+  "num_edges_collis": [
+   2988,
+   13
+  ],
+  "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+  "tip_radius_mm": 1.0,
+  "tip_angle_deg": 72.0,
+  "free_sagitta_mm": 0.6909830056250525,
+  "rest_curvature_1_per_mm": 1.0
+ },
+ "tip_variant": "B",
+ "lcp_solver": {
+  "config": {
+   "tolerance": 0.0001,
+   "maxIt": 3000,
+   "mu": 0.1,
+   "build_lcp": 0
+  },
+  "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+ }
+}

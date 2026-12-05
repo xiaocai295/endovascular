@@ -1,0 +1,5 @@
+{"kind": "start", "step": -1, "wall_s": 0.0006642341613769531, "proc": {"VmSize": "1042608 kB", "VmRSS": "632020 kB", "Threads": "1", "MemFree": "311715528 kB", "MemAvailable": "1013392384 kB", "cpu_user_s": 8.82, "cpu_sys_s": 0.43}}
+{"kind": "nav", "step": 204, "wall_s": 13291.957971096039, "proc": {"VmSize": "1291380 kB", "VmRSS": "881152 kB", "Threads": "1", "MemFree": "312195508 kB", "MemAvailable": "1013938180 kB", "cpu_user_s": 13292.44, "cpu_sys_s": 7.37}}
+{"kind": "nav", "step": 209, "wall_s": 13645.008674621582, "proc": {"VmSize": "1293172 kB", "VmRSS": "882688 kB", "Threads": "1", "MemFree": "312200592 kB", "MemAvailable": "1013942240 kB", "cpu_user_s": 13645.36, "cpu_sys_s": 7.47}}
+{"kind": "nav", "step": 214, "wall_s": 14009.578631401062, "proc": {"VmSize": "1294708 kB", "VmRSS": "884480 kB", "Threads": "1", "MemFree": "312138416 kB", "MemAvailable": "1013883532 kB", "cpu_user_s": 14009.78, "cpu_sys_s": 7.58}}
+{"kind": "nav", "step": 219, "wall_s": 14375.478613853455, "proc": {"VmSize": "1297272 kB", "VmRSS": "886908 kB", "Threads": "1", "MemFree": "312154412 kB", "MemAvailable": "1013901820 kB", "cpu_user_s": 14375.54, "cpu_sys_s": 7.69}}

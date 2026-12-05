@@ -1,0 +1,593 @@
+{
+ "run": "B_full_b137_r2",
+ "stop_reason": "stopped",
+ "n_env_steps": 338,
+ "n_substeps": 14784,
+ "max_arc_mm": 98.37770276035803,
+ "final_goal_distance_mm": 18.71132031905091,
+ "min_surface_gap_all_substeps_mm": -0.011404804561718218,
+ "n_substeps_below_minus_tol": 0,
+ "n_refinement_failed_substeps": 0,
+ "arrived": false,
+ "legacy_calls_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "wrong_branch": 111,
+  "stall": 1,
+  "script": 0,
+  "ego": 0
+ },
+ "legacy_effective_total": 0,
+ "owner_counts_final": {
+  "NORMAL_NAV": 406,
+  "TAL_RELEASE": 52,
+  "TAL_ROLL": 52,
+  "TAL_PROBE": 28,
+  "TAL_CONFIRM": 20,
+  "SAFETY_GUARD": 1
+ },
+ "junction_progress_final": {
+  "J1": "COMPLETED",
+  "J2": "COMPLETED",
+  "J3": "RECOVERING"
+ },
+ "episodes": [
+  {
+   "event": "begin",
+   "junction": "J2",
+   "reason": "direction_divergence",
+   "step": 170,
+   "t_enter_comp": null,
+   "c_star": null
+  },
+  {
+   "event": "success",
+   "junction": "J2",
+   "step": 208,
+   "ok": true,
+   "kind": "local_recovery",
+   "how": "confirm_after_trial",
+   "chain": {
+    "t_enter_competitor": null,
+    "t_exit_competitor": null,
+    "t_enter_target": 179,
+    "t_recovery_confirmed": 208
+   },
+   "ordered": true,
+   "trials": 2,
+   "depth": 5.180736445674011,
+   "c_star": null,
+   "c_lock": null,
+   "roll_cmd": 2.64,
+   "cum_retract_mm": 2.64
+  },
+  {
+   "event": "begin",
+   "junction": "J3",
+   "reason": "competitor_entry",
+   "step": 312,
+   "t_enter_comp": 312,
+   "c_star": "b85"
+  },
+  {
+   "event": "failed",
+   "junction": "J3",
+   "step": 335,
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b85",
+   "chain": {
+    "t_enter_competitor": 312,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 4.29
+  }
+ ],
+ "done": {
+  "J2": {
+   "ok": true,
+   "kind": "local_recovery",
+   "how": "confirm_after_trial",
+   "chain": {
+    "t_enter_competitor": null,
+    "t_exit_competitor": null,
+    "t_enter_target": 179,
+    "t_recovery_confirmed": 208
+   },
+   "ordered": true,
+   "trials": 2,
+   "depth": 5.180736445674011,
+   "c_star": null,
+   "c_lock": null,
+   "roll_cmd": 2.64,
+   "cum_retract_mm": 2.64
+  },
+  "J3": {
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b85",
+   "chain": {
+    "t_enter_competitor": 312,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 4.29
+  }
+ },
+ "handoff": null,
+ "tal_cfg": {
+  "psi": 1.32,
+  "omega": 2.5,
+  "push_v": 0.9,
+  "push_steps": 5,
+  "confirm_v": 0.55,
+  "confirm_push_steps": 3,
+  "confirm_push_max": 2,
+  "release_v": -2.5,
+  "release_steps_max": 8,
+  "release_material_max_mm": 2.5,
+  "keep_expo": 3.2,
+  "exit_seg_material_mm": 2.5,
+  "exit_seg_steps_max": 12,
+  "exit_segments_max": 4,
+  "exit_material_max_mm": 10.0,
+  "exit_steps_max": 48,
+  "exit_depth_max_mm": 0.55,
+  "exit_frames": 3,
+  "exit_response_mm": 0.15,
+  "exit_adjust_max": 2,
+  "exit_reentry_max": 1,
+  "confirm_frames": 4,
+  "confirm_adv_mm": 0.2,
+  "confirm_depth_mm": 1.0,
+  "jam_win": 4,
+  "jam_feed_mm": 0.22,
+  "jam_gain_mm": 0.1,
+  "jam_depth_mm": 0.15,
+  "jam_min_depth_mm": 0.25,
+  "jam_pre_mm": 0.8,
+  "div_frames": 3,
+  "div_cos": 0.0,
+  "comp_frames": 2,
+  "err_enter_depth_mm": 0.55,
+  "phase_max": 3,
+  "max_steps": 140,
+  "cooldown_steps": 40,
+  "stall_unload_steps": 4,
+  "stall_hold_steps": 1,
+  "stall_realign_steps": 6,
+  "stall_push_steps": 4,
+  "stall_push_v": 2.5,
+  "stall_ok_gain_mm": 0.08,
+  "stall_support_steps": 3,
+  "stall_support_v": 4.0,
+  "stall_episodes_max": 4,
+  "k2_mm_per_rad": 3.0,
+  "expo_min": 2.5,
+  "expo_max": 8.0,
+  "support_enable": false,
+  "name": "tal_v3_b137_full",
+  "enter_tol": 0.1
+ },
+ "arc_final": 98.13212500047392,
+ "steps": 337,
+ "mode_counts": {
+  "push": 111,
+  "prac[J3]:creep": 72,
+  "prac[J1]:creep": 27,
+  "prac[J2]:creep": 21,
+  "tal[J3:s1_exit]:retract": 10,
+  "tal[J2:s1_unload]:retract": 8,
+  "tal[J2:s2_push]:push": 8,
+  "tal[J3:s1_adjust]:adjust_roll": 8,
+  "tal[stall]:stall_realign": 6,
+  "tal[J2:s2_roll]:roll": 6,
+  "tal[J2:s2_eval]:confirm_observe": 6,
+  "tal[stall]:stall_unload_L1": 4,
+  "tal[stall]:stall_push_L1": 4,
+  "prac[J3]:pause_realign": 3
+ },
+ "n_tal_steps": 77,
+ "n_replay_steps": 0,
+ "tal_timeline": [
+  [
+   76,
+   "tal[stall]:stall_unload_L1",
+   55.519
+  ],
+  [
+   77,
+   "tal[stall]:stall_unload_L1",
+   55.479
+  ],
+  [
+   78,
+   "tal[stall]:stall_unload_L1",
+   55.337
+  ],
+  [
+   79,
+   "tal[stall]:stall_unload_L1",
+   55.2
+  ],
+  [
+   80,
+   "tal[stall]:stall_hold",
+   55.037
+  ],
+  [
+   81,
+   "tal[stall]:stall_realign",
+   55.069
+  ],
+  [
+   82,
+   "tal[stall]:stall_realign",
+   55.042
+  ],
+  [
+   83,
+   "tal[stall]:stall_realign",
+   55.055
+  ],
+  [
+   84,
+   "tal[stall]:stall_realign",
+   55.092
+  ],
+  [
+   85,
+   "tal[stall]:stall_realign",
+   55.081
+  ],
+  [
+   86,
+   "tal[stall]:stall_realign",
+   55.084
+  ],
+  [
+   87,
+   "tal[stall]:stall_push_L1",
+   55.053
+  ],
+  [
+   88,
+   "tal[stall]:stall_push_L1",
+   55.023
+  ],
+  [
+   89,
+   "tal[stall]:stall_push_L1",
+   55.064
+  ],
+  [
+   90,
+   "tal[stall]:stall_push_L1",
+   55.078
+  ],
+  [
+   91,
+   "tal[stall]:stall_resume",
+   55.094
+  ],
+  [
+   172,
+   "tal[J2:s1_unload]:retract",
+   77.667
+  ],
+  [
+   173,
+   "tal[J2:s1_unload]:retract",
+   77.728
+  ],
+  [
+   174,
+   "tal[J2:s1_unload]:retract",
+   77.746
+  ],
+  [
+   175,
+   "tal[J2:s1_unload]:retract",
+   77.889
+  ],
+  [
+   176,
+   "tal[J2:s1_unload]:retract",
+   78.013
+  ],
+  [
+   177,
+   "tal[J2:s1_unload]:retract",
+   78.198
+  ],
+  [
+   178,
+   "tal[J2:s1_unload]:retract",
+   79.047
+  ],
+  [
+   179,
+   "tal[J2:s1_unload]:retract",
+   79.111
+  ],
+  [
+   180,
+   "tal[J2:s2_roll]:release_end",
+   79.139
+  ],
+  [
+   181,
+   "tal[J2:s2_roll]:roll",
+   79.217
+  ],
+  [
+   182,
+   "tal[J2:s2_roll]:roll",
+   79.353
+  ],
+  [
+   183,
+   "tal[J2:s2_roll]:roll",
+   79.524
+  ],
+  [
+   184,
+   "tal[J2:s2_push]:roll",
+   79.725
+  ],
+  [
+   185,
+   "tal[J2:s2_push]:push",
+   79.862
+  ],
+  [
+   186,
+   "tal[J2:s2_push]:push",
+   79.961
+  ],
+  [
+   187,
+   "tal[J2:s2_push]:push",
+   80.022
+  ],
+  [
+   188,
+   "tal[J2:s2_push]:push",
+   80.075
+  ],
+  [
+   189,
+   "tal[J2:s2_eval]:push",
+   80.126
+  ],
+  [
+   190,
+   "tal[J2:s2_cpush]:confirm_push_begin",
+   80.206
+  ],
+  [
+   191,
+   "tal[J2:s2_cpush]:confirm_push",
+   80.238
+  ],
+  [
+   192,
+   "tal[J2:s2_cpush]:confirm_push",
+   80.273
+  ],
+  [
+   193,
+   "tal[J2:s2_eval]:confirm_push",
+   80.344
+  ],
+  [
+   194,
+   "tal[J2:s2_eval]:confirm_observe",
+   80.361
+  ],
+  [
+   195,
+   "tal[J2:s2_eval]:confirm_observe",
+   80.471
+  ],
+  [
+   196,
+   "tal[J2:s2_eval]:confirm_observe",
+   80.604
+  ],
+  [
+   197,
+   "tal[J2:s2_eval]:confirm_observe",
+   80.854
+  ],
+  [
+   198,
+   "tal[J2:s2_eval]:confirm_observe",
+   81.082
+  ],
+  [
+   199,
+   "tal[J2:s2_eval]:confirm_observe",
+   81.358
+  ],
+  [
+   200,
+   "tal[J2:s2_roll]:next_phase",
+   81.737
+  ],
+  [
+   201,
+   "tal[J2:s2_roll]:roll",
+   81.99
+  ],
+  [
+   202,
+   "tal[J2:s2_roll]:roll",
+   82.235
+  ],
+  [
+   203,
+   "tal[J2:s2_roll]:roll",
+   82.528
+  ],
+  [
+   204,
+   "tal[J2:s2_push]:roll",
+   82.72
+  ],
+  [
+   205,
+   "tal[J2:s2_push]:push",
+   82.848
+  ],
+  [
+   206,
+   "tal[J2:s2_push]:push",
+   82.971
+  ],
+  [
+   207,
+   "tal[J2:s2_push]:push",
+   83.143
+  ],
+  [
+   208,
+   "tal[J2:s2_push]:push",
+   83.334
+  ],
+  [
+   209,
+   "tal[J2:s2_eval]:push",
+   83.489
+  ],
+  [
+   210,
+   "tal_restore",
+   83.614
+  ],
+  [
+   314,
+   "tal[J3:s1_exit]:retract",
+   98.003
+  ],
+  [
+   315,
+   "tal[J3:s1_exit]:retract",
+   98.151
+  ],
+  [
+   316,
+   "tal[J3:s1_exit]:retract",
+   98.273
+  ],
+  [
+   317,
+   "tal[J3:s1_exit]:retract",
+   98.378
+  ],
+  [
+   318,
+   "tal[J3:s1_exit]:retract",
+   98.318
+  ],
+  [
+   319,
+   "tal[J3:s1_exit]:retract",
+   98.301
+  ],
+  [
+   320,
+   "tal[J3:s1_exit]:retract",
+   98.248
+  ],
+  [
+   321,
+   "tal[J3:s1_seg_eval]:retract_seg",
+   98.176
+  ],
+  [
+   322,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.185
+  ],
+  [
+   323,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.198
+  ],
+  [
+   324,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.198
+  ],
+  [
+   325,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.198
+  ],
+  [
+   326,
+   "tal[J3:s1_exit]:adjust_end",
+   98.198
+  ],
+  [
+   327,
+   "tal[J3:s1_exit]:retract",
+   98.198
+  ],
+  [
+   328,
+   "tal[J3:s1_exit]:retract",
+   98.198
+  ],
+  [
+   329,
+   "tal[J3:s1_exit]:retract",
+   98.198
+  ],
+  [
+   330,
+   "tal[J3:s1_seg_eval]:retract_seg",
+   98.198
+  ],
+  [
+   331,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.198
+  ],
+  [
+   332,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.198
+  ],
+  [
+   333,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.198
+  ],
+  [
+   334,
+   "tal[J3:s1_adjust]:adjust_roll",
+   98.197
+  ],
+  [
+   335,
+   "tal[J3:s1_exit]:adjust_end",
+   98.18
+  ],
+  [
+   336,
+   "tal[J3:s1_seg_eval]:retract_seg",
+   98.132
+  ]
+ ]
+}

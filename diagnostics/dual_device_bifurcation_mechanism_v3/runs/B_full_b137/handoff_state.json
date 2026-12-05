@@ -1,0 +1,9 @@
+{
+ "mech_mode": "tal",
+ "handoff": null,
+ "junction_progress": {
+  "J1": "APPROACHING",
+  "J2": "NOT_VISITED",
+  "J3": "NOT_VISITED"
+ }
+}

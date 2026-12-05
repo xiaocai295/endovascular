@@ -1,0 +1,63 @@
+[1823200:1823200:20261205,060611.170136:ERROR socket.cc:93] sendmsg: Broken pipe (32)
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux
+---------------------------------------
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.AnimationLoop.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Algorithm.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Intersection.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Response.Contact.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.LinearSolver.Direct.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.IO.Mesh.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.ODESolver.Backward.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Constraint.Lagrangian.Correction.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Topology.Mapping.so
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] found topology named meshLines_micro_guidewire
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] WireRestShape end init
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] found topology named meshLines_micro_catheter
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] WireRestShape end init
+[INFO]    [InterventionalRadiologyController(m_ircontroller)] 2 instrument(s) found (WireBeamInterpolation)
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[preflight] task=A_branch_137 route=b1->b156->b153->b137 L=119.084 goal=[79.91, 72.146, 51.301] junctions=[('J1', 66.823), ('J2', 78.528), ('J3', 97.862)] path_clear_min=0.520mm init_rot=[4.002148315014479, 1.6951199159934145]
+[v3.1] versions ok mode=handoff tal_sha=59be35a2f92c10fd
+[v3] handoff replay begin: run=A_phase actions=219 tol=0.05mm
+[v3 replay 020] arc=12.709 dev=0.00000 wall=47.8s
+[v3 replay 040] arc=31.334 dev=0.00000 wall=52.8s
+[v3 replay 060] arc=46.394 dev=0.00000 wall=57.5s
+[v3 replay 080] arc=55.037 dev=0.00000 wall=59.6s
+[v3 replay 100] arc=56.162 dev=0.00000 wall=70.4s
+[v3 replay 120] arc=63.618 dev=0.00000 wall=73.2s
+[v3 replay 140] arc=69.700 dev=0.00000 wall=75.9s
+[v3 replay 160] arc=73.856 dev=0.00000 wall=70.2s
+[v3 replay 180] arc=77.095 dev=0.00000 wall=76.9s
+[v3 replay 200] arc=78.714 dev=0.00000 wall=74.8s
+[v3] HANDOFF step=201 c*=b48 depth=2.511 max_dev=0.0000mm
+[v3 202] tal[J2:s1_exit]:retract      arc= 78.714 lat= 2.94 v=-2.5 w=0.0 gd=28.321 wall= 74.0s owner=TAL_RELEASE
+[v3 203] tal[J2:s1_exit]:retract      arc= 78.714 lat= 3.29 v=-2.5 w=0.0 gd=28.257 wall= 73.1s owner=TAL_RELEASE
+[v3 204] tal[J2:s1_exit]:retract      arc= 78.714 lat= 3.42 v=-2.5 w=0.0 gd=28.143 wall= 71.5s owner=TAL_RELEASE
+[v3 205] tal[J2:s1_exit]:retract      arc= 78.714 lat= 3.48 v=-2.5 w=0.0 gd=28.104 wall= 70.4s owner=TAL_RELEASE
+[v3 206] tal[J2:s1_exit]:retract      arc= 78.714 lat= 3.69 v=-2.5 w=0.0 gd=28.008 wall= 70.8s owner=TAL_RELEASE
+[v3 207] tal[J2:s1_exit]:retract      arc= 78.714 lat= 3.81 v=-2.5 w=0.0 gd=28.033 wall= 70.8s owner=TAL_RELEASE
+[v3 208] tal[J2:s1_exit]:retract      arc= 78.714 lat= 3.90 v=-2.5 w=0.0 gd=28.060 wall= 70.5s owner=TAL_RELEASE
+[v3 209] tal[J2:s1_seg_eval]:retract_seg arc= 78.714 lat= 3.99 v=-2.5 w=0.0 gd=28.083 wall= 70.5s owner=TAL_RELEASE
+[v3 210] tal[J2:s1_adjust]:adjust_cath_support arc= 78.714 lat= 4.02 v=0.0 w=0.0 gd=28.083 wall= 71.4s owner=TAL_SUPPORT
+[v3 211] tal[J2:s1_adjust]:adjust_cath_support arc= 78.714 lat= 4.02 v=0.0 w=0.0 gd=28.029 wall= 72.3s owner=TAL_SUPPORT
+[v3 212] tal[J2:s1_adjust]:adjust_cath_support arc= 78.714 lat= 4.15 v=0.0 w=0.0 gd=28.069 wall= 74.0s owner=TAL_SUPPORT
+[v3 213] tal[J2:s1_exit]:adjust_end   arc= 78.714 lat= 4.24 v=0.0 w=0.0 gd=28.101 wall= 73.2s owner=TAL_SUPPORT
+[v3 214] tal[J2:s1_exit]:retract      arc= 78.714 lat= 4.23 v=-2.5 w=0.0 gd=28.097 wall= 73.6s owner=TAL_RELEASE
+[v3 215] tal[J2:s1_exit]:retract      arc= 78.714 lat= 4.20 v=-2.5 w=0.0 gd=28.083 wall= 73.3s owner=TAL_RELEASE
+[v3 216] tal[J2:s1_exit]:retract      arc= 78.714 lat= 4.19 v=-2.5 w=0.0 gd=28.076 wall= 72.9s owner=TAL_RELEASE
+[v3 217] tal[J2:s1_seg_eval]:retract_seg arc= 78.714 lat= 4.18 v=-2.5 w=0.0 gd=28.075 wall= 73.3s owner=TAL_RELEASE
+[v3 218] tal[J2:s1_adjust]:adjust_cath_support arc= 78.714 lat= 4.15 v=0.0 w=0.0 gd=28.060 wall= 73.3s owner=TAL_SUPPORT
+[v3 219] tal[J2:s1_adjust]:adjust_cath_support arc= 78.714 lat= 4.15 v=0.0 w=0.0 gd=28.061 wall= 73.1s owner=TAL_SUPPORT
+[v3 220] tal[J2:s1_adjust]:adjust_cath_support arc= 78.714 lat= 4.13 v=0.0 w=0.0 gd=28.050 wall= 72.3s owner=TAL_SUPPORT
+[v3 221] tal[J2:s1_exit]:adjust_end   arc= 78.714 lat= 4.11 v=0.0 w=0.0 gd=28.039 wall= 73.0s owner=TAL_SUPPORT
+[v3 222] tal[J2:s1_seg_eval]:retract_seg arc= 78.714 lat= 4.09 v=-2.5 w=0.0 gd=28.029 wall= 73.8s owner=TAL_RELEASE
+{"task_id": "A_branch_137", "n_env_steps": 224, "n_substeps": 9768, "stop_reason": "stopped", "arrived": false, "max_arc_mm": 78.71395568868675, "final_arc_mm": 78.71395568868675, "final_cath_arc_mm": 78.71395568868675, "final_goal_distance_mm": 28.02874068160637, "min_surface_gap_all_substeps_mm": -0.004900624205029153, "n_substeps_below_minus_tol": 0, "n_refinement_failed_substeps": 0}

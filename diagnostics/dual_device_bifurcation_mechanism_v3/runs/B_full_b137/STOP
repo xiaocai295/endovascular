@@ -1,0 +1,1 @@
+{"stop_reason": "SYSTEMIC_DEFECT_restart", "detail": "TAL stall replacement 未清空推进锚，导致 step 92 后与冻结 S0 基线分叉；已修复并重跑", "trigger_time": "2026-12-05 01:05", "run_id": "B_full_b137"}

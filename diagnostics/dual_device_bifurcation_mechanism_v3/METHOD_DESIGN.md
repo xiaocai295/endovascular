@@ -86,8 +86,35 @@ v3 在无响应时只做 ±1.32 rad 滚转（A2/B2 两个独立案例均无效�
 离线验证：`tests/test_v31_exit_adjust.py` 7/7 PASS（含 roll 模式与 v3 动作逐位一致、
 1.8 mm 全程硬上限与末步裁剪、协同回撤、判据不放宽），既有 23 项回归 23/23 PASS。
 
-### 4.3 S2（重对齐与试探）
+### 4.2c v3.2：S1_EXIT 记账与调用顺序（仅工程修复）
 
+| 项 | v3.1 | v3.2 |
+|---|---|---|
+| 段计数 | `seg` 兼作段号与预算；`adjust_end` 后 `rel_steps` 不重置 | `seg_done` 独立；`rel_steps`/`seg_x0` 每段起始统一重置；`rel_steps_total` 只计回撤步 |
+| 材料预算 | 指令积分 `cum_retract_mm` | 实际材料位移 `cum_material_mm = xtip_w0 − xtip_w`，指令积分作 `cum_cmd_mm` 并列 |
+| 段材料/末步裁剪 | 指令累计 | 实际位移；末步按实际剩余量裁剪 |
+| 认证顺序 | 回撤步才认证；段末评价步先调整/失败 | 每步**先认证**（窗口仅含 `step > t_enter_comp` 的连续帧），再评价/调整/预算/回撤 |
+
+动作策略、阈值、判据、物理、安全容差不变。验证：`tests/test_v32_accounting.py`
+7/7（含 v3.1 对照：三段回撤 4→6 步、材料未动不耗预算、同场景 v3.1 失败而 v3.2 认证）。
+
+### 4.2d v3.3：目标分支接近段的早期偏离/过冲识别（纯观测）
+
+在未完成分叉的 `[arc−4, arc−0.2]` 窗口内：
+
+```text
+lateral < 0.55 连续 3 帧            → approach_deviation（每分叉一次）
+Δlateral/步 > 0.08                 → approach_overshoot（每分叉一次）
+首次 lateral ≥ 0.55                → approach_ok（每分叉一次）
+guide_pause_guard=True（默认关闭）  → d_j ≤ 1.5 mm 时临时抑制 pause_realign（v=0 纯滚转）
+```
+
+依据：J3 前 B2 lateral 0.461（s=94.45，提前 3.41 mm）→ 0.647（s=97.51，rate 0.11/步）
+→ 0.93（s=97.91）冲入 b85；D2_goal 稳定 0.673→0.71 并通过。`pause_realign` 是
+B2 侧移过冲的直接来源（`controller_practical.py:440`）。验证：
+`tests/test_v33_guide.py` 7/7；`guide_enable=False` 与 v3.2 等价。
+
+### 4.3 S2（重对齐与试探）
 - 滚转量子 1.32 rad @ 2.5 rad/s（4 步），随后 5 步 0.9 mm/s 试探推进。
 - 决策点（`s2_eval`）顺序：
   1. 若再次 COMPETITOR（同一 C*）→ 回 S1_EXIT（最多 1 次重入）；

@@ -1,0 +1,12 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014770855154538484
+ },
+ "final": {
+  "step": 40,
+  "arc_mm": 31.3336274981601,
+  "goal_distance_mm": 49.15775102418734,
+  "stop_reason": "interrupted"
+ }
+}

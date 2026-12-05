@@ -1,0 +1,1 @@
+{"stop_reason": "SYSTEMIC_DEFECT_unified_version", "detail": "A 第一版使用 83e479db（stall 锚未修复）；为满足“同一控制器版本”验收，改用 8b1458e2 全量重跑。本 run 保留为回放等价性证据（112 步逐位一致）。", "trigger_time": "2026-12-05 01:17", "run_id": "A_wrong_exit_b137"}

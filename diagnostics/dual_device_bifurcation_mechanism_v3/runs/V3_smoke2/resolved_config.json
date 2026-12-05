@@ -1,0 +1,31 @@
+{
+ "max_nav_steps": 3,
+ "max_wall_min": 20.0,
+ "step_dt": 0.132,
+ "tip": "B",
+ "device_profile": "simplified_research_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "tol_mm": 0.02,
+ "safety_step_mm": 0.02,
+ "endgame_from_s": 111.0842232882729,
+ "v_open": 7.0,
+ "v_open_max_s": 57.0,
+ "seed": 0,
+ "prac": {
+  "prep_mm": 8.0,
+  "probe_omega": 2.4,
+  "probe_steps": 2,
+  "align_tol": 0.22,
+  "align_max": 8,
+  "creep_v": 2.0,
+  "creep_after_mm": 2.5,
+  "actuator": "both",
+  "cath_exposure_mm": 2.5,
+  "deadband": 0.2,
+  "g_min": 0.15,
+  "prac_max_steps": 90,
+  "servo": "roll_error",
+  "score_target": 0.35
+ },
+ "replay_run": null
+}

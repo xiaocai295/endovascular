@@ -1,0 +1,14 @@
+{
+ "run": "A_wrong_exit_b137_r2",
+ "stop_reason": "stopped",
+ "stop_file": null,
+ "n_env_steps": 226,
+ "max_arc_mm": 78.71395568868675,
+ "arrived": false,
+ "resource_snapshot": {
+  "rss_mb": "",
+  "threads": "",
+  "avail_gb": "966.6",
+  "disk_gb": "492.2"
+ }
+}

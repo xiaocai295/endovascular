@@ -1,0 +1,79 @@
+{
+ "legacy_calls_final": {
+  "j2_start": 0,
+  "j2_step": 0,
+  "jr_start": 0,
+  "jr_step": 0,
+  "wrong_branch": 0,
+  "stall": 0,
+  "script": 0,
+  "ego": 0
+ },
+ "owner_counts_final": {
+  "TAL_RELEASE": 36,
+  "TAL_ROLL": 10,
+  "SAFETY_GUARD": 1
+ },
+ "junction_progress_final": {
+  "J1": "COMPLETED",
+  "J2": "RECOVERING",
+  "J3": "NOT_VISITED"
+ },
+ "episodes": [
+  {
+   "event": "begin",
+   "junction": "J2",
+   "reason": "competitor_entry",
+   "step": 196,
+   "t_enter_comp": 194,
+   "c_star": "b48"
+  },
+  {
+   "event": "failed",
+   "junction": "J2",
+   "step": 220,
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b48",
+   "chain": {
+    "t_enter_competitor": 194,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 5.94
+  }
+ ],
+ "done": {
+  "J2": {
+   "ok": false,
+   "why": "competitor_exit_no_response",
+   "trials": 1,
+   "reason": "competitor_entry",
+   "c_star": "b48",
+   "chain": {
+    "t_enter_competitor": 194,
+    "t_exit_competitor": null,
+    "t_enter_target": null,
+    "t_recovery_confirmed": null
+   },
+   "cum_retract_mm": 5.94
+  }
+ },
+ "handoff": {
+  "step": 196,
+  "reason": "competitor_entry",
+  "t_enter_comp": 194
+ },
+ "legacy_isolation": {
+  "j2_names": [],
+  "j2_plan": "off",
+  "jx_names": {
+   "J2": []
+  }
+ },
+ "stop_reason": "stopped",
+ "n_env_steps": 221
+}
