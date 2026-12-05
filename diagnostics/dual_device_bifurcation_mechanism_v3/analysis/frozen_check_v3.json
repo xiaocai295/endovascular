@@ -1,0 +1,148 @@
+{
+ "schema": "v3_frozen_check",
+ "assets": {
+  "collision_mesh": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+   "exists": true,
+   "sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "expect_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "match": true
+  },
+  "branches": {
+   "path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+   "exists": true,
+   "sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88",
+   "expect_sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88",
+   "match": true
+  }
+ },
+ "preflight": {
+  "V3_smoke": {
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip0": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "identical_to_D2_goal": true
+  },
+  "V3_smoke2": {
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip0": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "identical_to_D2_goal": true
+  },
+  "A_wrong_exit_b137": {
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip0": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "identical_to_D2_goal": true
+  },
+  "A_wrong_exit_b137_r2": {
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip0": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "identical_to_D2_goal": true
+  },
+  "B_full_b137": {
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip0": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "identical_to_D2_goal": true
+  },
+  "B_full_b137_r2": {
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip0": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "identical_to_D2_goal": true
+  }
+ },
+ "physics": {
+  "profile": "simplified_sphere_line_v1",
+  "collision_profile": "candidate_sphere_line",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_substep_s": 0.003,
+  "n_substeps": 44,
+  "env_step_s": 0.132,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "friction": 0.1,
+  "safety_class": "VesselSafetyV4",
+  "safety_tol_mm": 0.02
+ },
+ "ok": true,
+ "reference": {
+  "run": "D2_goal",
+  "initial_xtips_mm": [
+   0.1,
+   0.0
+  ],
+  "initial_rotations_rad": [
+   4.002148315014479,
+   1.6951199159934145
+  ],
+  "tip0": [
+   57.279494410523384,
+   86.30053877489947,
+   5.911281300281373
+  ]
+ }
+}

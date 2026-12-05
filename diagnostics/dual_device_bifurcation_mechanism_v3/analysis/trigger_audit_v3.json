@@ -1,0 +1,241 @@
+{
+ "note": "v3 trigger 在历史轨迹上的离线复算（同一评价器/同一阈值）",
+ "runs": [
+  {
+   "run": "D2_goal",
+   "junctions": {
+    "J1": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 66,
+      "JUNCTION_UNKNOWN": 2,
+      "TARGET": 41
+     },
+     "n_frames": 109
+    },
+    "J2": {
+     "trigger": {
+      "step": 171,
+      "reason": "direction_divergence"
+     },
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 30,
+      "JUNCTION_UNKNOWN": 37,
+      "TARGET": 95
+     },
+     "n_frames": 162
+    },
+    "J3": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 72,
+      "JUNCTION_UNKNOWN": 44,
+      "TARGET": 9
+     },
+     "n_frames": 125
+    }
+   }
+  },
+  {
+   "run": "D_p2exact",
+   "junctions": {
+    "J1": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 66,
+      "JUNCTION_UNKNOWN": 2,
+      "TARGET": 41
+     },
+     "n_frames": 109
+    },
+    "J2": {
+     "trigger": {
+      "step": 171,
+      "reason": "direction_divergence"
+     },
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 30,
+      "JUNCTION_UNKNOWN": 37,
+      "TARGET": 95
+     },
+     "n_frames": 162
+    },
+    "J3": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 69
+     },
+     "n_frames": 69
+    }
+   }
+  },
+  {
+   "run": "E_tol",
+   "junctions": {
+    "J1": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 62,
+      "JUNCTION_UNKNOWN": 3,
+      "TARGET": 56
+     },
+     "n_frames": 121
+    },
+    "J2": {
+     "trigger": {
+      "step": 196,
+      "reason": "jam"
+     },
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 49,
+      "JUNCTION_UNKNOWN": 24,
+      "TARGET": 29
+     },
+     "n_frames": 102
+    },
+    "J3": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 14
+     },
+     "n_frames": 14
+    }
+   }
+  },
+  {
+   "run": "V2_TAL3",
+   "junctions": {
+    "J1": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 66,
+      "JUNCTION_UNKNOWN": 2,
+      "TARGET": 42
+     },
+     "n_frames": 110
+    },
+    "J2": {
+     "trigger": {
+      "step": 171,
+      "reason": "direction_divergence"
+     },
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 30,
+      "JUNCTION_UNKNOWN": 13,
+      "TARGET": 72
+     },
+     "n_frames": 115
+    },
+    "J3": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 71
+     },
+     "n_frames": 71
+    }
+   }
+  },
+  {
+   "run": "V2_WRONG2",
+   "junctions": {
+    "J1": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 66,
+      "JUNCTION_UNKNOWN": 2,
+      "TARGET": 47
+     },
+     "n_frames": 115
+    },
+    "J2": {
+     "trigger": {
+      "step": 173,
+      "reason": "direction_divergence"
+     },
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 30,
+      "JUNCTION_UNKNOWN": 40,
+      "TARGET": 24
+     },
+     "n_frames": 94
+    },
+    "J3": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 9
+     },
+     "n_frames": 9
+    }
+   }
+  },
+  {
+   "run": "B_long",
+   "junctions": {
+    "J1": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 62,
+      "JUNCTION_UNKNOWN": 3,
+      "TARGET": 56
+     },
+     "n_frames": 121
+    },
+    "J2": {
+     "trigger": {
+      "step": 196,
+      "reason": "jam"
+     },
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 49,
+      "JUNCTION_UNKNOWN": 47,
+      "TARGET": 75
+     },
+     "n_frames": 171
+    },
+    "J3": {
+     "trigger": null,
+     "first_competitor": null,
+     "competitor_max_depth": 0.0,
+     "state_counts": {
+      "APPROACH": 8
+     },
+     "n_frames": 8
+    }
+   }
+  }
+ ]
+}

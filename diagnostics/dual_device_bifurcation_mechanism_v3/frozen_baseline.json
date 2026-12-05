@@ -1,0 +1,1826 @@
+{
+ "schema": "dual_device_bifurcation_frozen_baseline_v1",
+ "git": {
+  "head": "dacc8323b8c706137bdd452df437e00fd84c52ed",
+  "branch": "main",
+  "status_short": "?? diagnostics/dual_device_bifurcation_mechanism_v1/",
+  "tracked_diff_empty": true
+ },
+ "sources": {
+  "diagnostics/practical_long_range_navigation_v3/controller_v3.py": {
+   "sha256": "b4205f92cda704777abfb74385277b2d8355364ad9f1236a3af634b1bb01f525",
+   "git_blob": "aa21e7fad9d239d6fac6c3cf9d92541ba28b00cc"
+  },
+  "diagnostics/practical_long_range_navigation_v3/runner_v3.py": {
+   "sha256": "9cccbf748f5a4ecac95c302e0f6c76e89e7317cb0e371e4d6b0098da6df5b430",
+   "git_blob": "1f7f1d4690e4a63e1a028d9f1906447a69296e6c"
+  },
+  "diagnostics/practical_long_range_navigation_v3/launch_v3.sh": {
+   "sha256": "6fc558856799a3dca720c190ed698500998065e1d939235aa97bc76285a25d32",
+   "git_blob": "30e81a266f70f24e65ca6cb95dfcb49cfabfd136"
+  },
+  "diagnostics/practical_long_range_navigation_v3/tasks/task_A_branch_137.json": {
+   "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+   "git_blob": "820e47c05884d3ac55b627c7e56372af1d87b26b"
+  },
+  "diagnostics/practical_long_range_navigation_v1/controller_practical.py": {
+   "sha256": "3fde56c220795e8ae5e0fb7f3bdfcf2010a396a09698a9dd4fc3d14b8817b41c",
+   "git_blob": "e7f975300f214933c740eeb4a61e1db54fa04283"
+  },
+  "diagnostics/multi_path_long_range_validation_v1/runner_mp.py": {
+   "sha256": "bf99077f0747258b874cdc085757f43cd4267bbbb1cb11bdb14e490f32ca0395",
+   "git_blob": "f99a4878bf5eacd27b21e3cbf0ef3511261d8661"
+  },
+  "diagnostics/long_range_dual_nav_v3/controller_v4.py": {
+   "sha256": "30c8d9c64a5ad84e082dc4bae3eabfe163b1b48e432f8dd101a4c8c7dd2cd344",
+   "git_blob": "80ebeb30c846c7ebc55b4b2ca08f4b8b78997693"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py": {
+   "sha256": "1f38bd85cf524d3d0c9d96182ea717e6e0b8810cb2714d9d524bf6d92cec5b59",
+   "git_blob": "909ead2f6eedf8080f466110f747287a06606e3e"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py": {
+   "sha256": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435",
+   "git_blob": "83a4bb32cf47df66dec04521991668eb64417bc2"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py": {
+   "sha256": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44",
+   "git_blob": "ed29fe43260c8c41b525d5b1d2c696ed60a0c4f2"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py": {
+   "sha256": "8dd53f0f5ac8439be6b7144014e06229508866a4b8f9449c08bb02f39bfa042a",
+   "git_blob": "43327543f6474f5f67b544943afe5d5e2ccc2aa9"
+  },
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py": {
+   "sha256": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40",
+   "git_blob": "5b70a05318443a1d7572e74f28b760b53b5522cf"
+  },
+  "repositories/stEVE_bench/eve_bench/device_profile.py": {
+   "sha256": "d29bd702f7059bb3b5046414c96f9787951800b93789f294a9e83ea766bc6b57",
+   "git_blob": "8653851bae893f079c588f13981d9f485070d1de"
+  },
+  "config/device_profile.json": {
+   "sha256": "fb8e42cc9aa091f2af16a8236d7031393345c259040edb2ae966e0a6b40043fb",
+   "git_blob": "b7de3e952d6679799728e1ae8aaa947e7fa773aa"
+  }
+ },
+ "assets": {},
+ "device_profile": {
+  "status": "research_baseline_unvalidated",
+  "note": "Simplified equivalent solid-beam research profile (2026-11-24 physical baseline round). Fixed outer diameter over the full simulated length, uniform equivalent Young modulus, equivalent solid circular section (inner diameter = 0). These are SIMPLIFICATION ASSUMPTIONS under validation, NOT measured material properties of the real devices.",
+  "devices": {
+   "micro_guidewire": {
+    "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+    "manufacturer_nominal": {
+     "tip_outer_diameter_mm": 0.203,
+     "straight_outer_diameter_mm": 0.203,
+     "usable_length_mm": 2000,
+     "coil_length_mm": 100,
+     "tip_inner_diameter_mm": 0.0,
+     "straight_inner_diameter_mm": 0.0,
+     "source": "manufacturer datasheet / product label; simplified model fixes the whole simulated length to the 0.203 mm tip diameter (taper 0.305 mm proximal section is NOT modelled)"
+    },
+    "simulation_geometry": {
+     "length_mm": 300,
+     "shape": "jshaped",
+     "tip_radius_mm": 2.0,
+     "tip_angle_deg": 72.0,
+     "tip_length_mm": 2.51327412287185,
+     "status": "engineering_assumption_not_manufacturer",
+     "note": "2.0 mm / 72 deg J-tip is the retained controllable natural shape from the previous rounds."
+    },
+    "equivalent_mechanics": {
+     "young_modulus_tip_kpa": 423600.0,
+     "young_modulus_straight_kpa": 423600.0,
+     "poisson_ratio": 0.49,
+     "mass_density_tip_kg_mm3": 6.45e-06,
+     "mass_density_straight_kg_mm3": 6.45e-06,
+     "basis": "single uniform equivalent E for the full length (E*d^4 scaling from Synchro 14, 0.36 mm / 43 MPa)",
+     "status": "simplified_uncalibrated"
+    },
+    "numerical": {
+     "velocity_limit_translation_mm_s": 40.0,
+     "velocity_limit_rotation_rad_s": 3.14,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    }
+   },
+   "micro_catheter": {
+    "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+    "manufacturer_nominal": {
+     "tip_outer_diameter_mm": 0.5,
+     "straight_outer_diameter_mm": 0.5,
+     "tip_inner_diameter_mm": 0.0,
+     "straight_inner_diameter_mm": 0.0,
+     "usable_length_mm": 1650,
+     "coating_length_mm": 250,
+     "source": "manufacturer datasheet / product label; simplified model fixes the whole simulated length to the 0.50 mm tip diameter (0.90 mm proximal section and 0.33/0.381 mm lumen are NOT modelled)"
+    },
+    "simulation_geometry": {
+     "length_mm": 300,
+     "shape": "jshaped",
+     "tip_radius_mm": 2.0,
+     "tip_angle_deg": 72.0,
+     "straight_tip_length_mm": 15.0,
+     "status": "engineering_assumption_not_manufacturer",
+     "note": "Previous rounds' natural shape retained for the first physical validation."
+    },
+    "equivalent_mechanics": {
+     "young_modulus_tip_kpa": 79400.0,
+     "young_modulus_straight_kpa": 79400.0,
+     "poisson_ratio": 0.49,
+     "mass_density_tip_kg_mm3": 2e-06,
+     "mass_density_straight_kg_mm3": 2e-06,
+     "basis": "single uniform equivalent E for the full length (E*d^4 scaling from Echelon 10)",
+     "status": "simplified_uncalibrated"
+    },
+    "numerical": {
+     "velocity_limit_translation_mm_s": 40.0,
+     "velocity_limit_rotation_rad_s": 3.14,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    }
+   }
+  }
+ },
+ "physics_profiles": {
+  "simplified_sphere_line_v1": {
+   "collision_profile": "candidate_sphere_line",
+   "dt_simulation_s": 0.003,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "friction": 0.1,
+   "vessel_both_side": false,
+   "image_frequency_hz": 7.5,
+   "image_rot_zx_deg": [
+    20,
+    5
+   ],
+   "status": "research_baseline_unvalidated",
+   "note": "Frozen numerical configuration for the simplified research baseline: same dt/friction/LCP/contact distance as candidate_sphere_line_v1, only frozen (no scans). Not production."
+  },
+  "collision_profile": {
+   "model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "sphere_radius_source": "wire_rest_shape_outer_radius",
+   "status": "candidate_not_in_production",
+   "note": "v3 DiagMultiAdaptiveBeamMapping + SphereCollisionModel. contactDistance is a numerical margin only; the real radius comes from the per-point sphere radius."
+  }
+ },
+ "scene": {
+  "collision_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+  "collision_mesh_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+  "collision_mesh_faces": 181848,
+  "visual_mesh_sha256": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+  "branches_sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88",
+  "branches_path": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+  "insertion_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "insertion_direction": [
+   -0.33,
+   0.41,
+   0.85
+  ],
+  "normal_convention": "inward",
+  "manifest_sha256": "0742b55b8c64430e14462df559c57f7a521838f56619d311590eb19d3eaddea3"
+ },
+ "safety": {
+  "class": "VesselSafetyV4",
+  "tol_mm": 0.02,
+  "safety_step_mm": 0.02,
+  "local_refine": "local_continuous_refine(depth=8, n_sub=12, independent_budget=20000)",
+  "capsule_sample_cap_config": 4000,
+  "capsule_budget_rule": "min(45015, max(4000, 15*(n_active-1)))"
+ },
+ "env_step": {
+  "dt_substep_s": 0.003,
+  "n_substeps_per_env_step": 44,
+  "env_step_s": 0.132
+ },
+ "runs": {
+  "D2_goal_branch137": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal",
+   "sha256_run_nav": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "goal_reached",
+   "n_env_steps": 405,
+   "n_substeps": 17776,
+   "max_arc_mm": 117.22281968789105,
+   "max_safe_arc_mm": 117.22281968789105,
+   "final_goal_distance_mm": 1.9742009142070993,
+   "min_surface_gap_all_substeps_mm": -0.013471464207837042,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 19.628400000000017,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "jr_starts": {
+     "J1": 0,
+     "J2": 0,
+     "J3": 0
+    },
+    "jr_steps": {
+     "J1": 0,
+     "J2": 0,
+     "J3": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 333
+   },
+   "timing_step_wall_mean_s": 76.28898019365745,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 135,
+      "arc_mm": 67.58702987766901,
+      "lateral_mm": 0.6577995902929108,
+      "nearest": "b156",
+      "min_gap_mm": 0.017172342997516868
+     },
+     "sustained_entry": {
+      "index": 136,
+      "step": 136,
+      "arc_mm": 68.37076861534386,
+      "lateral_mm": 0.8323599514179315,
+      "d_target_mm": 0.9441,
+      "d_sibling_mm": 1.5875,
+      "lead_mm": 0.6433999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 40,
+     "target_max_arc_mm": 77.98698222317972,
+     "left_target_after": {
+      "step": 176,
+      "arc_mm": 78.29650625096384,
+      "nearest": "b153"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 177,
+      "arc_mm": 78.86641414884454,
+      "lateral_mm": 0.5553205253993246,
+      "nearest": "b153",
+      "min_gap_mm": 0.01682680724127522
+     },
+     "sustained_entry": {
+      "index": 176,
+      "step": 176,
+      "arc_mm": 78.29650625096384,
+      "lateral_mm": 0.653790780818902,
+      "d_target_mm": 0.7925,
+      "d_sibling_mm": 0.9521,
+      "lead_mm": 0.15959999999999996,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 165,
+     "target_max_arc_mm": 97.4766245582796,
+     "left_target_after": {
+      "step": 341,
+      "arc_mm": 97.67734659554114,
+      "nearest": "b137"
+     }
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": {
+      "step": 342,
+      "arc_mm": 98.08828994913134,
+      "lateral_mm": 0.7110242383316218,
+      "nearest": "b137",
+      "min_gap_mm": 0.016265537062142232
+     },
+     "sustained_entry": {
+      "index": 344,
+      "step": 344,
+      "arc_mm": 98.46622065626319,
+      "lateral_mm": 0.621005883596613,
+      "d_target_mm": 0.7429,
+      "d_sibling_mm": 0.9089,
+      "lead_mm": 0.16600000000000004,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 61,
+     "target_max_arc_mm": 117.22281968789105,
+     "left_target_after": null
+    }
+   ]
+  },
+  "goal_branch131_v5": {
+   "exists": true,
+   "dir": "diagnostics/long_range_dual_nav_v5/run_goal",
+   "sha256_run_nav": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "task_id": null,
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "goal_reached",
+   "n_env_steps": 259,
+   "n_substeps": 11352,
+   "max_arc_mm": 97.83974651488279,
+   "max_safe_arc_mm": 97.83974651488279,
+   "final_goal_distance_mm": 1.9967730639035732,
+   "min_surface_gap_all_substeps_mm": -0.005439199224427732,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "iterations_available": false,
+    "residual_available": false,
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段（tolerance/maxIt/mu/build_lcp），不提供逐次求解的迭代数与残差；故逐子步 iter/residual 记为 null（不可取得 ≠ 0）。",
+    "evidence": "diagnostics/long_range_dual_nav_v3/probe_repro.json"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": null,
+   "controller_cfg": null,
+   "roll_total_rad": 7.128000000000005,
+   "entry_guard": null,
+   "timing_step_wall_mean_s": 75.58280537664429,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.6819157380075,
+     "target": "b155",
+     "sibling": "b156",
+     "first_projection_cross": {
+      "step": 119,
+      "arc_mm": 67.19202526441235,
+      "lateral_mm": 0.8046657399239991,
+      "nearest": "b155",
+      "min_gap_mm": 0.012281915831055479
+     },
+     "sustained_entry": {
+      "index": 120,
+      "step": 120,
+      "arc_mm": 67.79001135250098,
+      "lateral_mm": 0.6900505989489703,
+      "d_target_mm": 0.7696,
+      "d_sibling_mm": 1.2863,
+      "lead_mm": 0.5167,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 7,
+     "target_max_arc_mm": 72.41990583687661,
+     "left_target_after": {
+      "step": 126,
+      "arc_mm": 71.89085564750468,
+      "nearest": "b154"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 71.96803623199908,
+     "target": "b154",
+     "sibling": "b96",
+     "first_projection_cross": {
+      "step": 127,
+      "arc_mm": 72.17728946759621,
+      "lateral_mm": 0.49854963734369523,
+      "nearest": "b154",
+      "min_gap_mm": 0.017441720209961098
+     },
+     "sustained_entry": {
+      "index": 129,
+      "step": 129,
+      "arc_mm": 72.72007279364453,
+      "lateral_mm": 0.7004658968966824,
+      "d_target_mm": 0.7397,
+      "d_sibling_mm": 1.0306,
+      "lead_mm": 0.29089999999999994,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 18,
+     "target_max_arc_mm": 77.94747101861991,
+     "left_target_after": {
+      "step": 147,
+      "arc_mm": 78.09012453418104,
+      "nearest": "b131"
+     }
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 77.94823244753584,
+     "target": "b131",
+     "sibling": "b141",
+     "first_projection_cross": {
+      "step": 147,
+      "arc_mm": 78.09012453418104,
+      "lateral_mm": 0.7182902969360406,
+      "nearest": "b131",
+      "min_gap_mm": 0.011532290252124211
+     },
+     "sustained_entry": {
+      "index": 149,
+      "step": 149,
+      "arc_mm": 78.32952027246706,
+      "lateral_mm": 0.6966148327433314,
+      "d_target_mm": 0.6936,
+      "d_sibling_mm": 0.8588,
+      "lead_mm": 0.1652,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 110,
+     "target_max_arc_mm": 97.83974651488279,
+     "left_target_after": null
+    }
+   ]
+  },
+  "D_p2exact_v2": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v2/runs/D_p2exact",
+   "sha256_run_nav": "67bd51cfb262fd1d8f3767fa03ab2d52720aafeafe847a3c27431317a73d2469",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "wall_budget",
+   "n_env_steps": 334,
+   "n_substeps": 14652,
+   "max_arc_mm": 96.134713320637,
+   "max_safe_arc_mm": 96.134713320637,
+   "final_goal_distance_mm": 19.86842489350191,
+   "min_surface_gap_all_substeps_mm": -0.007267616179829073,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 19.034400000000016,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1",
+     "J2"
+    ],
+    "jr_starts": {
+     "J1": 0,
+     "J2": 0
+    },
+    "jr_steps": {
+     "J1": 0,
+     "J2": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 265
+   },
+   "timing_step_wall_mean_s": 72.30060549469681,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 135,
+      "arc_mm": 67.58702987766901,
+      "lateral_mm": 0.6577995902929108,
+      "nearest": "b156",
+      "min_gap_mm": 0.017172342997516868
+     },
+     "sustained_entry": {
+      "index": 136,
+      "step": 136,
+      "arc_mm": 68.37076861534386,
+      "lateral_mm": 0.8323599514179315,
+      "d_target_mm": 0.9441,
+      "d_sibling_mm": 1.5875,
+      "lead_mm": 0.6433999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 40,
+     "target_max_arc_mm": 77.98698222317972,
+     "left_target_after": {
+      "step": 176,
+      "arc_mm": 78.29650625096384,
+      "nearest": "b153"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 177,
+      "arc_mm": 78.86641414884454,
+      "lateral_mm": 0.5553205253993246,
+      "nearest": "b153",
+      "min_gap_mm": 0.01682680724127522
+     },
+     "sustained_entry": {
+      "index": 176,
+      "step": 176,
+      "arc_mm": 78.29650625096384,
+      "lateral_mm": 0.653790780818902,
+      "d_target_mm": 0.7925,
+      "d_sibling_mm": 0.9521,
+      "lead_mm": 0.15959999999999996,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 158,
+     "target_max_arc_mm": 96.134713320637,
+     "left_target_after": null
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   ]
+  },
+  "B_long_v2": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v2/runs/B_long",
+   "sha256_run_nav": "d2663c9e732098b831d4ef511e8de2fadfcba26444c0d831410038ecb27cf56f",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "j2_search_exhausted:J2",
+   "n_env_steps": 303,
+   "n_substeps": 13244,
+   "max_arc_mm": 86.25728333110025,
+   "max_safe_arc_mm": 86.25728333110025,
+   "final_goal_distance_mm": 26.51986370110169,
+   "min_surface_gap_all_substeps_mm": -0.016059191039980325,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 20.9088,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1",
+     "J2"
+    ],
+    "jr_starts": {
+     "J1": 0,
+     "J2": 0
+    },
+    "jr_steps": {
+     "J1": 0,
+     "J2": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "approach",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 234
+   },
+   "timing_step_wall_mean_s": 68.641488287536,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 132,
+      "arc_mm": 67.30270012181299,
+      "lateral_mm": 0.7386376298166865,
+      "nearest": "b156",
+      "min_gap_mm": 0.01721983373986541
+     },
+     "sustained_entry": {
+      "index": 133,
+      "step": 133,
+      "arc_mm": 67.66373369632072,
+      "lateral_mm": 0.6505156445756778,
+      "d_target_mm": 0.6461,
+      "d_sibling_mm": 1.0491,
+      "lead_mm": 0.4029999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 55,
+     "target_max_arc_mm": 78.70512355431164,
+     "left_target_after": {
+      "step": 188,
+      "arc_mm": 78.77038940274525,
+      "nearest": "b153"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 186,
+      "arc_mm": 78.56357616365737,
+      "lateral_mm": 0.7157919112181368,
+      "nearest": "b156",
+      "min_gap_mm": 0.016064781807209605
+     },
+     "sustained_entry": {
+      "index": 190,
+      "step": 190,
+      "arc_mm": 79.20548222793983,
+      "lateral_mm": 0.6888879559309341,
+      "d_target_mm": 0.6653,
+      "d_sibling_mm": 1.0285,
+      "lead_mm": 0.36319999999999997,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 113,
+     "target_max_arc_mm": 86.25728333110025,
+     "left_target_after": null
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   ]
+  },
+  "E_tol_v2": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v2/runs/E_tol",
+   "sha256_run_nav": "569ac274120dee11ee506a606d5e539738363100ad15f131472fba1f6d354c5d",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "wall_budget",
+   "n_env_steps": 237,
+   "n_substeps": 10384,
+   "max_arc_mm": 90.60803787451046,
+   "max_safe_arc_mm": 90.60803787451046,
+   "final_goal_distance_mm": 24.570093816427903,
+   "min_surface_gap_all_substeps_mm": -0.008401517439848405,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 16.86960000000002,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1",
+     "J2"
+    ],
+    "jr_starts": {
+     "J1": 0,
+     "J2": 0
+    },
+    "jr_steps": {
+     "J1": 0,
+     "J2": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "entered_target",
+      "cnt_target": 10,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "approach",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 168
+   },
+   "timing_step_wall_mean_s": 68.98959808935554,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 132,
+      "arc_mm": 67.30270012181299,
+      "lateral_mm": 0.7386376298166865,
+      "nearest": "b156",
+      "min_gap_mm": 0.01721983373986541
+     },
+     "sustained_entry": {
+      "index": 133,
+      "step": 133,
+      "arc_mm": 67.66373369632072,
+      "lateral_mm": 0.6505156445756778,
+      "d_target_mm": 0.6461,
+      "d_sibling_mm": 1.0491,
+      "lead_mm": 0.4029999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 55,
+     "target_max_arc_mm": 78.70512355431164,
+     "left_target_after": {
+      "step": 188,
+      "arc_mm": 78.77038940274525,
+      "nearest": "b153"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 186,
+      "arc_mm": 78.56357616365737,
+      "lateral_mm": 0.7157919112181368,
+      "nearest": "b156",
+      "min_gap_mm": 0.016064781807209605
+     },
+     "sustained_entry": {
+      "index": 190,
+      "step": 190,
+      "arc_mm": 79.20548222793983,
+      "lateral_mm": 0.6888879559309341,
+      "d_target_mm": 0.6653,
+      "d_sibling_mm": 1.0285,
+      "lead_mm": 0.36319999999999997,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 47,
+     "target_max_arc_mm": 90.60803787451046,
+     "left_target_after": null
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   ]
+  },
+  "F_goal_v2": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v2/runs/F_goal",
+   "sha256_run_nav": "a60bab35dbe0c27bb851d3bbe4a03f1bbabe8b832a947ffa6f4eea177a1ab0c2",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "wall_budget",
+   "n_env_steps": 252,
+   "n_substeps": 11044,
+   "max_arc_mm": 90.60803787451046,
+   "max_safe_arc_mm": 90.60803787451046,
+   "final_goal_distance_mm": 24.606752442313883,
+   "min_surface_gap_all_substeps_mm": -0.008401517439848405,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 17.50320000000002,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1",
+     "J2"
+    ],
+    "jr_starts": {
+     "J1": 0,
+     "J2": 0
+    },
+    "jr_steps": {
+     "J1": 0,
+     "J2": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "entered_target",
+      "cnt_target": 25,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "approach",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 183
+   },
+   "timing_step_wall_mean_s": 69.66968445093983,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 132,
+      "arc_mm": 67.30270012181299,
+      "lateral_mm": 0.7386376298166865,
+      "nearest": "b156",
+      "min_gap_mm": 0.01721983373986541
+     },
+     "sustained_entry": {
+      "index": 133,
+      "step": 133,
+      "arc_mm": 67.66373369632072,
+      "lateral_mm": 0.6505156445756778,
+      "d_target_mm": 0.6461,
+      "d_sibling_mm": 1.0491,
+      "lead_mm": 0.4029999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 55,
+     "target_max_arc_mm": 78.70512355431164,
+     "left_target_after": {
+      "step": 188,
+      "arc_mm": 78.77038940274525,
+      "nearest": "b153"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 186,
+      "arc_mm": 78.56357616365737,
+      "lateral_mm": 0.7157919112181368,
+      "nearest": "b156",
+      "min_gap_mm": 0.016064781807209605
+     },
+     "sustained_entry": {
+      "index": 190,
+      "step": 190,
+      "arc_mm": 79.20548222793983,
+      "lateral_mm": 0.6888879559309341,
+      "d_target_mm": 0.6653,
+      "d_sibling_mm": 1.0285,
+      "lead_mm": 0.36319999999999997,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 62,
+     "target_max_arc_mm": 90.60803787451046,
+     "left_target_after": null
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   ]
+  },
+  "A_phase_v2": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v2/runs/A_phase",
+   "sha256_run_nav": "ea936f276c3da8254dfa61c47de79f18920d40c3bd24a8551959bc96004d9c7b",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "interrupted",
+   "n_env_steps": 221,
+   "n_substeps": 9636,
+   "max_arc_mm": 78.71395568868675,
+   "max_safe_arc_mm": 78.71395568868675,
+   "final_goal_distance_mm": 28.39778159240328,
+   "min_surface_gap_all_substeps_mm": -0.004900624205029153,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 19.694400000000016,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1"
+    ],
+    "jr_starts": {
+     "J1": 0
+    },
+    "jr_steps": {
+     "J1": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "approach",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 151
+   },
+   "timing_step_wall_mean_s": 66.62211148923934,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 132,
+      "arc_mm": 67.30270012181299,
+      "lateral_mm": 0.7386376298166865,
+      "nearest": "b156",
+      "min_gap_mm": 0.01721983373986541
+     },
+     "sustained_entry": {
+      "index": 133,
+      "step": 133,
+      "arc_mm": 67.66373369632072,
+      "lateral_mm": 0.6505156445756778,
+      "d_target_mm": 0.6461,
+      "d_sibling_mm": 1.0491,
+      "lead_mm": 0.4029999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 55,
+     "target_max_arc_mm": 78.52821915521783,
+     "left_target_after": {
+      "step": 188,
+      "arc_mm": 78.52821915521783,
+      "nearest": "b48"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 186,
+      "arc_mm": 78.52821915521783,
+      "lateral_mm": 0.8696671007240957,
+      "nearest": "b156",
+      "min_gap_mm": 0.00494453317068011
+     },
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   ]
+  },
+  "C_ratchet_v2": {
+   "exists": true,
+   "dir": "diagnostics/practical_long_range_navigation_v2/runs/C_ratchet",
+   "sha256_run_nav": "7c7e99551f80ad962d25339b264c9c54f165832173197548f79489a6660a308c",
+   "task_id": "A_branch_137",
+   "tip": "B",
+   "seed": 0,
+   "device_profile": "simplified_research_v1",
+   "physics_profile": "simplified_sphere_line_v1",
+   "stop_reason": "interrupted",
+   "n_env_steps": 221,
+   "n_substeps": 9636,
+   "max_arc_mm": 78.71395568868675,
+   "max_safe_arc_mm": 78.71395568868675,
+   "final_goal_distance_mm": 28.407704578031886,
+   "min_surface_gap_all_substeps_mm": -0.004900624205029153,
+   "n_substeps_below_minus_tol": 0,
+   "lcp_solver": {
+    "config": {
+     "tolerance": 0.0001,
+     "maxIt": 3000,
+     "mu": 0.1,
+     "build_lcp": 0
+    },
+    "note": "SOFA v23.06 的 LCPConstraintSolver Python 绑定只暴露配置字段，不提供逐次求解迭代数与残差；逐子步 iter/residual 记 null（不可取得≠0）。"
+   },
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "arrival_criteria": {
+    "radius_mm": 2.0,
+    "arc_back_mm": 2.0,
+    "lateral_max_mm": 1.0,
+    "target_branch": "brain_branch_137",
+    "topology_required": true,
+    "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+   },
+   "controller_cfg": {
+    "v_open": 7.0,
+    "v_open_max_s": 57.0,
+    "v_open_kappa": 0.85,
+    "v_creep_junction": 1.2,
+    "carina_roll_max_steps": 0,
+    "carina_v": 1.5,
+    "endgame_from_s": 111.0842232882729,
+    "endgame_exposure_min_mm": 10.0,
+    "endgame_cath_max_v": 3.0,
+    "endgame_min_step_gain_mm": 0.02,
+    "ego_push_v": 2.6,
+    "ego_push_v_hi": 2.8,
+    "ego_success_mm": 0.1,
+    "ego_max_cycles": 16,
+    "ego_no_response_stop": 4
+   },
+   "roll_total_rad": 20.248800000000017,
+   "entry_guard": {
+    "enabled": true,
+    "limits": {
+     "enter_depth_mm": 0.5,
+     "enter_steps": 3,
+     "max_jr_starts_per_junction": 6,
+     "max_jr_steps_per_junction": 160,
+     "no_progress_window": 80,
+     "no_progress_gain_mm": 0.5,
+     "no_progress_min_events": 2
+    },
+    "confirmed_junctions": [
+     "J1"
+    ],
+    "jr_starts": {
+     "J1": 0
+    },
+    "jr_steps": {
+     "J1": 0
+    },
+    "budget_stop_reason": null,
+    "monitor_final": {
+     "J1": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 66.82286466814588,
+      "target": "b156",
+      "competitors": [
+       "b155"
+      ]
+     },
+     "J2": {
+      "state": "transition",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 78.52821915521783,
+      "target": "b153",
+      "competitors": [
+       "b48"
+      ]
+     },
+     "J3": {
+      "state": "approach",
+      "cnt_target": 0,
+      "cnt_comp": 0,
+      "arc": 97.86154383616471,
+      "target": "b137",
+      "competitors": [
+       "b85"
+      ]
+     }
+    },
+    "n_entry_states": 151
+   },
+   "timing_step_wall_mean_s": 66.52026826605949,
+   "junctions": [
+    {
+     "name": "J1",
+     "junction_arc_mm": 66.82286466814588,
+     "target": "b156",
+     "sibling": "b155",
+     "competitors": [
+      "b155"
+     ],
+     "first_projection_cross": {
+      "step": 132,
+      "arc_mm": 67.30270012181299,
+      "lateral_mm": 0.7386376298166865,
+      "nearest": "b156",
+      "min_gap_mm": 0.01721983373986541
+     },
+     "sustained_entry": {
+      "index": 133,
+      "step": 133,
+      "arc_mm": 67.66373369632072,
+      "lateral_mm": 0.6505156445756778,
+      "d_target_mm": 0.6461,
+      "d_sibling_mm": 1.0491,
+      "lead_mm": 0.4029999999999999,
+      "consecutive_steps": 3,
+      "criterion": "lead>=0.15mm x3, after first cross"
+     },
+     "target_hold_steps": 55,
+     "target_max_arc_mm": 78.52821915521783,
+     "left_target_after": {
+      "step": 188,
+      "arc_mm": 78.52821915521783,
+      "nearest": "b48"
+     }
+    },
+    {
+     "name": "J2",
+     "junction_arc_mm": 78.52821915521783,
+     "target": "b153",
+     "sibling": "b48",
+     "competitors": [
+      "b48"
+     ],
+     "first_projection_cross": {
+      "step": 186,
+      "arc_mm": 78.52821915521783,
+      "lateral_mm": 0.8696671007240957,
+      "nearest": "b156",
+      "min_gap_mm": 0.00494453317068011
+     },
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    },
+    {
+     "name": "J3",
+     "junction_arc_mm": 97.86154383616471,
+     "target": "b137",
+     "sibling": "b85",
+     "competitors": [
+      "b85"
+     ],
+     "first_projection_cross": null,
+     "sustained_entry": null,
+     "target_hold_steps": 0,
+     "target_max_arc_mm": null,
+     "left_target_after": null
+    }
+   ]
+  }
+ },
+ "preflight_compare": {
+  "goal_branch131_v5": {
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0,
+    "note": "straight_length 与 key_points 由实际 WireRestShape 读出；spireDiameter=2*tip_radius、tip 段长度=length-straight_length 即实际预弯段"
+   },
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "n_active": 2,
+   "lcp_solver": {
+    "tolerance": 0.0001,
+    "maxIt": 3000,
+    "mu": 0.1,
+    "build_lcp": 0
+   },
+   "safety_layer": null,
+   "n_devices": 2,
+   "reference_path_length_mm": 99.70422382597008,
+   "goal_mm": [
+    85.1841,
+    126.9721,
+    45.4714
+   ]
+  },
+  "D2_goal_branch137": {
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0
+   },
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "n_collision_points": 3002,
+   "n_active": 2,
+   "lcp_solver": {
+    "tolerance": 0.0001,
+    "maxIt": 3000,
+    "mu": 0.1,
+    "build_lcp": 0
+   },
+   "safety_layer": null,
+   "n_devices": 2,
+   "reference_path_length_mm": 119.0842232882729,
+   "goal_mm": [
+    79.9097,
+    72.1461,
+    51.301
+   ]
+  }
+ }
+}

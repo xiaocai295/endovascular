@@ -1,0 +1,8 @@
+{
+ "name": "tal_j2_b137",
+ "psi": 1.32, "omega": 2.5, "push_v": 0.9, "push_steps": 5,
+ "release_v": -2.5, "release_steps_max": 8, "release_material_max_mm": 2.5,
+ "phase_max": 3, "max_steps": 100,
+ "confirm_frames": 4, "confirm_adv_mm": 0.20, "confirm_depth_mm": 1.0,
+ "support_enable": false
+}

@@ -1,0 +1,15 @@
+{
+ "name": "tal_v3_b137_full",
+ "psi": 1.32, "omega": 2.5, "push_v": 0.9, "push_steps": 5,
+ "release_v": -2.5, "release_steps_max": 8, "release_material_max_mm": 2.5,
+ "phase_max": 3, "max_steps": 140,
+ "confirm_frames": 4, "confirm_adv_mm": 0.20, "confirm_depth_mm": 1.0,
+ "confirm_v": 0.55, "confirm_push_steps": 3, "confirm_push_max": 2,
+ "comp_frames": 2, "err_enter_depth_mm": 0.55,
+ "exit_seg_material_mm": 2.5, "exit_segments_max": 4,
+ "exit_material_max_mm": 10.0, "exit_steps_max": 48,
+ "exit_depth_max_mm": 0.55, "exit_frames": 3, "exit_response_mm": 0.15,
+ "exit_adjust_max": 2, "exit_reentry_max": 1,
+ "cooldown_steps": 40,
+ "enter_tol": 0.10, "support_enable": false
+}
