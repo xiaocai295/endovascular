@@ -85,6 +85,13 @@ def load_path(branch_name: str, expect_sha: bool = True) -> Polyline:
         raise ValueError(f"参考路径形状非法: {arr.shape}")
     if str(e.get("units")) == "m":
         arr = arr * 1000.0
+    if not np.all(np.isfinite(arr)):
+        raise ValueError(f"参考路径含 NaN/Inf: {p}")
+    if len(arr) < 2:
+        raise ValueError(f"参考路径点数不足: {arr.shape}")
+    seg = np.linalg.norm(np.diff(arr, axis=0), axis=1)
+    if float(seg.min()) <= 1e-9:
+        raise ValueError(f"参考路径含重复点/零长度段: {p}")
     if np.linalg.norm(arr[-1] - np.asarray(e["goal_mm"], float)) > 2.0:
         raise ValueError("参考路径终点与 manifest goal 不一致")
     return Polyline(branch_name, arr, _arc_lengths(arr), _tangents(arr), _curvature(arr, _arc_lengths(arr)))

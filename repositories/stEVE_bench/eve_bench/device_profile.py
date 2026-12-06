@@ -64,6 +64,21 @@ def _deep_merge(dst: Dict[str, Any], src: Dict[str, Any]) -> None:
             dst[k] = copy.deepcopy(v)
 
 
+def _validate_override_keys(dst: Dict[str, Any], ov: Dict[str, Any],
+                            where: str) -> None:
+    """变体 override 的每个 key 都必须已存在于基础 profile（递归检查）。
+
+    防止拼写错误的新字段被静默写入，从而让"配置看起来生效、实际无人消费"。
+    """
+    for k, v in ov.items():
+        if k not in dst:
+            raise DeviceProfileError(f"变体覆盖了不存在的字段 {where}.{k}")
+        if isinstance(v, dict):
+            if not isinstance(dst[k], dict):
+                raise DeviceProfileError(f"变体字段类型不匹配 {where}.{k}")
+            _validate_override_keys(dst[k], v, f"{where}.{k}")
+
+
 def _apply_variant(prof: Dict[str, Any], name: str, variant: str) -> Dict[str, Any]:
     """把 profile.variants[variant] 的 overrides 合并进深拷贝后的 profile。
 
@@ -84,6 +99,11 @@ def _apply_variant(prof: Dict[str, Any], name: str, variant: str) -> Dict[str, A
             if sec not in dev:
                 raise DeviceProfileError(
                     f"变体 {name}.{variant} 覆盖了不存在的字段 {dev_name}.{sec}")
+            if not isinstance(sec_ov, dict):
+                raise DeviceProfileError(
+                    f"变体 {name}.{variant}.{dev_name}.{sec} 必须是对象")
+            _validate_override_keys(dev[sec], sec_ov,
+                                    f"{name}.{variant}.{dev_name}.{sec}")
             _deep_merge(dev[sec], sec_ov)
         sim = dev["simulation_geometry"]
         # 半径/角度被覆盖而 tip_length 未显式给出时，按弧长公式重算，

@@ -213,22 +213,16 @@
   }
  ],
  "dirty_files_this_round": [
-  "config/device_profile.json",
-  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py",
-  "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v32.py",
-  "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/tal_controller_v33.py",
-  "diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v32_accounting.py",
-  "diagnostics/dual_device_bifurcation_mechanism_v3/tests/test_v33_guide.py",
-  "diagnostics/practical_long_range_navigation_v3/controller_v3.py",
-  "launch_rl_train.sh",
-  "repositories/stEVE/eve/env.py",
-  "repositories/stEVE_bench/eve_bench/cerebrovascular.py",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py",
+  "diagnostics/engineering_consolidation_v1/FROZEN_BASELINE_CHECK.json",
+  "diagnostics/engineering_consolidation_v1/OFFLINE_TEST_RESULTS_consolidation.json",
+  "diagnostics/long_range_dual_nav_v5/runner_v5.py",
+  "diagnostics/multi_path_long_range_validation_v1/runner_mp.py",
+  "repositories/stEVE/eve/intervention/simulation/simulationmp.py",
   "repositories/stEVE_bench/eve_bench/device_profile.py",
-  "repositories/stEVE_bench/eve_bench/pathfollowing.py",
-  "repositories/stEVE_rl/eve_rl/agent/single.py",
-  "repositories/stEVE_rl/eve_rl/replaybuffer/replaybuffer.py",
-  "repositories/stEVE_training/training_scripts/MechanicalThrombectomy_train.py",
-  "train.sh"
+  "repositories/stEVE_bench/eve_bench/pathfinder.py"
  ],
  "note": "物理等价性=配置值/资产哈希一致；不表示已做真实物理重跑。历史产物 modified_by_this_round 必须全部为 false。"
 }

@@ -97,6 +97,13 @@ class ReferencePathFinder(Target):
             path = path * 1000.0
         elif path_unit != "mm":
             raise ValueError(f"path_unit 只支持 'm'/'mm'，实际 {path_unit!r}")
+        if not np.all(np.isfinite(path)):
+            raise ValueError(f"参考路径含 NaN/Inf: {path_file}")
+        if len(path) < 2:
+            raise ValueError(f"参考路径点数不足: {path.shape}: {path_file}")
+        _seg = np.linalg.norm(np.diff(path, axis=0), axis=1)
+        if float(_seg.min()) <= 1e-9:
+            raise ValueError(f"参考路径含重复点/零长度段: {path_file}")
         if not goal_at_end:
             path = path[::-1]
         # vessel 坐标系（mm），延迟到 reset 再转 tracking（此时 fluoroscopy.image_center 已就绪）
@@ -359,6 +366,8 @@ class ReferencePathSet(ReferencePathFinder):
             path = arr.astype(np.float64)
             if manifest_units == "m":
                 path = path * 1000.0
+            if not np.all(np.isfinite(path)):
+                raise ValueError(f"参考路径含 NaN/Inf: {p}")
             if goal_at_end:
                 expected = path[-1]
             else:

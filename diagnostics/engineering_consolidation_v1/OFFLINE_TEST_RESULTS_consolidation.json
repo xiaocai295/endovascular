@@ -45,7 +45,7 @@
    "id": "T04",
    "name": "resolved config 可复现且不修改历史 profile 语义",
    "status": "PASS",
-   "detail": "hash=8966ca52f69d n_sub=44"
+   "detail": "hash=aaab84599cfb n_sub=44"
   },
   {
    "id": "T04b",
@@ -159,7 +159,7 @@
    "id": "T24",
    "name": "run manifest 记录真实 HEAD/脏状态/源码哈希/结束原因",
    "status": "PASS",
-   "detail": "head=b4c1e6f9 dirty=['a.py']"
+   "detail": "head=037fb387 dirty=['a.py']"
   },
   {
    "id": "T25",

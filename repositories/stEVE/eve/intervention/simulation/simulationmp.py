@@ -61,6 +61,8 @@ class SimulationMP(Simulation):
 
         self._reset_count = 0
 
+        self._closed = False  # close() 后禁止 step/reset，避免静默重开或空转
+
         self.simulation_error = False
         self._error_reason: Optional[str] = None
 
@@ -92,9 +94,15 @@ class SimulationMP(Simulation):
         return self._rotations
 
     def close(self):
+        """幂等关闭；关闭后任何 step/reset 都必须显式失败，而不是静默空转。"""
+        if self._closed:
+            return
+        self._closed = True
         self._close_sofa_process()
 
     def step(self, action: np.ndarray, duration):
+        if self._closed:
+            raise RuntimeError("SimulationMP.step called after close()")
         # 超时/worker 死亡后禁止继续用旧状态“假装”推进：直接置错并让属性变 None。
         if self.simulation_error:
             return
@@ -104,6 +112,8 @@ class SimulationMP(Simulation):
         self._update_properties()
 
     def reset_devices(self):
+        if self._closed:
+            raise RuntimeError("SimulationMP.reset_devices called after close()")
         if self.simulation_error:
             return
         if self._task_queue is not None:
@@ -122,6 +132,8 @@ class SimulationMP(Simulation):
         vessel_visual_path: Optional[str] = None,
         seed: int = None,
     ):
+        if self._closed:
+            raise RuntimeError("SimulationMP.reset called after close()")
         if self._sofa_process is None:
             self._new_sofa_process()
         elif self._reset_count > 0 and self._reset_count % self.restart_n_resets == 0:

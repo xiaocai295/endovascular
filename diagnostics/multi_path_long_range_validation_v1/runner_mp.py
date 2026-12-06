@@ -112,6 +112,13 @@ def load_reference(task: dict, verify_sha: bool = True) -> Polyline:
         raise ValueError(f"参考路径形状非法: {arr.shape}")
     if str(rp.get("units")) == "m":
         arr = arr * 1000.0
+    if not np.all(np.isfinite(arr)):
+        raise ValueError(f"参考路径含 NaN/Inf: {p}")
+    if len(arr) < 2:
+        raise ValueError(f"参考路径点数不足: {arr.shape}")
+    _seg = np.linalg.norm(np.diff(arr, axis=0), axis=1)
+    if float(_seg.min()) <= 1e-9:
+        raise ValueError(f"参考路径含重复点/零长度段: {p}")
     s = _arc_lengths(arr)
     if abs(float(s[-1]) - float(rp["length_mm"])) > 1e-6:
         raise ValueError(f"参考路径长度不匹配: {s[-1]} != {rp['length_mm']}")

@@ -1,0 +1,1295 @@
+{
+ "schema": "physical_prefix_regression_v1",
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v3/runs/D2_goal",
+ "steps_requested": 10,
+ "seed": 0,
+ "tolerances": {
+  "xtips_mm": 1e-06,
+  "tip_pos_mm": 0.001,
+  "tangent": 0.001,
+  "arc_mm": 0.001,
+  "lateral_mm": 0.001,
+  "initial_rotation_rad": 1e-12,
+  "safety_gap_mm": 0.001
+ },
+ "started_at": "2026-12-06T01:18:00+0800",
+ "status": "failed",
+ "error": null,
+ "steps": [
+  {
+   "step": 1,
+   "wall_s": 42.92,
+   "action": [
+    [
+     7.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    1.0240000000000005,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    1.0240000000000005,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     57.156483686970546,
+     86.32068292380168,
+     6.196988716772803
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    57.156483686970546,
+    86.32068292380168,
+    6.196988716772803
+   ],
+   "tip_pos_diff_mm": [
+    58.7147395867783,
+    85.49409114515632
+   ],
+   "tip_tangent": [
+    [
+     -0.38726933338267694,
+     0.12371030447884722,
+     0.9136291501408478
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.38726933338267694,
+    0.12371030447884722,
+    0.9136291501408478
+   ],
+   "tangent_abs_diff": [
+    1.3008984835235247,
+    0.7265022752418704
+   ],
+   "arc_mm": [
+    0.2888979734218494,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    0.2888979734218494,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    0.11082664776216285,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.11082664776216285,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.8292950568959756,
+   "expected_min_surface_gap_mm": 1.8292950568959756,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 2,
+   "wall_s": 42.99,
+   "action": [
+    [
+     7.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    1.9479999999999964,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    1.9479999999999964,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     56.93225210782473,
+     86.2656120703865,
+     6.696252915754293
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    56.93225210782473,
+    86.2656120703865,
+    6.696252915754293
+   ],
+   "tip_pos_diff_mm": [
+    58.17303173738604,
+    85.4235990861488
+   ],
+   "tip_tangent": [
+    [
+     -0.4074269774668328,
+     -0.3185024994037511,
+     0.8558968488701221
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.4074269774668328,
+    -0.3185024994037511,
+    0.8558968488701221
+   ],
+   "tangent_abs_diff": [
+    1.2633238263369548,
+    1.1687150791244687
+   ],
+   "arc_mm": [
+    0.7362116748741321,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    0.7362116748741321,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    0.43677351094005235,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.43677351094005235,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.5937241111993963,
+   "expected_min_surface_gap_mm": 1.5937241111993963,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 3,
+   "wall_s": 43.26,
+   "action": [
+    [
+     7.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    2.8719999999999923,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    2.8719999999999923,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     56.674548379592636,
+     86.40809896313814,
+     7.318335760846642
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    56.674548379592636,
+    86.40809896313814,
+    7.318335760846642
+   ],
+   "tip_pos_diff_mm": [
+    57.62048033790694,
+    85.60608489629335
+   ],
+   "tip_tangent": [
+    [
+     -0.38409648454581086,
+     -0.5364514825549866,
+     0.7514583803672075
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.38409648454581086,
+    -0.5364514825549866,
+    0.7514583803672075
+   ],
+   "tangent_abs_diff": [
+    1.1355548649130183,
+    1.3866640622757043
+   ],
+   "arc_mm": [
+    1.414277665507958,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    1.414277665507958,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    0.5956891968167451,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.5956891968167451,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.4356709935777827,
+   "expected_min_surface_gap_mm": 1.4356709935777827,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 4,
+   "wall_s": 43.45,
+   "action": [
+    [
+     7.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    3.7959999999999883,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    3.7959999999999883,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     56.39462110741805,
+     86.66387533766931,
+     8.017767636879283
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    56.39462110741805,
+    86.66387533766931,
+    8.017767636879283
+   ],
+   "tip_pos_diff_mm": [
+    57.066169517197864,
+    85.93446873736342
+   ],
+   "tip_tangent": [
+    [
+     -0.36290246535293663,
+     -0.6379195833599554,
+     0.6792351623750212
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.36290246535293663,
+    -0.6379195833599554,
+    0.6792351623750212
+   ],
+   "tangent_abs_diff": [
+    1.042137627727958,
+    1.488132163080673
+   ],
+   "arc_mm": [
+    2.288578489666596,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    2.288578489666596,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    0.7052727889775406,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7052727889775406,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.3503453132632017,
+   "expected_min_surface_gap_mm": 1.3503453132632017,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 5,
+   "wall_s": 43.58,
+   "action": [
+    [
+     7.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    4.719999999999985,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    4.719999999999985,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     56.102681894801684,
+     86.97874162898314,
+     8.75850400716703
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    56.102681894801684,
+    86.97874162898314,
+    8.75850400716703
+   ],
+   "tip_pos_diff_mm": [
+    56.52258172239425,
+    86.34012285056605
+   ],
+   "tip_tangent": [
+    [
+     -0.34958381730341537,
+     -0.6866997834683207,
+     0.6373653285707762
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.34958381730341537,
+    -0.6866997834683207,
+    0.6373653285707762
+   ],
+   "tangent_abs_diff": [
+    0.9869491458741916,
+    1.5369123631890385
+   ],
+   "arc_mm": [
+    3.059132102466576,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    3.059132102466576,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    0.7429842070964336,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7429842070964336,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.2990358374158464,
+   "expected_min_surface_gap_mm": 1.2990358374158464,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 6,
+   "wall_s": 43.7,
+   "action": [
+    [
+     7.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    5.643999999999981,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    5.643999999999981,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     55.804471725643445,
+     87.32436081811713,
+     9.520781377190255
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    55.804471725643445,
+    87.32436081811713,
+    9.520781377190255
+   ],
+   "tip_pos_diff_mm": [
+    55.9971731489487,
+    86.78715964632943
+   ],
+   "tip_tangent": [
+    [
+     -0.342067835893063,
+     -0.7108807334463552,
+     0.6145227241219063
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.342067835893063,
+    -0.7108807334463552,
+    0.6145227241219063
+   ],
+   "tangent_abs_diff": [
+    0.9565905600149693,
+    1.5610933131670728
+   ],
+   "arc_mm": [
+    3.9670478079517966,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    4.055748437052827,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    0.745750687165339,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7404568088718348,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.26557548106068,
+   "expected_min_surface_gap_mm": 1.26557548106068,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 7,
+   "wall_s": 43.68,
+   "action": [
+    [
+     2.0,
+     1.5
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    5.907999999999991,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    5.907999999999991,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.200148315014487,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.200148315014487,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     55.59709450682359,
+     87.6114183975963,
+     10.15722330189425
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    55.59709450682359,
+    87.6114183975963,
+    10.15722330189425
+   ],
+   "tip_pos_diff_mm": [
+    55.58505940721721,
+    87.15983322840106
+   ],
+   "tip_tangent": [
+    [
+     -0.290450616977159,
+     -0.7247281212713723,
+     0.6248260472611995
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.290450616977159,
+    -0.7247281212713723,
+    0.6248260472611995
+   ],
+   "tangent_abs_diff": [
+    0.9152766642383585,
+    1.57494070099209
+   ],
+   "arc_mm": [
+    3.9670478079517966,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    4.7006544832442,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    1.0651334912331496,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7317364343237306,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.2445953417575495,
+   "expected_min_surface_gap_mm": 1.2445953417575495,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 8,
+   "wall_s": 43.79,
+   "action": [
+    [
+     2.0,
+     1.5
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    6.172000000000001,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    6.172000000000001,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.398148315014494,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.398148315014494,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     55.509195737938235,
+     87.81961461582637,
+     10.620202714831798
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    55.509195737938235,
+    87.81961461582637,
+    10.620202714831798
+   ],
+   "tip_pos_diff_mm": [
+    55.30809039094631,
+    87.43089989229794
+   ],
+   "tip_tangent": [
+    [
+     -0.18037027355308635,
+     -0.7228333424414096,
+     0.6670671056748074
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.18037027355308635,
+    -0.7228333424414096,
+    0.6670671056748074
+   ],
+   "tangent_abs_diff": [
+    0.8474373792278938,
+    1.5730459221621271
+   ],
+   "arc_mm": [
+    3.9670478079517966,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    5.195314174930625,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    1.4661534391891877,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7366461446331917,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.2513611737894361,
+   "expected_min_surface_gap_mm": 1.2513611737894361,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 9,
+   "wall_s": 44.04,
+   "action": [
+    [
+     7.0,
+     1.5
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    7.0959999999999965,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    7.0959999999999965,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.596148315014502,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.596148315014502,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     55.42360912795209,
+     88.07218695157717,
+     11.13885332444012
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    55.42360912795209,
+    88.07218695157717,
+    11.13885332444012
+   ],
+   "tip_pos_diff_mm": [
+    55.018807970384,
+    87.76060841014115
+   ],
+   "tip_tangent": [
+    [
+     -0.03977899564960891,
+     -0.6965178895724742,
+     0.7164359434105851
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    -0.03977899564960891,
+    -0.6965178895724742,
+    0.7164359434105851
+   ],
+   "tangent_abs_diff": [
+    0.7562149390601941,
+    1.5467304692931918
+   ],
+   "arc_mm": [
+    3.9670478079517966,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    5.747631707429504,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    1.9758497569055289,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7476702216167679,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.2693023082814359,
+   "expected_min_surface_gap_mm": 1.2693023082814359,
+   "safety_stopped": false,
+   "match": false
+  },
+  {
+   "step": 10,
+   "wall_s": 44.23,
+   "action": [
+    [
+     7.0,
+     1.5
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "xtips_mm": [
+    8.019999999999992,
+    0.0
+   ],
+   "expected_xtips_mm": [
+    8.019999999999992,
+    0.0
+   ],
+   "xtips_abs_diff_mm": [
+    0.0,
+    0.0
+   ],
+   "rotations_rad": [
+    4.794148315014509,
+    1.6951199159934145
+   ],
+   "expected_rotations_rad": [
+    4.794148315014509,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     55.291014094412276,
+     88.41525131504946,
+     11.795926742962575
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ],
+   "expected_tip_pos_mm": [
+    55.291014094412276,
+    88.41525131504946,
+    11.795926742962575
+   ],
+   "tip_pos_diff_mm": [
+    54.67209265392432,
+    88.20994647508057
+   ],
+   "tip_tangent": [
+    [
+     0.11404900415285284,
+     -0.6420811751753376,
+     0.7581059221093053
+    ],
+    [
+     -0.3300825309503963,
+     0.4101025384535226,
+     0.8502125797207176
+    ]
+   ],
+   "expected_tip_tangent": [
+    0.11404900415285284,
+    -0.6420811751753376,
+    0.7581059221093053
+   ],
+   "tangent_abs_diff": [
+    0.7561301793281904,
+    1.492293754896055
+   ],
+   "arc_mm": [
+    3.9670478079517966,
+    2.7349857887206133e-08
+   ],
+   "expected_arc_mm": [
+    6.569542497649986,
+    2.7349857887206133e-08
+   ],
+   "lateral_mm": [
+    2.6756579106815157,
+    6.461703095486876e-07
+   ],
+   "expected_lateral_mm": [
+    0.7222987397700721,
+    6.461703095486876e-07
+   ],
+   "safety_ok": true,
+   "min_surface_gap_mm": 1.2820224774665312,
+   "expected_min_surface_gap_mm": 1.2820224774665312,
+   "safety_stopped": false,
+   "match": false
+  }
+ ],
+ "pass": 1,
+ "fail": 10,
+ "resolved_config_summary": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "26de2901e0e03ac4b54f50e57082fe28d7d8fa046dbffd5a755134510675c720"
+ },
+ "device_actual": [
+  {
+   "name": "micro_guidewire",
+   "procedural": true,
+   "length_mm": 300.0,
+   "straight_length_mm": 298.7433629385641,
+   "tip_length_from_rest_shape_mm": 1.2566370614359244,
+   "tip_length_config_mm": 1.2566370614359172,
+   "spire_diameter_mm": 2.0,
+   "radius_mm": 0.1015,
+   "radius_extremity_mm": 0.1015,
+   "tip_outer_diameter_mm": 0.203,
+   "straight_outer_diameter_mm": 0.203,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_inner_diameter_mm": 0.0,
+   "young_modulus_kpa": 423600.0,
+   "young_modulus_extremity_kpa": 423600.0,
+   "mass_density": 6.45e-06,
+   "mass_density_extremity": 6.45e-06,
+   "poisson_ratio": 0.49,
+   "key_points_mm": [
+    0.0,
+    298.7433629385641,
+    300.0
+   ],
+   "num_edges_collis": [
+    2988,
+    13
+   ],
+   "density_of_beams": [
+    180,
+    2
+   ],
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  },
+  {
+   "name": "micro_catheter",
+   "procedural": true,
+   "length_mm": 300.0,
+   "straight_length_mm": 297.48672587712815,
+   "tip_length_from_rest_shape_mm": 2.5132741228718487,
+   "tip_length_config_mm": 15.0,
+   "spire_diameter_mm": 4.0,
+   "radius_mm": 0.25,
+   "radius_extremity_mm": 0.25,
+   "tip_outer_diameter_mm": 0.5,
+   "straight_outer_diameter_mm": 0.5,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_inner_diameter_mm": 0.0,
+   "young_modulus_kpa": 79400.0,
+   "young_modulus_extremity_kpa": 79400.0,
+   "mass_density": 2e-06,
+   "mass_density_extremity": 2e-06,
+   "poisson_ratio": 0.49,
+   "key_points_mm": [
+    0.0,
+    297.48672587712815,
+    300.0
+   ],
+   "num_edges_collis": [
+    2975,
+    26
+   ],
+   "density_of_beams": [
+    179,
+    4
+   ],
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  }
+ ],
+ "build_s": 8.21,
+ "initial": {
+  "xtips_mm": [
+   0.1,
+   0.0
+  ],
+  "rotations_rad": [
+   4.002148315014479,
+   1.6951199159934145
+  ],
+  "tip_pos_mm": [
+   [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   [
+    57.28,
+    86.3,
+    5.91
+   ]
+  ],
+  "expected": {
+   "xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "tip_pos_mm": [
+    [
+     57.279494410523384,
+     86.30053877489947,
+     5.911281300281373
+    ],
+    [
+     57.28,
+     86.3,
+     5.91
+    ]
+   ]
+  },
+  "safety": {
+   "ok": true,
+   "tol": 0.02,
+   "n_points": 3002,
+   "n_active": 2,
+   "n_inactive": 3000,
+   "xtips": [
+    0.1,
+    0.0
+   ],
+   "min_surface_gap": 1.8274542030647334,
+   "worst_point": [
+    57.27949441052341,
+    86.30053877489945,
+    5.911281300281374
+   ],
+   "worst_radius": 0.1015,
+   "worst_material_mm": 0.10000000000002274,
+   "worst_global_index": 3001,
+   "min_signed_clearance": 1.9289542030647333,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "sphere_query": {
+    "n_points": 2,
+    "n_ambiguity_checked": 0,
+    "n_ambiguous": 0,
+    "sign": {
+     "ratio_threshold": 0.5,
+     "n_face": 2,
+     "n_edge": 0,
+     "n_vertex": 0,
+     "n_degenerate": 0,
+     "n_ratio_below_threshold": 0,
+     "n_ray_inside": 0,
+     "n_ray_outside": 0,
+     "n_ray_undecided": 0,
+     "n_flipped_vs_face_normal": 0,
+     "elapsed_s": 0.0004611015319824219
+    }
+   },
+   "adjacent_spacing_max_mm": 0.0015386201169618663,
+   "adjacent_spacing_p95_mm": 0.0015386201169618663,
+   "material_gap_max_mm": 0.09666438934124244,
+   "near_wall_segments": 0,
+   "segment_total": 1,
+   "capsule_check": {
+    "status": "ok",
+    "min_gap": null,
+    "min_gap_old_slack": null,
+    "max_slack_mm": 0.0,
+    "curve_stretch": 1.9556825428300173,
+    "worst": null,
+    "violated_segments": [],
+    "n_segments_checked": 0,
+    "n_samples": 0,
+    "max_chord_deviation_bound_mm": 0.03222146311373257,
+    "step_mm": 0.02,
+    "sample_budget": {
+     "budget": 4000,
+     "configured_cap": 4000,
+     "hard_cap": 45015,
+     "n_segments": 1,
+     "theoretical_max_samples": 15,
+     "n_samples_used": 0,
+     "n_segments_checked": 0
+    }
+   },
+   "inactive_audit": {
+    "status": "ok",
+    "n_unique": 1,
+    "n_points": 3000,
+    "min_gap": 1.6788030153081588,
+    "max_radius": 0.25
+   },
+   "inactive_min_gap": 1.6788030153081588,
+   "inactive_n_unique": 1,
+   "inactive_max_radius": 0.25,
+   "inactive_violation": false,
+   "timing_s": {
+    "sphere": 0.0004761219024658203,
+    "capsule": 0.00047588348388671875,
+    "inactive": 0.0023729801177978516,
+    "total": 0.0036478042602539062
+   },
+   "sign_audit": {
+    "n_calls": 2,
+    "n_points": 3,
+    "n_face": 3,
+    "n_edge": 0,
+    "n_vertex": 0,
+    "n_degenerate": 0,
+    "n_ray_checked": 0,
+    "n_ray_inside": 0,
+    "n_ray_outside": 0,
+    "n_ray_undecided": 0,
+    "n_ambiguous": 0,
+    "n_flipped_vs_face_normal": 0,
+    "elapsed_s": 0.0007445812225341797,
+    "examples": []
+   },
+   "substep": 0,
+   "mapping_consistency": {
+    "max_abs_radius_diff": 0.0,
+    "n_radius_mismatch": 0,
+    "max_abs_xpl_diff_vs_python_reconstruction": 0.0,
+    "n_id_mismatch_vs_python": 0,
+    "n_active": 2,
+    "n_inactive": 3000
+   },
+   "tips": [
+    {
+     "device": "micro_guidewire",
+     "inserted_length_mm": 0.1,
+     "rest_tip_coordinate_mm": 300.0,
+     "tip_pos_mm": [
+      57.279494410523384,
+      86.30053877489947,
+      5.911281300281373
+     ],
+     "tip_tangent": [
+      -0.3304418905324827,
+      0.4087613817005218,
+      0.8507186901741368
+     ],
+     "beam": 0,
+     "bary": 1.0,
+     "beam_rest_length_mm": 0.10000000000002274,
+     "zero_insertion": false,
+     "tip_definition": "beam_interpolation",
+     "material_protrusion_vs_1_mm": 0.1,
+     "tip_spatial_distance_mm": 0.0014790637316250427
+    },
+    {
+     "device": "micro_catheter",
+     "inserted_length_mm": 0.0,
+     "rest_tip_coordinate_mm": 300.0,
+     "tip_pos_mm": [
+      57.28,
+      86.3,
+      5.91
+     ],
+     "tip_tangent": [
+      -0.3300825309503963,
+      0.4101025384535226,
+      0.8502125797207176
+     ],
+     "beam": -1,
+     "bary": 0.0,
+     "beam_rest_length_mm": 0.0,
+     "zero_insertion": true,
+     "tip_definition": "insertion_point",
+     "material_protrusion_vs_0_mm": -0.1,
+     "tip_spatial_distance_mm": 0.0014790637316250427
+    }
+   ]
+  },
+  "match": true
+ },
+ "reference_path": {
+  "file": "data/ica_paths/brain_ca_dfr/brain_branch_137_smoothed.npy",
+  "sha256": "4881773e79109f6b2486dd4bee86afc200c447c036c75e725ba0131eb0bbfad0",
+  "length_mm": 119.0842232882729
+ },
+ "stop_reason": "steps_completed",
+ "finished_at": "2026-12-06T01:25:24+0800",
+ "total_s": 444.7
+}

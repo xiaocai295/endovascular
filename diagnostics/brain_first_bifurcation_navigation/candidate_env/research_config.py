@@ -231,6 +231,9 @@ def resolve_research_config(
         try:
             from eve_bench.brain_assets import scene_paths  # noqa: WPS433
             sp = scene_paths(verify=True)
+            from eve_bench.brain_assets import load_manifest  # noqa: WPS433
+            man = load_manifest(verify=False)
+            amap = man["assets"]
             cfg["assets"] = {
                 "collision_mesh": str(sp["collision_mesh"]),
                 "visual_mesh": str(sp["visual_mesh"]),
@@ -239,12 +242,25 @@ def resolve_research_config(
                 "asset_manifest_sha256": str(sp["manifest_sha256"]),
                 "insertion_mm": list(map(float, sp["insertion_mm"])),
                 "insertion_direction": list(map(float, sp["insertion_direction"])),
+                "sha256": {
+                    "collision_mesh": amap["sofa_collision_obj"]["sha256"],
+                    "visual_mesh": amap["sofa_visual_obj"]["sha256"],
+                    "branches": amap["sofa_branches_json"]["sha256"],
+                },
+                "size_bytes": {
+                    "collision_mesh": int(amap["sofa_collision_obj"]["size_bytes"]),
+                    "visual_mesh": int(amap["sofa_visual_obj"]["size_bytes"]),
+                    "branches": int(amap["sofa_branches_json"]["size_bytes"]),
+                },
             }
         except Exception as exc:
             raise ResearchConfigError(
                 f"brain 资产校验失败（{type(exc).__name__}: {exc}）") from exc
 
-    cfg["config_hash"] = _canonical_hash(cfg)
+    # config_hash 只覆盖"配置"本身；资产是否被校验（assets 是否存在）
+    # 不能改变同一物理配置的哈希，否则 --verify-assets 会制造假的版本差异。
+    cfg["config_hash"] = _canonical_hash(
+        {k: v for k, v in cfg.items() if k != "assets"})
     return cfg
 
 
@@ -273,6 +289,50 @@ def build_research_scene(cfg: Dict[str, Any], seed: int):
         device_variant=cfg["device"]["variant"],
         safety_cls=safety_cls,
     )
+
+
+def describe_research_devices(cfg: Dict[str, Any]) -> list:
+    """构造（不启动 SOFA）并返回真实 WireRestShape 参数，用于 manifest 核验。"""
+    import sys
+
+    if str(_HERE) not in sys.path:
+        sys.path.insert(0, str(_HERE))
+    from scene import build_devices  # noqa: WPS433
+
+    devices, _ = build_devices(cfg["device"]["profile"], bool(cfg["wire_only"]),
+                               cfg["device"]["variant"])
+    out = []
+    for d in devices:
+        sd = d.sofa_device
+        out.append({
+            "name": str(d.name),
+            "procedural": bool(sd.is_a_procedural_shape),
+            "length_mm": float(sd.length),
+            "straight_length_mm": float(sd.straight_length),
+            "tip_length_from_rest_shape_mm": float(sd.length - sd.straight_length),
+            "tip_length_config_mm": float(cfg["devices"][d.name]["straight_tip_length_mm"]),
+            "spire_diameter_mm": float(sd.spire_diameter),
+            "radius_mm": float(sd.radius),
+            "radius_extremity_mm": float(sd.radius_extremity),
+            "tip_outer_diameter_mm": float(d.tip_outer_diameter),
+            "straight_outer_diameter_mm": float(d.straight_outer_diameter),
+            "tip_inner_diameter_mm": float(d.tip_inner_diameter),
+            "straight_inner_diameter_mm": float(d.straight_inner_diameter),
+            "young_modulus_kpa": float(sd.young_modulus),
+            "young_modulus_extremity_kpa": float(sd.young_modulus_extremity),
+            "mass_density": float(sd.mass_density),
+            "mass_density_extremity": float(sd.mass_density_extremity),
+            "poisson_ratio": float(sd.poisson_ratio),
+            "key_points_mm": [float(x) for x in sd.key_points],
+            "num_edges_collis": [int(x) for x in (
+                sd.num_edges_collis if isinstance(sd.num_edges_collis, (tuple, list))
+                else (sd.num_edges_collis,))],
+            "density_of_beams": [int(x) for x in (
+                sd.density_of_beams if isinstance(sd.density_of_beams, (tuple, list))
+                else (sd.density_of_beams,))],
+            "velocity_limit": [float(x) for x in d.velocity_limit],
+        })
+    return out
 
 
 def research_config_summary(cfg: Dict[str, Any]) -> Dict[str, Any]:

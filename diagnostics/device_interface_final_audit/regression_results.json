@@ -1,0 +1,95 @@
+{
+ "results": [
+  {
+   "name": "device_interface",
+   "kind": "offline",
+   "required": true,
+   "returncode": 0,
+   "duration_s": 1.7,
+   "pass": 18,
+   "fail": 0,
+   "not_run": 0,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/device_interface.log"
+  },
+  {
+   "name": "engineering_consolidation",
+   "kind": "offline",
+   "required": false,
+   "returncode": 0,
+   "duration_s": 2.1,
+   "pass": 28,
+   "fail": 0,
+   "not_run": 3,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/engineering_consolidation.log"
+  },
+  {
+   "name": "tal_v31",
+   "kind": "offline",
+   "required": true,
+   "returncode": 0,
+   "duration_s": 1.9,
+   "pass": 7,
+   "fail": 0,
+   "not_run": 0,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/tal_v31.log"
+  },
+  {
+   "name": "tal_v32",
+   "kind": "offline",
+   "required": true,
+   "returncode": 0,
+   "duration_s": 2.1,
+   "pass": 8,
+   "fail": 0,
+   "not_run": 0,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/tal_v32.log"
+  },
+  {
+   "name": "tal_v33",
+   "kind": "offline",
+   "required": true,
+   "returncode": 0,
+   "duration_s": 17.4,
+   "pass": 8,
+   "fail": 0,
+   "not_run": 0,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/tal_v33.log"
+  },
+  {
+   "name": "tal_v3_regression",
+   "kind": "offline",
+   "required": true,
+   "returncode": 0,
+   "duration_s": 6.5,
+   "pass": 23,
+   "fail": 0,
+   "not_run": 0,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/tal_v3_regression.log"
+  },
+  {
+   "name": "frozen_baseline",
+   "kind": "offline",
+   "required": true,
+   "returncode": 0,
+   "duration_s": 1.0,
+   "pass": 20,
+   "fail": 0,
+   "not_run": 0,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/frozen_baseline.log"
+  },
+  {
+   "name": "physical_prefix_D2",
+   "kind": "physical",
+   "required": true,
+   "returncode": 0,
+   "pass": 11,
+   "fail": 0,
+   "not_run": 0,
+   "duration_s": 445.3,
+   "log": "/data1/wangtao/lerobot_training/endovascular/diagnostics/device_interface_final_audit/logs/physical_prefix_run2.log"
+  }
+ ],
+ "exit_code": 0,
+ "generated_at": "2026-12-06T01:40:11+0800",
+ "note": "离线/Mock PASS 不等于真实物理验收；真实物理默认 NOT_RUN，需 --include-physics"
+}

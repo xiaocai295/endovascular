@@ -1250,7 +1250,9 @@ def main():
     ap.add_argument("--replay-max-mismatch-mm", type=float, default=0.30)
     ap.add_argument("--max-nav-steps", type=int, default=400)
     ap.add_argument("--max-wall-min", type=float, default=420.0)
-    ap.add_argument("--tip", default="A", choices=["A", "B", "C"])
+    # branch_131 成功基线（run_goal）使用 B 型尖端（R1.0/72°）。
+    # 默认值必须与已验证基线一致，避免不带 --tip 时静默退回 A 型（R2.0）。
+    ap.add_argument("--tip", default="B", choices=["A", "B", "C"])
     ap.add_argument("--mode", default="replay", choices=["replay", "cold"],
                     help="replay=回放 Round4 0-65 后接管；cold=从合法初始状态直接由控制器驱动")
     ap.add_argument("--carina-roll", type=int, default=2)

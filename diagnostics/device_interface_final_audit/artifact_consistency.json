@@ -1,0 +1,346 @@
+{
+ "schema": "artifact_consistency_v1",
+ "generated_at": "2026-12-06T01:39:34+0800",
+ "git_head": "b9bc1e303c2bce2a262d0a9af0e81c3f4c86a946",
+ "current_formal_config": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "26de2901e0e03ac4b54f50e57082fe28d7d8fa046dbffd5a755134510675c720"
+ },
+ "current_formal_devices": {
+  "micro_guidewire": {
+   "name": "micro_guidewire",
+   "procedural": true,
+   "length_mm": 300.0,
+   "straight_length_mm": 298.7433629385641,
+   "tip_length_from_rest_shape_mm": 1.2566370614359244,
+   "tip_length_config_mm": 1.2566370614359172,
+   "spire_diameter_mm": 2.0,
+   "radius_mm": 0.1015,
+   "radius_extremity_mm": 0.1015,
+   "tip_outer_diameter_mm": 0.203,
+   "straight_outer_diameter_mm": 0.203,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_inner_diameter_mm": 0.0,
+   "young_modulus_kpa": 423600.0,
+   "young_modulus_extremity_kpa": 423600.0,
+   "mass_density": 6.45e-06,
+   "mass_density_extremity": 6.45e-06,
+   "poisson_ratio": 0.49,
+   "key_points_mm": [
+    0.0,
+    298.7433629385641,
+    300.0
+   ],
+   "num_edges_collis": [
+    2988,
+    13
+   ],
+   "density_of_beams": [
+    180,
+    2
+   ],
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  },
+  "micro_catheter": {
+   "name": "micro_catheter",
+   "procedural": true,
+   "length_mm": 300.0,
+   "straight_length_mm": 297.48672587712815,
+   "tip_length_from_rest_shape_mm": 2.5132741228718487,
+   "tip_length_config_mm": 15.0,
+   "spire_diameter_mm": 4.0,
+   "radius_mm": 0.25,
+   "radius_extremity_mm": 0.25,
+   "tip_outer_diameter_mm": 0.5,
+   "straight_outer_diameter_mm": 0.5,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_inner_diameter_mm": 0.0,
+   "young_modulus_kpa": 79400.0,
+   "young_modulus_extremity_kpa": 79400.0,
+   "mass_density": 2e-06,
+   "mass_density_extremity": 2e-06,
+   "poisson_ratio": 0.49,
+   "key_points_mm": [
+    0.0,
+    297.48672587712815,
+    300.0
+   ],
+   "num_edges_collis": [
+    2975,
+    26
+   ],
+   "density_of_beams": [
+    179,
+    4
+   ],
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  }
+ },
+ "success_baselines": {
+  "branch_131": {
+   "dir": "diagnostics/long_range_dual_nav_v5/run_goal",
+   "files": {
+    "run_nav.json": {
+     "exists": true,
+     "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24"
+    },
+    "preflight.json": {
+     "exists": true,
+     "sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808"
+    },
+    "actions.csv": {
+     "exists": true,
+     "sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646"
+    },
+    "task_used.json": {
+     "exists": false,
+     "sha256": null
+    },
+    "run_meta.json": {
+     "exists": false,
+     "sha256": null
+    }
+   },
+   "arrived": true,
+   "stop_reason": "goal_reached",
+   "n_env_steps": 259,
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0,
+    "note": "straight_length 与 key_points 由实际 WireRestShape 读出；spireDiameter=2*tip_radius、tip 段长度=length-straight_length 即实际预弯段"
+   },
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "tip_variant": "B"
+  },
+  "branch_75": {
+   "dir": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75",
+   "files": {
+    "run_nav.json": {
+     "exists": true,
+     "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c"
+    },
+    "preflight.json": {
+     "exists": true,
+     "sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278"
+    },
+    "actions.csv": {
+     "exists": true,
+     "sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af"
+    },
+    "task_used.json": {
+     "exists": true,
+     "sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a"
+    },
+    "run_meta.json": {
+     "exists": true,
+     "sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5"
+    }
+   },
+   "arrived": true,
+   "stop_reason": "goal_reached",
+   "n_env_steps": 361,
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0
+   },
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "tip_variant": "B"
+  },
+  "branch_137_D2": {
+   "dir": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal",
+   "files": {
+    "run_nav.json": {
+     "exists": true,
+     "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6"
+    },
+    "preflight.json": {
+     "exists": true,
+     "sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432"
+    },
+    "actions.csv": {
+     "exists": true,
+     "sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e"
+    },
+    "task_used.json": {
+     "exists": true,
+     "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d"
+    },
+    "run_meta.json": {
+     "exists": true,
+     "sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617"
+    }
+   },
+   "arrived": true,
+   "stop_reason": "goal_reached",
+   "n_env_steps": 405,
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0
+   },
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "tip_variant": "B"
+  }
+ },
+ "device_meta_equal_to_current": {
+  "branch_131": true,
+  "branch_75": true,
+  "branch_137_D2": true
+ },
+ "physics_equal_across_success": true,
+ "initial_state_equal_across_success": true,
+ "assets": {
+  "collision_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+  "visual_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj",
+  "branches": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+  "asset_manifest": "/data1/wangtao/lerobot_training/endovascular/data/brain/asset_manifest.json",
+  "asset_manifest_sha256": "0742b55b8c64430e14462df559c57f7a521838f56619d311590eb19d3eaddea3",
+  "insertion_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "insertion_direction": [
+   -0.33,
+   0.41,
+   0.85
+  ],
+  "sha256": {
+   "collision_mesh": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "visual_mesh": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+   "branches": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88"
+  },
+  "size_bytes": {
+   "collision_mesh": 8711207,
+   "visual_mesh": 1688478,
+   "branches": 873315
+  }
+ },
+ "physical_prefix": {
+  "status": "ok",
+  "pass": 11,
+  "fail": 0,
+  "steps": 10,
+  "stop_reason": "steps_completed",
+  "total_s": 445.3,
+  "initial_match": true,
+  "max_xtips_diff_mm": 0.0,
+  "max_rotation_diff_rad": 0.0,
+  "max_tip_pos_diff_mm": 0.0,
+  "max_arc_diff_mm": 0.0,
+  "max_safety_gap_diff_mm": 0.0
+ },
+ "historical_artifacts_modified_this_round": [],
+ "verdict": {
+  "device_consistency_offline": "PASS",
+  "physical_prefix": "PASS",
+  "historical_artifacts_untouched": "PASS"
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "schema": "canonical_device_snapshot_v1",
+ "generated_at": "2026-12-06T01:39:32+0800",
+ "git_head": "b9bc1e303c2bce2a262d0a9af0e81c3f4c86a946",
+ "formal_config": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "26de2901e0e03ac4b54f50e57082fe28d7d8fa046dbffd5a755134510675c720"
+ },
+ "device_profile": {
+  "profile": "simplified_research_v1",
+  "variant": "wire_tip_b_v1",
+  "status": "research_baseline_unvalidated",
+  "base_status": "research_baseline_unvalidated",
+  "variant_note": "B 型自然预弯（R1.0 mm / 72 deg）的显式变体。branch_131 / branch_75 / branch_137 三条真实长程成功记录使用该几何；历史实现在 runner 中通过 apply_tip('B') 运行时覆盖 resolve_devices，本变体把同一覆盖改为静态、可解析、可审计的配置。只改导丝自然预弯几何，不改直径、长度、材料、刚度、摩擦、离散密度；不改变 simplified_research_v1 的历史语义。"
+ },
+ "devices_resolved": {
+  "micro_guidewire": {
+   "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+   "length_mm": 300.0,
+   "tip_length_mm": 1.2566370614359172,
+   "tip_radius_mm": 1.0,
+   "tip_angle_deg": 72.0,
+   "straight_tip_length_mm": 1.2566370614359172,
+   "tip_outer_diameter_mm": 0.203,
+   "straight_outer_diameter_mm": 0.203,
+   "young_modulus_tip_kpa": 423600.0,
+   "young_modulus_straight_kpa": 423600.0,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6
+  },
+  "micro_catheter": {
+   "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+   "length_mm": 300.0,
+   "tip_length_mm": 2.5132741228718345,
+   "tip_radius_mm": 2.0,
+   "tip_angle_deg": 72.0,
+   "straight_tip_length_mm": 15.0,
+   "tip_outer_diameter_mm": 0.5,
+   "straight_outer_diameter_mm": 0.5,
+   "young_modulus_tip_kpa": 79400.0,
+   "young_modulus_straight_kpa": 79400.0,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6
+  }
+ },
+ "devices_actual_sofa": [
+  {
+   "name": "micro_guidewire",
+   "procedural": true,
+   "length_mm": 300.0,
+   "straight_length_mm": 298.7433629385641,
+   "tip_length_from_rest_shape_mm": 1.2566370614359244,
+   "tip_length_config_mm": 1.2566370614359172,
+   "spire_diameter_mm": 2.0,
+   "radius_mm": 0.1015,
+   "radius_extremity_mm": 0.1015,
+   "tip_outer_diameter_mm": 0.203,
+   "straight_outer_diameter_mm": 0.203,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_inner_diameter_mm": 0.0,
+   "young_modulus_kpa": 423600.0,
+   "young_modulus_extremity_kpa": 423600.0,
+   "mass_density": 6.45e-06,
+   "mass_density_extremity": 6.45e-06,
+   "poisson_ratio": 0.49,
+   "key_points_mm": [
+    0.0,
+    298.7433629385641,
+    300.0
+   ],
+   "num_edges_collis": [
+    2988,
+    13
+   ],
+   "density_of_beams": [
+    180,
+    2
+   ],
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  },
+  {
+   "name": "micro_catheter",
+   "procedural": true,
+   "length_mm": 300.0,
+   "straight_length_mm": 297.48672587712815,
+   "tip_length_from_rest_shape_mm": 2.5132741228718487,
+   "tip_length_config_mm": 15.0,
+   "spire_diameter_mm": 4.0,
+   "radius_mm": 0.25,
+   "radius_extremity_mm": 0.25,
+   "tip_outer_diameter_mm": 0.5,
+   "straight_outer_diameter_mm": 0.5,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_inner_diameter_mm": 0.0,
+   "young_modulus_kpa": 79400.0,
+   "young_modulus_extremity_kpa": 79400.0,
+   "mass_density": 2e-06,
+   "mass_density_extremity": 2e-06,
+   "poisson_ratio": 0.49,
+   "key_points_mm": [
+    0.0,
+    297.48672587712815,
+    300.0
+   ],
+   "num_edges_collis": [
+    2975,
+    26
+   ],
+   "density_of_beams": [
+    179,
+    4
+   ],
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  }
+ ],
+ "safety_radii_mm": {
+  "micro_guidewire": {
+   "radius": 0.1015,
+   "radius_extremity": 0.1015
+  },
+  "micro_catheter": {
+   "radius": 0.25,
+   "radius_extremity": 0.25
+  }
+ },
+ "physics": {
+  "profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_simulation_s": 0.003,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "vessel_both_side": false,
+  "status": "research_baseline_unvalidated"
+ },
+ "safety": {
+  "backend": "VesselSafetyV4",
+  "module": "vessel_safety_v4",
+  "class": "VesselSafetyV4",
+  "tol_mm": 0.02,
+  "step_mm": 0.02
+ },
+ "action": {
+  "duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "rounding": "int(duration/dt) truncation (historical semantics, unchanged)"
+ },
+ "assets": {
+  "collision_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+  "visual_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj",
+  "branches": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+  "asset_manifest": "/data1/wangtao/lerobot_training/endovascular/data/brain/asset_manifest.json",
+  "asset_manifest_sha256": "0742b55b8c64430e14462df559c57f7a521838f56619d311590eb19d3eaddea3",
+  "insertion_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "insertion_direction": [
+   -0.33,
+   0.41,
+   0.85
+  ],
+  "sha256": {
+   "collision_mesh": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "visual_mesh": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+   "branches": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88"
+  },
+  "size_bytes": {
+   "collision_mesh": 8711207,
+   "visual_mesh": 1688478,
+   "branches": 873315
+  }
+ },
+ "sources": {
+  "config/device_profile.json": "085b2bbe51fefd46638b1d062b415398b67a337341425f8fd68c0b96f226d789",
+  "repositories/stEVE_bench/eve_bench/device_profile.py": "0d7008e4c27524aea1c2cf2c510524d3a2fdaefdc486442aeacc5e9e2beb683c",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py": "d6dac38878f8a84031cc9f9c0ee72ac4b64dd5594d11f7e6e15f637237334cc1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v2.py": "8e5e0229e6ac1e161e7557c9a09a8e88a5fe387507267a3b4099f8f25758f1c1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v3.py": "1b9e87e7d80d56aded9f0575a8517b985f856d95eb92b499fbc9936c97062b1f",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44"
+ },
+ "plugins": {
+  "sofa_root": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux",
+  "sofa_version": "23.06.00",
+  "sofa_root_exists": true,
+  "beamadapter_lib": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so",
+  "beamadapter_lib_exists": true,
+  "diagnostic_plugin": "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so",
+  "diagnostic_plugin_exists": true,
+  "beamadapter_lib_sha256": "8fd88f1b86b5a430c53ef50954a97889bc1de79a35cd2237ee9cbda18c9f7b4e",
+  "diagnostic_plugin_sha256": "5478ae5bf0b31ea068b149a2ba5efb7818979f04ce0aa25998b4b56c36187573"
+ },
+ "config_hash": "26de2901e0e03ac4b54f50e57082fe28d7d8fa046dbffd5a755134510675c720",
+ "success_baselines": {
+  "branch_131_run_goal": {
+   "file": "diagnostics/long_range_dual_nav_v5/run_goal/run_nav.json",
+   "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "devices": {
+    "micro_guidewire": {
+     "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+     "length": 300.0,
+     "tip_length": 1.2566370614359172,
+     "tip_radius": 1.0,
+     "tip_angle_rad": 1.2566370614359172,
+     "straight_tip_length": 1.2566370614359172,
+     "tip_outer_diameter": 0.203,
+     "straight_outer_diameter": 0.203,
+     "tip_inner_diameter": 0.0,
+     "straight_inner_diameter": 0.0,
+     "young_modulus_tip": 423600.0,
+     "young_modulus_straight": 423600.0,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    },
+    "micro_catheter": {
+     "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+     "length": 300.0,
+     "tip_length": 2.5132741228718345,
+     "tip_radius": 2.0,
+     "tip_angle_rad": 1.2566370614359172,
+     "straight_tip_length": 15.0,
+     "tip_outer_diameter": 0.5,
+     "straight_outer_diameter": 0.5,
+     "tip_inner_diameter": 0.0,
+     "straight_inner_diameter": 0.0,
+     "young_modulus_tip": 79400.0,
+     "young_modulus_straight": 79400.0,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    }
+   },
+   "arrived": true,
+   "steps": 259
+  },
+  "branch_75_C_branch_75": {
+   "file": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75/run_nav.json",
+   "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+   "devices": {
+    "micro_guidewire": {
+     "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+     "length": 300.0,
+     "tip_length": 1.2566370614359172,
+     "tip_radius": 1.0,
+     "tip_angle_rad": 1.2566370614359172,
+     "straight_tip_length": 1.2566370614359172,
+     "tip_outer_diameter": 0.203,
+     "straight_outer_diameter": 0.203,
+     "tip_inner_diameter": 0.0,
+     "straight_inner_diameter": 0.0,
+     "young_modulus_tip": 423600.0,
+     "young_modulus_straight": 423600.0,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    },
+    "micro_catheter": {
+     "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+     "length": 300.0,
+     "tip_length": 2.5132741228718345,
+     "tip_radius": 2.0,
+     "tip_angle_rad": 1.2566370614359172,
+     "straight_tip_length": 15.0,
+     "tip_outer_diameter": 0.5,
+     "straight_outer_diameter": 0.5,
+     "tip_inner_diameter": 0.0,
+     "straight_inner_diameter": 0.0,
+     "young_modulus_tip": 79400.0,
+     "young_modulus_straight": 79400.0,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    }
+   },
+   "arrived": true,
+   "steps": 361
+  },
+  "branch_137_D2_goal": {
+   "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/run_nav.json",
+   "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+   "devices": {
+    "micro_guidewire": {
+     "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+     "length": 300.0,
+     "tip_length": 1.2566370614359172,
+     "tip_radius": 1.0,
+     "tip_angle_rad": 1.2566370614359172,
+     "straight_tip_length": 1.2566370614359172,
+     "tip_outer_diameter": 0.203,
+     "straight_outer_diameter": 0.203,
+     "tip_inner_diameter": 0.0,
+     "straight_inner_diameter": 0.0,
+     "young_modulus_tip": 423600.0,
+     "young_modulus_straight": 423600.0,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    },
+    "micro_catheter": {
+     "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+     "length": 300.0,
+     "tip_length": 2.5132741228718345,
+     "tip_radius": 2.0,
+     "tip_angle_rad": 1.2566370614359172,
+     "straight_tip_length": 15.0,
+     "tip_outer_diameter": 0.5,
+     "straight_outer_diameter": 0.5,
+     "tip_inner_diameter": 0.0,
+     "straight_inner_diameter": 0.0,
+     "young_modulus_tip": 79400.0,
+     "young_modulus_straight": 79400.0,
+     "collis_edges_per_mm_tip": 10.0,
+     "collis_edges_per_mm_straight": 10.0,
+     "beams_per_mm_tip": 1.4,
+     "beams_per_mm_straight": 0.6
+    }
+   },
+   "arrived": true,
+   "steps": 405
+  }
+ },
+ "equivalence_to_D2_goal": {
+  "device_meta_equal": true,
+  "note": "当前解析/实际 JShaped 参数与 D2_goal run_nav meta 逐字段一致"
+ },
+ "limitations": [
+  "WireRestShape 实心梁近似：inner_radius 字段未传入 Adapter",
+  "双器械共享一根 BeamAdapter 梁（单 DOF 链），无显式管内接触",
+  "JShaped 实际 tip 长度 = R*theta；straight_tip_length 仅 Straight 模式使用",
+  "等效 E 为 E*d^4 折算值，非实测材料常数"
+ ]
+}

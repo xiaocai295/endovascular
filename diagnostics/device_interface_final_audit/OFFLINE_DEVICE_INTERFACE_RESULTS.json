@@ -1,0 +1,117 @@
+{
+ "summary": {
+  "pass": 18,
+  "fail": 0,
+  "not_run": 0
+ },
+ "checks": [
+  {
+   "id": "T01",
+   "name": "三条成功基线与当前 B 型配置逐字段一致",
+   "status": "PASS",
+   "detail": "['branch_137_D2=same', 'branch_131=same', 'branch_75=same'] resolved_match=True"
+  },
+  {
+   "id": "T01b",
+   "name": "JShaped 实际 tip 长度由 R·θ 决定，配置 straight_tip_length 不参与",
+   "status": "PASS",
+   "detail": "wire=1.2566 cath_shape=2.5133 cath_cfg=15.0000"
+  },
+  {
+   "id": "T02-A",
+   "name": "apply_tip('A') 兼容性",
+   "status": "PASS",
+   "detail": "tip_radius=2.0"
+  },
+  {
+   "id": "T02-B",
+   "name": "apply_tip('B') 兼容性",
+   "status": "PASS",
+   "detail": "tip_radius=1.0"
+  },
+  {
+   "id": "T02-C",
+   "name": "apply_tip('C') 兼容性",
+   "status": "PASS",
+   "detail": "tip_radius=20.0"
+  },
+  {
+   "id": "T03",
+   "name": "变体未知字段（拼写错误）被拒绝",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "T04",
+   "name": "mirage_marathon_v1 + sphere_line 非法配对拒绝",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "T05",
+   "name": "动作/物理单位与安全半径与 SOFA 几何一致",
+   "status": "PASS",
+   "detail": "44/0.132s radii=(0.1015, 0.1015)/(0.25, 0.25) vel=[(40.0, 3.14), (40.0, 3.14)]"
+  },
+  {
+   "id": "T05b",
+   "name": "config_hash 不随资产校验开关变化（避免假版本差异）",
+   "status": "PASS",
+   "detail": "hash=aaab84599cfb"
+  },
+  {
+   "id": "T06",
+   "name": "runner 参考路径拒绝 NaN/重复点/错误哈希/长度/起点",
+   "status": "PASS",
+   "detail": "{'valid': True, 'nan': False, 'dup': False, 'bad_sha': False, 'bad_len': False, 'bad_start': False}"
+  },
+  {
+   "id": "T07",
+   "name": "训练路径入口拒绝 NaN/重复点/空路径（单路径与集合）",
+   "status": "PASS",
+   "detail": "{'nan': True, 'dup': True, 'empty': True, 'set_nan': True}"
+  },
+  {
+   "id": "T07b",
+   "name": "非法分支 ID 被拒绝",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "T08",
+   "name": "SimulationMP close 幂等，关闭后 step/reset 显式失败",
+   "status": "PASS",
+   "detail": "step=True reset=True"
+  },
+  {
+   "id": "T09",
+   "name": "安全锁存后 SofaBeamAdapter.step 硬停止",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "T10",
+   "name": "MonoPlaneStatic.step 不捕获/吞掉物理异常",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "T11",
+   "name": "research_entry 初始化失败也写 manifest 并记录原因",
+   "status": "PASS",
+   "detail": "rc=4 status=failed reason=exception:DeviceProfileError"
+  },
+  {
+   "id": "T12",
+   "name": "research_entry 成功 manifest 含实际器械/任务/配置哈希",
+   "status": "PASS",
+   "detail": "rc=0 status=ok"
+  },
+  {
+   "id": "T13",
+   "name": "测试总入口在 FAIL/NOT_RUN 时返回非零退出码",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}
