@@ -1,0 +1,527 @@
+{
+ "schema": "artifact_consistency_v2",
+ "generated_at": "2026-12-06T13:52:54+0800",
+ "git_head": "e719e0a6636df061342c8a1adecfd182dc72f8f3",
+ "current_formal_config": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ },
+ "current_formal_devices": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617",
+ "success_baselines": {
+  "branch_131": {
+   "dir": "diagnostics/long_range_dual_nav_v5/run_goal",
+   "files": {
+    "run_nav.json": {
+     "exists": true,
+     "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24"
+    },
+    "preflight.json": {
+     "exists": true,
+     "sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808"
+    },
+    "actions.csv": {
+     "exists": true,
+     "sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646"
+    },
+    "task_used.json": {
+     "exists": false,
+     "sha256": null
+    },
+    "run_meta.json": {
+     "exists": false,
+     "sha256": null
+    }
+   },
+   "arrived": true,
+   "stop_reason": "goal_reached",
+   "n_env_steps": 259,
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0,
+    "note": "straight_length 与 key_points 由实际 WireRestShape 读出；spireDiameter=2*tip_radius、tip 段长度=length-straight_length 即实际预弯段"
+   },
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "tip_variant": "B"
+  },
+  "branch_75": {
+   "dir": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75",
+   "files": {
+    "run_nav.json": {
+     "exists": true,
+     "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c"
+    },
+    "preflight.json": {
+     "exists": true,
+     "sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278"
+    },
+    "actions.csv": {
+     "exists": true,
+     "sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af"
+    },
+    "task_used.json": {
+     "exists": true,
+     "sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a"
+    },
+    "run_meta.json": {
+     "exists": true,
+     "sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5"
+    }
+   },
+   "arrived": true,
+   "stop_reason": "goal_reached",
+   "n_env_steps": 361,
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0
+   },
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "tip_variant": "B"
+  },
+  "branch_137_D2": {
+   "dir": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal",
+   "files": {
+    "run_nav.json": {
+     "exists": true,
+     "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6"
+    },
+    "preflight.json": {
+     "exists": true,
+     "sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432"
+    },
+    "actions.csv": {
+     "exists": true,
+     "sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e"
+    },
+    "task_used.json": {
+     "exists": true,
+     "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d"
+    },
+    "run_meta.json": {
+     "exists": true,
+     "sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617"
+    }
+   },
+   "arrived": true,
+   "stop_reason": "goal_reached",
+   "n_env_steps": 405,
+   "initial_xtips_mm": [
+    0.1,
+    0.0
+   ],
+   "initial_rotations_rad": [
+    4.002148315014479,
+    1.6951199159934145
+   ],
+   "effective_tip_geometry": {
+    "straight_length_mm": 298.7433629385641,
+    "key_points": [
+     0.0,
+     298.7433629385641,
+     300.0
+    ],
+    "num_edges_collis": [
+     2988,
+     13
+    ],
+    "tip_length_mm_from_wire_rest_shape": 1.2566370614359244,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "free_sagitta_mm": 0.6909830056250525,
+    "rest_curvature_1_per_mm": 1.0
+   },
+   "physics": {
+    "collision_model": "sphere_line",
+    "contact_distance_mm": 0.02,
+    "alarm_distance_mm": 0.5,
+    "dt_simulation_s": 0.003,
+    "friction": 0.1,
+    "lcp_build": false,
+    "lcp_max_iterations": 3000,
+    "vessel_both_side": false
+   },
+   "tip_variant": "B"
+  }
+ },
+ "device_meta_equal_to_current": {
+  "branch_131": true,
+  "branch_75": true,
+  "branch_137_D2": true
+ },
+ "physics_equal_across_success": true,
+ "initial_state_equal_across_success": true,
+ "assets": {
+  "collision_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+  "visual_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj",
+  "branches": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+  "asset_manifest": "/data1/wangtao/lerobot_training/endovascular/data/brain/asset_manifest.json",
+  "asset_manifest_sha256": "0742b55b8c64430e14462df559c57f7a521838f56619d311590eb19d3eaddea3",
+  "insertion_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "insertion_direction": [
+   -0.33,
+   0.41,
+   0.85
+  ],
+  "sha256": {
+   "collision_mesh": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "visual_mesh": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+   "branches": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88"
+  },
+  "size_bytes": {
+   "collision_mesh": 8711207,
+   "visual_mesh": 1688478,
+   "branches": 873315
+  }
+ },
+ "physical_prefix": {
+  "source": "diagnostics/interface_residual_closure_v1/evidence/PHYSICAL_PREFIX_RESULT_round1.json",
+  "schema": "physical_prefix_regression_v1",
+  "status": "ok",
+  "pass": 11,
+  "fail": 0,
+  "steps": 10,
+  "stop_reason": "steps_completed",
+  "total_s": 445.3,
+  "initial_match": true,
+  "max_xtips_diff_mm": 0.0,
+  "max_rotation_diff_rad": 0.0,
+  "max_tip_pos_diff_mm": 0.0,
+  "max_arc_diff_mm": 0.0,
+  "max_safety_gap_diff_mm": 0.0
+ },
+ "physical_prefix_evidence": {
+  "kind": "legacy_v1",
+  "strict_v2_status": "UNVERIFIED",
+  "reason": "上一轮 v1 结果缺少逐子步安全记录、n_substeps 与 physical_config_hash，不能作为严格 v2 PASS"
+ },
+ "historical_artifacts": {
+  "branch_131": {
+   "run_nav.json": {
+    "exists": true,
+    "tracked": true,
+    "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+    "expected_sha256": null,
+    "head_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "preflight.json": {
+    "exists": true,
+    "tracked": true,
+    "sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808",
+    "expected_sha256": null,
+    "head_sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808",
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "actions.csv": {
+    "exists": true,
+    "tracked": true,
+    "sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646",
+    "expected_sha256": null,
+    "head_sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646",
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "task_used.json": {
+    "exists": false,
+    "tracked": false,
+    "sha256": null,
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "NOT_RECORDED"
+   },
+   "run_meta.json": {
+    "exists": false,
+    "tracked": false,
+    "sha256": null,
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "NOT_RECORDED"
+   }
+  },
+  "branch_75": {
+   "run_nav.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "UNVERIFIED"
+   },
+   "preflight.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278",
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "UNVERIFIED"
+   },
+   "actions.csv": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af",
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "UNVERIFIED"
+   },
+   "task_used.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a",
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "UNVERIFIED"
+   },
+   "run_meta.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5",
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "UNVERIFIED"
+   }
+  },
+  "branch_137_D2": {
+   "run_nav.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+    "expected_sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "preflight.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432",
+    "expected_sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432",
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "actions.csv": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e",
+    "expected_sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e",
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "task_used.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+    "expected_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "OK"
+   },
+   "run_meta.json": {
+    "exists": true,
+    "tracked": false,
+    "sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617",
+    "expected_sha256": null,
+    "head_sha256": null,
+    "staged": false,
+    "unstaged": false,
+    "integrity": "UNVERIFIED"
+   }
+  }
+ },
+ "archive_readiness": {
+  "branch_131": {
+   "dir": "diagnostics/long_range_dual_nav_v5/run_goal",
+   "required_present": {
+    "run_nav.json": true,
+    "preflight.json": true,
+    "actions.csv": true
+   },
+   "optional_present": {
+    "task_used.json": false,
+    "run_meta.json": false,
+    "safety_trace.csv": true,
+    "versions.json": false
+   },
+   "missing_required": [],
+   "not_recorded_optional": [
+    "task_used.json",
+    "run_meta.json",
+    "versions.json"
+   ]
+  },
+  "branch_75": {
+   "dir": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75",
+   "required_present": {
+    "run_nav.json": true,
+    "preflight.json": true,
+    "actions.csv": true
+   },
+   "optional_present": {
+    "task_used.json": true,
+    "run_meta.json": true,
+    "safety_trace.csv": true,
+    "versions.json": false
+   },
+   "missing_required": [],
+   "not_recorded_optional": [
+    "versions.json"
+   ]
+  },
+  "branch_137_D2": {
+   "dir": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal",
+   "required_present": {
+    "run_nav.json": true,
+    "preflight.json": true,
+    "actions.csv": true
+   },
+   "optional_present": {
+    "task_used.json": true,
+    "run_meta.json": true,
+    "safety_trace.csv": true,
+    "versions.json": true
+   },
+   "missing_required": [],
+   "not_recorded_optional": []
+  }
+ },
+ "integrity_summary": {
+  "modified": [],
+  "missing": [],
+  "unverified": [
+   "branch_137_D2/run_meta.json",
+   "branch_75/actions.csv",
+   "branch_75/preflight.json",
+   "branch_75/run_meta.json",
+   "branch_75/run_nav.json",
+   "branch_75/task_used.json"
+  ],
+  "dirty_files_tracked": [
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py",
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py",
+   "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py",
+   "diagnostics/device_interface_final_audit/OFFLINE_DEVICE_INTERFACE_RESULTS.json",
+   "diagnostics/device_interface_final_audit/regression_results.json",
+   "diagnostics/device_interface_final_audit/tests/test_device_interface.py",
+   "diagnostics/device_interface_final_audit/tools/artifact_consistency.py",
+   "diagnostics/device_interface_final_audit/tools/run_all_tests.py",
+   "diagnostics/engineering_consolidation_v1/FROZEN_BASELINE_CHECK.json",
+   "diagnostics/engineering_consolidation_v1/OFFLINE_TEST_RESULTS_consolidation.json",
+   "diagnostics/engineering_consolidation_v1/tests/test_consolidation.py",
+   "diagnostics/engineering_consolidation_v1/tools/frozen_baseline_check.py",
+   "diagnostics/multi_path_long_range_validation_v1/runner_mp.py",
+   "repositories/stEVE/eve/intervention/simulation/simulationmp.py",
+   "repositories/stEVE_bench/eve_bench/device_profile.py"
+  ],
+  "all_present": true,
+  "all_unchanged": true
+ },
+ "verdict": {
+  "device_consistency_offline": "PASS",
+  "physical_prefix": "PASS",
+  "historical_artifacts_untouched": "PASS",
+  "historical_artifacts_verifiable": "UNVERIFIED",
+  "all_required_present": "PASS"
+ }
+}

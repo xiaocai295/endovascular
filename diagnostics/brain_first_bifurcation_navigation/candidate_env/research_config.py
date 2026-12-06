@@ -61,6 +61,11 @@ _SOURCE_FILES = (
     "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py",
 )
 
+# 只进入 implementation_hash、不进入兼容 config_hash 的执行期源码。
+_IMPLEMENTATION_FILES = _SOURCE_FILES + (
+    "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py",
+)
+
 
 class ResearchConfigError(RuntimeError):
     pass
@@ -78,6 +83,58 @@ def _canonical_hash(d: Dict[str, Any]) -> str:
     raw = json.dumps(d, ensure_ascii=False, sort_keys=True,
                      separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+# 物理指纹只包含"器械 + 物理 + 安全 + 离散"这些固定资产；
+# 不含随机种子、控制器、服务器绝对路径与源码/插件哈希。
+_PHYSICAL_KEYS = ("schema", "device", "devices", "physics", "wire_only")
+
+
+def physical_config_payload(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    safety = cfg.get("safety") or {}
+    action = cfg.get("action") or {}
+    return {
+        "schema": cfg.get("schema"),
+        "device": cfg.get("device"),
+        "devices": cfg.get("devices"),
+        "physics": cfg.get("physics"),
+        "safety": {
+            "backend": safety.get("backend"),
+            "module": safety.get("module"),
+            "class": safety.get("class"),
+            "tol_mm": safety.get("tol_mm"),
+            "step_mm": safety.get("step_mm"),
+        },
+        "discretization": {
+            "duration_requested_s": action.get("duration_requested_s"),
+            "n_substeps": action.get("n_substeps"),
+            "duration_effective_s": action.get("duration_effective_s"),
+            "rounding": action.get("rounding"),
+        },
+        "wire_only": bool(cfg.get("wire_only", False)),
+    }
+
+
+def implementation_payload(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """实际参与执行的源码/插件内容指纹（只用相对路径与内容哈希）。"""
+    plugins = cfg.get("plugins") or {}
+    return {
+        "schema": cfg.get("schema"),
+        "sources": dict(sorted((cfg.get("implementation_sources")
+                                or cfg.get("sources") or {}).items())),
+        "plugins": {
+            "sofa_version": plugins.get("sofa_version"),
+            "beamadapter_lib_sha256": plugins.get("beamadapter_lib_sha256"),
+            "diagnostic_plugin_sha256": plugins.get("diagnostic_plugin_sha256"),
+        },
+    }
+
+
+def run_config_payload(cfg: Dict[str, Any], **extra: Any) -> Dict[str, Any]:
+    """运行参数指纹：种子与调用方显式传入的控制器/执行参数。"""
+    payload = {"seed": cfg.get("seed")}
+    payload.update({k: v for k, v in extra.items() if v is not None})
+    return payload
 
 
 def _import_device_profile():
@@ -130,12 +187,27 @@ def resolve_research_config(
     action_duration_s: float = ACTION_DURATION_REQUESTED_S,
     seed: Optional[int] = None,
     verify_assets: bool = False,
+    allow_diagnostic_devices: bool = False,
 ) -> Dict[str, Any]:
     """解析并返回完整、可记录的研究运行配置（纯 CPU，不启动 SOFA）。"""
     if safety_backend not in SAFETY_BACKENDS:
         raise ResearchConfigError(
             f"未知安全后端 {safety_backend!r}; 新研究入口只允许 "
             f"{sorted(SAFETY_BACKENDS)}（VesselSafetyV2 仅存在于历史 runner）")
+    # A/C 型历史诊断配置仍可通过显式 allow_diagnostic_devices=True 解析，
+    # 但正式研究入口默认只允许 B 型研究基线，避免"看起来是研究运行、
+    # 实际用了历史诊断几何"。
+    if not allow_diagnostic_devices:
+        if device_profile != DEVICE_PROFILE:
+            raise ResearchConfigError(
+                f"正式研究只允许 device profile {DEVICE_PROFILE!r}，"
+                f"实际 {device_profile!r}；历史诊断需显式 "
+                f"allow_diagnostic_devices=True")
+        if device_variant != DEVICE_VARIANT:
+            raise ResearchConfigError(
+                f"正式研究只允许 device variant {DEVICE_VARIANT!r}，"
+                f"实际 {device_variant!r}；历史诊断需显式 "
+                f"allow_diagnostic_devices=True")
     (device_profile_meta, load_physics_profile, resolve_devices,
      validate_pairing) = _import_device_profile()
 
@@ -259,9 +331,39 @@ def resolve_research_config(
 
     # config_hash 只覆盖"配置"本身；资产是否被校验（assets 是否存在）
     # 不能改变同一物理配置的哈希，否则 --verify-assets 会制造假的版本差异。
+    # 关键：先按历史语义计算 config_hash（此时尚未加入新指纹字段），
+    # 保证历史结果的 config_hash 可继续逐位复核，不因本轮新增字段而变。
     cfg["config_hash"] = _canonical_hash(
         {k: v for k, v in cfg.items() if k != "assets"})
+    impl_sources = dict(cfg["sources"])
+    for rel in _IMPLEMENTATION_FILES:
+        if rel not in impl_sources:
+            p = _ENDO / rel
+            impl_sources[rel] = _sha256_file(p) if p.is_file() else None
+    cfg["implementation_sources"] = impl_sources
+    cfg["physical_config_hash"] = _canonical_hash(physical_config_payload(cfg))
+    cfg["implementation_hash"] = _canonical_hash(implementation_payload(cfg))
+    cfg["run_config_hash"] = _canonical_hash(run_config_payload(cfg))
+    cfg["fingerprint_schema"] = "research_fingerprints_v1"
     return cfg
+
+
+def task_config_hash(task: Dict[str, Any]) -> str:
+    """任务/路径/分支配置指纹（不依赖任务文件所在绝对路径）。"""
+    rp = dict(task.get("reference_path") or {})
+    rp.pop("path", None)
+    payload = {
+        "schema": task.get("schema"),
+        "task_id": task.get("task_id"),
+        "role": task.get("role"),
+        "reference_path": rp,
+        "arrival": task.get("arrival"),
+        "budget": task.get("budget"),
+        "route": task.get("route"),
+        "junction_checks": task.get("junction_checks"),
+        "goal_adjacent_branches": task.get("goal_adjacent_branches"),
+    }
+    return _canonical_hash(payload)
 
 
 def build_research_scene(cfg: Dict[str, Any], seed: int):
@@ -352,4 +454,7 @@ def research_config_summary(cfg: Dict[str, Any]) -> Dict[str, Any]:
         "controller_step_dt_s": cfg["action"]["controller_step_dt_s"],
         "safety_step_mm": cfg["safety"]["step_mm"],
         "config_hash": cfg.get("config_hash"),
+        "physical_config_hash": cfg.get("physical_config_hash"),
+        "implementation_hash": cfg.get("implementation_hash"),
+        "run_config_hash": cfg.get("run_config_hash"),
     }

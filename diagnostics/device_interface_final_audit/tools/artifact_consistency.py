@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -91,12 +92,15 @@ def main():
                     eq = False
         dev_equal[tag] = eq
 
-    phys_result = AUDIT / "PHYSICAL_PREFIX_RESULT.json"
+    phys_result = Path(os.environ.get("EV_PHYSICAL_RESULT")
+                       or (AUDIT / "PHYSICAL_PREFIX_RESULT.json"))
     physical = None
     if phys_result.is_file():
         physical = json.loads(phys_result.read_text(encoding="utf-8"))
         # 只保留摘要，避免把 10 步全部塞进一致性文件
         physical = {
+            "source": str(phys_result),
+            "schema": physical.get("schema"),
             "status": physical.get("status"),
             "pass": physical.get("pass"),
             "fail": physical.get("fail"),
@@ -128,14 +132,86 @@ def main():
             if physical.get("steps") else None,
         }
 
-    dirty = subprocess.run(["git", "diff", "--name-only"], cwd=ROOT,
-                           stdout=subprocess.PIPE).stdout.decode().splitlines()
-    hist_touched = [x for x in dirty if "/runs/" in x or x.startswith("data/")]
+    # ---- 历史产物完整性：暂存 + 未暂存 + 与基线提交差异 + 记录 SHA256 ----
+    porcelain = _git(["status", "--porcelain=v1", "--untracked-files=no"],
+                     strip=False)
+    staged, unstaged, dirty = {}, {}, []
+    for line in porcelain.splitlines():
+        if len(line) < 4:
+            continue
+        rel = line[3:].strip()
+        staged[rel] = line[0] not in (" ", "?")
+        unstaged[rel] = line[1] not in (" ", "?")
+        if staged[rel] or unstaged[rel]:
+            dirty.append(rel)
+    recorded = _recorded_hashes()
+    required_names = {"run_nav.json", "preflight.json", "actions.csv"}
+    integrity = {}
+    for tag, info in baselines.items():
+        d = ROOT / info["dir"]
+        files = {}
+        for name, meta in info["files"].items():
+            p = d / name
+            rel = str(p.relative_to(ROOT))
+            actual = meta["sha256"]
+            expected = recorded.get(rel)
+            tracked = bool(_git(["ls-files", "--", rel]))
+            head_sha = None
+            if tracked:
+                blob = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT,
+                                      stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL).stdout
+                head_sha = hashlib.sha256(blob).hexdigest() if blob else None
+            if not meta["exists"]:
+                state = ("MISSING" if name in required_names
+                         else "NOT_RECORDED")
+            elif expected is not None and actual != expected:
+                state = "MODIFIED"
+            elif expected is None and tracked and head_sha is not None:
+                state = "OK" if actual == head_sha else "MODIFIED"
+            elif expected is None and not tracked:
+                state = "UNVERIFIED"
+            else:
+                state = "OK"
+            if staged.get(rel) or unstaged.get(rel):
+                state = "MODIFIED"
+            files[name] = {
+                "exists": meta["exists"], "tracked": tracked,
+                "sha256": actual, "expected_sha256": expected,
+                "head_sha256": head_sha,
+                "staged": bool(staged.get(rel)),
+                "unstaged": bool(unstaged.get(rel)),
+                "integrity": state,
+            }
+        integrity[tag] = files
+
+    required_files = ["run_nav.json", "preflight.json", "actions.csv"]
+    optional_files = ["task_used.json", "run_meta.json", "safety_trace.csv",
+                      "versions.json"]
+    archive = {}
+    for tag, info in baselines.items():
+        d = ROOT / info["dir"]
+        archive[tag] = {
+            "dir": info["dir"],
+            "required_present": {n: (d / n).is_file() for n in required_files},
+            "optional_present": {n: (d / n).is_file() for n in optional_files},
+            "missing_required": [n for n in required_files
+                                 if not (d / n).is_file()],
+            "not_recorded_optional": [n for n in optional_files
+                                      if not (d / n).is_file()],
+        }
+    modified = sorted({f"{tag}/{n}" for tag, fs in integrity.items()
+                       for n, m in fs.items() if m["integrity"] == "MODIFIED"})
+    missing = sorted({f"{tag}/{n}" for tag, fs in integrity.items()
+                      for n, m in fs.items() if m["integrity"] == "MISSING"})
+    unverified = sorted({f"{tag}/{n}" for tag, fs in integrity.items()
+                         for n, m in fs.items()
+                         if m["integrity"] == "UNVERIFIED"})
+
     out = {
-        "schema": "artifact_consistency_v1",
+        "schema": "artifact_consistency_v2",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "git_head": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
-                                   stdout=subprocess.PIPE).stdout.decode().strip(),
+        "git_head": _git(["rev-parse", "HEAD"]),
         "current_formal_config": research_config_summary(cfg),
         "current_formal_devices": actual,
         "success_baselines": baselines,
@@ -147,7 +223,26 @@ def main():
                        sort_keys=True) for b in baselines.values()}) == 1,
         "assets": cfg.get("assets"),
         "physical_prefix": physical,
-        "historical_artifacts_modified_this_round": hist_touched,
+        "physical_prefix_evidence": {
+            "kind": ("legacy_v1" if physical and physical.get("schema")
+                     == "physical_prefix_regression_v1" else "current"),
+            "strict_v2_status": (
+                "UNVERIFIED" if physical and physical.get("schema")
+                == "physical_prefix_regression_v1"
+                else ("PASS" if physical and physical.get("status") == "ok"
+                      else "NOT_RUN")),
+            "reason": ("上一轮 v1 结果缺少逐子步安全记录、n_substeps 与"
+                       " physical_config_hash，不能作为严格 v2 PASS"),
+        },
+        "historical_artifacts": integrity,
+        "archive_readiness": archive,
+        "integrity_summary": {
+            "modified": modified, "missing": missing,
+            "unverified": unverified,
+            "dirty_files_tracked": sorted(set(dirty)),
+            "all_present": not missing,
+            "all_unchanged": not modified,
+        },
         "verdict": {
             "device_consistency_offline": ("PASS" if all(dev_equal.values())
                                            else "FAIL"),
@@ -155,14 +250,46 @@ def main():
                                 and physical["fail"] == 0 else
                                 ("FAIL" if physical and physical["status"] == "failed"
                                  else "NOT_RUN")),
-            "historical_artifacts_untouched": ("PASS" if not hist_touched
+            "historical_artifacts_untouched": ("PASS" if not modified
                                                else "FAIL"),
+            "historical_artifacts_verifiable": (
+                "PASS" if not unverified else "UNVERIFIED"),
+            "all_required_present": ("PASS" if not missing else "FAIL"),
         },
     }
-    (AUDIT / "artifact_consistency.json").write_text(
+    out_dir = Path(os.environ.get("EV_AUDIT_OUTDIR") or AUDIT)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "artifact_consistency.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out["verdict"], ensure_ascii=False))
-    print("[out]", AUDIT / "artifact_consistency.json")
+    print("[out]", out_dir / "artifact_consistency.json")
+
+
+def _git(args, strip=True):
+    try:
+        p = subprocess.run(["git", *args], cwd=ROOT, stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL, check=False)
+        txt = p.stdout.decode("utf-8", "replace")
+        # porcelain 的状态码以空格开头，整体 strip() 会吃掉第一行状态码。
+        return txt.strip() if strip else txt.rstrip("\n")
+    except OSError:
+        return ""
+
+
+def _recorded_hashes():
+    """历史记录中明确写下的 SHA256（不用当前文件反推）。"""
+    out = {}
+    recorded = AUDIT / "PHYSICAL_PREFIX_RESULT.json"
+    prefix = "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/"
+    if recorded.is_file():
+        try:
+            d = json.loads(recorded.read_text(encoding="utf-8"))
+            for name, value in (d.get("artifact_hashes") or {}).items():
+                if isinstance(value, str):
+                    out[prefix + name] = value
+        except (OSError, ValueError):
+            pass
+    return out
 
 
 if __name__ == "__main__":

@@ -423,12 +423,16 @@ def t11_manifest_failure():
                       "--outdir", str(td / "out"),
                       "--write-manifest", str(mp)])
         d = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
-        ok = (rc == 4 and d.get("status") == "failed"
+        ok = (rc == 3 and d.get("status") == "failed"
+              and d.get("outcome") == "configuration_error"
+              and d.get("exit_code") == 3
               and d.get("success") is False
               and str(d.get("stop_reason")).startswith("exception:")
-              and d.get("error", {}).get("type") == "DeviceProfileError")
+              and d.get("error", {}).get("type") in (
+                  "DeviceProfileError", "ResearchConfigError"))
         check("T11", "research_entry 初始化失败也写 manifest 并记录原因", ok,
-              f"rc={rc} status={d.get('status')} reason={d.get('stop_reason')}")
+              f"rc={rc} status={d.get('status')} "
+              f"outcome={d.get('outcome')} reason={d.get('stop_reason')}")
 
 
 def t12_manifest_success_fields():
@@ -441,12 +445,15 @@ def t12_manifest_success_fields():
                       "--task-json", str(PRA3 / "tasks/task_A_branch_137.json")])
         d = json.loads(mp.read_text(encoding="utf-8"))
         dev = {x["name"]: x for x in d.get("device_actual", [])}
-        ok = (rc == 0 and d.get("status") == "ok"
+        ok = (rc == 0 and d.get("status") == "config_checked"
+              and d.get("outcome") == "config_checked"
+              and d.get("exit_code") == 0
               and d.get("stop_reason") == "config_only"
               and d["task"]["reference_path"]["sha_matches"] is True
               and abs(dev["micro_guidewire"]["radius_extremity_mm"] - 0.1015) < 1e-12
               and abs(dev["micro_catheter"]["radius_extremity_mm"] - 0.25) < 1e-12
-              and d.get("resolved_config_hash"))
+              and d.get("resolved_config_hash")
+              and (d.get("fingerprints") or {}).get("physical_config_hash"))
         check("T12", "research_entry 成功 manifest 含实际器械/任务/配置哈希", ok,
               f"rc={rc} status={d.get('status')}")
 
@@ -477,7 +484,9 @@ def main():
     out = {"summary": {"pass": RESULTS["pass"], "fail": RESULTS["fail"],
                        "not_run": RESULTS["not_run"]},
            "checks": RESULTS["checks"]}
-    dest = HERE.parent / "OFFLINE_DEVICE_INTERFACE_RESULTS.json"
+    out_dir = Path(os.environ.get("EV_AUDIT_OUTDIR") or HERE.parent)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dest = out_dir / "OFFLINE_DEVICE_INTERFACE_RESULTS.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n== device interface offline: {RESULTS['pass']} PASS / "
           f"{RESULTS['fail']} FAIL ==")

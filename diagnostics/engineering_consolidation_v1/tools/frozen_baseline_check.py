@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -111,16 +112,59 @@ def main():
             ok = got == exp
         checks.append({"field": k, "expected": exp, "actual": got, "pass": bool(ok)})
 
-    dirty = subprocess.run(["git", "diff", "--name-only"], cwd=ROOT,
-                           stdout=subprocess.PIPE).stdout.decode().strip().splitlines()
+    status = _git(["status", "--porcelain=v1", "--untracked-files=no"],
+                  strip=False)
+    staged, unstaged = {}, {}
+    for line in status.splitlines():
+        if len(line) < 4:
+            continue
+        rel = line[3:].strip()
+        staged[rel] = line[0] not in (" ", "?")
+        unstaged[rel] = line[1] not in (" ", "?")
+    recorded = _recorded_hashes()
     artifacts = []
     for rel in ARTIFACTS:
         p = ROOT / rel
+        exists = p.exists()
+        actual_sha = sha(p) if exists else None
+        tracked = bool(_git(["ls-files", "--", rel]))
+        head_sha = None
+        if tracked:
+            blob = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT,
+                                  stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL).stdout
+            head_sha = hashlib.sha256(blob).hexdigest() if blob else None
+        expected = recorded.get(rel)
+        if not exists:
+            integrity = "MISSING"
+        elif expected is not None and actual_sha != expected:
+            integrity = "MODIFIED"
+        elif expected is None and tracked and head_sha is not None:
+            integrity = "OK" if actual_sha == head_sha else "MODIFIED"
+        elif expected is None and not tracked:
+            integrity = "UNVERIFIED"
+        else:
+            integrity = "OK"
+        if rel in staged and staged[rel]:
+            integrity = "MODIFIED"
+        if rel in unstaged and unstaged[rel]:
+            integrity = "MODIFIED"
         artifacts.append({
-            "file": rel, "exists": p.exists(),
-            "sha256": sha(p) if p.exists() else None,
-            "modified_by_this_round": rel in dirty,
+            "file": rel,
+            "exists": exists,
+            "tracked": tracked,
+            "sha256": actual_sha,
+            "expected_sha256": expected,
+            "head_sha256": head_sha,
+            "staged": bool(staged.get(rel, False)),
+            "unstaged": bool(unstaged.get(rel, False)),
+            "modified_by_this_round": bool(staged.get(rel)
+                                           or unstaged.get(rel)),
+            "integrity": integrity,
         })
+    missing = [a["file"] for a in artifacts if a["integrity"] == "MISSING"]
+    modified = [a["file"] for a in artifacts if a["integrity"] == "MODIFIED"]
+    unverified = [a["file"] for a in artifacts if a["integrity"] == "UNVERIFIED"]
     out = {
         "expected": EXPECT,
         "actual": actual,
@@ -129,18 +173,60 @@ def main():
         "n_pass": sum(1 for c in checks if c["pass"]),
         "n_fail": sum(1 for c in checks if not c["pass"]),
         "historical_artifacts": artifacts,
-        "dirty_files_this_round": dirty,
+        "artifact_integrity": {
+            "missing": missing, "modified": modified,
+            "unverified": unverified,
+            "all_present": not missing,
+            "all_unchanged": not modified,
+        },
+        "dirty_files_this_round": sorted(set(staged) | set(unstaged)),
+        "git_diff_commands": [
+            "git status --porcelain=v1 --untracked-files=no",
+            "git show HEAD:<artifact>（仅对 tracked 文件）",
+        ],
         "note": ("物理等价性=配置值/资产哈希一致；不表示已做真实物理重跑。"
-                 "历史产物 modified_by_this_round 必须全部为 false。"),
+                 "UNVERIFIED=文件在磁盘存在但未入库且无历史记录 SHA256，"
+                 "不能据此判定未修改；MISSING/MODIFIED 直接判失败。"),
     }
-    (OUT / "FROZEN_BASELINE_CHECK.json").write_text(
+    out_dir = Path(os.environ.get("EV_AUDIT_OUTDIR") or OUT)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "FROZEN_BASELINE_CHECK.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("n_pass", "n_fail", "all_pass")},
                      ensure_ascii=False))
     for c in checks:
         if not c["pass"]:
             print("[FAIL]", c)
+    if missing or modified:
+        print(f"[FAIL] artifact integrity missing={missing} modified={modified}")
+    return 0 if (out["all_pass"] and not missing and not modified) else 1
+
+
+def _git(args, strip=True):
+    try:
+        p = subprocess.run(["git", *args], cwd=ROOT, stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL, check=False)
+        txt = p.stdout.decode("utf-8", "replace")
+        return txt.strip() if strip else txt.rstrip("\n")
+    except OSError:
+        return ""
+
+
+def _recorded_hashes():
+    """已记录的历史 SHA256（只认明确写下的，不用当前文件反推）。"""
+    out = {}
+    prefix = ("diagnostics/practical_long_range_navigation_v3/runs/D2_goal/")
+    recorded = ROOT / "diagnostics/device_interface_final_audit/PHYSICAL_PREFIX_RESULT.json"
+    if recorded.is_file():
+        try:
+            d = json.loads(recorded.read_text(encoding="utf-8"))
+            for name, value in (d.get("artifact_hashes") or {}).items():
+                if isinstance(value, str):
+                    out[prefix + name] = value
+        except (OSError, ValueError):
+            pass
+    return out
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import os
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -56,6 +57,81 @@ def _require(d: Dict[str, Any], key: str, where: str) -> Any:
     return d[key]
 
 
+# 允许出现的字段（描述性字段显式列出；未知字段直接拒绝）
+_ALLOWED_DEVICE_SECTIONS = {
+    "manufacturer_nominal": {
+        "tip_outer_diameter_mm", "straight_outer_diameter_mm",
+        "usable_length_mm", "coil_length_mm", "coating_length_mm",
+        "tip_inner_diameter_mm", "straight_inner_diameter_mm", "source",
+    },
+    "simulation_geometry": {
+        "length_mm", "tip_radius_mm", "tip_angle_deg", "tip_length_mm",
+        "straight_tip_length_mm", "shape", "status", "note",
+    },
+    "equivalent_mechanics": {
+        "young_modulus_tip_kpa", "young_modulus_straight_kpa",
+        "poisson_ratio", "mass_density_tip_kg_mm3",
+        "mass_density_straight_kg_mm3", "status", "basis",
+    },
+    "numerical": {
+        "collis_edges_per_mm_tip", "collis_edges_per_mm_straight",
+        "beams_per_mm_tip", "beams_per_mm_straight",
+        "velocity_limit_translation_mm_s",
+        "velocity_limit_rotation_rad_s",
+    },
+}
+_ALLOWED_DEVICE_KEYS = {"model"} | set(_REQUIRED_DEVICE_SECTIONS)
+_ALLOWED_PROFILE_KEYS = {"status", "note", "devices", "variants"}
+_ALLOWED_PHYSICS_KEYS = {
+    "collision_profile", "dt_simulation_s", "friction",
+    "image_frequency_hz", "image_rot_zx_deg", "lcp_build",
+    "lcp_max_iterations", "note", "status", "vessel_both_side",
+}
+_ALLOWED_COLLISION_KEYS = {
+    "model", "contact_distance_mm", "alarm_distance_mm", "status", "note",
+    "sphere_radius_source",
+}
+
+
+def _check_keys(d: Dict[str, Any], allowed, where: str) -> None:
+    unknown = sorted(set(d) - set(allowed))
+    if unknown:
+        raise DeviceProfileError(f"{where} 含未知字段: {unknown}")
+
+
+def _number(value, where: str, *, positive: bool = False,
+            nonnegative: bool = False, max_value: Optional[float] = None,
+            lt: Optional[float] = None) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise DeviceProfileError(f"{where} 必须是数值，实际 {value!r}")
+    out = float(value)
+    if not math.isfinite(out):
+        raise DeviceProfileError(f"{where} 必须是有限数值，实际 {value!r}")
+    if positive and out <= 0:
+        raise DeviceProfileError(f"{where} 必须为正，实际 {out}")
+    if nonnegative and out < 0:
+        raise DeviceProfileError(f"{where} 不得为负，实际 {out}")
+    if max_value is not None and out > max_value:
+        raise DeviceProfileError(f"{where} 必须 <= {max_value}，实际 {out}")
+    if lt is not None and out >= lt:
+        raise DeviceProfileError(f"{where} 必须 < {lt}，实际 {out}")
+    return out
+
+
+def _boolean(value, where: str) -> bool:
+    if not isinstance(value, bool):
+        raise DeviceProfileError(f"{where} 必须是布尔值，实际 {value!r}")
+    return value
+
+
+def _integer(value, where: str, *, positive: bool = False) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise DeviceProfileError(f"{where} 必须是整数，实际 {value!r}")
+    if positive and value <= 0:
+        raise DeviceProfileError(f"{where} 必须为正整数，实际 {value}")
+    return int(value)
+
+
 def _deep_merge(dst: Dict[str, Any], src: Dict[str, Any]) -> None:
     for k, v in src.items():
         if isinstance(v, dict) and isinstance(dst.get(k), dict):
@@ -73,10 +149,30 @@ def _validate_override_keys(dst: Dict[str, Any], ov: Dict[str, Any],
     for k, v in ov.items():
         if k not in dst:
             raise DeviceProfileError(f"变体覆盖了不存在的字段 {where}.{k}")
+        base = dst[k]
+        if isinstance(v, dict) != isinstance(base, dict):
+            raise DeviceProfileError(
+                f"变体字段类型不匹配（dict 与 scalar 不得互换） {where}.{k}: "
+                f"{type(base).__name__} -> {type(v).__name__}")
         if isinstance(v, dict):
-            if not isinstance(dst[k], dict):
+            _validate_override_keys(base, v, f"{where}.{k}")
+            continue
+        if isinstance(base, bool) or isinstance(v, bool):
+            if not (isinstance(base, bool) and isinstance(v, bool)):
                 raise DeviceProfileError(f"变体字段类型不匹配 {where}.{k}")
-            _validate_override_keys(dst[k], v, f"{where}.{k}")
+            continue
+        if isinstance(base, (int, float)):
+            if not isinstance(v, (int, float)):
+                raise DeviceProfileError(
+                    f"变体字段必须是数值 {where}.{k}，实际 {v!r}")
+            if not math.isfinite(float(v)):
+                raise DeviceProfileError(
+                    f"变体字段必须是有限数值 {where}.{k}，实际 {v!r}")
+            continue
+        if isinstance(base, str) and not isinstance(v, str):
+            raise DeviceProfileError(f"变体字段必须是字符串 {where}.{k}")
+        if isinstance(base, list) and not isinstance(v, list):
+            raise DeviceProfileError(f"变体字段必须是列表 {where}.{k}")
 
 
 def _apply_variant(prof: Dict[str, Any], name: str, variant: str) -> Dict[str, Any]:
@@ -128,30 +224,80 @@ def load_device_profile(name: str = DEVICE_PROFILE_DEFAULT,
     prof = copy.deepcopy(profiles[name])
     if variant is not None:
         prof = _apply_variant(prof, name, variant)
+    _check_keys(prof, _ALLOWED_PROFILE_KEYS | {"_variant", "_variant_note"},
+                f"profile {name}")
     devices = _require(prof, "devices", f"profile {name}")
+    if not isinstance(devices, dict) or not devices:
+        raise DeviceProfileError(f"profile {name}.devices 必须是非空对象")
     for dev_name, dev in devices.items():
+        where = f"{name}.{dev_name}"
+        if not isinstance(dev, dict):
+            raise DeviceProfileError(f"{where} 必须是对象")
+        _check_keys(dev, _ALLOWED_DEVICE_KEYS, where)
         for sec in _REQUIRED_DEVICE_SECTIONS:
-            _require(dev, sec, f"{name}.{dev_name}")
+            _require(dev, sec, where)
+            if not isinstance(dev[sec], dict):
+                raise DeviceProfileError(f"{where}.{sec} 必须是对象")
+            _check_keys(dev[sec], _ALLOWED_DEVICE_SECTIONS[sec],
+                        f"{where}.{sec}")
         nom = dev["manufacturer_nominal"]
         num = dev["numerical"]
         sim = dev["simulation_geometry"]
         mech = dev["equivalent_mechanics"]
-        tip_d = float(_require(nom, "tip_outer_diameter_mm", f"{dev_name}.manufacturer_nominal"))
-        str_d = float(_require(nom, "straight_outer_diameter_mm", f"{dev_name}.manufacturer_nominal"))
-        if not (0 < tip_d <= str_d):
-            raise DeviceProfileError(f"{dev_name}: 外径不合法 tip={tip_d} straight={str_d}")
-        if not (0 < float(sim["length_mm"]) and 0 < float(sim["tip_radius_mm"]) and 0 < float(sim["tip_angle_deg"]) <= 180):
-            raise DeviceProfileError(f"{dev_name}: length/J-tip 几何不合法")
-        tip_len = float(sim.get(
-            "tip_length_mm",
-            float(sim["tip_radius_mm"]) * float(sim["tip_angle_deg"]) * 3.141592653589793 / 180.0,
-        ))
-        if not (0 < tip_len < float(sim["length_mm"])):
-            raise DeviceProfileError(f"{dev_name}: tip_length 不合法 ({tip_len})")
-        if float(mech["young_modulus_tip_kpa"]) <= 0 or float(mech["young_modulus_straight_kpa"]) <= 0:
-            raise DeviceProfileError(f"{dev_name}: 等效模量必须为正")
-        if float(num["velocity_limit_translation_mm_s"]) <= 0 or float(num["velocity_limit_rotation_rad_s"]) <= 0:
-            raise DeviceProfileError(f"{dev_name}: 速度上限必须为正")
+        tip_d = _number(_require(nom, "tip_outer_diameter_mm",
+                                 f"{dev_name}.manufacturer_nominal"),
+                        f"{where}.tip_outer_diameter_mm", positive=True)
+        str_d = _number(_require(nom, "straight_outer_diameter_mm",
+                                 f"{dev_name}.manufacturer_nominal"),
+                        f"{where}.straight_outer_diameter_mm", positive=True)
+        if tip_d > str_d:
+            raise DeviceProfileError(
+                f"{dev_name}: 外径不合法 tip={tip_d} straight={str_d}")
+        for inner_key, outer in (("tip_inner_diameter_mm", tip_d),
+                                 ("straight_inner_diameter_mm", str_d)):
+            if inner_key in nom:
+                inner = _number(nom[inner_key], f"{where}.{inner_key}",
+                                nonnegative=True)
+                if inner >= outer:
+                    raise DeviceProfileError(
+                        f"{where}.{inner_key}={inner} 必须小于外径 {outer}")
+        if "usable_length_mm" in nom:
+            _number(nom["usable_length_mm"], f"{where}.usable_length_mm",
+                    positive=True)
+        length = _number(sim["length_mm"], f"{where}.length_mm", positive=True)
+        tip_r = _number(sim["tip_radius_mm"], f"{where}.tip_radius_mm",
+                        positive=True)
+        tip_a = _number(sim["tip_angle_deg"], f"{where}.tip_angle_deg",
+                        positive=True, max_value=180.0)
+        shape = sim.get("shape")
+        if shape not in ("jshaped", "straight"):
+            raise DeviceProfileError(f"{where}.shape 非法: {shape!r}")
+        tip_len = _number(
+            sim.get("tip_length_mm",
+                    tip_r * tip_a * 3.141592653589793 / 180.0),
+            f"{where}.tip_length_mm", positive=True)
+        if not tip_len < length:
+            raise DeviceProfileError(
+                f"{dev_name}: tip_length 不合法 ({tip_len} >= {length})")
+        if "straight_tip_length_mm" in sim:
+            stl = _number(sim["straight_tip_length_mm"],
+                          f"{where}.straight_tip_length_mm", positive=True)
+            if stl > length:
+                raise DeviceProfileError(
+                    f"{where}.straight_tip_length_mm={stl} 超过长度 {length}")
+        _number(mech["young_modulus_tip_kpa"],
+                f"{where}.young_modulus_tip_kpa", positive=True)
+        _number(mech["young_modulus_straight_kpa"],
+                f"{where}.young_modulus_straight_kpa", positive=True)
+        _number(mech["poisson_ratio"], f"{where}.poisson_ratio",
+                nonnegative=True, lt=0.5)
+        for dk in ("mass_density_tip_kg_mm3", "mass_density_straight_kg_mm3"):
+            _number(mech[dk], f"{where}.{dk}", positive=True)
+        for nk in ("collis_edges_per_mm_tip", "collis_edges_per_mm_straight",
+                   "beams_per_mm_tip", "beams_per_mm_straight",
+                   "velocity_limit_translation_mm_s",
+                   "velocity_limit_rotation_rad_s"):
+            _number(num[nk], f"{where}.{nk}", positive=True)
     return prof
 
 
@@ -171,33 +317,63 @@ def load_physics_profile(name: str = PHYSICS_PROFILE_DEFAULT) -> Dict[str, Any]:
     if name not in profiles:
         raise DeviceProfileError(f"未知 physics profile {name!r}; 可用: {sorted(profiles)}")
     prof = profiles[name]
+    if not isinstance(prof, dict):
+        raise DeviceProfileError(f"physics profile {name} 必须是对象")
+    _check_keys(prof, _ALLOWED_PHYSICS_KEYS, f"physics {name}")
     coll_name = _require(prof, "collision_profile", f"physics {name}")
     collisions = _require(raw, "collision_profiles", "device_profile")
     if coll_name not in collisions:
         raise DeviceProfileError(f"physics {name} 引用了未知 collision profile {coll_name!r}")
     coll = collisions[coll_name]
+    if not isinstance(coll, dict):
+        raise DeviceProfileError(f"collision {coll_name} 必须是对象")
+    _check_keys(coll, _ALLOWED_COLLISION_KEYS, f"collision {coll_name}")
     model = coll.get("model")
     if model not in _ALLOWED_CONTACT_DISTANCE:
         raise DeviceProfileError(f"collision {coll_name} 的 model={model!r} 不在允许集合")
-    cd = float(coll["contact_distance_mm"])
+    cd = _number(coll["contact_distance_mm"],
+                 f"collision {coll_name}.contact_distance_mm", nonnegative=True)
     if abs(cd - _ALLOWED_CONTACT_DISTANCE[model]) > 1e-12:
         raise DeviceProfileError(
             f"collision {coll_name}: model={model} 必须配 contactDistance="
             f"{_ALLOWED_CONTACT_DISTANCE[model]} mm，实际 {cd} mm"
         )
+    alarm = _number(coll["alarm_distance_mm"],
+                    f"collision {coll_name}.alarm_distance_mm", nonnegative=True)
+    if alarm < cd:
+        raise DeviceProfileError(
+            f"collision {coll_name}: alarmDistance {alarm} < contactDistance {cd}")
     if name == _PRODUCTION_PHYSICS and coll["status"] != "regression_only":
         raise DeviceProfileError("生产 physics profile 必须使用 historical_point_line(regression_only)")
     if name in _CANDIDATE_PHYSICS and coll["status"] != "candidate_not_in_production":
         raise DeviceProfileError("候选 physics profile 必须使用 candidate_sphere_line(candidate_not_in_production)")
     for key in ("dt_simulation_s", "lcp_max_iterations", "friction", "image_frequency_hz"):
         _require(prof, key, f"physics {name}")
-    if float(prof["dt_simulation_s"]) <= 0:
-        raise DeviceProfileError("dt_simulation_s 必须为正")
+    dt = _number(prof["dt_simulation_s"], f"physics {name}.dt_simulation_s",
+                 positive=True)
+    _number(prof["friction"], f"physics {name}.friction", nonnegative=True)
+    _integer(prof["lcp_max_iterations"],
+             f"physics {name}.lcp_max_iterations", positive=True)
+    _number(prof["image_frequency_hz"], f"physics {name}.image_frequency_hz",
+            positive=True)
+    if "lcp_build" in prof:
+        _boolean(prof["lcp_build"], f"physics {name}.lcp_build")
+    if "vessel_both_side" in prof:
+        _boolean(prof["vessel_both_side"],
+                 f"physics {name}.vessel_both_side")
+    if "image_rot_zx_deg" in prof:
+        rot = prof["image_rot_zx_deg"]
+        if not isinstance(rot, list) or len(rot) != 2:
+            raise DeviceProfileError(
+                f"physics {name}.image_rot_zx_deg 必须是长度 2 的列表")
+        for i, v in enumerate(rot):
+            _number(v, f"physics {name}.image_rot_zx_deg[{i}]")
     return {
         **prof,
         "name": name,
+        "dt_simulation_s": dt,
         "contact_distance_mm": cd,
-        "alarm_distance_mm": float(coll["alarm_distance_mm"]),
+        "alarm_distance_mm": alarm,
         "collision_model": model,
         "collision_status": coll["status"],
     }

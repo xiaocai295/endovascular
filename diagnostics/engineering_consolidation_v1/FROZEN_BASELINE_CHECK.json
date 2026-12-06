@@ -172,57 +172,118 @@
   {
    "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/run_nav.json",
    "exists": true,
+   "tracked": false,
    "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
-   "modified_by_this_round": false
+   "expected_sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
   },
   {
    "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/task_used.json",
    "exists": true,
+   "tracked": false,
    "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
-   "modified_by_this_round": false
+   "expected_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
   },
   {
    "file": "diagnostics/long_range_dual_nav_v5/run_goal/run_nav.json",
    "exists": true,
+   "tracked": true,
    "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
-   "modified_by_this_round": false
+   "expected_sha256": null,
+   "head_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
   },
   {
    "file": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75/run_nav.json",
    "exists": true,
+   "tracked": false,
    "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
-   "modified_by_this_round": false
+   "expected_sha256": null,
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "UNVERIFIED"
   },
   {
    "file": "diagnostics/multi_path_long_range_validation_v1/runs/regression_branch131/run_nav.json",
    "exists": true,
+   "tracked": false,
    "sha256": "326121c06f99f421c578101a2301e07076971b6dcf9e2a11bd836e40471b8fd7",
-   "modified_by_this_round": false
+   "expected_sha256": null,
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "UNVERIFIED"
   },
   {
    "file": "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/run_nav.json",
    "exists": true,
+   "tracked": true,
    "sha256": "119ce08f3fc1da64215858ec3de254e5d2732aa82f9b1af7d90110bf36e594ba",
-   "modified_by_this_round": false
+   "expected_sha256": null,
+   "head_sha256": "119ce08f3fc1da64215858ec3de254e5d2732aa82f9b1af7d90110bf36e594ba",
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
   },
   {
    "file": "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/run_nav.json",
    "exists": true,
+   "tracked": true,
    "sha256": "5415392dc2055c32301f65f7993b82068184dcfd197398f351bffdb8f8dae33b",
-   "modified_by_this_round": false
+   "expected_sha256": null,
+   "head_sha256": "5415392dc2055c32301f65f7993b82068184dcfd197398f351bffdb8f8dae33b",
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
   }
  ],
+ "artifact_integrity": {
+  "missing": [],
+  "modified": [],
+  "unverified": [
+   "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75/run_nav.json",
+   "diagnostics/multi_path_long_range_validation_v1/runs/regression_branch131/run_nav.json"
+  ],
+  "all_present": true,
+  "all_unchanged": true
+ },
  "dirty_files_this_round": [
   "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py",
   "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py",
   "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py",
+  "diagnostics/device_interface_final_audit/OFFLINE_DEVICE_INTERFACE_RESULTS.json",
+  "diagnostics/device_interface_final_audit/regression_results.json",
+  "diagnostics/device_interface_final_audit/tests/test_device_interface.py",
+  "diagnostics/device_interface_final_audit/tools/artifact_consistency.py",
+  "diagnostics/device_interface_final_audit/tools/run_all_tests.py",
   "diagnostics/engineering_consolidation_v1/FROZEN_BASELINE_CHECK.json",
   "diagnostics/engineering_consolidation_v1/OFFLINE_TEST_RESULTS_consolidation.json",
-  "diagnostics/long_range_dual_nav_v5/runner_v5.py",
+  "diagnostics/engineering_consolidation_v1/tests/test_consolidation.py",
+  "diagnostics/engineering_consolidation_v1/tools/frozen_baseline_check.py",
   "diagnostics/multi_path_long_range_validation_v1/runner_mp.py",
   "repositories/stEVE/eve/intervention/simulation/simulationmp.py",
-  "repositories/stEVE_bench/eve_bench/device_profile.py",
-  "repositories/stEVE_bench/eve_bench/pathfinder.py"
+  "repositories/stEVE_bench/eve_bench/device_profile.py"
  ],
- "note": "物理等价性=配置值/资产哈希一致；不表示已做真实物理重跑。历史产物 modified_by_this_round 必须全部为 false。"
+ "git_diff_commands": [
+  "git status --porcelain=v1 --untracked-files=no",
+  "git show HEAD:<artifact>（仅对 tracked 文件）"
+ ],
+ "note": "物理等价性=配置值/资产哈希一致；不表示已做真实物理重跑。UNVERIFIED=文件在磁盘存在但未入库且无历史记录 SHA256，不能据此判定未修改；MISSING/MODIFIED 直接判失败。"
 }

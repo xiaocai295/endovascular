@@ -65,6 +65,8 @@ class SimulationMP(Simulation):
 
         self.simulation_error = False
         self._error_reason: Optional[str] = None
+        # 原始异常消息（不与 _error_reason 的既有格式混用）
+        self._error_detail: Optional[str] = None
 
         self._sofa_process: mp.Process = None
         self._task_queue: mp.Queue = None
@@ -144,6 +146,10 @@ class SimulationMP(Simulation):
         # 不能跨 episode 复用。几何不变时 worker 内部只重置器械状态，不重建场景。
         self.simulation_error = False
         self._error_reason = None
+        self._error_detail = None
+        if self._task_queue is None:
+            raise RuntimeError(
+                "SimulationMP.reset: task queue 不可用（worker 未启动或已失效）")
         self._task_queue.put(
             [
                 "reset",
@@ -189,24 +195,35 @@ class SimulationMP(Simulation):
         raise RuntimeError("This Class can't be used with visualization stuff")
 
     def _update_properties(self) -> None:
-        if self._task_queue is None:
+        """读取三个物理属性；任一 RPC 失败立即中止并整批作废。
+
+        历史缺陷：第一次读取失败后 ``_kill_sofa_process()`` 已把
+        ``_task_queue`` 置为 None，旧实现仍继续 ``self._task_queue.put(...)``，
+        于是抛 ``AttributeError`` 把真正的超时/worker 死亡原因掩盖掉。
+
+        现语义：
+        - 三个属性先收集到局部变量，全部成功后才统一提交；
+        - 任意一次失败立即 ``_invalidate_properties()`` 并返回，不再访问
+          已失效的队列，也不会留下"部分新 + 部分旧"的混合状态。
+        """
+        if self._task_queue is None or self.simulation_error:
             self._invalidate_properties()
             return
 
-        self._task_queue.put(["dof_positions", (), {}])
-        self._dof_positions = self._get_result(
-            timeout=self.step_timeout, default_value=self._dof_positions
-        )
-        self._task_queue.put(["inserted_lengths", (), {}])
-        self._inserted_lengths = self._get_result(
-            timeout=self.step_timeout, default_value=self._inserted_lengths
-        )
-        self._task_queue.put(["rotations", (), {}])
-        self._rotations = self._get_result(
-            timeout=self.step_timeout, default_value=self._rotations
-        )
-        if self.simulation_error:
-            self._invalidate_properties()
+        pending: Dict[str, Any] = {}
+        for name in ("dof_positions", "inserted_lengths", "rotations"):
+            self._task_queue.put([name, (), {}])
+            value = self._get_result(timeout=self.step_timeout,
+                                     default_value=None)
+            if self.simulation_error:
+                # 队列/worker 已失效：禁止继续 put，也不提交部分结果。
+                self._invalidate_properties()
+                return
+            pending[name] = value
+
+        self._dof_positions = pending["dof_positions"]
+        self._inserted_lengths = pending["inserted_lengths"]
+        self._rotations = pending["rotations"]
 
     def _invalidate_properties(self) -> None:
         """出错后不得再暴露“看起来正常”的旧状态。"""
@@ -236,6 +253,16 @@ class SimulationMP(Simulation):
         self._mesh_path = None
 
     def _get_result(self, timeout: float, default_value: Any = -1):
+        if self._result_queue is None:
+            # worker 已被清理：不能继续等一个不存在的队列，也不能把它当成
+            # "没有新结果"而静默复用旧值。
+            self.logger.warning(
+                "Result queue unavailable; simulation marked as failed")
+            self.simulation_error = True
+            if self._error_reason is None:
+                self._error_reason = "mp_worker_failure:QueueUnavailable"
+                self._error_detail = "QueueUnavailable: result queue is None"
+            return default_value
         try:
             return self._result_queue.get(timeout=timeout)
         except (queue.Empty, EOFError, OSError) as exc:
@@ -243,31 +270,67 @@ class SimulationMP(Simulation):
                 "Killing sofa because of timeout/worker failure when getting results: %s",
                 exc,
             )
-            self._kill_sofa_process()
+            # 先记录原始故障，再清理进程：清理过程中的任何二次异常都不允许
+            # 覆盖或替换真正的超时/worker 死亡原因。
             self.simulation_error = True
             self._error_reason = f"mp_worker_failure:{type(exc).__name__}"
+            self._error_detail = f"{type(exc).__name__}: {exc}"
+            try:
+                self._kill_sofa_process()
+            except Exception as kill_exc:  # noqa: BLE001
+                self.logger.warning(
+                    "Ignoring secondary failure while killing sofa worker: %s",
+                    kill_exc)
             return default_value
 
     def _kill_sofa_process(self):
-        self._shutdown_event.set()
-        self._sofa_process.kill()
-        self._sofa_process.join()
+        if self._shutdown_event is not None:
+            try:
+                self._shutdown_event.set()
+            except Exception:  # noqa: BLE001
+                self.logger.warning("Failed to set shutdown event", exc_info=True)
+        proc = self._sofa_process
+        if proc is not None:
+            try:
+                proc.kill()
+                proc.join(timeout=10)
+            except Exception:  # noqa: BLE001
+                self.logger.warning("Failed to kill sofa worker",
+                                    exc_info=True)
         self._cleanup_sofa_process()
 
     def _close_sofa_process(self):
         if self._sofa_process is None:
+            self._cleanup_sofa_process()
             return
-        self._shutdown_event.set()
-        self._sofa_process.join(5)
-        if self._sofa_process.exitcode is None:
-            self._sofa_process.kill()
-            self._sofa_process.join()
+        if self._shutdown_event is not None:
+            try:
+                self._shutdown_event.set()
+            except Exception:  # noqa: BLE001
+                self.logger.warning("Failed to set shutdown event", exc_info=True)
+        proc = self._sofa_process
+        proc.join(5)
+        if proc.exitcode is None:
+            proc.kill()
+            proc.join()
         self._cleanup_sofa_process()
 
     def _cleanup_sofa_process(self):
-        self._sofa_process.close()
-        self._sofa_process = None
-        self._task_queue.close()
-        self._task_queue = None
-        self._result_queue.close()
-        self._result_queue = None
+        """幂等清理；任何一步失败都不影响其余资源的释放。"""
+        proc = self._sofa_process
+        if proc is not None:
+            try:
+                proc.close()
+            except Exception:  # noqa: BLE001
+                self.logger.warning("Failed to close sofa process handle",
+                                    exc_info=True)
+            self._sofa_process = None
+        for attr in ("_task_queue", "_result_queue"):
+            q = getattr(self, attr, None)
+            if q is not None:
+                try:
+                    q.close()
+                except Exception:  # noqa: BLE001
+                    self.logger.warning("Failed to close %s", attr, exc_info=True)
+                setattr(self, attr, None)
+        self._shutdown_event = None

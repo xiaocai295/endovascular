@@ -1,0 +1,50 @@
+{
+ "schema": "interface_residual_archive_v1",
+ "note": "只复制实际存在的文件；历史上未记录的文件不伪造。",
+ "runs": {
+  "branch_131_run_goal": {
+   "source": "diagnostics/long_range_dual_nav_v5/run_goal",
+   "present": [
+    "run_nav.json",
+    "preflight.json",
+    "actions.csv",
+    "safety_trace.csv"
+   ],
+   "missing_not_recorded": [
+    "task_used.json",
+    "run_meta.json",
+    "versions.json"
+   ],
+   "bytes": 4353425
+  },
+  "branch_75_C_branch_75": {
+   "source": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75",
+   "present": [
+    "run_nav.json",
+    "preflight.json",
+    "actions.csv",
+    "task_used.json",
+    "run_meta.json",
+    "safety_trace.csv"
+   ],
+   "missing_not_recorded": [
+    "versions.json"
+   ],
+   "bytes": 6050250
+  },
+  "branch_137_D2_goal": {
+   "source": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal",
+   "present": [
+    "run_nav.json",
+    "preflight.json",
+    "actions.csv",
+    "task_used.json",
+    "run_meta.json",
+    "safety_trace.csv",
+    "versions.json"
+   ],
+   "missing_not_recorded": [],
+   "bytes": 6767828
+  }
+ }
+}

@@ -1,0 +1,38 @@
+# Git status (porcelain)
+ M diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py
+ M diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py
+ M diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py
+ M diagnostics/device_interface_final_audit/OFFLINE_DEVICE_INTERFACE_RESULTS.json
+ M diagnostics/device_interface_final_audit/regression_results.json
+ M diagnostics/device_interface_final_audit/tests/test_device_interface.py
+ M diagnostics/device_interface_final_audit/tools/artifact_consistency.py
+ M diagnostics/device_interface_final_audit/tools/run_all_tests.py
+ M diagnostics/engineering_consolidation_v1/FROZEN_BASELINE_CHECK.json
+ M diagnostics/engineering_consolidation_v1/OFFLINE_TEST_RESULTS_consolidation.json
+ M diagnostics/engineering_consolidation_v1/tests/test_consolidation.py
+ M diagnostics/engineering_consolidation_v1/tools/frozen_baseline_check.py
+ M diagnostics/multi_path_long_range_validation_v1/runner_mp.py
+ M repositories/stEVE/eve/intervention/simulation/simulationmp.py
+ M repositories/stEVE_bench/eve_bench/device_profile.py
+?? diagnostics/interface_residual_closure_v1/
+?? "pace=cr-at-eol diff --check - env.py \346\230\257 CRLF \346\226\207\344\273\266\357\274\214\351\234\200\347\224\250\350\257\245\345\217\202\346\225\260"
+
+# Git diff --stat
+ .../candidate_env/reference_path.py                |   5 +-
+ .../candidate_env/research_config.py               | 105 +++++
+ .../candidate_env/research_entry.py                | 489 +++++++++++++++++----
+ .../OFFLINE_DEVICE_INTERFACE_RESULTS.json          |   6 +-
+ .../regression_results.json                        | 377 +++++++++++++++-
+ .../tests/test_device_interface.py                 |  21 +-
+ .../tools/artifact_consistency.py                  | 149 ++++++-
+ .../tools/run_all_tests.py                         | 411 +++++++++++++----
+ .../FROZEN_BASELINE_CHECK.json                     |  83 +++-
+ .../OFFLINE_TEST_RESULTS_consolidation.json        |   4 +-
+ .../tests/test_consolidation.py                    |   4 +-
+ .../tools/frozen_baseline_check.py                 | 104 ++++-
+ .../runner_mp.py                                   |   5 +-
+ .../eve/intervention/simulation/simulationmp.py    | 123 ++++--
+ .../stEVE_bench/eve_bench/device_profile.py        | 222 +++++++++-
+ 15 files changed, 1811 insertions(+), 297 deletions(-)
+
+# Git diff --stat (staged)

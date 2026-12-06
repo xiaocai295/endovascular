@@ -57,7 +57,7 @@
    "id": "T05b",
    "name": "config_hash 不随资产校验开关变化（避免假版本差异）",
    "status": "PASS",
-   "detail": "hash=aaab84599cfb"
+   "detail": "hash=6c249b59eedc"
   },
   {
    "id": "T06",
@@ -99,13 +99,13 @@
    "id": "T11",
    "name": "research_entry 初始化失败也写 manifest 并记录原因",
    "status": "PASS",
-   "detail": "rc=4 status=failed reason=exception:DeviceProfileError"
+   "detail": "rc=3 status=failed outcome=configuration_error reason=exception:ResearchConfigError"
   },
   {
    "id": "T12",
    "name": "research_entry 成功 manifest 含实际器械/任务/配置哈希",
    "status": "PASS",
-   "detail": "rc=0 status=ok"
+   "detail": "rc=0 status=config_checked"
   },
   {
    "id": "T13",

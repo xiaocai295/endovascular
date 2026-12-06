@@ -110,8 +110,11 @@ def load_reference(task: dict, verify_sha: bool = True) -> Polyline:
     arr = np.load(p).astype(np.float64)
     if arr.ndim != 2 or arr.shape[1] != 3:
         raise ValueError(f"参考路径形状非法: {arr.shape}")
-    if str(rp.get("units")) == "m":
+    units = rp.get("units")
+    if units == "m":
         arr = arr * 1000.0
+    elif units != "mm":
+        raise ValueError(f"参考路径单位非法: {units!r}（只允许 mm 或 m）: {p}")
     if not np.all(np.isfinite(arr)):
         raise ValueError(f"参考路径含 NaN/Inf: {p}")
     if len(arr) < 2:

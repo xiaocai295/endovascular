@@ -674,7 +674,9 @@ def main():
                     "not_run": RESULTS["not_run"]},
         "checks": RESULTS["checks"],
     }
-    dest = HERE.parent / "OFFLINE_TEST_RESULTS_consolidation.json"
+    out_dir = Path(os.environ.get("EV_AUDIT_OUTDIR") or HERE.parent)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dest = out_dir / "OFFLINE_TEST_RESULTS_consolidation.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n== consolidation offline: {RESULTS['pass']} PASS / "
           f"{RESULTS['fail']} FAIL / {RESULTS['not_run']} NOT_RUN ==")
