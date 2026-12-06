@@ -1,0 +1,217 @@
+{
+ "schema": "multi_path_long_range_task_v1",
+ "role": "REG",
+ "role_definition": "v5 成功基线回归：新入口 + 冻结控制器，前若干步与 v5 逐位对照",
+ "task_id": "REG_branch_131",
+ "reference_path": {
+  "branch": "brain_branch_131",
+  "file": "data/ica_paths/brain_ca_dfr/brain_branch_131_smoothed.npy",
+  "units": "m",
+  "sha256": "c22dc2424552ab659cc61faa952df51aa634421125ade98d99e8eb2b57eea4a5",
+  "n_points": 1008,
+  "length_mm": 99.70422382597008,
+  "start_mm": [
+   57.28000029921532,
+   86.30000054836273,
+   5.909999832510948
+  ],
+  "end_mm": [
+   85.18409729003906,
+   126.97209417819977,
+   45.471400022506714
+  ],
+  "goal_mm": [
+   85.1841,
+   126.9721,
+   45.4714
+  ]
+ },
+ "route": [
+  "brain_branch_1",
+  "brain_branch_155",
+  "brain_branch_154",
+  "brain_branch_131"
+ ],
+ "junctions": [
+  {
+   "name": "J1",
+   "arc_on_reference_mm": 66.6819157380075,
+   "point_mm": [
+    79.73020935058594,
+    109.72022247314453,
+    35.061405181884766
+   ],
+   "incoming_branch": "brain_branch_1",
+   "outgoing_branch": "brain_branch_155",
+   "competitors": [
+    "brain_branch_156"
+   ],
+   "primary_competitor": "brain_branch_156",
+   "turn_to_target_deg": 130.49196739906336,
+   "competitor_angles_deg": {
+    "brain_branch_156": 94.80458829250557
+   },
+   "reference_lateral_at_arc_mm": 0.22984726305372324
+  },
+  {
+   "name": "J2",
+   "arc_on_reference_mm": 71.96803623199908,
+   "point_mm": [
+    75.60686492919922,
+    109.34447479248047,
+    38.53140640258789
+   ],
+   "incoming_branch": "brain_branch_155",
+   "outgoing_branch": "brain_branch_154",
+   "competitors": [
+    "brain_branch_96"
+   ],
+   "primary_competitor": "brain_branch_96",
+   "turn_to_target_deg": 122.36870675526764,
+   "competitor_angles_deg": {
+    "brain_branch_96": 85.93927483847006
+   },
+   "reference_lateral_at_arc_mm": 0.34921870698949964
+  },
+  {
+   "name": "J3",
+   "arc_on_reference_mm": 77.94823244753584,
+   "point_mm": [
+    78.93806457519531,
+    111.01007843017578,
+    42.834205627441406
+   ],
+   "incoming_branch": "brain_branch_154",
+   "outgoing_branch": "brain_branch_131",
+   "competitors": [
+    "brain_branch_141"
+   ],
+   "primary_competitor": "brain_branch_141",
+   "turn_to_target_deg": 124.36793221130246,
+   "competitor_angles_deg": {
+    "brain_branch_141": 61.65765483506246
+   },
+   "reference_lateral_at_arc_mm": 0.2886272934856541
+  }
+ ],
+ "junction_checks": [
+  {
+   "name": "J1",
+   "arc": 66.6819157380075,
+   "target": "b155",
+   "sibling": "b156",
+   "incoming": "b1",
+   "competitors": [
+    "b156"
+   ]
+  },
+  {
+   "name": "J2",
+   "arc": 71.96803623199908,
+   "target": "b154",
+   "sibling": "b96",
+   "incoming": "b155",
+   "competitors": [
+    "b96"
+   ]
+  },
+  {
+   "name": "J3",
+   "arc": 77.94823244753584,
+   "target": "b131",
+   "sibling": "b141",
+   "incoming": "b154",
+   "competitors": [
+    "b141"
+   ]
+  }
+ ],
+ "branch_set": [
+  "brain_branch_1",
+  "brain_branch_155",
+  "brain_branch_154",
+  "brain_branch_131",
+  "brain_branch_156",
+  "brain_branch_96",
+  "brain_branch_141",
+  "brain_branch_126",
+  "brain_branch_132"
+ ],
+ "goal_adjacent_branches": [
+  "brain_branch_126",
+  "brain_branch_132"
+ ],
+ "arrival": {
+  "radius_mm": 2.0,
+  "arc_back_mm": 2.0,
+  "lateral_max_mm": 1.0,
+  "target_branch": "brain_branch_131",
+  "topology_required": true,
+  "topology_rule": "当步最近分支必须为目标支；目标支到尖端的距离必须比目标区任意竞争分支至少小 0.20 mm；横向偏差按参考路径口径"
+ },
+ "passage_limits": {
+  "wire_radius_mm": 0.1015,
+  "cath_radius_mm": 0.25,
+  "tip_B_free_sagitta_mm": 0.6909830056250525,
+  "lumen_radius_min_mm": 0.3995498760970106,
+  "wall_clearance_min_mm": 0.48816449080645874,
+  "wire_geometric_margin_mm": 0.3866644908064587,
+  "cath_geometric_margin_mm": 0.23816449080645874,
+  "kappa_max_1_per_mm": 1.048172822321083,
+  "note": "净空为参考中心线到 181848 面碰撞网格的最近表面距离；器械可通行余量 = 净空 − 器械半径；曲率上限由 2 自由度 B 型尖端与梁模型共同决定，本轮不修改。"
+ },
+ "budget": {
+  "max_nav_steps": 393,
+  "max_wall_min": 470.0,
+  "rule": "max_nav_steps = ceil(L/0.30)+60；max_wall_min 与 v5 相同（470）",
+  "checkpoint_arcs_mm": [
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0,
+   70.0,
+   80.0,
+   90.0,
+   96.70422382597008,
+   97.70422382597008,
+   98.70422382597008
+  ]
+ },
+ "controller": {
+  "carina_roll": 0,
+  "carina_v": 1.5,
+  "creep_v": 1.2,
+  "v_open": 7.0,
+  "v_open_max_s": 57.0,
+  "v_open_kappa": 0.85,
+  "endgame_from": 80.0,
+  "endgame_exposure_min": 10.0,
+  "endgame_cath_max_v": 3.0,
+  "ego_push_v": 2.6,
+  "ego_push_v_hi": 2.8,
+  "ego_max_cycles": 16,
+  "note": "全部沿用 v5 实际生效值，三条路径统一、不逐路径调参；v_open_max_s=57 与 endgame_from_s=80 是历史路径依赖的绝对弧长，本轮保持原值以保证与 v5 的可比性，并在报告中标注该限制"
+ },
+ "selection_metrics": {
+  "length_mm": 99.70422382597008,
+  "n_junctions": 3,
+  "route": [
+   "brain_branch_1",
+   "brain_branch_155",
+   "brain_branch_154",
+   "brain_branch_131"
+  ],
+  "kappa_max_1_per_mm": 1.048172822321083,
+  "kappa_p95_1_per_mm": 0.5950000372713747,
+  "kappa_max_after_first_junction": 1.0239067853463273,
+  "frac_len_kappa_gt_0p8": 0.01984126984126984,
+  "wall_clearance_min_mm": 0.48816449080645874,
+  "lumen_radius_min_mm": 0.3995498760970106,
+  "overlap_with_b131_frac": 1.0,
+  "target_branch_radius_mean_mm": 0.6301733255386353,
+  "manifest_kappa_p95": 0.595,
+  "manifest_wall_min_collision_mm": 0.4882
+ }
+}

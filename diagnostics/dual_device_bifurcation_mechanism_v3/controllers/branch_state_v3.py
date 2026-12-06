@@ -294,8 +294,10 @@ class JunctionStateEvaluatorV3:
                 return {"ok": False, "why": "non_consecutive_env_steps"}
         ev = []
         for x in w:
-            if x.get("state") in (OBSERVATION_INVALID, OUTSIDE_LOCAL_REGION):
-                return {"ok": False, "why": f"state_not_exit_evidence:{x.get('state')}",
+            if x.get("state") in (OBSERVATION_INVALID, JUNCTION_UNKNOWN,
+                                  OUTSIDE_LOCAL_REGION):
+                return {"ok": False,
+                        "why": f"state_not_exit_evidence:{x.get('state')}",
                         "step": x.get("step")}
             if not bool(x.get("safety_ok")):
                 return {"ok": False, "why": "safety_fail_in_window"}

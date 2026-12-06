@@ -1,0 +1,262 @@
+{
+ "schema": "unified_frozen_baseline_v1",
+ "generated_at": "2026-12-06T20:39:10+0800",
+ "reference_commit": "004053cd2be30a07d4ed3b02bfcd15829517c8ca",
+ "git_head_at_generation": "004053cd2be30a07d4ed3b02bfcd15829517c8ca",
+ "config_summary": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ },
+ "physical_config_payload": {
+  "schema": "research_backend_v1",
+  "device": {
+   "profile": "simplified_research_v1",
+   "variant": "wire_tip_b_v1",
+   "status": "research_baseline_unvalidated",
+   "base_status": "research_baseline_unvalidated",
+   "variant_note": "B 型自然预弯（R1.0 mm / 72 deg）的显式变体。branch_131 / branch_75 / branch_137 三条真实长程成功记录使用该几何；历史实现在 runner 中通过 apply_tip('B') 运行时覆盖 resolve_devices，本变体把同一覆盖改为静态、可解析、可审计的配置。只改导丝自然预弯几何，不改直径、长度、材料、刚度、摩擦、离散密度；不改变 simplified_research_v1 的历史语义。"
+  },
+  "devices": {
+   "micro_guidewire": {
+    "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+    "length_mm": 300.0,
+    "tip_length_mm": 1.2566370614359172,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "straight_tip_length_mm": 1.2566370614359172,
+    "tip_outer_diameter_mm": 0.203,
+    "straight_outer_diameter_mm": 0.203,
+    "young_modulus_tip_kpa": 423600.0,
+    "young_modulus_straight_kpa": 423600.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   },
+   "micro_catheter": {
+    "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+    "length_mm": 300.0,
+    "tip_length_mm": 2.5132741228718345,
+    "tip_radius_mm": 2.0,
+    "tip_angle_deg": 72.0,
+    "straight_tip_length_mm": 15.0,
+    "tip_outer_diameter_mm": 0.5,
+    "straight_outer_diameter_mm": 0.5,
+    "young_modulus_tip_kpa": 79400.0,
+    "young_modulus_straight_kpa": 79400.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   }
+  },
+  "physics": {
+   "profile": "simplified_sphere_line_v1",
+   "collision_model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "dt_simulation_s": 0.003,
+   "friction": 0.1,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "vessel_both_side": false,
+   "status": "research_baseline_unvalidated"
+  },
+  "safety": {
+   "backend": "VesselSafetyV4",
+   "module": "vessel_safety_v4",
+   "class": "VesselSafetyV4",
+   "tol_mm": 0.02,
+   "step_mm": 0.02
+  },
+  "discretization": {
+   "duration_requested_s": 0.13333333333333333,
+   "n_substeps": 44,
+   "duration_effective_s": 0.132,
+   "rounding": "int(duration/dt) truncation (historical semantics, unchanged)"
+  },
+  "wire_only": false
+ },
+ "devices_resolved_full": {
+  "micro_guidewire": {
+   "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+   "shape": "jshaped",
+   "length": 300.0,
+   "tip_length": 1.2566370614359172,
+   "tip_radius": 1.0,
+   "tip_angle_rad": 1.2566370614359172,
+   "straight_tip_length": 1.2566370614359172,
+   "tip_outer_diameter": 0.203,
+   "straight_outer_diameter": 0.203,
+   "tip_inner_diameter": 0.0,
+   "straight_inner_diameter": 0.0,
+   "young_modulus_tip": 423600.0,
+   "young_modulus_straight": 423600.0,
+   "poisson_ratio": 0.49,
+   "mass_density_tip": 6.45e-06,
+   "mass_density_straight": 6.45e-06,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6,
+   "velocity_limit": [
+    40.0,
+    3.14
+   ],
+   "status": {
+    "nominal": "manufacturer",
+    "simulation_geometry": "engineering_assumption_not_manufacturer",
+    "equivalent_mechanics": "simplified_uncalibrated"
+   }
+  },
+  "micro_catheter": {
+   "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+   "shape": "jshaped",
+   "length": 300.0,
+   "tip_length": 2.5132741228718345,
+   "tip_radius": 2.0,
+   "tip_angle_rad": 1.2566370614359172,
+   "straight_tip_length": 15.0,
+   "tip_outer_diameter": 0.5,
+   "straight_outer_diameter": 0.5,
+   "tip_inner_diameter": 0.0,
+   "straight_inner_diameter": 0.0,
+   "young_modulus_tip": 79400.0,
+   "young_modulus_straight": 79400.0,
+   "poisson_ratio": 0.49,
+   "mass_density_tip": 2e-06,
+   "mass_density_straight": 2e-06,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6,
+   "velocity_limit": [
+    40.0,
+    3.14
+   ],
+   "status": {
+    "nominal": "manufacturer",
+    "simulation_geometry": "engineering_assumption_not_manufacturer",
+    "equivalent_mechanics": "simplified_uncalibrated"
+   }
+  }
+ },
+ "physics": {
+  "profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_simulation_s": 0.003,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "vessel_both_side": false,
+  "status": "research_baseline_unvalidated"
+ },
+ "safety": {
+  "backend": "VesselSafetyV4",
+  "module": "vessel_safety_v4",
+  "class": "VesselSafetyV4",
+  "tol_mm": 0.02,
+  "step_mm": 0.02
+ },
+ "discretization": {
+  "duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "rounding": "int(duration/dt) truncation (historical semantics, unchanged)"
+ },
+ "assets": {
+  "collision_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+  "visual_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj",
+  "branches": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json",
+  "asset_manifest": "/data1/wangtao/lerobot_training/endovascular/data/brain/asset_manifest.json",
+  "asset_manifest_sha256": "0742b55b8c64430e14462df559c57f7a521838f56619d311590eb19d3eaddea3",
+  "insertion_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "insertion_direction": [
+   -0.33,
+   0.41,
+   0.85
+  ],
+  "sha256": {
+   "collision_mesh": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "visual_mesh": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+   "branches": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88"
+  },
+  "size_bytes": {
+   "collision_mesh": 8711207,
+   "visual_mesh": 1688478,
+   "branches": 873315
+  }
+ },
+ "fingerprints": {
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97",
+  "fingerprint_schema": "research_fingerprints_v1"
+ },
+ "extended_fingerprint_sha256": "dff6f1698018eddb3c51d36ac779d75f0089d8bbf06e24525d6cfac67f42b431",
+ "source_sha256": {
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py": "e5aa7afd618fc82ff3b0e730bebaf7803fe3e0b498b03d5d81d8a548f8a9d790",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py": "d6dac38878f8a84031cc9f9c0ee72ac4b64dd5594d11f7e6e15f637237334cc1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py": "80262cb0343ab38a994405e9e69ac44ebe6923f71eafff9a40b0b6c76ced3299",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44",
+  "diagnostics/dual_device_bifurcation_mechanism_v3/controllers/branch_state_v3.py": "07466e29b7f82503b59f59c05bef30743c0e398716acf4452519e8f68c90e952",
+  "diagnostics/unified_long_range_navigation_v1/runner_unified.py": "7e012db7d814af31c27d9deb99b8508a48d374d335874b8f44a70622e882877c",
+  "diagnostics/unified_long_range_navigation_v1/controller_unified.py": "824bb46170d4e52a1106a5877eca9fa794edb127b7432d3a57ddd0cdf2c96339",
+  "diagnostics/unified_long_range_navigation_v1/interface.py": "f65f07ac43d0f864e94ca1b2f19aa63fb1aac97fe19dbc4539d4ef8bf701b4d3"
+ },
+ "archived_success_baselines": {
+  "branch_131": {
+   "n_env_steps": 259,
+   "arrived": true,
+   "final_arc_mm": 97.83974651488279,
+   "goal_distance_mm": 1.9967730639035732,
+   "archive": "diagnostics/interface_residual_closure_v1/archive/branch_131_run_goal"
+  },
+  "branch_75": {
+   "n_env_steps": 361,
+   "arrived": true,
+   "final_arc_mm": 99.65544665543851,
+   "goal_distance_mm": 1.8395013132169475,
+   "archive": "diagnostics/interface_residual_closure_v1/archive/branch_75_C_branch_75"
+  },
+  "branch_137_D2": {
+   "n_env_steps": 405,
+   "arrived": true,
+   "final_arc_mm": 117.22281968789105,
+   "goal_distance_mm": 1.9742009142070993,
+   "archive": "diagnostics/interface_residual_closure_v1/archive/branch_137_D2_goal"
+  }
+ },
+ "constraints": [
+  "不改器械/物理/安全/离散参数",
+  "不改成功判据",
+  "不改历史产物",
+  "不启动 RL",
+  "场景统一由 resolve_research_config + build_research_scene 构建"
+ ]
+}

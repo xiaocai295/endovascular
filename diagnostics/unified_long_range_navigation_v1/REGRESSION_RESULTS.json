@@ -1,0 +1,427 @@
+{
+ "schema": "unified_navigation_regression_v1",
+ "offline": {
+  "checks": [
+   {
+    "id": "U01",
+    "name": "动作形状/有限性/限速/duration 校验并复制",
+    "status": "PASS",
+    "detail": "bad=[]"
+   },
+   {
+    "id": "U02",
+    "name": "终止语义映射 PASS/FAIL/SAFETY/SIM/CANCELLED/LIMIT",
+    "status": "PASS",
+    "detail": ""
+   },
+   {
+    "id": "U03",
+    "name": "统一入口使用 research_config，无 apply_tip/安全类替换/分支专用动作",
+    "status": "PASS",
+    "detail": ""
+   },
+   {
+    "id": "U04",
+    "name": "所有分叉共享同一几何穿越策略，状态标签正确",
+    "status": "PASS",
+    "detail": "names=('J1', 'J2', 'J3') states={'push': 'NORMAL', 'j2[J2:phase]:enter': 'CROSSING', 'jr_backout[J2]': 'RELEASE', 'pre_align_roll': 'REALIGN', 'recover_L1:hold': 'RELEASE'}"
+   },
+   {
+    "id": "U05",
+    "name": "window_exit 明确拒绝 JUNCTION_UNKNOWN 作为退出证据",
+    "status": "PASS",
+    "detail": "good=True bad=state_not_exit_evidence:JUNCTION_UNKNOWN"
+   },
+   {
+    "id": "U06",
+    "name": "三条统一任务可加载且参考路径 SHA/形状/长度通过",
+    "status": "PASS",
+    "detail": "bad=[]"
+   },
+   {
+    "id": "U07",
+    "name": "历史成功动作含推进/回撤/滚转/导管主动推进证据",
+    "status": "PASS",
+    "detail": "{\"branch_131\": {\"n\": 258, \"push\": 237, \"retract\": 7, \"roll\": 37, \"cath_push\": 154, \"cath_retract\": 3, \"both_push\": 154}, \"branch_75\": {\"n\": 360, \"push\": 323, \"retract\": 8, \"roll\": 48, \"cath_push\": 169, \"cath_retract\": 0, \"both_push\": 166}, \"branch_137\": {\"n\": 404, \"push\": 333, \"retract\": 20, \"roll\": 98, \"cath_push\": 152, \"cath_retract\": 7, \"both_push\": 150}}"
+   }
+  ],
+  "n_pass": 7,
+  "n_fail": 0,
+  "n_not_run": 0
+ },
+ "prefix_regression": {
+  "d2_20steps": {
+   "status": "ok",
+   "steps_requested": 20,
+   "steps_completed": 20,
+   "pass": 21,
+   "fail": 0,
+   "stop_reason": "steps_completed",
+   "substeps": 880,
+   "evidence_kind": "current_physical_run"
+  },
+  "dev20_vs_history": {
+   "schema": "unified_vs_history_prefix_v1",
+   "n_steps": 20,
+   "max_diff": {
+    "xtips": 0.0,
+    "rot": 0.0,
+    "tip": 0.0,
+    "arc": 0.0,
+    "lat": 0.0,
+    "action": 0.0
+   },
+   "all_zero": true,
+   "steps": [
+    {
+     "step": 1,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 2,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 3,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 4,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 5,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 6,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 7,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 8,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 9,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 10,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 11,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 12,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 13,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 14,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 15,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 16,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 17,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 18,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 19,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    },
+    {
+     "step": 20,
+     "xtips": 0.0,
+     "rot": 0.0,
+     "tip": 0.0,
+     "arc": 0.0,
+     "lat": 0.0,
+     "action": 0.0
+    }
+   ]
+  }
+ },
+ "action_capability": {
+  "status": "ok",
+  "n_control_steps": 20,
+  "n_substeps": 880,
+  "segments": [
+   {
+    "name": "zero_hold",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     0.0,
+     0.0
+    ],
+    "tip_delta_mm": [
+     0.07197930459346291,
+     0.0
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "wire_push",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     1.1879999999999973,
+     0.0
+    ],
+    "tip_delta_mm": [
+     0.6794715345946142,
+     0.0
+    ],
+    "n_substeps": 132,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "wire_retract",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     -0.5280000000000005,
+     0.0
+    ],
+    "tip_delta_mm": [
+     0.13617402054841965,
+     0.0
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "wire_roll_pos",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     0.0,
+     0.0
+    ],
+    "tip_delta_mm": [
+     0.14344038612328205,
+     0.0
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "wire_roll_neg",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     0.0,
+     0.0
+    ],
+    "tip_delta_mm": [
+     0.03334097132310949,
+     0.0
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "cath_push",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     0.0,
+     2.6399999999999975
+    ],
+    "tip_delta_mm": [
+     0.2516089791934504,
+     1.4413994463315836
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "both_push",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     0.7919999999999938,
+     2.640000000000002
+    ],
+    "tip_delta_mm": [
+     0.3551428814745195,
+     1.83219258826814
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "both_retract",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     -0.5280000000000005,
+     -2.6400000000000015
+    ],
+    "tip_delta_mm": [
+     0.07650789475864235,
+     0.1494264271521776
+    ],
+    "n_substeps": 88,
+    "all_substeps_safe": true
+   },
+   {
+    "name": "repush",
+    "classification": "response_ok",
+    "material_delta_mm": [
+     1.1879999999999864,
+     0.0
+    ],
+    "tip_delta_mm": [
+     0.6655926087501763,
+     0.7964726884632483
+    ],
+    "n_substeps": 132,
+    "all_substeps_safe": true
+   }
+  ]
+ },
+ "action_capability_negative": {
+  "status": "exception",
+  "stop_reason": "RuntimeError: 器械尖端重建失败: RuntimeError: micro_catheter: xtip=0.009000000000000001 已插入但插值梁列表为空",
+  "note": "导管极小插入(<0.01mm)时尖端重建边界；未修改冻结模型"
+ },
+ "long_runs": [
+  {
+   "run": "dev_137_20steps",
+   "task_id": "A_branch_137",
+   "n_steps": 21,
+   "n_substeps": 880,
+   "arrived": false,
+   "stop_reason": "max_nav_steps",
+   "final_arc_mm": 12.709294030667886,
+   "final_goal_distance_mm": 46.28814725614471,
+   "min_surface_gap_mm": 0.015761543682171295,
+   "n_substeps_below_minus_tol": 0,
+   "state_counts": {
+    "NORMAL": 19,
+    "APPROACH": 0,
+    "CROSSING": 0,
+    "RELEASE": 0,
+    "REALIGN": 0
+   },
+   "status": "NOT_RUN",
+   "why": "verdict.json missing"
+  }
+ ],
+ "summary": {
+  "n_long_runs": 1,
+  "n_pass": 0,
+  "n_fail": 0,
+  "n_not_run": 1,
+  "n_unverified": 0
+ }
+}

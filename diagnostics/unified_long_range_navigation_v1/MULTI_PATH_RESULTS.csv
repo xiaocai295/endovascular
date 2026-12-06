@@ -1,0 +1,8 @@
+run,task_id,controller,evidence_kind,n_steps,n_substeps,final_arc_mm,goal_distance_mm,lateral_mm,branch,target_branch,min_gap_mm,stop_reason,status,why
+D2_goal,A_branch_137,,historical_artifact,405,17776,117.22281968789105,1.9742009142070993,0.46396925788332305,b137,b137,-0.013471464207837042,goal_reached,PASS,
+C_branch_75,C_branch_75,,historical_artifact,361,15840,99.65544665543851,1.8395013132169475,0.4934021477232977,b75,b75,-0.007683372685583445,goal_reached,PASS,
+run_goal,,,historical_artifact,259,,97.83974651488279,1.9967730639035732,,,,,goal_reached,UNVERIFIED,missing_target_branch_evidence
+formal_branch_131,REG_branch_131,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-2 not executed (pending branch_137 freeze)
+formal_branch_75,C_branch_75,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-2 not executed (pending branch_137 freeze)
+formal_branch_49,branch_49,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-3 not executed
+formal_branch_22,branch_22,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-3 not executed
