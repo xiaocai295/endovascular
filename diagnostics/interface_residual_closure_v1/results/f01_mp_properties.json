@@ -1,0 +1,94 @@
+{
+ "suite": "f01_mp_properties",
+ "generated_at": "2026-12-06T16:28:11+0800",
+ "n_pass": 8,
+ "n_fail": 0,
+ "n_not_run": 0,
+ "checks": [
+  {
+   "id": "F01-timeout-dof_positions",
+   "name": "属性阶段 dof_positions 超时立即中止",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "stage": "dof_positions",
+    "escaped": null,
+    "child_alive_after": false
+   }
+  },
+  {
+   "id": "F01-timeout-inserted_lengths",
+   "name": "属性阶段 inserted_lengths 超时立即中止",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "stage": "inserted_lengths",
+    "escaped": null,
+    "child_alive_after": false
+   }
+  },
+  {
+   "id": "F01-timeout-rotations",
+   "name": "属性阶段 rotations 超时立即中止",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "stage": "rotations",
+    "escaped": null,
+    "child_alive_after": false
+   }
+  },
+  {
+   "id": "F01-crash-dof_positions",
+   "name": "属性阶段 dof_positions worker 异常退出",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "stage": "dof_positions",
+    "reason": "mp_worker_failure:Empty",
+    "detail": "Empty: "
+   }
+  },
+  {
+   "id": "F01-crash-inserted_lengths",
+   "name": "属性阶段 inserted_lengths worker 异常退出",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "stage": "inserted_lengths",
+    "reason": "mp_worker_failure:Empty",
+    "detail": "Empty: "
+   }
+  },
+  {
+   "id": "F01-crash-rotations",
+   "name": "属性阶段 rotations worker 异常退出",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "stage": "rotations",
+    "reason": "mp_worker_failure:Empty",
+    "detail": "Empty: "
+   }
+  },
+  {
+   "id": "F01-queue-unavailable",
+   "name": "结果队列失效后立即中止且不再 put",
+   "status": "PASS",
+   "detail": "",
+   "evidence": {
+    "escaped": null,
+    "puts": [
+     "dof_positions"
+    ]
+   }
+  },
+  {
+   "id": "F01-success-commit",
+   "name": "三属性全部成功后才统一提交",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  }
+ ]
+}

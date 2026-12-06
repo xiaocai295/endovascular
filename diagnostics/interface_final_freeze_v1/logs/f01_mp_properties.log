@@ -1,0 +1,16 @@
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] F01-timeout-dof_positions 属性阶段 dof_positions 超时立即中止 
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] F01-timeout-inserted_lengths 属性阶段 inserted_lengths 超时立即中止 
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] F01-timeout-rotations 属性阶段 rotations 超时立即中止 
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] F01-crash-dof_positions 属性阶段 dof_positions worker 异常退出 
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] F01-crash-inserted_lengths 属性阶段 inserted_lengths worker 异常退出 
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] F01-crash-rotations 属性阶段 rotations worker 异常退出 
+Result queue unavailable; simulation marked as failed
+[PASS] F01-queue-unavailable 结果队列失效后立即中止且不再 put 
+[PASS] F01-success-commit 三属性全部成功后才统一提交 
+8 PASS / 0 FAIL / 0 NOT_RUN

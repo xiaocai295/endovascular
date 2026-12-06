@@ -1,0 +1,11 @@
+[PASS] F05-unparseable 无法解析结果不得视为 0/0/0 通过 fail=1 error=unparseable_test_summary
+[PASS] F05-zero-tests 零测试显式失败 fail=1 error=unparseable_test_summary
+[PASS] F05-count-mismatch 实际测试数与预期不符显式失败 error=expected_count_mismatch:3!=5
+[PASS] F05-missing-json 缺结构化产物显式失败 error=missing_structured_result:/tmp/tmpgvicwq2x/nope.json
+[PASS] F05-timeout 超时显式失败 rc=124 error=timeout>0.3s
+[PASS] F05-json-inconsistent 结构化汇总与 checks 不一致显式失败 error=bad_structured_result:ValueError:汇总计数与 checks 不一致: 3/0/0 vs 2/0/0
+[PASS] F05-aggregate 历史 UNVERIFIED 物理证据不计入当前 PASS 
+[PASS] F05-not-run-coverage 3 项 NOT_RUN 必须由指定套件 PASS 覆盖 ok=True bad=False uncovered=[{'not_run': 'T15', 'expected_cover': ['tal_v32:T32-F1', 'tal_v32:T32-F1c']}]
+[validate] unverified (UNVERIFIED) failures=['schema_v2', 'evidence_kind_current', 'mode_physical', 'steps_completed_equals_requested', 'steps_all_ok', 'initial_safety_ok', 'initial_not_latched', 'initial_no_sim_error', 'physical_config_hash_current', 'implementation_hash_current', 'summary_physical_hash', 'tool_sha_current', 'all_steps_strict', 'substeps_expected_44', 'baseline_hashes_present', 'task_hash_match', 'reference_hash_match', 'artifact_hash:preflight.json', 'artifact_hash:task_used.json', 'artifact_hash:run_nav.json', 'artifact_hash:actions.csv', 'baseline_reference_recorded', 'baseline_reference_actual']
+[PASS] F05-legacy-unverified 历史 v1 物理产物标 UNVERIFIED，不冒充当前版本 PASS rc=2
+9 PASS / 0 FAIL / 0 NOT_RUN

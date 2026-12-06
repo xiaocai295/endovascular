@@ -1,0 +1,387 @@
+{
+ "schema": "physical_fingerprint_v2",
+ "generated_at": "2026-12-06T16:10:30+0800",
+ "git_head": "a1c7695a4f6fd74dbcc9f098968368e506ff2268",
+ "fingerprints": {
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97",
+  "fingerprint_schema": "research_fingerprints_v1",
+  "extended_fingerprint_sha256": "dff6f1698018eddb3c51d36ac779d75f0089d8bbf06e24525d6cfac67f42b431",
+  "extended_core_has_absolute_paths": false
+ },
+ "physical_config_payload": {
+  "schema": "research_backend_v1",
+  "device": {
+   "profile": "simplified_research_v1",
+   "variant": "wire_tip_b_v1",
+   "status": "research_baseline_unvalidated",
+   "base_status": "research_baseline_unvalidated",
+   "variant_note": "B 型自然预弯（R1.0 mm / 72 deg）的显式变体。branch_131 / branch_75 / branch_137 三条真实长程成功记录使用该几何；历史实现在 runner 中通过 apply_tip('B') 运行时覆盖 resolve_devices，本变体把同一覆盖改为静态、可解析、可审计的配置。只改导丝自然预弯几何，不改直径、长度、材料、刚度、摩擦、离散密度；不改变 simplified_research_v1 的历史语义。"
+  },
+  "devices": {
+   "micro_guidewire": {
+    "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+    "length_mm": 300.0,
+    "tip_length_mm": 1.2566370614359172,
+    "tip_radius_mm": 1.0,
+    "tip_angle_deg": 72.0,
+    "straight_tip_length_mm": 1.2566370614359172,
+    "tip_outer_diameter_mm": 0.203,
+    "straight_outer_diameter_mm": 0.203,
+    "young_modulus_tip_kpa": 423600.0,
+    "young_modulus_straight_kpa": 423600.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   },
+   "micro_catheter": {
+    "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+    "length_mm": 300.0,
+    "tip_length_mm": 2.5132741228718345,
+    "tip_radius_mm": 2.0,
+    "tip_angle_deg": 72.0,
+    "straight_tip_length_mm": 15.0,
+    "tip_outer_diameter_mm": 0.5,
+    "straight_outer_diameter_mm": 0.5,
+    "young_modulus_tip_kpa": 79400.0,
+    "young_modulus_straight_kpa": 79400.0,
+    "collis_edges_per_mm_tip": 10.0,
+    "collis_edges_per_mm_straight": 10.0,
+    "beams_per_mm_tip": 1.4,
+    "beams_per_mm_straight": 0.6
+   }
+  },
+  "physics": {
+   "profile": "simplified_sphere_line_v1",
+   "collision_model": "sphere_line",
+   "contact_distance_mm": 0.02,
+   "alarm_distance_mm": 0.5,
+   "dt_simulation_s": 0.003,
+   "friction": 0.1,
+   "lcp_build": false,
+   "lcp_max_iterations": 3000,
+   "vessel_both_side": false,
+   "status": "research_baseline_unvalidated"
+  },
+  "safety": {
+   "backend": "VesselSafetyV4",
+   "module": "vessel_safety_v4",
+   "class": "VesselSafetyV4",
+   "tol_mm": 0.02,
+   "step_mm": 0.02
+  },
+  "discretization": {
+   "duration_requested_s": 0.13333333333333333,
+   "n_substeps": 44,
+   "duration_effective_s": 0.132,
+   "rounding": "int(duration/dt) truncation (historical semantics, unchanged)"
+  },
+  "wire_only": false
+ },
+ "devices_resolved_full": {
+  "micro_guidewire": {
+   "model": "Medtronic Mirage 0.008in (103-0608) simplified equivalent",
+   "shape": "jshaped",
+   "length": 300.0,
+   "tip_length": 1.2566370614359172,
+   "tip_radius": 1.0,
+   "tip_angle_rad": 1.2566370614359172,
+   "straight_tip_length": 1.2566370614359172,
+   "tip_outer_diameter": 0.203,
+   "straight_outer_diameter": 0.203,
+   "tip_inner_diameter": 0.0,
+   "straight_inner_diameter": 0.0,
+   "young_modulus_tip": 423600.0,
+   "young_modulus_straight": 423600.0,
+   "poisson_ratio": 0.49,
+   "mass_density_tip": 6.45e-06,
+   "mass_density_straight": 6.45e-06,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6,
+   "velocity_limit": [
+    40.0,
+    3.14
+   ],
+   "status": {
+    "nominal": "manufacturer",
+    "simulation_geometry": "engineering_assumption_not_manufacturer",
+    "equivalent_mechanics": "simplified_uncalibrated"
+   }
+  },
+  "micro_catheter": {
+   "model": "Medtronic Marathon 1.5F (105-5056) simplified equivalent",
+   "shape": "jshaped",
+   "length": 300.0,
+   "tip_length": 2.5132741228718345,
+   "tip_radius": 2.0,
+   "tip_angle_rad": 1.2566370614359172,
+   "straight_tip_length": 15.0,
+   "tip_outer_diameter": 0.5,
+   "straight_outer_diameter": 0.5,
+   "tip_inner_diameter": 0.0,
+   "straight_inner_diameter": 0.0,
+   "young_modulus_tip": 79400.0,
+   "young_modulus_straight": 79400.0,
+   "poisson_ratio": 0.49,
+   "mass_density_tip": 2e-06,
+   "mass_density_straight": 2e-06,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6,
+   "velocity_limit": [
+    40.0,
+    3.14
+   ],
+   "status": {
+    "nominal": "manufacturer",
+    "simulation_geometry": "engineering_assumption_not_manufacturer",
+    "equivalent_mechanics": "simplified_uncalibrated"
+   }
+  }
+ },
+ "devices_effective": {
+  "micro_guidewire": {
+   "shape": "jshaped",
+   "length_mm": 300.0,
+   "tip_length_mm": 1.2566370614359172,
+   "straight_tip_length_mm": 1.2566370614359172,
+   "tip_radius_mm": 1.0,
+   "tip_angle_rad": 1.2566370614359172,
+   "tip_outer_diameter_mm": 0.203,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_outer_diameter_mm": 0.203,
+   "straight_inner_diameter_mm": 0.0,
+   "collision_radius_tip_mm": 0.1015,
+   "collision_radius_straight_mm": 0.1015,
+   "young_modulus_tip_kpa": 423600.0,
+   "young_modulus_straight_kpa": 423600.0,
+   "mass_density_tip_kg_mm3": 6.45e-06,
+   "mass_density_straight_kg_mm3": 6.45e-06,
+   "poisson_ratio": 0.49,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6,
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  },
+  "micro_catheter": {
+   "shape": "jshaped",
+   "length_mm": 300.0,
+   "tip_length_mm": 2.5132741228718345,
+   "straight_tip_length_mm": 15.0,
+   "tip_radius_mm": 2.0,
+   "tip_angle_rad": 1.2566370614359172,
+   "tip_outer_diameter_mm": 0.5,
+   "tip_inner_diameter_mm": 0.0,
+   "straight_outer_diameter_mm": 0.5,
+   "straight_inner_diameter_mm": 0.0,
+   "collision_radius_tip_mm": 0.25,
+   "collision_radius_straight_mm": 0.25,
+   "young_modulus_tip_kpa": 79400.0,
+   "young_modulus_straight_kpa": 79400.0,
+   "mass_density_tip_kg_mm3": 2e-06,
+   "mass_density_straight_kg_mm3": 2e-06,
+   "poisson_ratio": 0.49,
+   "collis_edges_per_mm_tip": 10.0,
+   "collis_edges_per_mm_straight": 10.0,
+   "beams_per_mm_tip": 1.4,
+   "beams_per_mm_straight": 0.6,
+   "velocity_limit": [
+    40.0,
+    3.14
+   ]
+  }
+ },
+ "physics": {
+  "profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "dt_simulation_s": 0.003,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "vessel_both_side": false,
+  "status": "research_baseline_unvalidated",
+  "lcp_tolerance": 0.0001,
+  "lmd_angle_cone": 0.02
+ },
+ "safety": {
+  "backend": "VesselSafetyV4",
+  "module": "vessel_safety_v4",
+  "class": "VesselSafetyV4",
+  "tol_mm": 0.02,
+  "step_mm": 0.02
+ },
+ "discretization": {
+  "duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "rounding": "int(duration/dt) truncation (historical semantics, unchanged)"
+ },
+ "assets": {
+  "collision_mesh": {
+   "sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "size_bytes": 8711207,
+   "faces": 181848,
+   "path_basename": "cerebral_collision.obj"
+  },
+  "branches": {
+   "sha256": "6738086363007be33380065872b49447a951670c123f5eaa0edc9b89a94dac88",
+   "size_bytes": 873315,
+   "path_basename": "branches.json"
+  },
+  "visual_mesh": {
+   "sha256": "e19add8ba7deb1cb092c7f898e5f265be1a56c0849841339961333a0cda92181",
+   "size_bytes": 1688478,
+   "path_basename": "cerebral_visual.obj"
+  },
+  "asset_manifest_sha256": "0742b55b8c64430e14462df559c57f7a521838f56619d311590eb19d3eaddea3",
+  "absolute_paths": {
+   "collision_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_collision.obj",
+   "visual_mesh": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/cerebral_visual.obj",
+   "branches": "/data1/wangtao/lerobot_training/endovascular/repositories/stEVE_bench/data/cerebrovascular/branches.json"
+  }
+ },
+ "insertion": {
+  "position_mm": [
+   57.28,
+   86.3,
+   5.91
+  ],
+  "direction": [
+   -0.33,
+   0.41,
+   0.85
+  ]
+ },
+ "archive": {
+  "branch_131_run_goal": {
+   "dir": "branch_131_run_goal",
+   "files": {
+    "run_nav.json": {
+     "sums_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+     "actual_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+     "match": true
+    },
+    "preflight.json": {
+     "sums_sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808",
+     "actual_sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808",
+     "match": true
+    },
+    "actions.csv": {
+     "sums_sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646",
+     "actual_sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646",
+     "match": true
+    },
+    "safety_trace.csv": {
+     "sums_sha256": "0d40e185422b5a56a0fd39a8ad18170d02e9a40356fef2dc2d4c06e9ca47b23f",
+     "actual_sha256": "0d40e185422b5a56a0fd39a8ad18170d02e9a40356fef2dc2d4c06e9ca47b23f",
+     "match": true
+    }
+   },
+   "all_match": true
+  },
+  "branch_75_C_branch_75": {
+   "dir": "branch_75_C_branch_75",
+   "files": {
+    "run_nav.json": {
+     "sums_sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+     "actual_sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+     "match": true
+    },
+    "preflight.json": {
+     "sums_sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278",
+     "actual_sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278",
+     "match": true
+    },
+    "actions.csv": {
+     "sums_sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af",
+     "actual_sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af",
+     "match": true
+    },
+    "task_used.json": {
+     "sums_sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a",
+     "actual_sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a",
+     "match": true
+    },
+    "run_meta.json": {
+     "sums_sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5",
+     "actual_sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5",
+     "match": true
+    },
+    "safety_trace.csv": {
+     "sums_sha256": "ac3198dbc60cf813e3d2779d98b54627ecf3d5f5f570e4e5a269a1878c8ed68b",
+     "actual_sha256": "ac3198dbc60cf813e3d2779d98b54627ecf3d5f5f570e4e5a269a1878c8ed68b",
+     "match": true
+    }
+   },
+   "all_match": true
+  },
+  "branch_137_D2_goal": {
+   "dir": "branch_137_D2_goal",
+   "files": {
+    "run_nav.json": {
+     "sums_sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+     "actual_sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+     "match": true
+    },
+    "preflight.json": {
+     "sums_sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432",
+     "actual_sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432",
+     "match": true
+    },
+    "actions.csv": {
+     "sums_sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e",
+     "actual_sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e",
+     "match": true
+    },
+    "task_used.json": {
+     "sums_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+     "actual_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+     "match": true
+    },
+    "run_meta.json": {
+     "sums_sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617",
+     "actual_sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617",
+     "match": true
+    },
+    "safety_trace.csv": {
+     "sums_sha256": "04a3d00c925db4d6fd5dca83112587d5394013844ceb99ba9ebb486eb9ee9b8e",
+     "actual_sha256": "04a3d00c925db4d6fd5dca83112587d5394013844ceb99ba9ebb486eb9ee9b8e",
+     "match": true
+    },
+    "versions.json": {
+     "sums_sha256": "ed791b71c2cef8e202520c91e67c9e11e9da6e99d84ba564c76de897ff2fc43d",
+     "actual_sha256": "ed791b71c2cef8e202520c91e67c9e11e9da6e99d84ba564c76de897ff2fc43d",
+     "match": true
+    }
+   },
+   "all_match": true
+  }
+ },
+ "seed_independence": {
+  "seed0_physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "seed7_physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "seed0_extended_sha256": "dff6f1698018eddb3c51d36ac779d75f0089d8bbf06e24525d6cfac67f42b431",
+  "seed7_extended_sha256": "dff6f1698018eddb3c51d36ac779d75f0089d8bbf06e24525d6cfac67f42b431"
+ },
+ "unchanged_vs_round1_snapshot": true,
+ "previous_physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "physical_config_hash_unchanged": true,
+ "notes": [
+  "physical_config_hash 不含 seed/控制器/绝对路径。",
+  "extended_fingerprint_sha256 覆盖内径/密度/泊松比/LCP/资产/插入位姿，且不含 seed 与绝对路径。",
+  "历史归档 SHA256SUMS 与服务器原文件逐位一致。"
+ ]
+}

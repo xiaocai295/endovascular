@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 CLOSURE = HERE.parent
 ROOT = CLOSURE.parents[1]
 TOOL = CLOSURE / "tools/physical_prefix_regression.py"
-RUN_DIR = ROOT / "diagnostics/practical_long_range_navigation_v3/runs/D2_goal"
+RUN_DIR = (CLOSURE / "archive/branch_137_D2_goal")
 LEGACY = ROOT / "diagnostics/device_interface_final_audit/PHYSICAL_PREFIX_RESULT.json"
 
 sys.path.insert(0, str(HERE))
@@ -197,7 +197,21 @@ def case_baseline_mismatch(rec):
                   ok, f"rc={rc} stop={d.get('stop_reason')}")
 
 
-def case_validate_current(rec):
+def _current_fixture(tmp: Path):
+    """结构完整的 fixture：只用于验证验收逻辑，不代表真实物理证据。"""
+    rc, d, _, _ = _run(["--mode", "mock", "--mock-case", "ok",
+                        "--steps", "3", "--max-step-s", "20"],
+                       tmp / "run.json")
+    assert rc == 0
+    d["evidence_kind"] = "current_physical_run"
+    d["mode"] = "physical"
+    d["run_dir"] = str(RUN_DIR)
+    p = tmp / "fixture.json"
+    p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    return p, d
+
+
+def case_validate_mock_rejected(rec):
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         rc1, _, _, _ = _run(["--mode", "mock", "--mock-case", "ok",
@@ -206,10 +220,44 @@ def case_validate_current(rec):
         rc2, v, _, _ = _run(["--mode", "validate-existing", "--existing",
                              str(tmp / "run.json"), "--steps", "3"],
                             tmp / "val.json")
-        ok = (rc1 == 0 and rc2 == 0 and v.get("status") == "ok"
-              and v.get("freshness") == "CURRENT")
-        rec.check("F04-validate-current", "当前版本 v2 结果可复核为 CURRENT",
-                  ok, f"rc_run={rc1} rc_val={rc2} {v.get('failures')}")
+        ok = (rc1 == 0 and rc2 == 1 and v.get("status") == "failed"
+              and v.get("mock_evidence") is True
+              and "mock_evidence_rejected" in v.get("failures", []))
+        rec.check("F04-validate-mock-rejected",
+                  "Mock 结果不得冒充真实物理证据",
+                  ok, f"rc={rc2} status={v.get('status')} "
+                      f"failures={v.get('failures', [])[:3]}")
+
+
+def case_validate_substeps(rec):
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        p, d = _current_fixture(tmp)
+        d["steps"][1]["n_substeps"] = 43
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        rc, v, _, _ = _run(["--mode", "validate-existing", "--existing",
+                            str(p), "--steps", "3"], tmp / "val.json")
+        ok = (rc == 1 and v.get("status") == "failed"
+              and ("substeps_expected_44" in v.get("failures", [])
+                   or "all_steps_strict" in v.get("failures", [])))
+        rec.check("F04-validate-substeps",
+                  "错误子步数（43）不得通过严格复核",
+                  ok, f"rc={rc} failures={v.get('failures', [])[:4]}")
+
+
+def case_validate_stale_hash(rec):
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        p, d = _current_fixture(tmp)
+        d["baseline"]["artifact_hashes"]["run_nav.json"] = "0" * 64
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        rc, v, _, _ = _run(["--mode", "validate-existing", "--existing",
+                            str(p), "--steps", "3"], tmp / "val.json")
+        ok = (rc == 1 and v.get("status") == "failed"
+              and "artifact_hash:run_nav.json" in v.get("failures", []))
+        rec.check("F04-validate-stale-hash",
+                  "旧结果残留/哈希不符不得通过",
+                  ok, f"rc={rc} failures={v.get('failures', [])[:4]}")
 
 
 def case_validate_legacy(rec):
@@ -241,7 +289,9 @@ def main() -> int:
         case_insufficient_actions(rec)
         case_missing_field(rec)
         case_baseline_mismatch(rec)
-        case_validate_current(rec)
+        case_validate_mock_rejected(rec)
+        case_validate_substeps(rec)
+        case_validate_stale_hash(rec)
         case_validate_legacy(rec)
     except Exception:  # noqa: BLE001
         rec.check("F04-harness", "测试脚本自身未崩溃", False,

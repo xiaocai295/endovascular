@@ -1,0 +1,114 @@
+{
+ "suite": "f04_physical_prefix_strict",
+ "generated_at": "2026-12-06T16:28:31+0800",
+ "n_pass": 15,
+ "n_fail": 0,
+ "n_not_run": 0,
+ "checks": [
+  {
+   "id": "F04-mock-ok",
+   "name": "合格前缀必须全部步骤/子步/初始全通过",
+   "status": "PASS",
+   "detail": "rc=0 status=ok [status] ok pass=4 fail=0 steps=3/3 stop=steps_completed total=0.1s",
+   "evidence": null
+  },
+  {
+   "id": "F04-bad-substep",
+   "name": "单子步不安全即失败（不只看最后子步）",
+   "status": "PASS",
+   "detail": "rc=1 first_bad=9 all_ok=False",
+   "evidence": null
+  },
+  {
+   "id": "F04-safety-latch",
+   "name": "安全锁存不得 PASS",
+   "status": "PASS",
+   "detail": "rc=1 stop=safety_latch completed=2",
+   "evidence": null
+  },
+  {
+   "id": "F04-sim-error",
+   "name": "仿真异常不得 PASS",
+   "status": "PASS",
+   "detail": "rc=1 stop=simulation_error",
+   "evidence": null
+  },
+  {
+   "id": "F04-nonfinite",
+   "name": "实际值 NaN 立即失败",
+   "status": "PASS",
+   "detail": "rc=1 stop=non_finite",
+   "evidence": null
+  },
+  {
+   "id": "F04-initial-safety",
+   "name": "初始安全无效不得 PASS",
+   "status": "PASS",
+   "detail": "rc=1 stop=initial_check_failed",
+   "evidence": null
+  },
+  {
+   "id": "F04-incomplete-steps",
+   "name": "完成步数不足请求步数不得 PASS",
+   "status": "PASS",
+   "detail": "rc=1 completed=5 requested=10",
+   "evidence": null
+  },
+  {
+   "id": "F04-external-timeout",
+   "name": "单步卡死由外部父进程 kill（非返回后检查）",
+   "status": "PASS",
+   "detail": "rc=1 stop=step_timeout child_alive=False dur=2.9s",
+   "evidence": null
+  },
+  {
+   "id": "F04-insufficient-actions",
+   "name": "动作不足显式失败且保留请求步数",
+   "status": "PASS",
+   "detail": "rc=1 stop=insufficient_actions requested=10",
+   "evidence": null
+  },
+  {
+   "id": "F04-missing-field",
+   "name": "缺失期望字段不得视为零误差",
+   "status": "PASS",
+   "detail": "rc=1 stop=missing_expected_field",
+   "evidence": null
+  },
+  {
+   "id": "F04-baseline-mismatch",
+   "name": "物理基线不一致显式失败",
+   "status": "PASS",
+   "detail": "rc=1 stop=physical_config_mismatch",
+   "evidence": null
+  },
+  {
+   "id": "F04-validate-mock-rejected",
+   "name": "Mock 结果不得冒充真实物理证据",
+   "status": "PASS",
+   "detail": "rc=1 status=failed failures=['mock_evidence_rejected', 'evidence_kind_current', 'mode_physical']",
+   "evidence": null
+  },
+  {
+   "id": "F04-validate-substeps",
+   "name": "错误子步数（43）不得通过严格复核",
+   "status": "PASS",
+   "detail": "rc=1 failures=['all_steps_strict', 'substeps_expected_44']",
+   "evidence": null
+  },
+  {
+   "id": "F04-validate-stale-hash",
+   "name": "旧结果残留/哈希不符不得通过",
+   "status": "PASS",
+   "detail": "rc=1 failures=['artifact_hash:run_nav.json']",
+   "evidence": null
+  },
+  {
+   "id": "F04-validate-legacy",
+   "name": "上一轮 v1 物理结果标记 UNVERIFIED（不冒充当前 PASS）",
+   "status": "PASS",
+   "detail": "rc=2 status=unverified freshness=UNVERIFIED",
+   "evidence": null
+  }
+ ]
+}

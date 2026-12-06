@@ -1,0 +1,35 @@
+Killing sofa because of timeout/worker failure when getting results: 
+[PASS] T01 旧 Point/Line 生产 profile 默认不可加载 
+[PASS] T01b 旧训练 env 拒绝 sphere_line 标签（防假迁移） 
+[PASS] T02 mirage_marathon_v1 + sphere_line 被拒绝（球间空洞） 
+[PASS] T02b 研究 profile + B 型变体为合法配对 
+[PASS] T03 B 型导丝（R1.0/72°）由静态变体显式解析，导管不被误改 wire_tip=1.0 cath_tip=2.0
+[PASS] T03b JShaped 构造器消费变体：导丝 R1.0、导管 R2.0、基础 profile 不变 wire=1.0 cath=2.0 base_wire=2.0
+[PASS] T04 resolved config 可复现且不修改历史 profile 语义 hash=6c249b59eedc n_sub=44
+[PASS] T04b B 型变体与历史 apply_tip('B') 覆盖逐字段等价 diff=[]
+[PASS] T04c resolved config 记录 SOFA/BeamAdapter/诊断插件路径与版本 sofa=23.06.00 beam=8fd88f1b
+[PASS] T05 新研究入口无 monkey patch；历史 runner 保持只读隔离 new_patches=[]
+[PASS] T06 同位置不同切向时 alignment 缓存必须更新 align_tangent=1.000 align_normal=-0.051
+[PASS] T07 ReferencePathFinder.reset 清除投影缓存 
+[PASS] T08 缺失/未知/安全失败/竞争支几何缺失均不伪造归属 OBSERVATION_INVALID,OBSERVATION_INVALID,OBSERVATION_INVALID,OBSERVATION_INVALID
+[PASS] T20 共享交汇点等距不得确认进入目标支 state=JUNCTION_UNKNOWN reasons=['shared_carina_ambiguous']
+[PASS] T09 MP 超时后置错、失效队列不再访问、属性置 None reason=mp_worker_failure:Empty
+[PASS] T10 无效物理状态/安全失败/拓扑不满足均不得判到达 valid=True invalid=[False, False, False, False, False, False, False]
+[PASS] T11 安全失败优先于目标成功（即使其它几何量满足） 
+[PASS] T12 单段实际回撤严格 ≤ exit_seg_material_mm（0.66） deltas=[0.66, 0.66, 0.66]
+[PASS] T13 累计实际回撤严格 ≤ exit_material_max_mm，且达限后不再下发动作 total=0.5000 why=competitor_exit_timeout last_action=None
+[PASS] T14 达到回撤预算后不再多发一次回撤动作 n_actions=1 n_retracts=1
+[PASS] T16 请求动作统计（cum_cmd）与实际材料位移（cum_material）分离 material=2.310 cmd=0.990
+[PASS] T17 每个环境动作只记一个控制权来源（不重复累计） owners=15 actions=15 {'TAL_RELEASE': 5, 'TAL_ROLL': 10}
+[PASS] T17b 经 ctrl.step() 真实入口控制权不重复累计 owners=12 actions=12 {'TAL_RELEASE': 4, 'TAL_ROLL': 8}
+[PASS] T22 路径单位 m→mm 转换正确，非法单位被拒绝 end_x=10.0000
+[PASS] T23 D2_goal 历史成功到达可由原始记录离线复算 arrived=True step=404 gd=1.974 arc=117.223
+[PASS] T24 run manifest 记录真实 HEAD/脏状态/源码哈希/结束原因 head=5f3d67c8 dirty=['a.py']
+[PASS] T25 MP 失效后 Env 抛无效 transition，且不计算观测/奖励 raised=True obs_calls=0
+[PASS] T25b 非有限动作不进入物理步，直接判为无效 transition raised=True intervention_calls=1
+[NOT_RUN] T15 分段计数正确重置 已由 test_v32_accounting T32-F1/F1c 覆盖
+[NOT_RUN] T18 历史恢复控制权正确隔离 已由 test_v3_regression T1/T2/T13 覆盖
+[NOT_RUN] T19 分叉切换后临时守卫参数恢复 已由 test_v33_guide T33-F/F2 覆盖
+
+== consolidation offline: 28 PASS / 0 FAIL / 3 NOT_RUN ==
+[out] /data1/wangtao/lerobot_training/endovascular/diagnostics/interface_residual_closure_v1/results/legacy/OFFLINE_TEST_RESULTS_consolidation.json

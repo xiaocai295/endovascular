@@ -1,0 +1,26 @@
+[PASS] T1 真实 runner 工厂构造+实际配置加载 j2=() plan=off parent_geoms=True
+[PASS] T2 继承链方法名/签名冲突与 legacy 入口禁用 conflict=[] raised=True stall_blocked=True
+[PASS] T3 S0/PRAC 完整入口可运行且带控制权字段 owners=['NORMAL_NAV', 'NORMAL_NAV', 'NORMAL_NAV', 'NORMAL_NAV']
+[PASS] T4 历史 J1 正常通过不误触发 trigger=None comp_frames=None target_frames=41
+[PASS] T5 历史 J2 方向偏离/jam 识别 trigger=(171, 'direction_divergence')
+[PASS] T6 真实竞争支正样本（A_phase b48 深度≥3mm，交接窗口≥2mm） first_comp=194 max_depth=3.164 handoff=(201, 'b48', 2.511331384533982)
+[PASS] T7 竞争支归一化优势方向（v2 符号错误回归） state=COMPETITOR adv_norm=-0.625 old_rule=False
+[PASS] T8 目标/竞争支半径差异→绝对与归一化冲突时 UNKNOWN state=JUNCTION_UNKNOWN reasons=['abs_norm_evidence_conflict']
+[PASS] T9 缺失/非有限观测 fail-safe（不得认证 TARGET/COMPETITOR） nan_tip=OBSERVATION_INVALID safety_none=OBSERVATION_INVALID safety_false=OBSERVATION_INVALID comp_missing=OBSERVATION_INVALID target_missing=OBSERVATION_INVALID
+[PASS] T10 多竞争支身份锁定（锁最深 C*，其他支进入阻止退出） id=b48 exit=other_competitor_entered:b85
+[PASS] T11 退出正样本+四类反例（走廊内/OUTSIDE/无父支/非连续） ok=True inside=competitor_still_inside_corridor out=state_not_exit_evidence:OUTSIDE_LOCAL_REGION par=parent_region_not_restored seq=non_consecutive_env_steps
+[PASS] T12 四事件链缺失/乱序时禁止成功 confirm={'ok': False, 'why': 'competitor_exit_not_certified'} succeed_ok=False
+[PASS] T13 前序分叉未通过时禁止认证 bad=prior_junction_not_passed:J1 good=True
+[PASS] T14 退出后再次进入竞争支→重新进入恢复；超限则停止 reentries_after_first=1 stop=tal_failed:J2:competitor_reentry_loop
+[PASS] T15 同一环境步历史窗口只追加一次 1->1->2
+[PASS] T16 非连续历史窗口不得通过 non_consecutive_env_steps
+[PASS] T17 真实回撤材料硬上限（含末步裁剪） stop=tal_failed:J2:competitor_exit_no_response cum=4.290/10.0 cum2=4.0 clipped=True
+[PASS] T18 滚转次数与累计角度硬上限 stop=tal_failed:J2:phase_budget nroll=12 roll=3.960 cap=3.960
+[PASS] T19 安全层最高优先级（安全失败立即停止） stop=tal_failed:J2:safety_blocked
+[v3] versions ok mode=tal tal_sha=8b1458e2305c8fff
+[PASS] T20 实际运行配置与版本记录 sha=8b1458e2305c steps=550
+[PASS] T21 历史前缀回放→TAL 交接的控制权记录 owner=TAL_RELEASE t_enter=196
+[PASS] T22 运行超时/重复失败停止路径 step_budget=True stall_stop=repeated_stall_no_response steps=32
+[PASS] T23 目标进入确认与稳定运动恢复确认的区分 phases=['confirm_observe', 'confirm_observe', 'confirm_observe'] done=local_recovery chain={'t_enter_competitor': None, 't_exit_competitor': None, 't_enter_target': 10, 't_recovery_confirmed': 18}
+
+=== v3 regression: 23 PASS / 0 FAIL ===

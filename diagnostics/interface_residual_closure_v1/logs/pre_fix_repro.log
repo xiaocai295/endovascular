@@ -1,0 +1,13 @@
+[F01] 旧实现按预期抛 AttributeError 掩盖真实超时: 'NoneType' object has no attribute 'put'
+[F01] 此时 simulation_error=True，属性=OLD/OLD/OLD
+[F02] 未提供 manifest 路径时 Path(None) 复现: expected str, bytes or os.PathLike object, not NoneType
+[F02] 旧入口 rc=4 outdir_files=[]
+[F03] 安全锁存后旧入口 rc=0 status=ok stop_reason=safety_latch
+[F04] 请求 10 步但只有 3 个动作：旧工具 rc=0 steps_requested=3 status=ok pass=4 fail=0
+[F05] 无法解析时旧 _parse={'pass': 0, 'fail': 0, 'not_run': 0}；0/0/0 时旧 aggregate=0
+[R01] 旧入口读残留结果: status=PASS pass=11 evidence=current_run
+[R02] 旧 validator 对 mock 结果: rc=0 status=ok freshness=CURRENT
+[R04] 旧指纹缺失字段 13 项: ['micro_guidewire.tip_inner_diameter_mm', 'micro_guidewire.straight_inner_diameter_mm', 'micro_guidewire.mass_density_tip', 'micro_guidewire.mass_density_straight', 'micro_guidewire.poisson_ratio', 'micro_catheter.tip_inner_diameter_mm', 'micro_catheter.straight_inner_diameter_mm', 'micro_catheter.mass_density_tip']
+[R05] tracked=38 disk=82 missing=44 logs=25 results=15
+
+复现结果: {"F01": true, "F02": true, "F03": true, "F04": true, "F05": true, "R01": true, "R02": true, "R04": true, "R05": true}

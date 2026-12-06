@@ -1,0 +1,215 @@
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpau4_01g6/run/resolved_config.json
+[info] 未构建物理场景（离线配置入口）。
+[PASS] F02-default-manifest 未传 --write-manifest 时默认落到输出目录 rc=0 status=config_checked path=/tmp/tmpau4_01g6/run
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpzkw12xgd/run/resolved_config.json
+[info] 未构建物理场景（离线配置入口）。
+[PASS] F02-refuse-overwrite 拒绝覆盖历史 run 目录/manifest rc=3 bytes_equal=True
+[PASS] F03-config-error 错误配置 → 3 / configuration_error rc=3 outcome=configuration_error
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpffqcynrn/run/resolved_config.json
+[PASS] F03-infrastructure-error 初始化基础设施失败 → 8 rc=8 outcome=infrastructure_error
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpi1xrap_f/run/resolved_config.json
+[PASS] F03-initial-safety 初始安全无效 → 6 / safety_stopped rc=6 outcome=safety_stopped status=safety_stopped
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpl8jgvd3v/run/resolved_config.json
+[PASS] F03-safety-latch 运行中安全锁存 → 6 且绝不返回成功 rc=6 status=safety_stopped reason=safety_latch
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpzr9l8hkw/run/resolved_config.json
+[PASS] F03-simulation-error 仿真异常 → 7（不与基础设施混淆） rc=7 outcome=simulation_error
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpvx2nyjwm/run/resolved_config.json
+[scene] built; steps=2 arrival_evaluated=False
+[PASS] F03-arrival-unverified 完成步数但未做到达评估 → 9（不冒充成功） rc=9 outcome=steps_completed_arrival_unverified steps=2
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpu5rtr01c/run/resolved_config.json
+[scene] built; steps=0
+[PASS] F03-scene-smoke 场景冒烟完成（0 步）→ 0 rc=0 outcome=scene_smoke_completed
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmppnigv7k9/run/resolved_config.json
+[PASS] F03-cancelled 人工取消 → 130 / cancelled rc=130 outcome=cancelled
+[PASS] F03-exit-code-map 退出码语义固定且覆盖全部 outcome mismatch={}
+11 PASS / 0 FAIL / 0 NOT_RUN
+[refused] 目标已存在历史运行产物，拒绝覆盖: /tmp/tmpzkw12xgd/run/run_manifest.json
+[error] ResearchConfigError: 正式研究只允许 device variant 'wire_tip_b_v1'，实际 'no_such_variant'；历史诊断需显式 allow_diagnostic_devices=True
+Traceback (most recent call last):
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py", line 475, in main
+    cfg = resolve_research_config(
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py", line 207, in resolve_research_config
+    raise ResearchConfigError(
+research_config.ResearchConfigError: 正式研究只允许 device variant 'wire_tip_b_v1'，实际 'no_such_variant'；历史诊断需显式 allow_diagnostic_devices=True
+
+[error] RuntimeError: fake scene build failure
+Traceback (most recent call last):
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py", line 519, in main
+    scene = build_research_scene(cfg, seed=args.seed)
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/interface_residual_closure_v1/tests/test_f02_f03_research_entry.py", line 132, in _boom
+    raise RuntimeError("fake scene build failure")
+RuntimeError: fake scene build failure
+
+[safety] 初始安全检查未通过: {'initial_xtips_mm': [0.1, 0.0], 'initial_rotations_rad': [0.3, 0.4], 'initial_tips': [{'tip_pos_mm': [0.0, 0.0, 0.0], 'tip_tangent': [0.0, 0.0, 1.0]}, {'tip_pos_mm': [0.0, 0.0, 0.0], 'tip_tangent': [0.0, 0.0, 1.0]}], 'initial_safety_ok': False, 'initial_min_surface_gap_mm': 1.5, 'n_collision_points': 3002}
+[cancelled] 人工中断（KeyboardInterrupt）

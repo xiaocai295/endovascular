@@ -1,0 +1,1 @@
+[validate] unverified (UNVERIFIED) failures=['schema_v2', 'steps_completed_equals_requested', 'all_steps_strict', 'physical_config_hash_present', 'implementation_hash_present', 'physical_config_hash_current', 'baseline_hashes_present', 'task_hash_match', 'reference_hash_match']

@@ -1,0 +1,86 @@
+{
+ "suite": "f02_f03_research_entry",
+ "generated_at": "2026-12-06T16:28:13+0800",
+ "n_pass": 11,
+ "n_fail": 0,
+ "n_not_run": 0,
+ "checks": [
+  {
+   "id": "F02-default-manifest",
+   "name": "未传 --write-manifest 时默认落到输出目录",
+   "status": "PASS",
+   "detail": "rc=0 status=config_checked path=/tmp/tmpwzl4s3cd/run",
+   "evidence": null
+  },
+  {
+   "id": "F02-refuse-overwrite",
+   "name": "拒绝覆盖历史 run 目录/manifest",
+   "status": "PASS",
+   "detail": "rc=3 bytes_equal=True",
+   "evidence": null
+  },
+  {
+   "id": "F03-config-error",
+   "name": "错误配置 → 3 / configuration_error",
+   "status": "PASS",
+   "detail": "rc=3 outcome=configuration_error",
+   "evidence": null
+  },
+  {
+   "id": "F03-infrastructure-error",
+   "name": "初始化基础设施失败 → 8",
+   "status": "PASS",
+   "detail": "rc=8 outcome=infrastructure_error",
+   "evidence": null
+  },
+  {
+   "id": "F03-initial-safety",
+   "name": "初始安全无效 → 6 / safety_stopped",
+   "status": "PASS",
+   "detail": "rc=6 outcome=safety_stopped status=safety_stopped",
+   "evidence": null
+  },
+  {
+   "id": "F03-safety-latch",
+   "name": "运行中安全锁存 → 6 且绝不返回成功",
+   "status": "PASS",
+   "detail": "rc=6 status=safety_stopped reason=safety_latch",
+   "evidence": null
+  },
+  {
+   "id": "F03-simulation-error",
+   "name": "仿真异常 → 7（不与基础设施混淆）",
+   "status": "PASS",
+   "detail": "rc=7 outcome=simulation_error",
+   "evidence": null
+  },
+  {
+   "id": "F03-arrival-unverified",
+   "name": "完成步数但未做到达评估 → 9（不冒充成功）",
+   "status": "PASS",
+   "detail": "rc=9 outcome=steps_completed_arrival_unverified steps=2",
+   "evidence": null
+  },
+  {
+   "id": "F03-scene-smoke",
+   "name": "场景冒烟完成（0 步）→ 0",
+   "status": "PASS",
+   "detail": "rc=0 outcome=scene_smoke_completed",
+   "evidence": null
+  },
+  {
+   "id": "F03-cancelled",
+   "name": "人工取消 → 130 / cancelled",
+   "status": "PASS",
+   "detail": "rc=130 outcome=cancelled",
+   "evidence": null
+  },
+  {
+   "id": "F03-exit-code-map",
+   "name": "退出码语义固定且覆盖全部 outcome",
+   "status": "PASS",
+   "detail": "mismatch={}",
+   "evidence": null
+  }
+ ]
+}

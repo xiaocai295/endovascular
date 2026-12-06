@@ -1,0 +1,10 @@
+[PASS] T32-F1 adjust_end 后段内 rel_steps 重置为 0（v3.1 缺陷） rel_steps=0 seg_done=1
+[PASS] T32-F1b rel_steps_total 只统计回撤步（≤ 回撤步数，不含调整步） rel_steps_total=2
+[PASS] T32-F1c 每段回撤步数=2（v3.1 因 rel_steps 未重置而少走，v3.2 修正） v31={'retract': 4, 'adjust': 8, 'adj_end': 2, 'seg_deltas': None} v32={'retract': 6, 'adjust': 8, 'adj_end': 2, 'seg_deltas': [0.66, 0.66, 0.66]}
+[PASS] T32-F1d 单段实际材料位移严格 ≤ exit_seg_material_mm v31=None v32=[0.66, 0.66, 0.66]
+[PASS] T32-F2 材料未动时 cum_material=0 而 cum_cmd>0（不误耗预算） cum_material=0.0000 cum_cmd=0.660 budget_events=0
+[PASS] T32-F3 cum_material=实际 xtip 变化（非指令积分），事件并列两列 cum_material=2.3100 expect=2.3100 cum_cmd=0.660 both_cols=True
+[PASS] T32-F4 段末窗口满足时先认证（v3.2 成功，v3.1 同场景失败） v32_exit=True v31_exit=False v31_why=competitor_exit_no_response v32_why=None
+[PASS] T32-F2b 材料不动：预算不因指令积分提前耗尽（段步数仍限幅） budget=0 why=competitor_exit_no_response seg_evals=1
+
+== v3.2 accounting/order: 8 PASS / 0 FAIL ==

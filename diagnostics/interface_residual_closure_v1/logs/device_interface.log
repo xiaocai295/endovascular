@@ -1,0 +1,51 @@
+[error] ResearchConfigError: 正式研究只允许 device profile 'simplified_research_v1'，实际 'no_such_profile'；历史诊断需显式 allow_diagnostic_devices=True
+Traceback (most recent call last):
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py", line 475, in main
+    cfg = resolve_research_config(
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/research_config.py", line 202, in resolve_research_config
+    raise ResearchConfigError(
+research_config.ResearchConfigError: 正式研究只允许 device profile 'simplified_research_v1'，实际 'no_such_profile'；历史诊断需显式 allow_diagnostic_devices=True
+
+[PASS] T01 三条成功基线与当前 B 型配置逐字段一致 ['branch_137_D2=same', 'branch_131=same', 'branch_75=same'] resolved_match=True
+[PASS] T01b JShaped 实际 tip 长度由 R·θ 决定，配置 straight_tip_length 不参与 wire=1.2566 cath_shape=2.5133 cath_cfg=15.0000
+[PASS] T02-A apply_tip('A') 兼容性 tip_radius=2.0
+[PASS] T02-B apply_tip('B') 兼容性 tip_radius=1.0
+[PASS] T02-C apply_tip('C') 兼容性 tip_radius=20.0
+[PASS] T03 变体未知字段（拼写错误）被拒绝 
+[PASS] T04 mirage_marathon_v1 + sphere_line 非法配对拒绝 
+[PASS] T05 动作/物理单位与安全半径与 SOFA 几何一致 44/0.132s radii=(0.1015, 0.1015)/(0.25, 0.25) vel=[(40.0, 3.14), (40.0, 3.14)]
+[PASS] T05b config_hash 不随资产校验开关变化（避免假版本差异） hash=6c249b59eedc
+[PASS] T06 runner 参考路径拒绝 NaN/重复点/错误哈希/长度/起点 {'valid': True, 'nan': False, 'dup': False, 'bad_sha': False, 'bad_len': False, 'bad_start': False}
+[PASS] T07 训练路径入口拒绝 NaN/重复点/空路径（单路径与集合） {'nan': True, 'dup': True, 'empty': True, 'set_nan': True}
+[PASS] T07b 非法分支 ID 被拒绝 
+[PASS] T08 SimulationMP close 幂等，关闭后 step/reset 显式失败 step=True reset=True
+[PASS] T09 安全锁存后 SofaBeamAdapter.step 硬停止 
+[PASS] T10 MonoPlaneStatic.step 不捕获/吞掉物理异常 
+[PASS] T11 research_entry 初始化失败也写 manifest 并记录原因 rc=3 status=failed outcome=configuration_error reason=exception:ResearchConfigError
+[task] sha256=897e4f6e2c80 ref_sha_match=True
+{
+ "schema": "research_backend_v1",
+ "device_profile": "simplified_research_v1",
+ "device_variant": "wire_tip_b_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "collision_model": "sphere_line",
+ "contact_distance_mm": 0.02,
+ "dt_simulation_s": 0.003,
+ "safety_backend": "VesselSafetyV4",
+ "safety_tol_mm": 0.02,
+ "n_substeps": 44,
+ "duration_effective_s": 0.132,
+ "controller_step_dt_s": 0.132,
+ "safety_step_mm": 0.02,
+ "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+ "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+}
+[config] /tmp/tmpuwwn5zpa/out/resolved_config.json
+[info] 未构建物理场景（离线配置入口）。
+[PASS] T12 research_entry 成功 manifest 含实际器械/任务/配置哈希 rc=0 status=config_checked
+[PASS] T13 测试总入口在 FAIL/NOT_RUN 时返回非零退出码 
+
+== device interface offline: 18 PASS / 0 FAIL ==
+[out] /data1/wangtao/lerobot_training/endovascular/diagnostics/interface_residual_closure_v1/results/legacy/OFFLINE_DEVICE_INTERFACE_RESULTS.json

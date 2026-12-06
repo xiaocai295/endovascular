@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -68,7 +69,7 @@ def suites(py: str) -> List[Dict[str, Any]]:
                NEW_RESULTS / "f02_f03_research_entry.json", timeout=300),
         _suite("f04_physical_prefix_strict",
                [py, str(CLOSURE / "tests/test_f04_physical_prefix_strict.py")],
-               True, "mock_acceptance", 13,
+               True, "mock_acceptance", 15,
                NEW_RESULTS / "f04_physical_prefix_strict.json", timeout=900),
         _suite("f05_regression_entry",
                [py, str(CLOSURE / "tests/test_f05_regression_entry.py")],
@@ -78,6 +79,10 @@ def suites(py: str) -> List[Dict[str, Any]]:
                [py, str(CLOSURE / "tests/test_p1_profiles_paths.py")],
                True, "offline", 7,
                NEW_RESULTS / "p1_profiles_paths.json", timeout=300),
+        _suite("r04_physical_fingerprint",
+               [py, str(CLOSURE / "tests/test_r04_fingerprint.py")],
+               True, "offline", 6,
+               NEW_RESULTS / "r04_physical_fingerprint.json", timeout=600),
         _suite("device_interface",
                [py, str(AUDIT / "tests/test_device_interface.py")],
                True, "offline", 18,
@@ -259,19 +264,72 @@ def _physics_not_run(reason: str, **extra) -> Dict[str, Any]:
 def run_physics(args, py: str, env: Dict[str, str],
                 suite_spec_factory) -> Dict[str, Any]:
     tool = CLOSURE / "tools/physical_prefix_regression.py"
-    out = CLOSURE / "results/physical_prefix_current.json"
     if args.include_physics:
-        spec = suite_spec_factory("physical_prefix_current",
-                                  [py, str(tool), "--mode", "physical",
-                                   "--steps", str(args.physics_steps)],
-                                  True, "physical", args.physics_steps + 1,
-                                  out, timeout=2400)
+        # R01：每次真实运行使用独立目录，显式传 --out，避免读取上次残留。
+        run_dir = Path(tempfile.mkdtemp(prefix="physical_run_",
+                                        dir=str(CLOSURE / "results")))
+        out = run_dir / "physical_prefix_current.json"
+        spec = suite_spec_factory(
+            "physical_prefix_current",
+            [py, str(tool), "--mode", "physical",
+             "--steps", str(args.physics_steps),
+             "--run-dir", str(CLOSURE / "archive/branch_137_D2_goal"),
+             "--out", str(out)],
+            True, "physical", args.physics_steps + 1, out, timeout=2400)
         r = run_suite(spec, env)
-        r["class"] = "physics"
-        r["status"] = ("PASS" if (r["returncode"] == 0 and r["fail"] == 0
-                                  and r["pass"] >= args.physics_steps)
-                       else "FAIL")
-        r["evidence_kind"] = "current_run"
+        data = {}
+        if out.is_file():
+            try:
+                data = json.loads(out.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                data = {}
+        steps = data.get("steps") or []
+        n_sub = data.get("resolved_config_summary", {}).get("n_substeps")
+        checks = {
+            "structured_result_present": bool(data),
+            "evidence_kind_current": data.get("evidence_kind")
+            == "current_physical_run",
+            "mode_physical": data.get("mode") == "physical",
+            "status_ok": data.get("status") == "ok",
+            "steps_requested": data.get("steps_requested")
+            == args.physics_steps,
+            "steps_completed": data.get("steps_completed")
+            == args.physics_steps,
+            "steps_all_ok": data.get("steps_all_ok") is True,
+            "no_fail": int(data.get("fail", 1)) == 0,
+            "all_step_substeps": bool(steps) and all(
+                int(s.get("n_substeps", -1)) == int(n_sub)
+                and int(s.get("n_substeps_expected", -1)) == int(n_sub)
+                and int(s.get("n_substeps_safety_ok", -1)) == int(n_sub)
+                for s in steps),
+            "all_substeps_safe": bool(steps) and all(
+                s.get("all_substeps_safety_ok") is True
+                and s.get("safety_ok") is True
+                and s.get("safety_stopped") is False
+                for s in steps),
+        }
+        val_out = run_dir / "physical_prefix_validation.json"
+        try:
+            vp = subprocess.run(
+                [py, str(tool), "--mode", "validate-existing",
+                 "--existing", str(out), "--steps", str(args.physics_steps),
+                 "--out", str(val_out)],
+                cwd=str(ROOT), stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, timeout=300, check=False)
+            vdata = (json.loads(val_out.read_text(encoding="utf-8"))
+                     if val_out.is_file() else {})
+        except (OSError, subprocess.SubprocessError, ValueError):
+            vp, vdata = None, {}
+        checks["validator_current_ok"] = bool(
+            vp is not None and vp.returncode == 0
+            and vdata.get("status") == "ok"
+            and vdata.get("freshness") == "CURRENT"
+            and vdata.get("current_version_regression") is True)
+        ok = (r["returncode"] == 0 and r["fail"] == 0 and all(checks.values()))
+        r.update({"class": "physics", "status": "PASS" if ok else "FAIL",
+                  "evidence_kind": data.get("evidence_kind"),
+                  "run_dir": str(run_dir), "result_path": str(out),
+                  "checks": checks})
         return r
     if args.use_existing_physics:
         val = CLOSURE / "results/physical_prefix_validation.json"
@@ -329,7 +387,8 @@ def main(argv=None) -> int:
                     "detail": coverage, "log": None, "duration_s": 0.0})
 
     physical = run_physics(args, py, env, _suite)
-    physical["required"] = bool(args.require_physics)
+    require_physics = bool(args.require_physics or args.include_physics)
+    physical["required"] = require_physics
     results.append(physical)
 
     print("\n== 测试总表 ==")
@@ -345,12 +404,12 @@ def main(argv=None) -> int:
                   f"src={r.get('result_source')}"
                   + (f" error={r['error']}" if r.get("error") else ""))
 
-    rc = aggregate(results, require_physics=args.require_physics)
+    rc = aggregate(results, require_physics=require_physics)
     summary = {
         "schema": "interface_residual_regression_v2",
         "results": results,
         "offline_gate": rc,
-        "physical_gate_required": bool(args.require_physics),
+        "physical_gate_required": require_physics,
         "physical": {k: physical.get(k) for k in
                      ("status", "evidence_kind", "freshness", "detail")},
         "acceptance_level": ("offline_only" if physical.get("status")

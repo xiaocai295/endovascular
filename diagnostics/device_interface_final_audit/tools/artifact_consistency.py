@@ -207,6 +207,7 @@ def main():
     unverified = sorted({f"{tag}/{n}" for tag, fs in integrity.items()
                          for n, m in fs.items()
                          if m["integrity"] == "UNVERIFIED"})
+    archive_verify = _verify_archive(baselines)
 
     out = {
         "schema": "artifact_consistency_v2",
@@ -232,10 +233,15 @@ def main():
                 else ("PASS" if physical and physical.get("status") == "ok"
                       else "NOT_RUN")),
             "reason": ("上一轮 v1 结果缺少逐子步安全记录、n_substeps 与"
-                       " physical_config_hash，不能作为严格 v2 PASS"),
+                       " physical_config_hash，不能作为严格 v2 PASS"
+                       if physical and physical.get("schema")
+                       == "physical_prefix_regression_v1"
+                       else "当前 v2 真实物理结果：逐子步安全、"
+                            "配置/实现/任务/动作哈希复核通过"),
         },
         "historical_artifacts": integrity,
         "archive_readiness": archive,
+        "archive_verification": archive_verify,
         "integrity_summary": {
             "modified": modified, "missing": missing,
             "unverified": unverified,
@@ -255,6 +261,8 @@ def main():
             "historical_artifacts_verifiable": (
                 "PASS" if not unverified else "UNVERIFIED"),
             "all_required_present": ("PASS" if not missing else "FAIL"),
+            "archive_matches_originals": ("PASS" if archive_verify["ok"]
+                                          else "FAIL"),
         },
     }
     out_dir = Path(os.environ.get("EV_AUDIT_OUTDIR") or AUDIT)
@@ -277,7 +285,13 @@ def _git(args, strip=True):
 
 
 def _recorded_hashes():
-    """历史记录中明确写下的 SHA256（不用当前文件反推）。"""
+    """历史记录中明确写下的 SHA256（不用当前文件反推）。
+
+    来源：
+    1. `PHYSICAL_PREFIX_RESULT.json` 的 `artifact_hashes`（D2 前四文件）；
+    2. 上一轮已提交的 `artifact_consistency.json` 的
+       `success_baselines.<tag>.files.<name>.sha256`（三条基线的全部已记录文件）。
+    """
     out = {}
     recorded = AUDIT / "PHYSICAL_PREFIX_RESULT.json"
     prefix = "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/"
@@ -289,7 +303,65 @@ def _recorded_hashes():
                     out[prefix + name] = value
         except (OSError, ValueError):
             pass
+    ac = AUDIT / "artifact_consistency.json"
+    if ac.is_file():
+        try:
+            d = json.loads(ac.read_text(encoding="utf-8"))
+            for _tag, b in (d.get("success_baselines") or {}).items():
+                base = str(b.get("dir") or "").strip("/")
+                for name, meta in (b.get("files") or {}).items():
+                    value = (meta or {}).get("sha256")
+                    if base and isinstance(value, str):
+                        out[f"{base}/{name}"] = value
+        except (OSError, ValueError):
+            pass
     return out
+
+
+ARCHIVE = ROOT / "diagnostics/interface_residual_closure_v1/archive"
+ARCHIVE_TAGS = {
+    "branch_131": "branch_131_run_goal",
+    "branch_75": "branch_75_C_branch_75",
+    "branch_137_D2": "branch_137_D2_goal",
+}
+
+
+def _verify_archive(baselines):
+    """核验正式归档副本与服务器原文件逐位一致，并校验 SHA256SUMS。"""
+    out = {}
+    ok_all = True
+    for tag, folder in ARCHIVE_TAGS.items():
+        d = ARCHIVE / folder
+        sums = d / "SHA256SUMS"
+        info = {"dir": str(d.relative_to(ROOT)), "exists": d.is_dir(),
+                "sums_exists": sums.is_file(), "files": {}, "ok": True}
+        if not d.is_dir() or not sums.is_file():
+            info["ok"] = False
+            ok_all = False
+            out[tag] = info
+            continue
+        listed = {}
+        for line in sums.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) == 2:
+                listed[parts[1]] = parts[0]
+        for name, expected in sorted(listed.items()):
+            p = d / name
+            actual = sha(p) if p.is_file() else None
+            original = (baselines.get(tag, {}).get("files", {}).get(name)
+                        or {}).get("sha256")
+            same = (actual is not None and actual == expected
+                    and (original is None or actual == original))
+            info["files"][name] = {
+                "sha256": actual, "sums_sha256": expected,
+                "original_sha256": original, "match": bool(same),
+            }
+            if not same:
+                info["ok"] = False
+                ok_all = False
+        out[tag] = info
+    return {"tags": out, "ok": ok_all,
+            "n_files": sum(len(v["files"]) for v in out.values())}
 
 
 if __name__ == "__main__":

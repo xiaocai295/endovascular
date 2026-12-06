@@ -1,0 +1,7 @@
+[PASS] R04-fields 指纹含内径/密度/泊松比/LCP/资产/插入位姿 lcp=0.0001 faces=181848
+[PASS] R04-seed 不同 seed 不改变物理/扩展指纹 
+[PASS] R04-path 指纹核心不含服务器绝对路径 
+[PASS] R04-unchanged 物理构型与上一轮快照/指纹一致 previous=f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e
+[PASS] R04-archive 17 份归档文件 SHA256 全部匹配 files=17
+[PASS] R04-source 物理/安全/离散固定参数与源码指纹存在 
+6 PASS / 0 FAIL / 0 NOT_RUN

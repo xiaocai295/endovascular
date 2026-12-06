@@ -846,6 +846,13 @@ def run_guarded(args, cfg, out: Path) -> int:
 
 
 def validate_existing(path: Path, out: Path, steps: int) -> int:
+    """只读复核一份物理回归结果。
+
+    只相信可重算的事实：证据类型/执行模式、初始安全、完成步数、每步
+    实际子步数与全部子步安全、以及 run_dir 中任务/路径/动作/基线文件
+    的当前 SHA256。Mock（mock_offline / mode=mock）一律判 FAIL，
+    不能作为真实物理门禁 PASS。
+    """
     checks: List[Dict[str, Any]] = []
 
     def _chk(name, cond, detail=""):
@@ -858,84 +865,203 @@ def validate_existing(path: Path, out: Path, steps: int) -> int:
     except Exception as exc:  # noqa: BLE001
         _chk("readable", False, f"{type(exc).__name__}: {exc}")
     if data is None:
-        payload = {"schema": "physical_prefix_validation_v1",
+        payload = {"schema": "physical_prefix_validation_v2",
                    "source": str(path), "checks": checks,
                    "status": "unverified", "freshness": "UNVERIFIED",
                    "failures": ["unreadable"]}
         _atomic_write(out, payload)
         return 2
 
-    def _num_at(d, key, default=None):
-        return d.get(key, default)
+    def _finite(value, name):
+        try:
+            arr = np.asarray(value, dtype=float)
+        except (TypeError, ValueError):
+            return _chk(name, False, f"not_numeric:{type(value).__name__}")
+        return _chk(name, bool(np.all(np.isfinite(arr))),
+                    f"shape={arr.shape}")
 
     src_schema = data.get("schema")
+    kind = data.get("evidence_kind")
+    mode = data.get("mode")
+    mock = bool(kind == "mock_offline" or mode == "mock")
     _chk("schema_v2", src_schema == "physical_prefix_regression_v2",
          f"schema={src_schema}")
+    _chk("mock_evidence_rejected", not mock,
+         f"evidence_kind={kind!r} mode={mode!r}")
+    _chk("evidence_kind_current", kind == "current_physical_run",
+         f"evidence_kind={kind!r}")
+    _chk("mode_physical", mode == "physical", f"mode={mode!r}")
     _chk("status_ok", data.get("status") == "ok",
          f"status={data.get('status')}")
+    _chk("stop_reason_steps_completed",
+         data.get("stop_reason") == "steps_completed",
+         f"stop_reason={data.get('stop_reason')!r}")
     _chk("fail_zero", int(data.get("fail", 1)) == 0,
          f"fail={data.get('fail')}")
+    _chk("error_none", not data.get("error"), str(data.get("error"))[:200])
     _chk("steps_requested_preserved",
          int(data.get("steps_requested", -1)) == int(steps),
          f"{data.get('steps_requested')} vs {steps}")
     _chk("steps_completed_equals_requested",
          int(data.get("steps_completed", -1)) == int(steps),
          f"completed={data.get('steps_completed')}")
+    _chk("steps_all_ok", data.get("steps_all_ok") is True,
+         str(data.get("steps_all_ok")))
     step_list = data.get("steps") or []
     _chk("step_count", len(step_list) == int(steps), f"n={len(step_list)}")
-    bad = []
-    for s in step_list:
-        if not (s.get("match") is True and s.get("safety_ok") is True
-                and s.get("safety_stopped") is False
-                and s.get("simulation_error") is False
-                and int(s.get("n_substeps", 0)) > 0
-                and s.get("all_substeps_safety_ok") is True):
-            bad.append(s.get("step"))
-    _chk("all_steps_strict", not bad, f"bad_steps={bad[:10]}")
-    _chk("physical_config_hash_present",
-         bool(data.get("physical_config_hash")),
-         str(data.get("physical_config_hash")))
-    _chk("implementation_hash_present",
-         bool(data.get("implementation_hash")),
-         str(data.get("implementation_hash")))
+
+    initial = data.get("initial") or {}
+    ic = initial.get("checks") or {}
+    _chk("initial_match", initial.get("match") is True)
+    _chk("initial_safety_ok",
+         ic.get("initial_safety_ok") is True
+         and (initial.get("safety") or {}).get("ok") is True,
+         str(initial.get("safety"))[:200])
+    _chk("initial_not_latched", ic.get("safety_not_latched") is True)
+    _chk("initial_no_sim_error", ic.get("simulation_error_free") is True)
+
     cfg = None
+    n_sub = None
     try:
         from research_config import resolve_research_config
         cfg = resolve_research_config(seed=int(data.get("seed") or 0))
+        n_sub = int(cfg["action"]["n_substeps"])
         _chk("physical_config_hash_current",
              data.get("physical_config_hash") == cfg.get("physical_config_hash"),
              "recorded hash != current physical hash")
-        if data.get("implementation_hash"):
-            _chk("implementation_hash_current",
-                 data.get("implementation_hash") == cfg.get("implementation_hash"),
-                 "recorded hash != current implementation hash")
+        _chk("implementation_hash_current",
+             data.get("implementation_hash") == cfg.get("implementation_hash"),
+             "recorded hash != current implementation hash")
+        summary = data.get("resolved_config_summary") or {}
+        _chk("summary_physical_hash",
+             summary.get("physical_config_hash") == cfg.get("physical_config_hash"),
+             str(summary.get("physical_config_hash")))
     except Exception as exc:  # noqa: BLE001
         _chk("physical_config_hash_current", False,
              f"{type(exc).__name__}: {exc}")
+    _chk("tool_sha_current", data.get("tool_sha256") == _sha(Path(__file__)),
+         f"{data.get('tool_sha256')} != current tool")
+
+    bad_steps = []
+    substeps_actual = set()
+    for s in step_list:
+        probs = []
+        if s.get("match") is not True:
+            probs.append("match")
+        if s.get("safety_ok") is not True:
+            probs.append("safety_ok")
+        if s.get("all_substeps_safety_ok") is not True:
+            probs.append("all_substeps_safety_ok")
+        if s.get("safety_stopped") is not False:
+            probs.append("safety_stopped")
+        if s.get("simulation_error") is not False:
+            probs.append("simulation_error")
+        if s.get("first_bad_substep") is not None:
+            probs.append("first_bad_substep")
+        if s.get("problems"):
+            probs.append(f"problems:{s.get('problems')}")
+        n_actual = int(s.get("n_substeps", -1))
+        substeps_actual.add(n_actual)
+        if n_sub is not None and n_actual != n_sub:
+            probs.append(f"n_substeps:{n_actual}!={n_sub}")
+        if n_sub is not None and int(s.get("n_substeps_expected", -1)) != n_sub:
+            probs.append("n_substeps_expected")
+        if n_sub is not None and int(s.get("n_substeps_safety_ok", -1)) != n_sub:
+            probs.append("n_substeps_safety_ok")
+        for key in ("xtips_mm", "rotations_rad", "tip_pos_mm",
+                    "expected_tip_pos_mm", "arc_mm", "lateral_mm",
+                    "tip_pos_diff_mm", "tangent_abs_diff",
+                    "xtips_abs_diff_mm"):
+            try:
+                arr = np.asarray(s.get(key), dtype=float)
+            except (TypeError, ValueError):
+                probs.append(f"{key}:not_numeric")
+                continue
+            if arr.size == 0 or not np.all(np.isfinite(arr)):
+                probs.append(f"{key}:non_finite")
+        if probs:
+            bad_steps.append({"step": s.get("step"), "problems": probs})
+    _chk("all_steps_strict", not bad_steps, str(bad_steps[:5]))
+    _chk("substeps_expected_44",
+         n_sub is not None and substeps_actual == {n_sub},
+         f"expected={n_sub} actual={sorted(substeps_actual)}")
+
     base = data.get("baseline") or {}
+    recorded = base.get("artifact_hashes") or {}
     _chk("baseline_hashes_present",
-         bool((base.get("artifact_hashes") or {}).get("run_nav.json"))
-         and bool((base.get("artifact_hashes") or {}).get("actions.csv")),
+         bool(recorded.get("run_nav.json")) and bool(recorded.get("actions.csv")),
          "artifact_hashes missing")
     _chk("task_hash_match", base.get("task_hash_match") is True)
     _chk("reference_hash_match", base.get("reference_hash_match") is True)
 
+    run_dir = Path(str(data.get("run_dir") or ""))
+    _chk("run_dir_exists", run_dir.is_dir(), str(run_dir))
+    if run_dir.is_dir():
+        hashes_now = {}
+        for name in ("preflight.json", "task_used.json", "run_nav.json",
+                     "actions.csv"):
+            p = run_dir / name
+            if p.is_file():
+                hashes_now[name] = _sha(p)
+                _chk(f"artifact_hash:{name}",
+                     recorded.get(name) == hashes_now[name],
+                     f"{hashes_now[name][:12]} vs {str(recorded.get(name))[:12]}")
+            else:
+                _chk(f"artifact_present:{name}", False, str(p))
+        try:
+            pre = json.loads((run_dir / "preflight.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pre = {}
+        try:
+            task = json.loads((run_dir / "task_used.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            task = {}
+        _chk("task_used_matches_preflight",
+             bool(pre.get("task_sha256"))
+             and hashes_now.get("task_used.json") == pre.get("task_sha256"),
+             f"{str(hashes_now.get('task_used.json'))[:12]} vs "
+             f"{str(pre.get('task_sha256'))[:12]}")
+        rp = task.get("reference_path") or {}
+        ref_rel = rp.get("file")
+        ref = ROOT / str(ref_rel) if ref_rel else None
+        ref_sha = _sha(ref) if ref is not None and ref.is_file() else None
+        _chk("reference_present", ref is not None and ref.is_file(),
+             str(ref))
+        _chk("reference_hash_recomputed",
+             ref_sha is not None and ref_sha == rp.get("sha256"),
+             f"{str(ref_sha)[:12]} vs {str(rp.get('sha256'))[:12]}")
+        ref_rec = base.get("reference") or {}
+        _chk("baseline_reference_recorded",
+             ref_rec.get("sha256_recorded") == rp.get("sha256"),
+             str(ref_rec.get("sha256_recorded")))
+        _chk("baseline_reference_actual",
+             ref_rec.get("sha256_actual") == ref_sha,
+             str(ref_rec.get("sha256_actual")))
+
     failures = [c["name"] for c in checks if not c["ok"]]
     if src_schema != "physical_prefix_regression_v2":
         status, freshness = "unverified", "UNVERIFIED"
+    elif mock:
+        status, freshness = "failed", "MOCK_EVIDENCE"
     elif failures:
         status, freshness = "failed", "STALE_OR_INVALID"
     else:
         status, freshness = "ok", "CURRENT"
     payload = {
-        "schema": "physical_prefix_validation_v1",
+        "schema": "physical_prefix_validation_v2",
         "source": str(path),
         "source_sha256": _sha(path) if path.is_file() else None,
         "source_schema": src_schema,
-        "evidence_kind": "historical_artifact",
+        "evidence_kind": ("validated_current_run" if status == "ok"
+                          else "validated_existing"),
+        "evidence_kind_actual": kind,
+        "mode_actual": mode,
+        "mock_evidence": mock,
         "current_version_regression": status == "ok",
         "status": status,
         "freshness": freshness,
+        "substeps_expected": n_sub,
+        "substeps_actual": sorted(substeps_actual),
         "checks": checks,
         "failures": failures,
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -954,7 +1080,7 @@ def main(argv=None) -> int:
                              "nonfinite", "hang", "short_completion",
                              "initial_bad"])
     ap.add_argument("--run-dir", default=str(
-        ROOT / "diagnostics/practical_long_range_navigation_v3/runs/D2_goal"))
+        CLOSURE / "archive/branch_137_D2_goal"))
     ap.add_argument("--existing", default=None)
     ap.add_argument("--steps", type=int, default=10)
     ap.add_argument("--seed", type=int, default=0)

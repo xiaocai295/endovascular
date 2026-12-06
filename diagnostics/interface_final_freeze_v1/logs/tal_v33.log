@@ -1,0 +1,12 @@
+  B2 J3 events: [('approach_deviation', 94.45, 0.461, 3.41), ('approach_overshoot', 97.51, 0.647, 0.35), ('approach_ok', 97.51, 0.647, 0.35)]
+  D2_goal J3 events: [('approach_ok', 93.98, 0.673, 3.88)]
+[PASS] T33-A B2 在 J3 接近窗口发出 approach_deviation [{'event': 'approach_deviation', 'junction': 'J3', 's_w': 94.44715136417356, 'lateral_mm': 0.4613409267826722, 'lateral_min_mm': 0.55, 'frames': 3, 'to_junction_mm': 3.4143924719911496, 'source': 'v33_guide_observe', 'step': 299}]
+[PASS] T33-B D2_goal 在同一窗口发出 approach_ok（不误报偏离） [{'event': 'approach_ok', 'junction': 'J3', 's_w': 93.97918289684202, 'lateral_mm': 0.6734961270888912, 'lateral_min_mm': 0.55, 'to_junction_mm': 3.8823609393226945, 'source': 'v33_guide_observe', 'step': 320}]
+[PASS] T33-C 事件只落在 [arc−4, arc−0.2] 接近窗口内 n=4
+[PASS] T33-D 每个分叉每类事件只发一次 b2=3
+[PASS] T33-E guide_enable=False 时零 approach_* 事件（v3.2 等价） n=0
+[PASS] T33-F guard=True 时仅在 d_j≤1.5 抑制 pause_realign，且调用后恢复 near=1e+09 far=0.9 after=0.9 base=0.9
+[PASS] T33-F2 prac 缺失后 err_pause 恢复初始阈值 err_pause=0.9
+[PASS] T33-G guard 默认关闭时 err_pause 不变（v3.2 等价） err_pause=0.9
+
+== v3.3 guide observe: 8 PASS / 0 FAIL ==

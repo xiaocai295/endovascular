@@ -28,22 +28,26 @@ def say(msg=""):
     LINES.append(str(msg))
 
 
-def old_source(rel):
-    return subprocess.check_output(["git", "show", f"HEAD:{rel}"], cwd=ROOT,
+def old_source(rel, rev="HEAD"):
+    return subprocess.check_output(["git", "show", f"{rev}:{rel}"], cwd=ROOT,
                                    text=True)
 
 
-def load_old_module(rel, name):
-    src = old_source(rel)
+def load_old_module(rel, name, rev="HEAD"):
+    src = old_source(rel, rev)
     mod = type(sys)(name)
     mod.__file__ = str(ROOT / rel)
     exec(compile(src, mod.__file__, "exec"), mod.__dict__)
     return mod
 
 
+# F01–F05 的修复提交是 a1c7695 的父提交；R01–R05 的缺陷在 a1c7695（本轮 HEAD）。
+PREV = "e719e0a"
+
+
 def repro_f01():
     rel = "repositories/stEVE/eve/intervention/simulation/simulationmp.py"
-    src = old_source(rel)
+    src = old_source(rel, PREV)
     tree = ast.parse(src)
     node = next(n for n in ast.walk(tree)
                 if isinstance(n, ast.FunctionDef)
@@ -101,7 +105,7 @@ def repro_f02():
     except TypeError as exc:
         say(f"[F02] 未提供 manifest 路径时 Path(None) 复现: {exc}")
     rel = "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py"
-    mod = load_old_module(rel, "old_research_entry")
+    mod = load_old_module(rel, "old_research_entry", rev=PREV)
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "run"
         rc = mod.main(["--outdir", str(out)])
@@ -140,7 +144,7 @@ class _Sim:
 
 def repro_f03():
     rel = "diagnostics/brain_first_bifurcation_navigation/candidate_env/research_entry.py"
-    mod = load_old_module(rel, "old_research_entry_f03")
+    mod = load_old_module(rel, "old_research_entry_f03", rev=PREV)
     mod.build_research_scene = lambda cfg, seed: SimpleNamespace(
         sim=_Sim(True), meta={"fake": True}, devices=[object(), object()])
     with tempfile.TemporaryDirectory() as td:
@@ -195,7 +199,7 @@ def _fake_old_scene(pre, plan):
 
 def repro_f04():
     rel = "diagnostics/device_interface_final_audit/tools/physical_prefix_regression.py"
-    mod = load_old_module(rel, "old_physical_prefix")
+    mod = load_old_module(rel, "old_physical_prefix", rev=PREV)
     src_dir = (ROOT / "diagnostics/practical_long_range_navigation_v3/runs/D2_goal")
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -235,7 +239,7 @@ def repro_f04():
 
 def repro_f05():
     rel = "diagnostics/device_interface_final_audit/tools/run_all_tests.py"
-    mod = load_old_module(rel, "old_run_all")
+    mod = load_old_module(rel, "old_run_all", rev=PREV)
     parsed = mod._parse("no test summary here")
     agg_zero = mod.aggregate([{"name": "x", "pass": 0, "fail": 0,
                                "not_run": 0, "required": True}])
@@ -243,11 +247,110 @@ def repro_f05():
     return parsed == {"pass": 0, "fail": 0, "not_run": 0} and agg_zero == 0
 
 
+def repro_r01():
+    """旧总入口未把 --out 传给物理工具，读取残留结果并判 PASS。"""
+    rel = "diagnostics/device_interface_final_audit/tools/run_all_tests.py"
+    mod = load_old_module(rel, "old_run_all_r01")
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        (tmp / "results").mkdir()
+        (tmp / "logs").mkdir()
+        stale = tmp / "results/physical_prefix_current.json"
+        stale.write_text(json.dumps({
+            "schema": "physical_prefix_regression_v2",
+            "n_pass": 11, "n_fail": 0, "n_not_run": 0, "checks": [],
+            "status": "ok", "steps_requested": 10, "steps_completed": 10,
+        }), encoding="utf-8")
+        mod.CLOSURE = tmp
+        mod.LOGS = tmp / "logs"
+
+        def factory(name, cmd, required, kind, expected, json_path=None,
+                    timeout=10, **extra):
+            # 真实物理命令被替换为“立即成功但不写结果”的进程，
+            # 旧入口仍会读取 stale 文件并判 PASS。
+            return mod._suite(name, [sys.executable, "-c", "pass"], True,
+                              "physical", 11, stale, timeout=10)
+
+        args = SimpleNamespace(include_physics=True,
+                               use_existing_physics=False,
+                               require_physics=False, physics_steps=10)
+        r = mod.run_physics(args, sys.executable, dict(__import__("os").environ),
+                            factory)
+        say(f"[R01] 旧入口读残留结果: status={r.get('status')} "
+            f"pass={r.get('pass')} evidence={r.get('evidence_kind')}")
+        return r.get("status") == "PASS"
+
+
+def repro_r02():
+    """旧 validate_existing 接受 mock_offline 结果作为当前物理 PASS。"""
+    old = load_old_module(
+        "diagnostics/interface_residual_closure_v1/tools/"
+        "physical_prefix_regression.py", "old_phys_r02")
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        subprocess.run(
+            [sys.executable,
+             str(CLOSURE / "tools/physical_prefix_regression.py"),
+             "--mode", "mock", "--mock-case", "ok", "--steps", "3",
+             "--max-step-s", "20", "--out", str(tmp / "mock.json")],
+            cwd=ROOT, check=True, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL)
+        rc = old.validate_existing(tmp / "mock.json", tmp / "val.json", 3)
+        v = json.loads((tmp / "val.json").read_text(encoding="utf-8"))
+        say(f"[R02] 旧 validator 对 mock 结果: rc={rc} "
+            f"status={v.get('status')} freshness={v.get('freshness')}")
+        return rc == 0 and v.get("status") == "ok"
+
+
+def repro_r04():
+    try:
+        d = json.loads(subprocess.check_output(
+            ["git", "show",
+             "HEAD:diagnostics/interface_residual_closure_v1/"
+             "PHYSICAL_FINGERPRINT.json"], cwd=ROOT, text=True))
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        say(f"[R04] 无法读取 HEAD 指纹: {exc}")
+        return False
+    eff = d.get("device_profile_values") or {}
+    missing = []
+    for n in ("micro_guidewire", "micro_catheter"):
+        for k in ("tip_inner_diameter_mm", "straight_inner_diameter_mm",
+                  "mass_density_tip", "mass_density_straight",
+                  "poisson_ratio"):
+            if k not in (eff.get(n) or {}):
+                missing.append(f"{n}.{k}")
+    phys = ((d.get("physical_config_payload") or {}).get("physics") or {})
+    if "lcp_tolerance" not in phys:
+        missing.append("physics.lcp_tolerance")
+    if "assets" not in d:
+        missing.append("assets")
+    if "insertion" not in d:
+        missing.append("insertion")
+    say(f"[R04] 旧指纹缺失字段 {len(missing)} 项: {missing[:8]}")
+    return bool(missing)
+
+
+def repro_r05():
+    rel = "diagnostics/interface_residual_closure_v1"
+    tracked = set(subprocess.check_output(
+        ["git", "ls-files", rel], cwd=ROOT, text=True).splitlines())
+    disk = [str(p.relative_to(ROOT)) for p in (ROOT / rel).rglob("*")
+            if p.is_file()]
+    missing = [p for p in disk if p not in tracked]
+    logs = [p for p in missing if "/logs/" in p]
+    results = [p for p in missing if "/results/" in p]
+    say(f"[R05] tracked={len(tracked)} disk={len(disk)} "
+        f"missing={len(missing)} logs={len(logs)} results={len(results)}")
+    return bool(logs) and bool(results)
+
+
 def main():
     results = {}
     for name, fn in (("F01", repro_f01), ("F02", repro_f02),
                      ("F03", repro_f03), ("F04", repro_f04),
-                     ("F05", repro_f05)):
+                     ("F05", repro_f05), ("R01", repro_r01),
+                     ("R02", repro_r02), ("R04", repro_r04),
+                     ("R05", repro_r05)):
         try:
             results[name] = bool(fn())
         except Exception as exc:  # noqa: BLE001

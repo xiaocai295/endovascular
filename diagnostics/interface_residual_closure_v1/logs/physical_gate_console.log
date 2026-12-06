@@ -1,0 +1,19 @@
+
+== 测试总表 ==
+f01_mp_properties            subprocess_chain PASS=8   FAIL=0   NOT_RUN=0  rc=0 src=json
+f02_f03_research_entry       offline  PASS=11  FAIL=0   NOT_RUN=0  rc=0 src=json
+f04_physical_prefix_strict   mock_acceptance PASS=15  FAIL=0   NOT_RUN=0  rc=0 src=json
+f05_regression_entry         offline  PASS=9   FAIL=0   NOT_RUN=0  rc=0 src=json
+p1_profiles_paths            offline  PASS=7   FAIL=0   NOT_RUN=0  rc=0 src=json
+r04_physical_fingerprint     offline  PASS=6   FAIL=0   NOT_RUN=0  rc=0 src=json
+device_interface             offline  PASS=18  FAIL=0   NOT_RUN=0  rc=0 src=json
+engineering_consolidation    offline  PASS=28  FAIL=0   NOT_RUN=3  rc=0 src=json
+tal_v31                      offline  PASS=7   FAIL=0   NOT_RUN=0  rc=0 src=stdout
+tal_v32                      offline  PASS=8   FAIL=0   NOT_RUN=0  rc=0 src=stdout
+tal_v33                      offline  PASS=8   FAIL=0   NOT_RUN=0  rc=0 src=stdout
+tal_v3_regression            offline  PASS=23  FAIL=0   NOT_RUN=0  rc=0 src=stdout
+frozen_baseline              offline  PASS=20  FAIL=0   NOT_RUN=0  rc=0 src=json
+not_run_coverage             coverage PASS=1   FAIL=0   NOT_RUN=0  rc=0 src=derived
+physical_prefix_current      physical status=PASS     evidence=current_physical_run rc=0
+[gate] offline=0 physical=PASS level=offline_and_physical
+[exit] 0  [out] diagnostics/interface_residual_closure_v1/REGRESSION_RESULTS.json

@@ -1,0 +1,89 @@
+{
+ "schema": "physical_prefix_validation_v1",
+ "source": "/data1/wangtao/lerobot_training/endovascular/diagnostics/interface_residual_closure_v1/evidence/PHYSICAL_PREFIX_RESULT_round1.json",
+ "source_sha256": "0cb46d0d452f45ac76a6b09e99af645f5d04186341a9d9050a60d0303028618d",
+ "source_schema": "physical_prefix_regression_v1",
+ "evidence_kind": "historical_artifact",
+ "current_version_regression": false,
+ "status": "unverified",
+ "freshness": "UNVERIFIED",
+ "checks": [
+  {
+   "name": "schema_v2",
+   "ok": false,
+   "detail": "schema=physical_prefix_regression_v1"
+  },
+  {
+   "name": "status_ok",
+   "ok": true,
+   "detail": "status=ok"
+  },
+  {
+   "name": "fail_zero",
+   "ok": true,
+   "detail": "fail=0"
+  },
+  {
+   "name": "steps_requested_preserved",
+   "ok": true,
+   "detail": "10 vs 10"
+  },
+  {
+   "name": "steps_completed_equals_requested",
+   "ok": false,
+   "detail": "completed=None"
+  },
+  {
+   "name": "step_count",
+   "ok": true,
+   "detail": "n=10"
+  },
+  {
+   "name": "all_steps_strict",
+   "ok": false,
+   "detail": "bad_steps=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+  },
+  {
+   "name": "physical_config_hash_present",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "name": "implementation_hash_present",
+   "ok": false,
+   "detail": "None"
+  },
+  {
+   "name": "physical_config_hash_current",
+   "ok": false,
+   "detail": "recorded hash != current physical hash"
+  },
+  {
+   "name": "baseline_hashes_present",
+   "ok": false,
+   "detail": "artifact_hashes missing"
+  },
+  {
+   "name": "task_hash_match",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "name": "reference_hash_match",
+   "ok": false,
+   "detail": ""
+  }
+ ],
+ "failures": [
+  "schema_v2",
+  "steps_completed_equals_requested",
+  "all_steps_strict",
+  "physical_config_hash_present",
+  "implementation_hash_present",
+  "physical_config_hash_current",
+  "baseline_hashes_present",
+  "task_hash_match",
+  "reference_hash_match"
+ ],
+ "checked_at": "2026-12-06T13:50:42+0800"
+}

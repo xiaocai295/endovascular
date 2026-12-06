@@ -1,0 +1,72 @@
+{
+ "suite": "f05_regression_entry",
+ "generated_at": "2026-12-06T16:28:32+0800",
+ "n_pass": 9,
+ "n_fail": 0,
+ "n_not_run": 0,
+ "checks": [
+  {
+   "id": "F05-unparseable",
+   "name": "无法解析结果不得视为 0/0/0 通过",
+   "status": "PASS",
+   "detail": "fail=1 error=unparseable_test_summary",
+   "evidence": null
+  },
+  {
+   "id": "F05-zero-tests",
+   "name": "零测试显式失败",
+   "status": "PASS",
+   "detail": "fail=1 error=unparseable_test_summary",
+   "evidence": null
+  },
+  {
+   "id": "F05-count-mismatch",
+   "name": "实际测试数与预期不符显式失败",
+   "status": "PASS",
+   "detail": "error=expected_count_mismatch:3!=5",
+   "evidence": null
+  },
+  {
+   "id": "F05-missing-json",
+   "name": "缺结构化产物显式失败",
+   "status": "PASS",
+   "detail": "error=missing_structured_result:/tmp/tmpgvicwq2x/nope.json",
+   "evidence": null
+  },
+  {
+   "id": "F05-timeout",
+   "name": "超时显式失败",
+   "status": "PASS",
+   "detail": "rc=124 error=timeout>0.3s",
+   "evidence": null
+  },
+  {
+   "id": "F05-json-inconsistent",
+   "name": "结构化汇总与 checks 不一致显式失败",
+   "status": "PASS",
+   "detail": "error=bad_structured_result:ValueError:汇总计数与 checks 不一致: 3/0/0 vs 2/0/0",
+   "evidence": null
+  },
+  {
+   "id": "F05-aggregate",
+   "name": "历史 UNVERIFIED 物理证据不计入当前 PASS",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  },
+  {
+   "id": "F05-not-run-coverage",
+   "name": "3 项 NOT_RUN 必须由指定套件 PASS 覆盖",
+   "status": "PASS",
+   "detail": "ok=True bad=False uncovered=[{'not_run': 'T15', 'expected_cover': ['tal_v32:T32-F1', 'tal_v32:T32-F1c']}]",
+   "evidence": null
+  },
+  {
+   "id": "F05-legacy-unverified",
+   "name": "历史 v1 物理产物标 UNVERIFIED，不冒充当前版本 PASS",
+   "status": "PASS",
+   "detail": "rc=2",
+   "evidence": null
+  }
+ ]
+}

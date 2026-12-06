@@ -1,0 +1,394 @@
+{
+ "expected": {
+  "collision_mesh_faces": 181848,
+  "collision_mesh_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+  "dt_simulation_s": 0.003,
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "lcp_tolerance": 0.0001,
+  "lmd_angle_cone": 0.02,
+  "guidewire_tip_outer_diameter_mm": 0.203,
+  "catheter_tip_outer_diameter_mm": 0.5,
+  "guidewire_collision_radius_mm": 0.1015,
+  "catheter_collision_radius_mm": 0.25,
+  "wire_tip_radius_mm": 1.0,
+  "wire_tip_angle_deg": 72.0,
+  "safety_tol_mm": -0.02,
+  "action_duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "action_duration_effective_s": 0.132
+ },
+ "actual": {
+  "collision_mesh_faces": 181848,
+  "collision_mesh_sha256": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+  "dt_simulation_s": 0.003,
+  "contact_distance_mm": 0.02,
+  "alarm_distance_mm": 0.5,
+  "friction": 0.1,
+  "lcp_build": false,
+  "lcp_max_iterations": 3000,
+  "lcp_tolerance": 0.0001,
+  "lmd_angle_cone": 0.02,
+  "guidewire_tip_outer_diameter_mm": 0.203,
+  "catheter_tip_outer_diameter_mm": 0.5,
+  "guidewire_collision_radius_mm": 0.1015,
+  "catheter_collision_radius_mm": 0.25,
+  "wire_tip_radius_mm": 1.0,
+  "wire_tip_angle_deg": 72.0,
+  "safety_tol_mm": -0.02,
+  "action_duration_requested_s": 0.13333333333333333,
+  "n_substeps": 44,
+  "action_duration_effective_s": 0.132
+ },
+ "checks": [
+  {
+   "field": "collision_mesh_faces",
+   "expected": 181848,
+   "actual": 181848,
+   "pass": true
+  },
+  {
+   "field": "collision_mesh_sha256",
+   "expected": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "actual": "14de5d49e13df1539feba9e489fa58426e689d4c5335e73d01f34db98eb985b7",
+   "pass": true
+  },
+  {
+   "field": "dt_simulation_s",
+   "expected": 0.003,
+   "actual": 0.003,
+   "pass": true
+  },
+  {
+   "field": "contact_distance_mm",
+   "expected": 0.02,
+   "actual": 0.02,
+   "pass": true
+  },
+  {
+   "field": "alarm_distance_mm",
+   "expected": 0.5,
+   "actual": 0.5,
+   "pass": true
+  },
+  {
+   "field": "friction",
+   "expected": 0.1,
+   "actual": 0.1,
+   "pass": true
+  },
+  {
+   "field": "lcp_build",
+   "expected": false,
+   "actual": false,
+   "pass": true
+  },
+  {
+   "field": "lcp_max_iterations",
+   "expected": 3000,
+   "actual": 3000,
+   "pass": true
+  },
+  {
+   "field": "lcp_tolerance",
+   "expected": 0.0001,
+   "actual": 0.0001,
+   "pass": true
+  },
+  {
+   "field": "lmd_angle_cone",
+   "expected": 0.02,
+   "actual": 0.02,
+   "pass": true
+  },
+  {
+   "field": "guidewire_tip_outer_diameter_mm",
+   "expected": 0.203,
+   "actual": 0.203,
+   "pass": true
+  },
+  {
+   "field": "catheter_tip_outer_diameter_mm",
+   "expected": 0.5,
+   "actual": 0.5,
+   "pass": true
+  },
+  {
+   "field": "guidewire_collision_radius_mm",
+   "expected": 0.1015,
+   "actual": 0.1015,
+   "pass": true
+  },
+  {
+   "field": "catheter_collision_radius_mm",
+   "expected": 0.25,
+   "actual": 0.25,
+   "pass": true
+  },
+  {
+   "field": "wire_tip_radius_mm",
+   "expected": 1.0,
+   "actual": 1.0,
+   "pass": true
+  },
+  {
+   "field": "wire_tip_angle_deg",
+   "expected": 72.0,
+   "actual": 72.0,
+   "pass": true
+  },
+  {
+   "field": "safety_tol_mm",
+   "expected": -0.02,
+   "actual": -0.02,
+   "pass": true
+  },
+  {
+   "field": "action_duration_requested_s",
+   "expected": 0.13333333333333333,
+   "actual": 0.13333333333333333,
+   "pass": true
+  },
+  {
+   "field": "n_substeps",
+   "expected": 44,
+   "actual": 44,
+   "pass": true
+  },
+  {
+   "field": "action_duration_effective_s",
+   "expected": 0.132,
+   "actual": 0.132,
+   "pass": true
+  }
+ ],
+ "all_pass": true,
+ "n_pass": 20,
+ "n_fail": 0,
+ "historical_artifacts": [
+  {
+   "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/run_nav.json",
+   "exists": true,
+   "tracked": false,
+   "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+   "expected_sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
+  },
+  {
+   "file": "diagnostics/practical_long_range_navigation_v3/runs/D2_goal/task_used.json",
+   "exists": true,
+   "tracked": false,
+   "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+   "expected_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
+  },
+  {
+   "file": "diagnostics/long_range_dual_nav_v5/run_goal/run_nav.json",
+   "exists": true,
+   "tracked": true,
+   "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "expected_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "head_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
+  },
+  {
+   "file": "diagnostics/multi_path_long_range_validation_v1/runs/C_branch_75/run_nav.json",
+   "exists": true,
+   "tracked": false,
+   "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+   "expected_sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
+  },
+  {
+   "file": "diagnostics/multi_path_long_range_validation_v1/runs/regression_branch131/run_nav.json",
+   "exists": true,
+   "tracked": false,
+   "sha256": "326121c06f99f421c578101a2301e07076971b6dcf9e2a11bd836e40471b8fd7",
+   "expected_sha256": null,
+   "head_sha256": null,
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "UNVERIFIED"
+  },
+  {
+   "file": "diagnostics/dual_device_bifurcation_mechanism_v3/runs/B_full_b137/run_nav.json",
+   "exists": true,
+   "tracked": true,
+   "sha256": "119ce08f3fc1da64215858ec3de254e5d2732aa82f9b1af7d90110bf36e594ba",
+   "expected_sha256": null,
+   "head_sha256": "119ce08f3fc1da64215858ec3de254e5d2732aa82f9b1af7d90110bf36e594ba",
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
+  },
+  {
+   "file": "diagnostics/dual_device_bifurcation_mechanism_v3/runs/A_shallow_exit_b137_v32/run_nav.json",
+   "exists": true,
+   "tracked": true,
+   "sha256": "5415392dc2055c32301f65f7993b82068184dcfd197398f351bffdb8f8dae33b",
+   "expected_sha256": null,
+   "head_sha256": "5415392dc2055c32301f65f7993b82068184dcfd197398f351bffdb8f8dae33b",
+   "staged": false,
+   "unstaged": false,
+   "modified_by_this_round": false,
+   "integrity": "OK"
+  }
+ ],
+ "archive_verification": {
+  "tags": {
+   "branch_131": {
+    "dir": "diagnostics/interface_residual_closure_v1/archive/branch_131_run_goal",
+    "files": {
+     "run_nav.json": {
+      "sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+      "sums_sha256": "c91d7e4d55cd7b5ffc1ce26eda715a912713064cc56266bd98c8188c1e2a3c24",
+      "match": true
+     },
+     "preflight.json": {
+      "sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808",
+      "sums_sha256": "714f651ad416ac1ada50c6579ffa8f977163aa82e43b5cbd03ac05dc76358808",
+      "match": true
+     },
+     "actions.csv": {
+      "sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646",
+      "sums_sha256": "c5c83163b535a9524e729545c9d907005a4e44605a886325c5503c00984d4646",
+      "match": true
+     },
+     "safety_trace.csv": {
+      "sha256": "0d40e185422b5a56a0fd39a8ad18170d02e9a40356fef2dc2d4c06e9ca47b23f",
+      "sums_sha256": "0d40e185422b5a56a0fd39a8ad18170d02e9a40356fef2dc2d4c06e9ca47b23f",
+      "match": true
+     }
+    },
+    "ok": true
+   },
+   "branch_75": {
+    "dir": "diagnostics/interface_residual_closure_v1/archive/branch_75_C_branch_75",
+    "files": {
+     "run_nav.json": {
+      "sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+      "sums_sha256": "f7e824f9b4f6141e134f072e1656a2e91980896aa6f9ab4d0ba3a56eaccd711c",
+      "match": true
+     },
+     "preflight.json": {
+      "sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278",
+      "sums_sha256": "be35883b41711b54526821f96f64b6a784a1b481189c722aedae8f77042e1278",
+      "match": true
+     },
+     "actions.csv": {
+      "sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af",
+      "sums_sha256": "b03b7c1c7c285b27147c2a7aed37c898fd92ec20c51cb3de53a96892425bd0af",
+      "match": true
+     },
+     "task_used.json": {
+      "sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a",
+      "sums_sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a",
+      "match": true
+     },
+     "run_meta.json": {
+      "sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5",
+      "sums_sha256": "64ad96f60395de79fbf5138249a699e25d64e8d2dee859567cbb0b4541905bf5",
+      "match": true
+     },
+     "safety_trace.csv": {
+      "sha256": "ac3198dbc60cf813e3d2779d98b54627ecf3d5f5f570e4e5a269a1878c8ed68b",
+      "sums_sha256": "ac3198dbc60cf813e3d2779d98b54627ecf3d5f5f570e4e5a269a1878c8ed68b",
+      "match": true
+     }
+    },
+    "ok": true
+   },
+   "branch_137_D2": {
+    "dir": "diagnostics/interface_residual_closure_v1/archive/branch_137_D2_goal",
+    "files": {
+     "run_nav.json": {
+      "sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+      "sums_sha256": "9cc6fb4aca0ce28c019e8d4e59b6c44c7d2158df78acdb855790689b342ae4e6",
+      "match": true
+     },
+     "preflight.json": {
+      "sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432",
+      "sums_sha256": "f9085b9f1eac2dbe557412ead2b8cf55fd9a9d09459bd817cc9fed1a04070432",
+      "match": true
+     },
+     "actions.csv": {
+      "sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e",
+      "sums_sha256": "3b5259e1ef9607393b8b1e555c52442be4918e356368ad0a93be121e93648a5e",
+      "match": true
+     },
+     "task_used.json": {
+      "sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+      "sums_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+      "match": true
+     },
+     "run_meta.json": {
+      "sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617",
+      "sums_sha256": "626dd63216405d3c952ad71ae5c10c2f08fa8b6183f715c49f263a23dc7e1617",
+      "match": true
+     },
+     "safety_trace.csv": {
+      "sha256": "04a3d00c925db4d6fd5dca83112587d5394013844ceb99ba9ebb486eb9ee9b8e",
+      "sums_sha256": "04a3d00c925db4d6fd5dca83112587d5394013844ceb99ba9ebb486eb9ee9b8e",
+      "match": true
+     },
+     "versions.json": {
+      "sha256": "ed791b71c2cef8e202520c91e67c9e11e9da6e99d84ba564c76de897ff2fc43d",
+      "sums_sha256": "ed791b71c2cef8e202520c91e67c9e11e9da6e99d84ba564c76de897ff2fc43d",
+      "match": true
+     }
+    },
+    "ok": true
+   }
+  },
+  "ok": true,
+  "n_files": 17
+ },
+ "artifact_integrity": {
+  "missing": [],
+  "modified": [],
+  "unverified": [
+   "diagnostics/multi_path_long_range_validation_v1/runs/regression_branch131/run_nav.json"
+  ],
+  "all_present": true,
+  "all_unchanged": true
+ },
+ "dirty_files_this_round": [
+  ".gitignore",
+  "diagnostics/device_interface_final_audit/artifact_consistency.json",
+  "diagnostics/device_interface_final_audit/tools/artifact_consistency.py",
+  "diagnostics/device_interface_final_audit/tools/run_all_tests.py",
+  "diagnostics/engineering_consolidation_v1/FROZEN_BASELINE_CHECK.json",
+  "diagnostics/engineering_consolidation_v1/tools/frozen_baseline_check.py",
+  "diagnostics/interface_residual_closure_v1/ARTIFACT_INTEGRITY.json",
+  "diagnostics/interface_residual_closure_v1/PHYSICAL_FINGERPRINT.json",
+  "diagnostics/interface_residual_closure_v1/REGRESSION_RESULTS.json",
+  "diagnostics/interface_residual_closure_v1/tests/test_f04_physical_prefix_strict.py",
+  "diagnostics/interface_residual_closure_v1/tools/physical_prefix_regression.py",
+  "diagnostics/interface_residual_closure_v1/tools/pre_fix_repro.py"
+ ],
+ "git_diff_commands": [
+  "git status --porcelain=v1 --untracked-files=no",
+  "git show HEAD:<artifact>（仅对 tracked 文件）"
+ ],
+ "note": "物理等价性=配置值/资产哈希一致；不表示已做真实物理重跑。UNVERIFIED=文件在磁盘存在但未入库且无历史记录 SHA256，不能据此判定未修改；MISSING/MODIFIED 直接判失败。"
+}

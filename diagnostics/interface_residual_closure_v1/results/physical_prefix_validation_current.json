@@ -1,0 +1,196 @@
+{
+ "schema": "physical_prefix_validation_v2",
+ "source": "diagnostics/interface_residual_closure_v1/results/physical_prefix_current.json",
+ "source_sha256": "e69e011dcea0497b8a463c4bb9d256baa7896d6792a5fc4a89a39abdf7459afa",
+ "source_schema": "physical_prefix_regression_v2",
+ "evidence_kind": "validated_current_run",
+ "evidence_kind_actual": "current_physical_run",
+ "mode_actual": "physical",
+ "mock_evidence": false,
+ "current_version_regression": true,
+ "status": "ok",
+ "freshness": "CURRENT",
+ "substeps_expected": 44,
+ "substeps_actual": [
+  44
+ ],
+ "checks": [
+  {
+   "name": "schema_v2",
+   "ok": true,
+   "detail": "schema=physical_prefix_regression_v2"
+  },
+  {
+   "name": "mock_evidence_rejected",
+   "ok": true,
+   "detail": "evidence_kind='current_physical_run' mode='physical'"
+  },
+  {
+   "name": "evidence_kind_current",
+   "ok": true,
+   "detail": "evidence_kind='current_physical_run'"
+  },
+  {
+   "name": "mode_physical",
+   "ok": true,
+   "detail": "mode='physical'"
+  },
+  {
+   "name": "status_ok",
+   "ok": true,
+   "detail": "status=ok"
+  },
+  {
+   "name": "stop_reason_steps_completed",
+   "ok": true,
+   "detail": "stop_reason='steps_completed'"
+  },
+  {
+   "name": "fail_zero",
+   "ok": true,
+   "detail": "fail=0"
+  },
+  {
+   "name": "error_none",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "steps_requested_preserved",
+   "ok": true,
+   "detail": "10 vs 10"
+  },
+  {
+   "name": "steps_completed_equals_requested",
+   "ok": true,
+   "detail": "completed=10"
+  },
+  {
+   "name": "steps_all_ok",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "step_count",
+   "ok": true,
+   "detail": "n=10"
+  },
+  {
+   "name": "initial_match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "initial_safety_ok",
+   "ok": true,
+   "detail": "{'ok': True, 'tol': 0.02, 'n_points': 3002, 'n_active': 2, 'n_inactive': 3000, 'xtips': [0.1, 0.0], 'min_surface_gap': 1.8274542030647334, 'worst_point': [57.27949441052341, 86.30053877489945, 5.91128"
+  },
+  {
+   "name": "initial_not_latched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "initial_no_sim_error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "physical_config_hash_current",
+   "ok": true,
+   "detail": "recorded hash != current physical hash"
+  },
+  {
+   "name": "implementation_hash_current",
+   "ok": true,
+   "detail": "recorded hash != current implementation hash"
+  },
+  {
+   "name": "summary_physical_hash",
+   "ok": true,
+   "detail": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e"
+  },
+  {
+   "name": "tool_sha_current",
+   "ok": true,
+   "detail": "42253830fa3ae31394a04f7dcbbb2d28df3632f400f8ac379b1243fe3f34394a != current tool"
+  },
+  {
+   "name": "all_steps_strict",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "substeps_expected_44",
+   "ok": true,
+   "detail": "expected=44 actual=[44]"
+  },
+  {
+   "name": "baseline_hashes_present",
+   "ok": true,
+   "detail": "artifact_hashes missing"
+  },
+  {
+   "name": "task_hash_match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reference_hash_match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run_dir_exists",
+   "ok": true,
+   "detail": "/data1/wangtao/lerobot_training/endovascular/diagnostics/interface_residual_closure_v1/archive/branch_137_D2_goal"
+  },
+  {
+   "name": "artifact_hash:preflight.json",
+   "ok": true,
+   "detail": "f9085b9f1eac vs f9085b9f1eac"
+  },
+  {
+   "name": "artifact_hash:task_used.json",
+   "ok": true,
+   "detail": "897e4f6e2c80 vs 897e4f6e2c80"
+  },
+  {
+   "name": "artifact_hash:run_nav.json",
+   "ok": true,
+   "detail": "9cc6fb4aca0c vs 9cc6fb4aca0c"
+  },
+  {
+   "name": "artifact_hash:actions.csv",
+   "ok": true,
+   "detail": "3b5259e1ef96 vs 3b5259e1ef96"
+  },
+  {
+   "name": "task_used_matches_preflight",
+   "ok": true,
+   "detail": "897e4f6e2c80 vs 897e4f6e2c80"
+  },
+  {
+   "name": "reference_present",
+   "ok": true,
+   "detail": "/data1/wangtao/lerobot_training/endovascular/data/ica_paths/brain_ca_dfr/brain_branch_137_smoothed.npy"
+  },
+  {
+   "name": "reference_hash_recomputed",
+   "ok": true,
+   "detail": "4881773e7910 vs 4881773e7910"
+  },
+  {
+   "name": "baseline_reference_recorded",
+   "ok": true,
+   "detail": "4881773e79109f6b2486dd4bee86afc200c447c036c75e725ba0131eb0bbfad0"
+  },
+  {
+   "name": "baseline_reference_actual",
+   "ok": true,
+   "detail": "4881773e79109f6b2486dd4bee86afc200c447c036c75e725ba0131eb0bbfad0"
+  }
+ ],
+ "failures": [],
+ "checked_at": "2026-12-06T16:26:23+0800"
+}

@@ -165,6 +165,7 @@ def main():
     missing = [a["file"] for a in artifacts if a["integrity"] == "MISSING"]
     modified = [a["file"] for a in artifacts if a["integrity"] == "MODIFIED"]
     unverified = [a["file"] for a in artifacts if a["integrity"] == "UNVERIFIED"]
+    archive_verification = _verify_archive()
     out = {
         "expected": EXPECT,
         "actual": actual,
@@ -173,6 +174,7 @@ def main():
         "n_pass": sum(1 for c in checks if c["pass"]),
         "n_fail": sum(1 for c in checks if not c["pass"]),
         "historical_artifacts": artifacts,
+        "archive_verification": archive_verification,
         "artifact_integrity": {
             "missing": missing, "modified": modified,
             "unverified": unverified,
@@ -199,7 +201,10 @@ def main():
             print("[FAIL]", c)
     if missing or modified:
         print(f"[FAIL] artifact integrity missing={missing} modified={modified}")
-    return 0 if (out["all_pass"] and not missing and not modified) else 1
+    if not archive_verification["ok"]:
+        print("[FAIL] archive copies do not match SHA256SUMS")
+    return 0 if (out["all_pass"] and not missing and not modified
+                 and archive_verification["ok"]) else 1
 
 
 def _git(args, strip=True):
@@ -225,7 +230,54 @@ def _recorded_hashes():
                     out[prefix + name] = value
         except (OSError, ValueError):
             pass
+    ac = ROOT / "diagnostics/device_interface_final_audit/artifact_consistency.json"
+    if ac.is_file():
+        try:
+            d = json.loads(ac.read_text(encoding="utf-8"))
+            for _tag, b in (d.get("success_baselines") or {}).items():
+                base = str(b.get("dir") or "").strip("/")
+                for name, meta in (b.get("files") or {}).items():
+                    value = (meta or {}).get("sha256")
+                    if base and isinstance(value, str):
+                        out[f"{base}/{name}"] = value
+        except (OSError, ValueError):
+            pass
     return out
+
+
+def _verify_archive():
+    archive = ROOT / "diagnostics/interface_residual_closure_v1/archive"
+    tags = {
+        "branch_131": "branch_131_run_goal",
+        "branch_75": "branch_75_C_branch_75",
+        "branch_137_D2": "branch_137_D2_goal",
+    }
+    out, ok_all = {}, True
+    for tag, folder in tags.items():
+        d = archive / folder
+        sums = d / "SHA256SUMS"
+        info = {"dir": str(d.relative_to(ROOT)), "files": {}, "ok": True}
+        if not d.is_dir() or not sums.is_file():
+            info["ok"] = False
+            ok_all = False
+            out[tag] = info
+            continue
+        for line in sums.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) != 2:
+                continue
+            expected, name = parts
+            p = d / name
+            actual = sha(p) if p.is_file() else None
+            info["files"][name] = {"sha256": actual,
+                                   "sums_sha256": expected,
+                                   "match": actual == expected}
+            if actual != expected:
+                info["ok"] = False
+                ok_all = False
+        out[tag] = info
+    return {"tags": out, "ok": ok_all,
+            "n_files": sum(len(v["files"]) for v in out.values())}
 
 
 if __name__ == "__main__":

@@ -1,0 +1,51 @@
+{
+ "suite": "r04_physical_fingerprint",
+ "generated_at": "2026-12-06T16:28:36+0800",
+ "n_pass": 6,
+ "n_fail": 0,
+ "n_not_run": 0,
+ "checks": [
+  {
+   "id": "R04-fields",
+   "name": "指纹含内径/密度/泊松比/LCP/资产/插入位姿",
+   "status": "PASS",
+   "detail": "lcp=0.0001 faces=181848",
+   "evidence": null
+  },
+  {
+   "id": "R04-seed",
+   "name": "不同 seed 不改变物理/扩展指纹",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  },
+  {
+   "id": "R04-path",
+   "name": "指纹核心不含服务器绝对路径",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  },
+  {
+   "id": "R04-unchanged",
+   "name": "物理构型与上一轮快照/指纹一致",
+   "status": "PASS",
+   "detail": "previous=f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+   "evidence": null
+  },
+  {
+   "id": "R04-archive",
+   "name": "17 份归档文件 SHA256 全部匹配",
+   "status": "PASS",
+   "detail": "files=17",
+   "evidence": null
+  },
+  {
+   "id": "R04-source",
+   "name": "物理/安全/离散固定参数与源码指纹存在",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  }
+ ]
+}

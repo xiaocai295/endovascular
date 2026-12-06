@@ -1,0 +1,204 @@
+# Git status (porcelain)
+M  .gitignore
+M  diagnostics/device_interface_final_audit/artifact_consistency.json
+M  diagnostics/device_interface_final_audit/tools/artifact_consistency.py
+M  diagnostics/device_interface_final_audit/tools/run_all_tests.py
+M  diagnostics/engineering_consolidation_v1/FROZEN_BASELINE_CHECK.json
+M  diagnostics/engineering_consolidation_v1/tools/frozen_baseline_check.py
+A  diagnostics/interface_final_freeze_v1/ARTIFACT_INTEGRITY.json
+A  diagnostics/interface_final_freeze_v1/EVIDENCE_INDEX.json
+A  diagnostics/interface_final_freeze_v1/FINAL_ACCEPTANCE.md
+AM diagnostics/interface_final_freeze_v1/GIT_DIFF_SUMMARY.txt
+A  diagnostics/interface_final_freeze_v1/PHYSICAL_FINGERPRINT.json
+A  diagnostics/interface_final_freeze_v1/REGRESSION_RESULTS.json
+A  diagnostics/interface_final_freeze_v1/RESIDUAL_DEFECTS.md
+A  diagnostics/interface_final_freeze_v1/SOURCE_REVIEW.csv
+A  diagnostics/interface_final_freeze_v1/logs/device_interface.log
+A  diagnostics/interface_final_freeze_v1/logs/engineering_consolidation.log
+A  diagnostics/interface_final_freeze_v1/logs/f01_mp_properties.log
+A  diagnostics/interface_final_freeze_v1/logs/f02_f03_research_entry.log
+A  diagnostics/interface_final_freeze_v1/logs/f04_physical_prefix_strict.log
+A  diagnostics/interface_final_freeze_v1/logs/f05_regression_entry.log
+A  diagnostics/interface_final_freeze_v1/logs/frozen_baseline.log
+A  diagnostics/interface_final_freeze_v1/logs/p1_profiles_paths.log
+A  diagnostics/interface_final_freeze_v1/logs/physical_gate_console.log
+A  diagnostics/interface_final_freeze_v1/logs/physical_prefix.log
+A  diagnostics/interface_final_freeze_v1/logs/physical_prefix_current.log
+A  diagnostics/interface_final_freeze_v1/logs/physical_prefix_run2.log
+A  diagnostics/interface_final_freeze_v1/logs/physical_validate_existing.log
+A  diagnostics/interface_final_freeze_v1/logs/pre_fix_repro.log
+A  diagnostics/interface_final_freeze_v1/logs/r04_physical_fingerprint.log
+A  diagnostics/interface_final_freeze_v1/logs/synthetic_badjson.log
+A  diagnostics/interface_final_freeze_v1/logs/synthetic_count.log
+A  diagnostics/interface_final_freeze_v1/logs/synthetic_missing.log
+A  diagnostics/interface_final_freeze_v1/logs/synthetic_timeout.log
+A  diagnostics/interface_final_freeze_v1/logs/synthetic_unparseable.log
+A  diagnostics/interface_final_freeze_v1/logs/synthetic_zero.log
+A  diagnostics/interface_final_freeze_v1/logs/tal_v31.log
+A  diagnostics/interface_final_freeze_v1/logs/tal_v32.log
+A  diagnostics/interface_final_freeze_v1/logs/tal_v33.log
+A  diagnostics/interface_final_freeze_v1/logs/tal_v3_regression.log
+A  diagnostics/interface_final_freeze_v1/results/REGRESSION_RESULTS_offline_final.json
+A  diagnostics/interface_final_freeze_v1/results/f04_physical_prefix_strict.json
+A  diagnostics/interface_final_freeze_v1/results/f05_regression_entry.json
+A  diagnostics/interface_final_freeze_v1/results/physical_prefix_current.json
+A  diagnostics/interface_final_freeze_v1/results/physical_prefix_validation_current.json
+A  diagnostics/interface_final_freeze_v1/results/r04_physical_fingerprint.json
+M  diagnostics/interface_residual_closure_v1/ARTIFACT_INTEGRITY.json
+M  diagnostics/interface_residual_closure_v1/PHYSICAL_FINGERPRINT.json
+M  diagnostics/interface_residual_closure_v1/REGRESSION_RESULTS.json
+A  diagnostics/interface_residual_closure_v1/REGRESSION_RESULTS_offline.json
+A  diagnostics/interface_residual_closure_v1/evidence/PHYSICAL_FINGERPRINT_round1.json
+A  diagnostics/interface_residual_closure_v1/logs/device_interface.log
+A  diagnostics/interface_residual_closure_v1/logs/engineering_consolidation.log
+A  diagnostics/interface_residual_closure_v1/logs/f01_mp_properties.log
+A  diagnostics/interface_residual_closure_v1/logs/f02_f03_research_entry.log
+A  diagnostics/interface_residual_closure_v1/logs/f04_physical_prefix_strict.log
+A  diagnostics/interface_residual_closure_v1/logs/f05_regression_entry.log
+A  diagnostics/interface_residual_closure_v1/logs/frozen_baseline.log
+A  diagnostics/interface_residual_closure_v1/logs/p1_profiles_paths.log
+A  diagnostics/interface_residual_closure_v1/logs/physical_gate_console.log
+A  diagnostics/interface_residual_closure_v1/logs/physical_prefix.log
+A  diagnostics/interface_residual_closure_v1/logs/physical_prefix_current.log
+A  diagnostics/interface_residual_closure_v1/logs/physical_prefix_run2.log
+A  diagnostics/interface_residual_closure_v1/logs/physical_validate_existing.log
+A  diagnostics/interface_residual_closure_v1/logs/pre_fix_repro.log
+A  diagnostics/interface_residual_closure_v1/logs/r04_physical_fingerprint.log
+A  diagnostics/interface_residual_closure_v1/logs/synthetic_badjson.log
+A  diagnostics/interface_residual_closure_v1/logs/synthetic_count.log
+A  diagnostics/interface_residual_closure_v1/logs/synthetic_missing.log
+A  diagnostics/interface_residual_closure_v1/logs/synthetic_timeout.log
+A  diagnostics/interface_residual_closure_v1/logs/synthetic_unparseable.log
+A  diagnostics/interface_residual_closure_v1/logs/synthetic_zero.log
+A  diagnostics/interface_residual_closure_v1/logs/tal_v31.log
+A  diagnostics/interface_residual_closure_v1/logs/tal_v32.log
+A  diagnostics/interface_residual_closure_v1/logs/tal_v33.log
+A  diagnostics/interface_residual_closure_v1/logs/tal_v3_regression.log
+A  diagnostics/interface_residual_closure_v1/results/f01_mp_properties.json
+A  diagnostics/interface_residual_closure_v1/results/f02_f03_research_entry.json
+A  diagnostics/interface_residual_closure_v1/results/f04_physical_prefix_strict.json
+A  diagnostics/interface_residual_closure_v1/results/f05_regression_entry.json
+A  diagnostics/interface_residual_closure_v1/results/legacy/FROZEN_BASELINE_CHECK.json
+A  diagnostics/interface_residual_closure_v1/results/legacy/OFFLINE_DEVICE_INTERFACE_RESULTS.json
+A  diagnostics/interface_residual_closure_v1/results/legacy/OFFLINE_TEST_RESULTS_consolidation.json
+A  diagnostics/interface_residual_closure_v1/results/legacy/artifact_consistency.json
+A  diagnostics/interface_residual_closure_v1/results/p1_profiles_paths.json
+A  diagnostics/interface_residual_closure_v1/results/physical_prefix_current.json
+A  diagnostics/interface_residual_closure_v1/results/physical_prefix_strict_mock_10steps.json
+A  diagnostics/interface_residual_closure_v1/results/physical_prefix_validation.json
+A  diagnostics/interface_residual_closure_v1/results/physical_prefix_validation_current.json
+A  diagnostics/interface_residual_closure_v1/results/physical_run_1tqekgme/physical_prefix_current.json
+A  diagnostics/interface_residual_closure_v1/results/physical_run_1tqekgme/physical_prefix_validation.json
+A  diagnostics/interface_residual_closure_v1/results/r04_physical_fingerprint.json
+A  diagnostics/interface_residual_closure_v1/results/regression_with_existing_physics.json
+M  diagnostics/interface_residual_closure_v1/tests/test_f04_physical_prefix_strict.py
+A  diagnostics/interface_residual_closure_v1/tests/test_r04_fingerprint.py
+A  diagnostics/interface_residual_closure_v1/tools/physical_fingerprint.py
+M  diagnostics/interface_residual_closure_v1/tools/physical_prefix_regression.py
+M  diagnostics/interface_residual_closure_v1/tools/pre_fix_repro.py
+?? "h origin main"
+?? "pace=cr-at-eol diff --check - env.py \346\230\257 CRLF \346\226\207\344\273\266\357\274\214\351\234\200\347\224\250\350\257\245\345\217\202\346\225\260"
+
+# Git diff --stat (unstaged)
+ .../interface_final_freeze_v1/GIT_DIFF_SUMMARY.txt | 133 +++++++++++++++------
+ 1 file changed, 98 insertions(+), 35 deletions(-)
+
+# Git diff --stat (staged)
+ .gitignore                                         |   10 +
+ .../artifact_consistency.json                      |  470 +++++-
+ .../tools/artifact_consistency.py                  |   76 +-
+ .../tools/run_all_tests.py                         |   89 +-
+ .../FROZEN_BASELINE_CHECK.json                     |  135 +-
+ .../tools/frozen_baseline_check.py                 |   54 +-
+ .../ARTIFACT_INTEGRITY.json                        |  650 ++++++++
+ .../interface_final_freeze_v1/EVIDENCE_INDEX.json  |  202 +++
+ .../interface_final_freeze_v1/FINAL_ACCEPTANCE.md  |  124 ++
+ .../interface_final_freeze_v1/GIT_DIFF_SUMMARY.txt |   39 +
+ .../PHYSICAL_FINGERPRINT.json                      |  387 +++++
+ .../REGRESSION_RESULTS.json                        |  473 ++++++
+ .../interface_final_freeze_v1/RESIDUAL_DEFECTS.md  |  181 +++
+ .../interface_final_freeze_v1/SOURCE_REVIEW.csv    |   10 +
+ .../logs/device_interface.log                      |   51 +
+ .../logs/engineering_consolidation.log             |   35 +
+ .../logs/f01_mp_properties.log                     |   16 +
+ .../logs/f02_f03_research_entry.log                |  215 +++
+ .../logs/f04_physical_prefix_strict.log            |   16 +
+ .../logs/f05_regression_entry.log                  |   11 +
+ .../logs/frozen_baseline.log                       |    1 +
+ .../logs/p1_profiles_paths.log                     |    8 +
+ .../logs/physical_gate_console.log                 |   19 +
+ .../logs/physical_prefix.log                       |   37 +
+ .../logs/physical_prefix_current.log               |   29 +
+ .../logs/physical_prefix_run2.log                  |   37 +
+ .../logs/physical_validate_existing.log            |    1 +
+ .../logs/pre_fix_repro.log                         |   13 +
+ .../logs/r04_physical_fingerprint.log              |    7 +
+ .../logs/synthetic_badjson.log                     |    1 +
+ .../logs/synthetic_count.log                       |    1 +
+ .../logs/synthetic_missing.log                     |    1 +
+ .../logs/synthetic_timeout.log                     |    2 +
+ .../logs/synthetic_unparseable.log                 |    1 +
+ .../logs/synthetic_zero.log                        |    1 +
+ .../interface_final_freeze_v1/logs/tal_v31.log     |    9 +
+ .../interface_final_freeze_v1/logs/tal_v32.log     |   10 +
+ .../interface_final_freeze_v1/logs/tal_v33.log     |   12 +
+ .../logs/tal_v3_regression.log                     |   26 +
+ .../results/REGRESSION_RESULTS_offline_final.json  |  456 ++++++
+ .../results/f04_physical_prefix_strict.json        |  114 ++
+ .../results/f05_regression_entry.json              |   72 +
+ .../results/physical_prefix_current.json           | 1609 ++++++++++++++++++++
+ .../physical_prefix_validation_current.json        |  196 +++
+ .../results/r04_physical_fingerprint.json          |   51 +
+ .../ARTIFACT_INTEGRITY.json                        |  211 ++-
+ .../PHYSICAL_FINGERPRINT.json                      |  533 +++----
+ .../REGRESSION_RESULTS.json                        |   93 +-
+ .../REGRESSION_RESULTS_offline.json                |  456 ++++++
+ .../evidence/PHYSICAL_FINGERPRINT_round1.json      |  382 +++++
+ .../logs/device_interface.log                      |   51 +
+ .../logs/engineering_consolidation.log             |   35 +
+ .../logs/f01_mp_properties.log                     |   16 +
+ .../logs/f02_f03_research_entry.log                |  215 +++
+ .../logs/f04_physical_prefix_strict.log            |   16 +
+ .../logs/f05_regression_entry.log                  |   11 +
+ .../logs/frozen_baseline.log                       |    1 +
+ .../logs/p1_profiles_paths.log                     |    8 +
+ .../logs/physical_gate_console.log                 |   19 +
+ .../logs/physical_prefix.log                       |   37 +
+ .../logs/physical_prefix_current.log               |   29 +
+ .../logs/physical_prefix_run2.log                  |   37 +
+ .../logs/physical_validate_existing.log            |    1 +
+ .../logs/pre_fix_repro.log                         |   13 +
+ .../logs/r04_physical_fingerprint.log              |    7 +
+ .../logs/synthetic_badjson.log                     |    1 +
+ .../logs/synthetic_count.log                       |    1 +
+ .../logs/synthetic_missing.log                     |    1 +
+ .../logs/synthetic_timeout.log                     |    2 +
+ .../logs/synthetic_unparseable.log                 |    1 +
+ .../logs/synthetic_zero.log                        |    1 +
+ .../interface_residual_closure_v1/logs/tal_v31.log |    9 +
+ .../interface_residual_closure_v1/logs/tal_v32.log |   10 +
+ .../interface_residual_closure_v1/logs/tal_v33.log |   12 +
+ .../logs/tal_v3_regression.log                     |   26 +
+ .../results/f01_mp_properties.json                 |   94 ++
+ .../results/f02_f03_research_entry.json            |   86 ++
+ .../results/f04_physical_prefix_strict.json        |  114 ++
+ .../results/f05_regression_entry.json              |   72 +
+ .../results/legacy/FROZEN_BASELINE_CHECK.json      |  394 +++++
+ .../legacy/OFFLINE_DEVICE_INTERFACE_RESULTS.json   |  117 ++
+ .../legacy/OFFLINE_TEST_RESULTS_consolidation.json |  195 +++
+ .../results/legacy/artifact_consistency.json       |  650 ++++++++
+ .../results/p1_profiles_paths.json                 |   58 +
+ .../results/physical_prefix_current.json           | 1609 ++++++++++++++++++++
+ .../physical_prefix_strict_mock_10steps.json       | 1381 +++++++++++++++++
+ .../results/physical_prefix_validation.json        |   89 ++
+ .../physical_prefix_validation_current.json        |  196 +++
+ .../physical_prefix_current.json                   | 1609 ++++++++++++++++++++
+ .../physical_prefix_validation.json                |  196 +++
+ .../results/r04_physical_fingerprint.json          |   51 +
+ .../results/regression_with_existing_physics.json  |  433 ++++++
+ .../tests/test_f04_physical_prefix_strict.py       |   64 +-
+ .../tests/test_r04_fingerprint.py                  |  111 ++
+ .../tools/physical_fingerprint.py                  |  332 ++++
+ .../tools/physical_prefix_regression.py            |  180 ++-
+ .../tools/pre_fix_repro.py                         |  123 +-
+ 97 files changed, 15853 insertions(+), 494 deletions(-)

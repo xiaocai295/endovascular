@@ -1,0 +1,58 @@
+{
+ "suite": "p1_profiles_paths",
+ "generated_at": "2026-12-06T16:28:34+0800",
+ "n_pass": 7,
+ "n_fail": 0,
+ "n_not_run": 0,
+ "checks": [
+  {
+   "id": "P1-device-baseline",
+   "name": "B 型研究基线解析后参数完全不变",
+   "status": "PASS",
+   "detail": "g={'length': 300.0, 'tip_radius': 1.0, 'tip_length': 1.2566370614359172, 'tip_outer_diameter': 0.203}",
+   "evidence": null
+  },
+  {
+   "id": "P1-device-guards",
+   "name": "拒绝 NaN/Inf/布尔/负值/非整数/未知字段/dict-scalar 互换",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  },
+  {
+   "id": "P1-unknown-names",
+   "name": "未知 device variant / physics profile 显式失败",
+   "status": "PASS",
+   "detail": "",
+   "evidence": null
+  },
+  {
+   "id": "P1-diagnostic-devices",
+   "name": "A 型历史诊断需显式 opt-in，不得静默用于正式研究",
+   "status": "PASS",
+   "detail": "blocked=True A_tip_radius=2.0",
+   "evidence": null
+  },
+  {
+   "id": "P1-reference-units",
+   "name": "mm/m 之外的参考路径单位被拒绝，合法路径数值不变",
+   "status": "PASS",
+   "detail": "mm_ok=True bad={}",
+   "evidence": null
+  },
+  {
+   "id": "P1-task-guards",
+   "name": "任务入口拒绝未知单位/SHA 不符/缺文件/重复点/重复分支",
+   "status": "PASS",
+   "detail": "failures=[]",
+   "evidence": null
+  },
+  {
+   "id": "P1-fingerprints",
+   "name": "physical 不受种子/资产校验影响；run 随种子变化；实现哈希含路径源码",
+   "status": "PASS",
+   "detail": "phys=f86a9af322f3 run0=bd0488843468 run7=beced1fe6963",
+   "evidence": null
+  }
+ ]
+}

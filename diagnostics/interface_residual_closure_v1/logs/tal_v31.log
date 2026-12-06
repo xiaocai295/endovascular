@@ -1,0 +1,9 @@
+[PASS] T31-A roll 模式与 v3 动作逐位一致 + 无响应失败语义一致 n_act=14/14 adj=2/2 why=competitor_exit_no_response
+[PASS] T31-A2 无响应证据（d_depth < 0，回撤反而增深） d_depth=[-0.1, -0.1]
+[PASS] T31-B cath_support 调整=纯导管前进（v_c>0, v_w=w=0） adj=2 mode=cath_support steps=6
+[PASS] T31-B2 导管前进累计硬上限 1.8 mm（第二次被裁剪） per_step=[0.528, 0.528, 0.528, 0.216, 0.0, 0.0] d1=1.584 d2=0.216
+[PASS] T31-C co_retract 后回撤为导管+导丝协同（v_c=v_w<0） retract_steps=4 co_steps=2
+[PASS] T31-C2 材料预算只计 |v_w|（导管前进不计入回撤） cum_retract=1.320 max=10.0
+[PASS] T31-D 退出判据未放宽（depth≥0.55 不得认证退出） done=None events=['tal_begin', 'exit_seg_eval', 'exit_no_response_adjust']
+
+== v3.1 exit-adjust: 7 PASS / 0 FAIL ==

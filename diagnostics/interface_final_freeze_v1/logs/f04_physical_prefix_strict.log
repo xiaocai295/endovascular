@@ -1,0 +1,16 @@
+[PASS] F04-mock-ok 合格前缀必须全部步骤/子步/初始全通过 rc=0 status=ok [status] ok pass=4 fail=0 steps=3/3 stop=steps_completed total=0.1s
+[PASS] F04-bad-substep 单子步不安全即失败（不只看最后子步） rc=1 first_bad=9 all_ok=False
+[PASS] F04-safety-latch 安全锁存不得 PASS rc=1 stop=safety_latch completed=2
+[PASS] F04-sim-error 仿真异常不得 PASS rc=1 stop=simulation_error
+[PASS] F04-nonfinite 实际值 NaN 立即失败 rc=1 stop=non_finite
+[PASS] F04-initial-safety 初始安全无效不得 PASS rc=1 stop=initial_check_failed
+[PASS] F04-incomplete-steps 完成步数不足请求步数不得 PASS rc=1 completed=5 requested=10
+[PASS] F04-external-timeout 单步卡死由外部父进程 kill（非返回后检查） rc=1 stop=step_timeout child_alive=False dur=2.9s
+[PASS] F04-insufficient-actions 动作不足显式失败且保留请求步数 rc=1 stop=insufficient_actions requested=10
+[PASS] F04-missing-field 缺失期望字段不得视为零误差 rc=1 stop=missing_expected_field
+[PASS] F04-baseline-mismatch 物理基线不一致显式失败 rc=1 stop=physical_config_mismatch
+[PASS] F04-validate-mock-rejected Mock 结果不得冒充真实物理证据 rc=1 status=failed failures=['mock_evidence_rejected', 'evidence_kind_current', 'mode_physical']
+[PASS] F04-validate-substeps 错误子步数（43）不得通过严格复核 rc=1 failures=['all_steps_strict', 'substeps_expected_44']
+[PASS] F04-validate-stale-hash 旧结果残留/哈希不符不得通过 rc=1 failures=['artifact_hash:run_nav.json']
+[PASS] F04-validate-legacy 上一轮 v1 物理结果标记 UNVERIFIED（不冒充当前 PASS） rc=2 status=unverified freshness=UNVERIFIED
+15 PASS / 0 FAIL / 0 NOT_RUN

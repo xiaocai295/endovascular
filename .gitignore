@@ -49,3 +49,13 @@ data/brain/raw/*.stl
 *.pt
 *.pth
 *.ckpt
+
+# --- 审计证据（显式纳入版本库：原始日志与结构化结果）---
+!diagnostics/interface_residual_closure_v1/logs/
+!diagnostics/interface_residual_closure_v1/logs/**
+!diagnostics/interface_residual_closure_v1/results/
+!diagnostics/interface_residual_closure_v1/results/**
+!diagnostics/interface_final_freeze_v1/logs/
+!diagnostics/interface_final_freeze_v1/logs/**
+!diagnostics/interface_final_freeze_v1/results/
+!diagnostics/interface_final_freeze_v1/results/**
