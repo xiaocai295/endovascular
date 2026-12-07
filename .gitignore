@@ -59,3 +59,7 @@ data/brain/raw/*.stl
 !diagnostics/interface_final_freeze_v1/logs/**
 !diagnostics/interface_final_freeze_v1/results/
 !diagnostics/interface_final_freeze_v1/results/**
+!diagnostics/unified_long_range_navigation_v1/logs/
+!diagnostics/unified_long_range_navigation_v1/logs/**
+!diagnostics/unified_long_range_navigation_v1/results/
+!diagnostics/unified_long_range_navigation_v1/results/**

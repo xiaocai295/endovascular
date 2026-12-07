@@ -1,0 +1,11 @@
+{
+ "step": 126,
+ "arrived": false,
+ "stop": null,
+ "last_step": 126,
+ "mode": "prac[J1]:creep",
+ "arc": 64.28646609605806,
+ "lateral": 1.0679931447186533,
+ "cath_arc": 61.25906744385389,
+ "min_gap": 0.016713798168238314
+}

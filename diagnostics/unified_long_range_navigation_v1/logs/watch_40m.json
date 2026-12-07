@@ -1,0 +1,11 @@
+{
+ "step": 66,
+ "arrived": false,
+ "stop": null,
+ "last_step": 66,
+ "mode": "push",
+ "arc": 54.06161414105837,
+ "lateral": 0.6493586715059235,
+ "cath_arc": 45.93553604119024,
+ "min_gap": 0.01858745463595113
+}

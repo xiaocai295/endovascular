@@ -1,0 +1,12 @@
+{
+ "step": 326,
+ "arrived": false,
+ "stop": null,
+ "last_step": 326,
+ "mode": "j2[J2:phase]:approach2",
+ "arc": 78.71395568868675,
+ "lateral": 3.769942820731476,
+ "cath_arc": 78.52036961483275,
+ "min_gap": 0.009371917644016292,
+ "finalized": true
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "diagnostics/unified_long_range_navigation_v1/tools/action_capability.py", line 171, in main
+    cur = _state(sim, task, trackers)
+  File "diagnostics/unified_long_range_navigation_v1/tools/action_capability.py", line 74, in _state
+    tips = sim.instrument_tips()
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py", line 1176, in instrument_tips
+    raise RuntimeError(f"器械尖端重建失败: {self._last_tip_error}")
+RuntimeError: 器械尖端重建失败: RuntimeError: micro_catheter: xtip=0.009000000000000001 已插入但插值梁列表为空

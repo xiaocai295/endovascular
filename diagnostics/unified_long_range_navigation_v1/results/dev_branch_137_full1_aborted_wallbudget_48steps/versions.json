@@ -1,0 +1,35 @@
+{
+ "git_head": "004053cd2be30a07d4ed3b02bfcd15829517c8ca",
+ "runner": "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/runner_unified.py",
+ "runner_sha256": "7e012db7d814af31c27d9deb99b8508a48d374d335874b8f44a70622e882877c",
+ "controller_unified_sha256": "824bb46170d4e52a1106a5877eca9fa794edb127b7432d3a57ddd0cdf2c96339",
+ "implementation_sources": {
+  "config/device_profile.json": "085b2bbe51fefd46638b1d062b415398b67a337341425f8fd68c0b96f226d789",
+  "repositories/stEVE_bench/eve_bench/device_profile.py": "898ad9799700a57740a0a385526f39691dba1d099694594457d2e291224ed8b9",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py": "d6dac38878f8a84031cc9f9c0ee72ac4b64dd5594d11f7e6e15f637237334cc1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v2.py": "8e5e0229e6ac1e161e7557c9a09a8e88a5fe387507267a3b4099f8f25758f1c1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v3.py": "1b9e87e7d80d56aded9f0575a8517b985f856d95eb92b499fbc9936c97062b1f",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py": "80262cb0343ab38a994405e9e69ac44ebe6923f71eafff9a40b0b6c76ced3299"
+ },
+ "plugins": {
+  "sofa_root": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux",
+  "sofa_version": "23.06.00",
+  "sofa_root_exists": true,
+  "beamadapter_lib": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so",
+  "beamadapter_lib_exists": true,
+  "diagnostic_plugin": "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so",
+  "diagnostic_plugin_exists": true,
+  "beamadapter_lib_sha256": "8fd88f1b86b5a430c53ef50954a97889bc1de79a35cd2237ee9cbda18c9f7b4e",
+  "diagnostic_plugin_sha256": "5478ae5bf0b31ea068b149a2ba5efb7818979f04ce0aa25998b4b56c36187573"
+ },
+ "fingerprints": {
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ },
+ "written_at": "2026-12-06T20:38:32+0800"
+}
