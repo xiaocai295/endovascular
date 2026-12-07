@@ -6,3 +6,4 @@ formal_branch_131,REG_branch_131,UnifiedController,current_run,,,,,,,,,,NOT_RUN,
 formal_branch_75,C_branch_75,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-2 not executed (pending branch_137 freeze)
 formal_branch_49,branch_49,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-3 not executed
 formal_branch_22,branch_22,UnifiedController,current_run,,,,,,,,,,NOT_RUN,stage-3 not executed
+dev_branch_137_full2,A_branch_137,UnifiedController,current_run,332,14520,78.71395568868675,28.05522358886024,,,b137,-0.004016023460109569,j2_search_exhausted:J2,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"

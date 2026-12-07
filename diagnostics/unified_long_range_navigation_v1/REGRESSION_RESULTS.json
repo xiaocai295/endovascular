@@ -396,32 +396,32 @@
  },
  "long_runs": [
   {
-   "run": "dev_137_20steps",
+   "run": "dev_branch_137_full2",
    "task_id": "A_branch_137",
-   "n_steps": 21,
-   "n_substeps": 880,
+   "n_steps": 332,
+   "n_substeps": 14520,
    "arrived": false,
-   "stop_reason": "max_nav_steps",
-   "final_arc_mm": 12.709294030667886,
-   "final_goal_distance_mm": 46.28814725614471,
-   "min_surface_gap_mm": 0.015761543682171295,
+   "stop_reason": "j2_search_exhausted:J2",
+   "final_arc_mm": 78.71395568868675,
+   "final_goal_distance_mm": 28.05522358886024,
+   "min_surface_gap_mm": -0.004016023460109569,
    "n_substeps_below_minus_tol": 0,
    "state_counts": {
-    "NORMAL": 19,
-    "APPROACH": 0,
-    "CROSSING": 0,
-    "RELEASE": 0,
+    "NORMAL": 90,
+    "APPROACH": 2,
+    "CROSSING": 222,
+    "RELEASE": 16,
     "REALIGN": 0
    },
-   "status": "NOT_RUN",
-   "why": "verdict.json missing"
+   "status": "FAIL",
+   "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
   }
  ],
  "summary": {
   "n_long_runs": 1,
   "n_pass": 0,
-  "n_fail": 0,
-  "n_not_run": 1,
+  "n_fail": 1,
+  "n_not_run": 0,
   "n_unverified": 0
  }
 }

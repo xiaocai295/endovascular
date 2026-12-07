@@ -1,6 +1,7 @@
 # 统一双器械长程闭环导航基线报告
 
-> 状态：branch_137 统一长程运行进行中；本报告在运行结束后更新最终判定。
+> 最终状态：branch_137 统一长程运行在 J2 失败（未到达）；本轮未取得
+> 统一控制器的多路径长程 PASS。物理/安全基线未改变，失败证据完整保留。
 
 ## 1. 本轮目标与范围
 
@@ -20,14 +21,16 @@
 - 导丝 0.203 mm / R1.0 mm / 72°，导管 0.500 mm / R2.0 mm / 72°；
 - dt=0.003 s、44 子步、0.132 s、contact 0.02 mm、alarm 0.5 mm、摩擦 0.1；
 - 安全容差 −0.020 mm、采样步长 0.02 mm；
-- 场景统一由 `resolve_research_config()` + `build_research_scene()` 构建。
+- 场景统一由 `resolve_research_config()` + `build_research_scene()` 构建；
+- 所有正式运行共享 `UNIFIED_CONTROLLER_DEFAULTS`，不读取历史
+  `task["controller"]`。
 
 ## 3. 统一接口与控制器
 
 - 任务/观测/动作/终止契约：`INTERFACE_CONTRACT.md`；
 - 控制器：`UnifiedController`，所有分叉共享同一套几何触发穿越策略；
-- 参数：`UNIFIED_CONTROLLER_DEFAULTS`，不读取历史 `task["controller"]`；
 - 状态标签：NORMAL / APPROACH / CROSSING / RELEASE / REALIGN；
+- `window_exit()` 明确拒绝 `JUNCTION_UNKNOWN` 作为退出证据；
 - 历史控制器与入口全部保留，未覆盖。
 
 ## 4. 真实动作能力（入口低约束段）
@@ -53,30 +56,75 @@
 
 ## 6. 长程结果
 
-| 路径 | 长度 | 状态 | 证据 |
+### branch_137（统一控制器正式尝试）
+
+运行：`results/dev_branch_137_full2/`
+
+| 项目 | 结果 |
+|---|---|
+| 控制步 | 332 |
+| 物理子步 | 14520 |
+| 最终弧长 | 78.714 / 119.084 mm |
+| 目标距离 | 28.055 mm |
+| 停止原因 | `j2_search_exhausted:J2` |
+| 到达 | **否（FAIL）** |
+| 状态步数 | NORMAL 90 / APPROACH 2 / CROSSING 222 / RELEASE 16 / REALIGN 0 |
+| 最小安全间隙 | −0.0040 mm（在 −0.020 容差内） |
+| 低于容差子步 | 0 |
+| 安全锁存 | 无 |
+| 仿真错误 | 无 |
+| 运行耗时 | 22296 s（约 6.2 h，单步均值 67.6 s） |
+
+分叉证据：
+
+- **J1（66.82 mm）：PASS**。第 132 步首次投影跨过，第 133 步起连续 3 步
+  领先竞争支 ≥0.15 mm，目标支 b156 保持 57 步，最大弧长 78.587 mm。
+- **J2（78.53 mm）：FAIL**。第 188 步首次投影跨过（最近仍为 b156），
+  第 190 步离开目标支、最近变为竞争支 b48；随后进入
+  `j2[J2:phase]` 的 roll/approach 搜索，横向偏差最大约 6.0 mm，
+  未能重新持续进入目标支 b153，最终 `j2_search_exhausted:J2`。
+- J3 未到达。
+
+判定：物理/安全层面正常（0 个子步低于容差、无锁存、无仿真异常），
+但控制器未完成 J2 进入，属于**控制策略失败**，不满足长程成功判据。
+本轮不通过修改物理参数、放宽判据或路径专用调参制造成功。
+
+### 其他路径
+
+| 路径 | 长度 | 状态 | 说明 |
 |---|---|---|---|
-| branch_137 | 119.084 mm | 进行中（`dev_branch_137_full2`） | 结果目录 |
-| branch_131 | 99.704 mm | NOT_RUN | 等待 137 冻结后运行 |
-| branch_75 | 101.457 mm | NOT_RUN | 等待 137 冻结后运行 |
+| branch_131 | 99.704 mm | NOT_RUN | 等待 branch_137 统一实现稳定后运行 |
+| branch_75 | 101.457 mm | NOT_RUN | 同上 |
 | branch_49 | 92.615 mm | NOT_RUN | 第二阶段 |
 | branch_22 | 94.265 mm | NOT_RUN | 第二阶段 |
 
-历史基线（不作为本轮统一实现 PASS）：
+### 历史基线（不作为本轮统一实现 PASS）
 
-- branch_137 D2：405 步，arc 117.223，gd 1.974，PASS（历史）；
-- branch_75：361 步，arc 99.655，gd 1.840，PASS（历史）；
-- branch_131：259 步，arc 97.840，gd 1.997，UNVERIFIED（v5 到达记录缺
-  target_branch/topology_evidence）。
+| 运行 | 步数 | 最终弧长 | 目标距离 | 判定 |
+|---|---|---|---|---|
+| branch_137 D2 | 405 | 117.223 | 1.974 | PASS（历史，V3Controller） |
+| branch_75 | 361 | 99.655 | 1.840 | PASS（历史，MPController） |
+| branch_131 | 259 | 97.840 | 1.997 | UNVERIFIED（v5 记录缺 target/topology 字段） |
 
 ## 7. 未验证事项
 
-- branch_131/branch_75 统一定参数长程运行；
-- branch_49/branch_22 新路径长程；
-- 更远分支（51/116/37）；
+- branch_131 / branch_75 统一参数长程；
+- branch_49 / branch_22 新路径长程；
+- branch_51 / branch_116 / branch_37；
+- 统一控制器的 J2 进入策略修复与复现实验；
 - 强化学习训练链；
 - `SimulationMP` + 真实 SOFA 后端。
 
-## 8. 产物
+## 8. 结论
+
+- 冻结物理基线、统一接口、真实动作能力、D2 前缀回归均 **PASS**；
+- 统一控制器首条长程在 J2 **FAIL**，未取得多路径长程闭环成功；
+- 失败层次定位在**控制器的分叉进入/重对齐策略**，不是物理/安全层；
+- 全部失败证据已保留：`run_nav.json`、`actions.csv`、`safety_trace.csv`、
+  `health.jsonl`、`versions.json`、`watchdog.log`、`verdict.json`；
+- 本轮停止，不启动 branch_131/75 的正式运行，不进行无证据的路径专用调参。
+
+## 9. 产物
 
 `FROZEN_BASELINE.json`、`INTERFACE_CONTRACT.md`、
 `ACTION_CAPABILITY_REPORT.md`、`EXPERIMENT_PROTOCOL.md`、
