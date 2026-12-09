@@ -1,0 +1,95 @@
+{
+ "pid": 24408,
+ "ppid": 24406,
+ "pgid": 24408,
+ "proc_start_ticks": 916778364,
+ "argv": [
+  "runner_unified.py",
+  "--task",
+  "tasks/task_branch_75.json",
+  "--outdir",
+  "results/final_b75_v9",
+  "--max-nav-steps",
+  "620",
+  "--max-wall-min",
+  "700"
+ ],
+ "cwd": "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1",
+ "hostname": "10-123-208-59",
+ "n_cpu": 128,
+ "seed": 0,
+ "tip": "B",
+ "task_file": "tasks/task_branch_75.json",
+ "task_sha256": "25c58623885aea129c1c767732d7e4155c7bb7e7e8fa68e1bfd53c53614dee3a",
+ "task_id": "C_branch_75",
+ "reference_path": {
+  "branch": "brain_branch_75",
+  "file": "data/ica_paths/brain_ca_dfr/brain_branch_75_smoothed.npy",
+  "units": "m",
+  "sha256": "a07861c67ddf3c7f71330bcc11970b3c28760b46eb7a686690799b28152e3e1f",
+  "n_points": 1008,
+  "length_mm": 101.45686052055522,
+  "start_mm": [
+   57.28000029921532,
+   86.30000054836273,
+   5.909999832510948
+  ],
+  "end_mm": [
+   52.34869942069054,
+   120.23119628429413,
+   37.97620162367821
+  ],
+  "goal_mm": [
+   52.3487,
+   120.2312,
+   37.9762
+  ]
+ },
+ "device_profile": "simplified_research_v1",
+ "physics_profile": "simplified_sphere_line_v1",
+ "tol_mm": 0.02,
+ "safety_step_mm": 0.02,
+ "step_dt": 0.132,
+ "control_dt": 0.132,
+ "n_substeps_per_step": 44,
+ "max_nav_steps": 620,
+ "max_wall_min": 700.0,
+ "started_at": "2026-12-09 13:31:13",
+ "thread_env": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "DISPLAY": ":99"
+ },
+ "controller_class": "UnifiedController",
+ "controller_params": {
+  "actuator": "both",
+  "cath_exposure_mm": 2.5
+ },
+ "research_config_summary": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ },
+ "fingerprints": {
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ }
+}

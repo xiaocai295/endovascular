@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import dataclasses
 import hashlib
 import json
 import os
@@ -66,6 +67,7 @@ from reference_path import (  # noqa: E402
 )
 from controller_v4 import LRConfig  # noqa: E402
 from controller_unified import UnifiedController  # noqa: E402
+from entry_eval import evaluate_entry_log  # noqa: E402
 from branch_entry import (  # noqa: E402
     EntryLimits, JunctionEntryMonitor, build_junction_geoms,
 )
@@ -530,7 +532,64 @@ class MPNav:
                 stderr=subprocess.DEVNULL, cwd=str(endo)).strip())
         except Exception:  # noqa: BLE001
             git_dirty = None
-        payload = {
+        # ---- policy fingerprint：行为相关的**全部**配置 + 完整可检出源码 ----
+        # 1) LRConfig 全部字段（速度调制/滚转/恢复/末端协议/导管跟随）
+        lr_cfg = {k: _jsonable(v) for k, v in
+                  sorted(dataclasses.asdict(self.cfg).items())}
+        # 2) EntryLimits 全部字段（分岔进入与重试预算）
+        entry_limits = {k: _jsonable(v)
+                        for k, v in sorted(dataclasses.asdict(self.entry_limits).items())}
+        # 3) Practical 预处理协议实际生效值（分叉前 settle/probe/measure/align/creep）
+        _prac_keys = ("prac_on", "prep_mm", "prep_settle", "probe_omega",
+                      "probe_steps", "align_tol", "align_max", "creep_v",
+                      "creep_after_mm", "align_gain", "deadband", "err_pause",
+                      "pause_max", "omega_max", "g_min", "creep_far_mm",
+                      "creep_v_mid", "creep_v_near", "prac_max_steps", "servo",
+                      "score_target", "score_deadband", "cf_cath_steps",
+                      "cf_push_steps", "cf_push_v", "cf_release_steps",
+                      "cf_retract_steps")
+        practical = {k: _jsonable(getattr(self.ctrl, k, None)) for k in _prac_keys}
+        crossing = _jsonable(self.task.get("controller") or {})
+        # 4) 行为相关 CLI（守护/输出参数不参与策略）
+        cli_policy = {
+            k: _jsonable(v) for k, v in sorted(vars(self.args).items())
+            if k not in ("outdir", "task", "step_timeout_s", "max_rss_mb",
+                         "max_threads", "min_mem_avail_mb", "min_free_gb",
+                         "max_nav_steps", "max_wall_min")
+        }
+        unified_defaults_effective = {
+            k: _jsonable(v) for k, v in sorted(UNIFIED_CONTROLLER_DEFAULTS.items())}
+        policy_cfg = {
+            "controller_class": "UnifiedController",
+            "controller_params": {
+                "actuator": str(self.actuator),
+                "cath_exposure_mm": float(self.cath_exposure_mm)},
+            "lr_config": lr_cfg,
+            "entry_limits": entry_limits,
+            "recovery": _jsonable(dict(getattr(self.ctrl, "rec", {}) or {})),
+            "j2": _jsonable(dict(getattr(self.ctrl, "j2p", {}) or {})),
+            "practical": practical,
+            "crossing": crossing,
+            "unified_defaults": unified_defaults_effective,
+            "cli_policy": cli_policy,
+            "tip": self.tip_name,
+            "device_profile": str(self.args.device_profile),
+            "physics_profile": str(self.args.physics_profile),
+            "physical_config_hash": self.research_cfg.get("physical_config_hash"),
+        }
+        policy_payload = {
+            "schema": "unified_policy_v2",
+            "chain": {k: v.get("sha256") for k, v in chain.items()},
+            "runner_sha256": _sha(__file__),
+            "interface_sha256": _sha(Path(__file__).resolve().parent / "interface.py"),
+            "entry_eval_sha256": _sha(
+                Path(__file__).resolve().parent / "entry_eval.py"),
+            "policy_config": policy_cfg,
+        }
+        policy_hash = hashlib.sha256(json.dumps(
+            policy_payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        # v9 兼容口径：仅 chain + controller_params + recovery/j2（用于跨运行对账）
+        legacy_payload = {
             "chain": {k: v.get("sha256") for k, v in chain.items()},
             "controller_params": meta["controller_params"],
             "controller_effective": {
@@ -538,9 +597,15 @@ class MPNav:
                 "j2": dict(getattr(self.ctrl, "j2p", {}) or {}),
             },
         }
-        policy_hash = hashlib.sha256(json.dumps(
-            payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        policy_hash_legacy = hashlib.sha256(json.dumps(
+            legacy_payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        # 配置指纹：只含行为配置（不含源码/任务/路径），用于不同路径/不同源码
+        # 版本之间证明“参数完全一致”
+        policy_config_hash = hashlib.sha256(json.dumps(
+            policy_cfg, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         self.policy_hash = policy_hash
+        self.policy_hash_legacy = policy_hash_legacy
+        self.policy_config_hash = policy_config_hash
         versions = {
             "git_head": git_head,
             "git_dirty": git_dirty,
@@ -550,7 +615,11 @@ class MPNav:
             "controller_unified_sha256": _sha(
                 Path(__file__).resolve().parent / "controller_unified.py"),
             "policy_hash": policy_hash,
-            "policy_payload": payload,
+            "policy_payload": policy_payload,
+            "policy_hash_legacy": policy_hash_legacy,
+            "policy_hash_legacy_payload": legacy_payload,
+            "policy_config": policy_cfg,
+            "policy_config_hash": policy_config_hash,
             "task_hash": self.task_sha,
             "physical_config_hash": self.research_cfg.get("physical_config_hash"),
             "implementation_sources": self.research_cfg.get(
@@ -562,6 +631,44 @@ class MPNav:
         (self.outdir / "versions.json").write_text(
             json.dumps(versions, ensure_ascii=False, indent=1),
             encoding="utf-8")
+        # ---- 完整可检出源码快照（git dirty 时仍可逐字节复原）----
+        try:
+            snap_files = [v["path"] for v in chain.values() if v.get("path")]
+            snap_files += [
+                "diagnostics/unified_long_range_navigation_v1/runner_unified.py",
+                "diagnostics/unified_long_range_navigation_v1/entry_eval.py",
+                "diagnostics/unified_long_range_navigation_v1/interface.py",
+            ]
+            snap_info = self._write_code_snapshot(endo, snap_files)
+            versions["code_snapshot"] = snap_info
+            (self.outdir / "versions.json").write_text(
+                json.dumps(versions, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+        except Exception as exc:  # noqa: BLE001
+            versions["code_snapshot"] = {
+                "error": f"{type(exc).__name__}: {exc}"}
+            (self.outdir / "versions.json").write_text(
+                json.dumps(versions, ensure_ascii=False, indent=1),
+                encoding="utf-8")
+
+    def _write_code_snapshot(self, endo: Path, rel_files) -> dict:
+        """把本次运行实际使用的源码打成确定性 tar.gz（mtime/uid/gid 归零）。"""
+        import tarfile
+        out = self.outdir / "code_snapshot.tar.gz"
+        used = []
+        with tarfile.open(out, "w:gz") as tf:
+            for rel in rel_files:
+                p = endo / rel
+                if not p.is_file():
+                    continue
+                ti = tf.gettarinfo(str(p), arcname=rel)
+                ti.mtime, ti.uid, ti.gid = 0, 0, 0
+                ti.uname, ti.gname = "", ""
+                with open(p, "rb") as fh:
+                    tf.addfile(ti, fh)
+                used.append(rel)
+        return {"file": out.name, "sha256": _sha_file(out),
+                "n_files": len(used), "files": used}
 
     def _log_health(self, kind: str, step: int):
         st = _proc_status()
@@ -1374,6 +1481,10 @@ class MPNav:
     # ------------------------------------------------------------------
     def _junction_report(self) -> list:
         recs = [r for r in self.records if r["step"] >= 0]
+        # 严格进入口径：与 JunctionEntryMonitor 状态机一致（走廊内 + 深度阈值 +
+        # 连续帧）。历史 `_junction_report` 的 lead>=0.15mm 只是投影领先，
+        # 不能作为“已进入目标支”的认证（b131_v8 的 J3 即反例）。
+        ev = self._entry_eval()
         out = []
         for jc in self.jchecks:
             a = float(jc["arc"])
@@ -1413,6 +1524,7 @@ class MPNav:
                         left_after = {"step": int(r["step"]),
                                       "arc_mm": float(r["arc_mm"]),
                                       "nearest": (r.get("branch") or {}).get("nearest")}
+            jev = (ev.get("junctions") or {}).get(jc["name"]) or {}
             out.append({
                 "name": jc["name"], "junction_arc_mm": a,
                 "target": tgt, "sibling": sib,
@@ -1422,12 +1534,48 @@ class MPNav:
                     "lateral_mm": float(first["lateral_mm"]),
                     "nearest": (first.get("branch") or {}).get("nearest"),
                     "min_gap_mm": (first.get("safety") or {}).get("min_surface_gap")},
+                # 投影领先（旧判据）：只说明尖端更靠近目标支中心线
                 "sustained_entry": sustained,
+                "projection_lead_entry": sustained,
+                # 严格进入（权威判据）：来自分岔进入监测器状态机
+                "strict_entry": {
+                    "entry_class": jev.get("entry_class"),
+                    "n_obs": jev.get("n_obs"),
+                    "n_entered_target": jev.get("n_entered_target"),
+                    "n_entered_competitor": jev.get("n_entered_competitor"),
+                    "n_transition": jev.get("n_transition"),
+                    "first_entered_target_step": jev.get("first_entered_target_step"),
+                    "first_entered_competitor_step":
+                        jev.get("first_entered_competitor_step"),
+                    "last_entered_competitor_step":
+                        jev.get("last_entered_competitor_step"),
+                    "max_target_depth_mm": jev.get("max_target_depth_mm"),
+                    "max_competitor_depth_mm": jev.get("max_competitor_depth_mm"),
+                    "n_target_inside": jev.get("n_target_inside"),
+                    "n_depth_ge_enter": jev.get("n_depth_ge_enter"),
+                    "max_run_target_inside_depth":
+                        jev.get("max_run_target_inside_depth"),
+                    "exit_recovery": jev.get("exit_recovery"),
+                },
+                "entry_class": jev.get("entry_class"),
                 "target_hold_steps": int(hold),
                 "target_max_arc_mm": None if max_in is None else float(max_in),
                 "left_target_after": left_after,
             })
         return out
+
+    def _entry_eval(self) -> dict:
+        """分岔进入的统一评价（监测器严格进入 + 快速穿越证据；只读 entry_log）。"""
+        rec = getattr(self.ctrl, "rec", {}) or {}
+        return evaluate_entry_log(
+            list(getattr(self.ctrl, "entry_log", []) or []),
+            [(n, float(a)) for n, a in self.junctions],
+            enter_depth_mm=float(self.entry_limits.enter_depth_mm),
+            enter_steps=int(self.entry_limits.enter_steps),
+            exit_depth_mm=float(rec["sib_exit_depth_mm"]),
+            deep_depth_mm=float(rec.get("deep_enter_depth", 2.0)),
+            records=[r for r in self.records
+                     if int(r.get("step", -1)) >= 0])
 
     def _topology_route(self) -> list:
         recs = [r for r in self.records if r["step"] >= 0]
@@ -1503,6 +1651,7 @@ class MPNav:
             except Exception as exc:
                 print(f"[finalize] final 快照失败: {exc}", flush=True)
         jreport = self._junction_report()
+        entry_eval = self._entry_eval()
         route = self._topology_route()
         try:
             self.budget_audit = (self.safety_fn.take_budget_audit()
@@ -1582,6 +1731,8 @@ class MPNav:
                 "j2": dict(getattr(self.ctrl, "j2p", {}) or {}),
             },
             "policy_hash": getattr(self, "policy_hash", None),
+            "policy_hash_legacy": getattr(self, "policy_hash_legacy", None),
+            "policy_config_hash": getattr(self, "policy_config_hash", None),
             "stop_reason": self.stop_reason,
             "safety_stopped": bool(self.sim._safety_stopped),
             "arrived": bool(self.arrived),
@@ -1606,6 +1757,7 @@ class MPNav:
                  "min_surface_gap": t.get("min_surface_gap")} for t in refined_fail[:50]],
             "lcp_solver": getattr(self, "lcp_probe", None),
             "junctions": jreport,
+            "entry_eval": entry_eval,
             "topology_route": route,
             "max_arc_mm": self.max_arc,
             "max_safe_arc_mm": max_safe_arc,
@@ -1767,6 +1919,9 @@ class MPNav:
                        ensure_ascii=False, indent=1), encoding="utf-8")
         (out / "timing.json").write_text(
             json.dumps(_jsonable(summary["timing"]), ensure_ascii=False, indent=1),
+            encoding="utf-8")
+        (out / "entry_eval.json").write_text(
+            json.dumps(_jsonable(entry_eval), ensure_ascii=False, indent=1),
             encoding="utf-8")
         try:
             with open(out / "entry_states.jsonl", "w", encoding="utf-8") as fh:

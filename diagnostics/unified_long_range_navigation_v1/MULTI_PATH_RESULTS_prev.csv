@@ -1,0 +1,21 @@
+run,task_id,controller,evidence_kind,n_steps,n_substeps,final_arc_mm,goal_distance_mm,lateral_mm,branch,target_branch,min_gap_mm,stop_reason,status,verification_status,why
+D2_goal,A_branch_137,,historical_artifact,405,17776,117.22281968789105,1.9742009142070993,0.46396925788332305,b137,b137,-0.013471464207837042,goal_reached,PASS,,
+C_branch_75,C_branch_75,,historical_artifact,361,15840,99.65544665543851,1.8395013132169475,0.4934021477232977,b75,b75,-0.007683372685583445,goal_reached,PASS,,
+run_goal,,,historical_artifact,259,,97.83974651488279,1.9967730639035732,,,,,goal_reached,UNVERIFIED,,missing_target_branch_evidence
+formal_branch_131,REG_branch_131,UnifiedController,current_run,,,,,,,,,,NOT_RUN,,stage-2 not executed (pending branch_137 freeze)
+formal_branch_75,C_branch_75,UnifiedController,current_run,,,,,,,,,,NOT_RUN,,stage-2 not executed (pending branch_137 freeze)
+formal_branch_49,branch_49,UnifiedController,current_run,,,,,,,,,,NOT_RUN,,stage-3 not executed
+formal_branch_22,branch_22,UnifiedController,current_run,,,,,,,,,,NOT_RUN,,stage-3 not executed
+dev_branch_137_full2,A_branch_137,UnifiedController,current_run,332,14520,78.71395568868675,28.05522358886024,,,b137,-0.004016023460109569,j2_search_exhausted:J2,FAIL,,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b137_b3_v9,A_branch_137,UnifiedController,current_run,423,18612,117.13421135589637,1.9991039168275546,0.5442249980585524,b137,b137,-0.011699638514569205,goal_reached,PASS,PASS,
+final_b131_v8,REG_branch_131,UnifiedController,current_run,369,16236,77.37180337155559,17.391264123722568,,,b131,-0.004015628640454488,j2_search_exhausted:J3,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b49_v8,branch_49,UnifiedController,current_run,261,11484,60.100073304986275,21.31711969335056,,,b49,8.690130812027963e-05,j2_search_exhausted:J1,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b137_b3_v8,A_branch_137,UnifiedController,current_run,385,16940,101.34819487561369,16.550022442474347,,,b137,-0.011699638514569205,wall_budget,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b137_b3_v7,A_branch_137,UnifiedController,current_run,219,9601,86.55949105873165,26.071338942159848,,,b137,-0.008158827755875148,safety_latch,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,safety_ok,no_safety_latch,goal_reached"
+final_b131_v7,REG_branch_131,UnifiedController,current_run,369,16236,77.3217071915609,17.415274358401398,,,b131,-0.014014090706104793,j2_search_exhausted:J3,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b49_v7,branch_49,UnifiedController,current_run,261,11484,60.100073304986275,21.31711969335056,,,b49,8.690130812027963e-05,j2_search_exhausted:J1,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b137_b0_v7,A_branch_137,UnifiedController,current_run,316,13904,77.70419200045876,30.564391313194122,,,b137,-0.00131813435080394,j2_search_exhausted:J2,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b137_b3_v6,A_branch_137,UnifiedController,current_run,49,2156,39.343453817509776,43.763486179412524,,,b137,0.006924641621391614,interrupted,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b131_v6,REG_branch_131,UnifiedController,current_run,49,2156,38.76276333458696,36.570808966883746,,,b131,0.008153926799316702,interrupted,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b49_v6,branch_49,UnifiedController,current_run,49,2156,38.746433771883204,25.067407860547327,,,b49,0.008153926799316702,interrupted,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+final_b137_b0_v6,A_branch_137,UnifiedController,current_run,47,2068,37.26062102312745,45.05735668421212,,,b137,0.006924641621391614,interrupted,FAIL,FAIL,"goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"

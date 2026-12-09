@@ -1,0 +1,158 @@
+{
+ "run": "final_b131_v8",
+ "checks": [
+  {
+   "id": "V00",
+   "name": "run_nav.json 与统一 schema / 记录",
+   "status": "PASS",
+   "detail": "case=unified_long_range_navigation_v1 records=372 action_records=369"
+  },
+  {
+   "id": "V01",
+   "name": "非部分归档且无异常",
+   "status": "PASS",
+   "detail": "partial=False exception=None"
+  },
+  {
+   "id": "V02",
+   "name": "控制步数只统计真实动作周期",
+   "status": "PASS",
+   "detail": "summary: n_control=369 n_records=371 n_non_action=2；实测: action=369 non_action=2 missing=[]"
+  },
+  {
+   "id": "V03",
+   "name": "每周期实际子步数与 safety_trace 连续",
+   "status": "PASS",
+   "detail": "期望 44/周期；逐周期缺失=[]；异常 []；合计 16236 / executed=16236 / n_substeps=16236 / safety_trace 16236；序号连续=True"
+  },
+  {
+   "id": "V04a",
+   "name": "安全容差等于冻结值",
+   "status": "PASS",
+   "detail": "tol=0.02 期望 0.02"
+  },
+  {
+   "id": "V04",
+   "name": "全部真实子步安全",
+   "status": "PASS",
+   "detail": "ok!=True 0 例 []；n_below_tol!=0 0 例；gap<-tol 0 例 []；缺列 0；锁存行=None；min_gap=-0.004015628640454488 min_capsule=-0.08448861363053273"
+  },
+  {
+   "id": "V05",
+   "name": "无安全锁存",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V14",
+   "name": "胶囊粗略下界低于容差时以精细界认证",
+   "status": "PASS",
+   "detail": "粗略低于 -tol 的子步=3；精细未通过=0 []；缺精细字段=0"
+  },
+  {
+   "id": "V06",
+   "name": "无非有限观测",
+   "status": "PASS",
+   "detail": "nonfinite=True/非法=[]"
+  },
+  {
+   "id": "V07",
+   "name": "到达判据全部成立",
+   "status": "FAIL",
+   "detail": "{\"goal_reached\": false, \"arrived_flag\": false, \"goal_distance\": false, \"arc_progress\": false, \"lateral\": false, \"topology_branch\": false, \"topology_margin\": false}"
+  },
+  {
+   "id": "V08",
+   "name": "必要分岔进入认证（监测器 entered_target 或完整穿越证据）",
+   "status": "FAIL",
+   "detail": "route=['J1', 'J2', 'J3'] bad=['J3:shallow_target(max_depth=0.9985201347376504)'] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=['J3:projection_lead_but_shallow_target'] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'shallow_target'}"
+  },
+  {
+   "id": "V09",
+   "name": "物理指纹与冻结基线一致",
+   "status": "PASS",
+   "detail": "physical_config_hash=f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e"
+  },
+  {
+   "id": "V10",
+   "name": "policy_hash 可复算且配置一致",
+   "status": "PASS",
+   "detail": "policy_hash=d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb 复算=d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb schema=legacy_v1 chain_missing=[] 配置一致=None"
+  },
+  {
+   "id": "V11",
+   "name": "归档源码与工作区或记录提交一致",
+   "status": "PASS",
+   "detail": "当前工作区不一致=[]；历史中也找不到一致 blob=[]；已核对=5；检出提交绑定={'controller_unified.py': 'f27bf00236f88535dbf8cc56e43a7b1f025dcf81'}；code_snapshot=None 校验=None"
+  },
+  {
+   "id": "V12",
+   "name": "逐控制步心跳成对且无多余",
+   "status": "PASS",
+   "detail": "未配对=[] 多余=[] run_end=True n_record_steps=370 n_control=369 begins=370 ends=370"
+  },
+  {
+   "id": "V13",
+   "name": "无资源/超时守护触发",
+   "status": "PASS",
+   "detail": "n_guard=0 fatal=[]"
+  }
+ ],
+ "status": "FAIL",
+ "reasons": [
+  "arrival_checks_failed",
+  "junction_entry_failed"
+ ],
+ "evidence": {
+  "min_gap_mm": -0.004015628640454488,
+  "n_substeps": 16236,
+  "n_coarse_capsule_below_tol": 3,
+  "arrival_checks": {
+   "goal_reached": false,
+   "arrived_flag": false,
+   "goal_distance": false,
+   "arc_progress": false,
+   "lateral": false,
+   "topology_branch": false,
+   "topology_margin": false
+  },
+  "entry_classes": {
+   "J1": "sustained_target",
+   "J2": "sustained_target",
+   "J3": "shallow_target"
+  },
+  "entry_evidence": {
+   "J1": "monitor",
+   "J2": "monitor",
+   "J3": null
+  },
+  "entry_traversal_only": [],
+  "policy_hash": "d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb",
+  "policy_hash_schema": "legacy_v1",
+  "git_head": "ead915b233fb65565eaa7decc3a07ae909c31652",
+  "git_dirty": true,
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "config_digest": "ee4a3e1b0f1a68967004192c85be6b432c82ffc6fdcc0f84d3f3b94c14a78e35",
+  "config_digest_fields": [
+   "cli",
+   "controller_class",
+   "controller_params",
+   "device_profile",
+   "entry_limits",
+   "j2",
+   "lr_config_reported",
+   "physical_config_hash",
+   "physics_profile",
+   "recovery",
+   "tip"
+  ],
+  "source_commit_binding": {
+   "controller_unified.py": "f27bf00236f88535dbf8cc56e43a7b1f025dcf81"
+  },
+  "heartbeat_records": 742
+ },
+ "exit_code": 20,
+ "n_pass": 14,
+ "n_fail": 2,
+ "n_incomplete": 0
+}

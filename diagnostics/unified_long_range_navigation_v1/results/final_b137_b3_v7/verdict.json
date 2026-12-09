@@ -4,6 +4,7 @@
  "controller": "UnifiedController",
  "evidence_kind": "current_run",
  "n_steps": 219,
+ "n_steps_source": "n_control_steps",
  "n_substeps": 9601,
  "final_arc_mm": 86.55949105873165,
  "goal_distance_mm": 26.071338942159848,
@@ -35,9 +36,28 @@
  "verification_status": "FAIL",
  "verification_reasons": [
   "safety_latched",
+  "capsule_refined_missing",
   "arrival_checks_failed",
-  "arrival_fields_missing",
   "junction_entry_failed",
-  "source_changed_since_run"
- ]
+  "source_changed_since_run",
+  "guard_tripped"
+ ],
+ "verification_checks": {
+  "V00": "PASS",
+  "V01": "PASS",
+  "V02": "PASS",
+  "V03": "PASS",
+  "V04a": "PASS",
+  "V04": "PASS",
+  "V05": "FAIL",
+  "V14": "INCOMPLETE",
+  "V06": "PASS",
+  "V07": "FAIL",
+  "V08": "FAIL",
+  "V09": "PASS",
+  "V10": "PASS",
+  "V11": "VERSION_MISMATCH",
+  "V12": "PASS",
+  "V13": "FAIL"
+ }
 }

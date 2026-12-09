@@ -113,17 +113,215 @@ def st_from(rec):
 
 
 def force_entry(ctrl, junction, target_depth, sib_depths, inside_t=False,
-                sib_inside=None, state="entered_competitor"):
-    comps = {n: {"d_mm": 0.4, "depth_mm": d, "inside": True if sib_inside is None
-                 else bool(sib_inside)}
+                sib_inside=None, state="entered_competitor", d_target=1.7,
+                comp_d=0.4):
+    comps = {n: {"d_mm": float(comp_d), "depth_mm": d,
+                 "inside": True if sib_inside is None else bool(sib_inside)}
              for n, d in sib_depths.items()}
     ctrl._cur_entry = {
         "junction": junction, "state": state, "s_w": 78.6,
-        "target": "b153", "d_target_mm": 1.7, "depth_target_mm": target_depth,
+        "target": "b153", "d_target_mm": float(d_target),
+        "depth_target_mm": target_depth,
         "target_inside": bool(inside_t), "competitors": comps,
         "competitor_entered": [], "cnt_target": 0, "cnt_comp": 3,
         "enter_depth_mm": 0.5, "enter_steps": 3,
     }
+
+
+def make_j2(ctrl, phase, **over):
+    j = {"name": "J2", "arc": 78.528, "phase": phase, "plan": "phase",
+         "left": 5, "trial": 1, "steps": 0, "release_from": 78.6,
+         "max_depth": 2.0, "jam_depth": 0.0, "entry_ok": 0,
+         "deep_retract": False, "why": "test", "anchor": None,
+         "probe": False, "cum_retract_mm": 0.0, "cum_roll_rad": 0.0,
+         "deep_cycles": 0, "reapproach": 0, "retract_layer": 1,
+         "exit_verified": False, "last_exit": None, "adv_hist": [],
+         "roll_cmd": 0.0, "half_roll": False, "pushed_more": False,
+         "release_reason": "test"}
+    j.update(over)
+    ctrl.j2 = j
+    return j
+
+
+def make_st(s_w=78.6, xtip_w=84.0, xtip_c=80.5, lateral=0.3):
+    return {"s_w": float(s_w), "lateral_w": float(lateral), "s_c": 78.0,
+            "tip_w": np.zeros(3), "tip_c": np.zeros(3),
+            "xtip_w": float(xtip_w), "xtip_c": float(xtip_c),
+            "safety_ok": True, "attribution": {}, "spatial": 3.0,
+            "vessel_clearance_at": lambda s, l: 1.0,
+            "tan_w": np.array([0.0, 1.0, 0.0]),
+            "tan_c": np.array([0.0, 1.0, 0.0]),
+            "axis": np.array([0.0, 1.0, 0.0]),
+            "bend": np.array([1.0, 0.0, 0.0]),
+            "pure_roll_budget": 0, "clearance": {}, "tip_angle_deg": 0.0,
+            "probe_done": True}
+
+
+# ----------------------------------------------------------------------
+# 控制逻辑审查（2026-12-09）：缺陷复现与门控一致性
+# ----------------------------------------------------------------------
+def t_threshold_overlap():
+    """R19：竞争支“进入 0.50 / 退出 0.55”阈值重叠（已确认缺陷，暂不修改）。
+
+    深度 0.52 mm 同时满足“已进入竞争支”（captured）与“竞争支已清空”
+    （clear），说明两个判据不是一对带滞回的状态门限；任何依赖 clear 放行
+    推进的相位，在 0.50–0.55 mm 区间都会被放行。
+    """
+    ctrl = make_ctrl(load_task())
+    force_entry(ctrl, "J2", 0.0, {"b48": 0.52}, d_target=1.7, comp_d=0.4)
+    cap, _n, why = ctrl._competitor_captured()
+    clear, info = ctrl._competitors_clear("J2")
+    overlap = bool(cap and clear)
+    check("R19", "竞争支进入/退出阈值重叠（0.50 进入 vs 0.55 清空）",
+          overlap,
+          f"captured={cap}({why}) clear={clear}({info.get('why')}) "
+          f"退出阈值={ctrl.rec['sib_exit_depth_mm']} "
+          f"进入阈值={ctrl.rec['sib_enter_depth_mm']} → 重叠区间 "
+          f"[{ctrl.rec['sib_enter_depth_mm']}, {ctrl.rec['sib_exit_depth_mm']})")
+
+
+def t_nonfinite_observation():
+    """R20：非有限竞争支/目标支观测不得被认证为“已清空”（NaN 比较恒 False）。"""
+    ctrl = make_ctrl(load_task())
+    force_entry(ctrl, "J2", 0.0, {"b48": float("nan")})
+    ok_nan, info_nan = ctrl._competitors_clear("J2")
+    ok_out_nan, info_out_nan = ctrl._outlets_clear("J2")
+    cap_nan, _n1, _w1 = ctrl._competitor_captured()
+    force_entry(ctrl, "J2", 0.0, {"b48": float("inf")})
+    ok_inf, _info_inf = ctrl._competitors_clear("J2")
+    force_entry(ctrl, "J2", float("nan"), {"b48": 0.1})
+    ok_tnan, info_tnan = ctrl._outlets_clear("J2")
+    ok = (ok_nan is False and info_nan.get("why") == "competitor_depth_missing"
+          and ok_out_nan is False and cap_nan is False
+          and ok_inf is False and ok_tnan is False
+          and info_tnan.get("why") == "target_depth_missing")
+    check("R20", "非有限观测不得认证竞争支清空/捕获", ok,
+          f"nan_clear={ok_nan}/{info_nan.get('why')} nan_outlets={ok_out_nan} "
+          f"nan_captured={cap_nan} inf_clear={ok_inf} "
+          f"nan_target_outlets={ok_tnan}/{info_tnan.get('why')}")
+
+
+def t_release_single_frame_success():
+    """R21：release 相位单帧即可认证 j2_success，与 enter 的 3 帧确认不一致。
+
+    同一观测（目标深度 2.5 mm、竞争支清空、走廊内）：
+    - release：第 1 帧就 `_j2_success`；
+    - enter：需要 `enter_steps=3` 连续帧。
+    """
+    ctrl = make_ctrl(load_task())
+    force_entry(ctrl, "J2", 2.5, {"b48": 0.1}, inside_t=True,
+                state="entered_target", d_target=1.7, comp_d=2.2)
+    make_j2(ctrl, "release")
+    ctrl._update_entry = lambda st: ctrl._cur_entry
+    ev = []
+    orig = ctrl._ev
+    ctrl._ev = lambda e: (ev.append(e.get("event")), orig(e))[1]
+    out = ctrl.step(make_st())
+    rel_one = (any(k == "j2_success" for k in ev) and out.get("action") is not None)
+
+    ctrl2 = make_ctrl(load_task())
+    force_entry(ctrl2, "J2", 2.5, {"b48": 0.1}, inside_t=True,
+                state="entered_target", d_target=1.7, comp_d=2.2)
+    make_j2(ctrl2, "enter", left=10)
+    ctrl2._update_entry = lambda st: ctrl2._cur_entry
+    ev2 = []
+    ctrl2._ev = lambda e: (ev2.append(e.get("event")), orig(e))[1]
+    ctrl2.step(make_st())
+    one_frame_no = not any(k == "j2_success" for k in ev2)
+    ctrl2.step(make_st())
+    ctrl2.step(make_st())
+    three_frames_yes = any(k == "j2_success" for k in ev2)
+    ok = rel_one and one_frame_no and three_frames_yes
+    check("R21", "release 单帧认证 vs enter 三帧认证（口径不一致）", ok,
+          f"release_1frame_success={rel_one} enter_1frame_no_success={one_frame_no} "
+          f"enter_3frames_success={three_frames_yes} "
+          f"enter_steps={ctrl2.rec['enter_steps']}")
+
+
+def t_error_branch_gating():
+    """R22：approach / enter 相位不使用竞争支清空门控（与 push/roll/approach2 不一致）。
+
+    构造：竞争支投影深度 2.0 mm（`_competitors_clear` = False），且不是
+    “被捕获”（dS > dT）。push/roll/approach2 会拒绝推进，但 approach 与
+    enter 仍下发正向命令。
+    """
+    def run_phase(phase, **over):
+        ctrl = make_ctrl(load_task())
+        force_entry(ctrl, "J2", 0.0, {"b48": 2.0}, d_target=1.7, comp_d=1.9,
+                    state="transition")
+        make_j2(ctrl, phase, **over)
+        ctrl._update_entry = lambda st: ctrl._cur_entry
+        clear, info = ctrl._competitors_clear("J2")
+        out = ctrl.step(make_st())
+        a = out.get("action")
+        return clear, info, (None if a is None else float(a[0, 0])), out
+
+    clear, info, v_app, out_app = run_phase("approach")
+    _c2, _i2, v_enter, _o2 = run_phase("enter")
+    _c3, _i3, v_push, _o3 = run_phase("push")
+    _c4, _i4, v_app2, _o4 = run_phase("approach2")
+    ok = (clear is False
+          and v_app is not None and v_app > 0.01
+          and v_enter is not None and v_enter > 0.01
+          and (v_push is None or v_push <= 0.01)
+          and (v_app2 is None or v_app2 <= 0.01))
+    check("R22", "approach/enter 未使用竞争支清空门控（门控不一致）", ok,
+          f"competitors_clear={clear}/{info.get('why')} "
+          f"v_approach={v_app} v_enter={v_enter} v_push={v_push} "
+          f"v_approach2={v_app2} modes={[out_app.get('log', {}).get('mode')]}")
+
+
+def t_budget_scope():
+    """R23：父类恢复脚本（micro_retract/realign/retry_push）动作未计入统一预算。"""
+    ctrl = make_ctrl(load_task())
+    ctrl.script = [{"kind": "hold", "n": 3, "v_w": -2.5, "w_w": 0.0,
+                    "v_c": -2.5, "name": "micro_retract"}]
+    out = ctrl.step(make_st())
+    a = out.get("action")
+    v_w = None if a is None else float(a[0, 0])
+    counted = float(ctrl._rec_cum["retract_mm"])
+    ok = (v_w is not None and v_w < 0 and counted == 0.0)
+    check("R23", "恢复脚本动作未计入统一累计预算（预算范围不一致）", ok,
+          f"mode={out.get('log', {}).get('mode')} v_w={v_w} "
+          f"cum_retract_mm={counted}（应计入 {abs(v_w) * ctrl.step_dt:.3f}）")
+
+
+def t_no_progress_distinction():
+    """R24：无进展统计只按窗口净弧长，无法区分“竞争支退出”与“空推”。
+
+    两种窗口净增益同为 0：A 为退出竞争支（先退后回），B 为纯空推（弧长恒定）。
+    当前实现给出同一个 stop_reason，说明缺少“退出/重建”语义区分。
+    """
+    def run(pattern):
+        ctrl = make_ctrl(load_task())
+        b = ctrl.budget
+        reason = None
+        for i, s in enumerate(pattern):
+            reason = b.update_progress(i, s, in_recovery=True)
+            if i in (10, 11):
+                b.on_recovery_event(i)
+        return reason
+
+    n = 82
+    # A：先退回 0.4 mm 再回到原点（竞争支退出），此后弧长不变
+    exit_pattern = [78.6 - 0.02 * min(i, 20) + 0.02 * min(max(0, i - 20), 20)
+                    for i in range(n)]
+    void_pattern = [78.6 for _ in range(n)]
+    r_exit = run(exit_pattern)
+    r_void = run(void_pattern)
+    ok = (r_exit == "no_net_progress" and r_void == "no_net_progress")
+    check("R24", "无进展统计不区分竞争支退出与空推（语义粒度缺陷）", ok,
+          f"exit_reason={r_exit} void_reason={r_void} "
+          f"（窗口 {ctrl_no_progress_window()} 步 / 净增益阈值 "
+          f"{ctrl_no_progress_gain()} mm）")
+
+
+def ctrl_no_progress_window():
+    return EntryLimits().no_progress_window
+
+
+def ctrl_no_progress_gain():
+    return EntryLimits().no_progress_gain_mm
 
 
 # ----------------------------------------------------------------------
@@ -448,7 +646,10 @@ def t_real_trace():
 
 
 def main():
-    for fn in (t_jam_offtarget, t_jam_target_legacy, t_outlets, t_hist_isolated,
+    for fn in (t_threshold_overlap, t_nonfinite_observation,
+               t_release_single_frame_success, t_error_branch_gating,
+               t_budget_scope, t_no_progress_distinction,
+               t_jam_offtarget, t_jam_target_legacy, t_outlets, t_hist_isolated,
                t_competitors_clear, t_captured_rule, t_eval_phase_runs,
                t_state_map, t_defaults,
                t_budget, t_release_no_exit, t_deep_not_by_arc, t_real_trace):

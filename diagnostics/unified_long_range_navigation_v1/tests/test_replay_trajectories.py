@@ -49,6 +49,7 @@ def _replay(recs, task, watch_keys=("release_begin", "release_escalate",
                                     "j2_exit_unverified")):
     ctrl = make_ctrl(task)
     events = []
+    trace = []
     orig = ctrl._ev
     ctrl._ev = lambda ev: (events.append(ev), orig(ev))[1]
     stops = None
@@ -58,13 +59,28 @@ def _replay(recs, task, watch_keys=("release_begin", "release_escalate",
         for r in recs:
             out = ctrl.step(st_from(r))
             n += 1
+            es = ctrl._cur_entry or {}
+            comps = es.get("competitors") or {}
+            sib = max([float(v["depth_mm"]) for v in comps.values()
+                       if v.get("depth_mm") is not None], default=None)
+            a = out.get("action")
+            trace.append({
+                "step": int(r["step"]),
+                "mode": (out.get("log") or {}).get("mode"),
+                "v_w": None if a is None else float(a[0, 0]),
+                "w_w": None if a is None else float(a[0, 1]),
+                "v_c": None if a is None else float(a[1, 0]),
+                "sib_depth": sib,
+                "sib_lim": float(ctrl.rec["sib_enter_depth_mm"]),
+                "target_depth": es.get("depth_target_mm"),
+                "entry_state": es.get("state")})
             if out.get("stop"):
                 stops = out["stop"]
                 break
     except Exception:  # noqa: BLE001
         err = traceback.format_exc()[-900:]
     hits = [e for e in events if e.get("event") in watch_keys]
-    return ctrl, events, hits, stops, err, n
+    return ctrl, events, hits, stops, err, n, trace
 
 
 def _branch_depths(rec, target="b156", sib="b155"):
@@ -82,7 +98,7 @@ def t_success_trajectory():
     recs = _load_records(
         ROOT / "diagnostics/interface_residual_closure_v1/archive/"
               "branch_137_D2_goal/run_nav.json")
-    ctrl, events, hits, stops, err, n = _replay(recs, load_task())
+    ctrl, events, hits, stops, err, n, trace = _replay(recs, load_task())
     kinds = [e.get("event") for e in events]
     n_rel = kinds.count("release_begin")
     n_deep = kinds.count("release_escalate") + sum(
@@ -101,7 +117,7 @@ def t_success_target_inside_never_released():
     recs = _load_records(
         ROOT / "diagnostics/interface_residual_closure_v1/archive/"
               "branch_137_D2_goal/run_nav.json")
-    ctrl, events, hits, stops, err, n = _replay(recs, load_task())
+    ctrl, events, hits, stops, err, n, trace = _replay(recs, load_task())
     inside = 0
     for r in recs:
         dT, dS = _branch_depths(r)
@@ -116,25 +132,142 @@ def t_success_target_inside_never_released():
 
 
 def t_failure_trajectory():
-    """失败 full2 的 332 步：不得在竞争支occupied时前进，且必须明确停止。"""
+    """失败 full2 的 332 步：竞争支占据时**不得**再下发正向推进，且必须明确停止。
+
+    这是本轮修正的核心：旧实现只检查“是否产生 j2 停止原因”，循环体为空
+    （`for r in recs: pass`），因此即使控制器在竞争支内继续推进也会 PASS。
+    新实现逐步检查真实动作权限：
+    - 竞争支深度 >= `sib_enter_depth_mm` 的每一步，导丝正向命令必须为 0；
+    - 该构型必须在轨迹中真实出现（否则测试无判别力，判 FAIL）；
+    - 且最终必须给出明确的 J2 停止原因。
+    """
     recs = load_records()
-    ctrl, events, hits, stops, err, n = _replay(recs, load_task())
-    n_fwd = 0
-    for r in recs:
-        pass
-    ok = (err is None and stops is not None and "j2" in str(stops))
-    check("P03", "失败轨迹（full2 332 步）给出明确 J2 停止原因", ok,
-          f"n={n} stop={stops} err={None if err is None else err[:200]}")
+    ctrl, events, hits, stops, err, n, trace = _replay(recs, load_task())
+
+    def _occupied(t):
+        """竞争支真实占据：目标支未进入（深度<=0.25）且竞争支深度>=进入阈值。
+
+        仅用竞争支投影深度不足以定义“占据”：分岔后两管腔走廊重叠时，尖端已在
+        目标支深处（深度 5 mm 量级）仍会同时对竞争支报 0.5–0.9 mm 投影深度
+        （本轨迹 9 步）。该情形不属于错误支占据，控制器继续推进是正确的。
+        """
+        td = t["target_depth"]
+        return (t["sib_depth"] is not None and t["sib_depth"] >= t["sib_lim"]
+                and (td is None or float(td) <= 0.25))
+
+    occupied = [t for t in trace if _occupied(t)]
+    bad = [t for t in occupied if (t["v_w"] or 0.0) > 0.01]
+    # 目标支内部但竞争支投影同步 >阈值 的误报形态（记录，不算违规）
+    proj_only = [t for t in trace
+                 if t["sib_depth"] is not None
+                 and t["sib_depth"] >= t["sib_lim"] and not _occupied(t)]
+    proj_ok = all((t["target_depth"] or 0.0) > float(ctrl.rec["enter_depth"])
+                  for t in proj_only)
+    max_fwd = max([t["v_w"] for t in occupied if t["v_w"] is not None] or [0.0])
+    modes = sorted({str(t["mode"]) for t in occupied})
+    ok = (err is None and stops is not None and "j2" in str(stops)
+          and len(occupied) >= 3 and not bad and proj_ok)
+    check("P03", "失败轨迹（full2 332 步）竞争支占据时无正向推进且明确 J2 停止",
+          ok,
+          f"n={n} stop={stops} 真实占据步数={len(occupied)} "
+          f"占据期正向命令={len(bad)} 最大正向={max_fwd} "
+          f"占据期模式={modes} 目标支内投影误报={len(proj_only)}(全部在目标支内={proj_ok}) "
+          f"err={None if err is None else err[:200]}")
+
+
+def t_v9_entry_classes():
+    """v9 真实 423 步轨迹：三个必要分岔都必须被监测器严格认证进入。
+
+    用严格口径（JunctionEntryMonitor 状态机）复算归档观测，防止再用
+    “投影领先 0.15 mm”把浅层/过渡状态说成已进入。
+    """
+    from entry_eval import evaluate_entry_log  # noqa: PLC0415
+    run = UNIFIED / "results/final_b137_b3_v9"
+    rows = [json.loads(line) for line in
+            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    lim = ((nav["summary"].get("entry_guard") or {}).get("limits") or {})
+    route = [jc["name"] for jc in
+             (nav["summary"].get("preflight") or {}).get("junction_checks") or []]
+    ev = evaluate_entry_log(rows, route,
+                            enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
+                            enter_steps=int(lim.get("enter_steps") or 3))
+    classes = ev["summary"]["classes"]
+    obs_ok = all((ev["junctions"][n]["n_obs"] or 0) > 0 for n in route)
+    ok = (route and obs_ok
+          and all(classes.get(n) == "sustained_target" for n in route))
+    check("P05", "v9 真实轨迹三个必要分岔均由监测器严格认证进入", ok,
+          f"route={route} classes={classes} "
+          f"max_depths={ {n: ev['junctions'][n]['max_target_depth_mm'] for n in route} }")
+
+
+def t_shallow_not_counted():
+    """b131_v8 的 J3 必须被判为 shallow_target，而不是“已进入”反例。
+
+    该分岔 219 条观测、216 条 transition、entered_target=0、target_inside=0、
+    最大目标深度 0.999 mm；旧投影判据给出 lead=0.1588 mm 并写成“持续进入”。
+    """
+    from entry_eval import evaluate_entry_log  # noqa: PLC0415
+    run = UNIFIED / "results/final_b131_v8"
+    rows = [json.loads(line) for line in
+            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    lim = ((nav["summary"].get("entry_guard") or {}).get("limits") or {})
+    route = [jc["name"] for jc in
+             (nav["summary"].get("preflight") or {}).get("junction_checks") or []]
+    ev = evaluate_entry_log(rows, route,
+                            enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
+                            enter_steps=int(lim.get("enter_steps") or 3))
+    j3 = ev["junctions"]["J3"]
+    ok = (j3["entry_class"] == "shallow_target"
+          and j3["n_entered_target"] == 0
+          and j3["n_target_inside"] == 0
+          and j3["n_transition"] >= 200
+          and 0.9 < float(j3["max_target_depth_mm"]) < 1.1)
+    check("P06", "b131_v8 J3 判定为浅层/过渡进入（非严格进入）", ok,
+          f"class={j3['entry_class']} n={j3['n_obs']} trans={j3['n_transition']} "
+          f"entered={j3['n_entered_target']} inside={j3['n_target_inside']} "
+          f"max_depth={j3['max_target_depth_mm']}")
+
+
+def t_b49_exit_without_recovery():
+    """b49_v8：最后一次竞争支进入在第 165 步，之后竞争支深度清零但未恢复推进。"""
+    from entry_eval import evaluate_entry_log  # noqa: PLC0415
+    run = UNIFIED / "results/final_b49_v8"
+    rows = [json.loads(line) for line in
+            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    lim = ((nav["summary"].get("entry_guard") or {}).get("limits") or {})
+    route = [jc["name"] for jc in
+             (nav["summary"].get("preflight") or {}).get("junction_checks") or []]
+    ev = evaluate_entry_log(rows, route,
+                            enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
+                            enter_steps=int(lim.get("enter_steps") or 3))
+    j1 = ev["junctions"]["J1"]
+    er = j1.get("exit_recovery") or {}
+    ok = (j1["entry_class"] == "competitor_only"
+          and j1["last_entered_competitor_step"] == 165
+          and er.get("competitor_cleared") is True
+          and er.get("clear_step") == 166
+          and er.get("target_recovered") is False)
+    check("P07", "b49_v8 竞争支已退出但未恢复目标方向推进", ok,
+          f"class={j1['entry_class']} last_comp={j1['last_entered_competitor_step']} "
+          f"clear_step={er.get('clear_step')} "
+          f"max_target_depth_after={er.get('max_target_depth_after_clear_mm')} "
+          f"s_w_progress={er.get('s_w_progress_after_clear_mm')}")
 
 
 def t_no_undefined_names():
     """控制器/runner 不允许出现未定义名字（曾因 `_unit` 未导入中止真实运行）。"""
     import ast
     bad = []
-    for rel in ("controller_unified.py", "runner_unified.py",
+    for rel in ("controller_unified.py", "runner_unified.py", "entry_eval.py",
                 "tools/verify_run.py", "tools/compare_runs.py",
                 "tools/action_capability.py", "tools/analyze_run.py",
-                "tools/watch_run.py"):
+                "tools/make_regression_results.py", "tools/watch_run.py"):
         p = UNIFIED / rel
         src = p.read_text(encoding="utf-8")
         tree = ast.parse(src, filename=str(p))
@@ -164,9 +297,52 @@ def t_no_undefined_names():
     check("P04", "静态检查无未定义名字", not bad, str(bad)[:600])
 
 
+def t_b75_fast_passage():
+    """b75：5 个分岔全部认证进入，其中 J1/J3 属“快速穿越”（监测器 3 帧滞回未满）。
+
+    证据：J1 深度 0.609→2.603 mm 单调增长、越过分岔 2.46 mm、同帧离 b155 比
+    b156 近 1.67 mm；J3 深度 0.542→2.522 mm、越过分岔 2.70 mm、离 b24 比 b41 近 1.96 mm。
+    拓扑路线 b1→b155→b96→b24→b22→b75 与声明路线逐步一致。
+    """
+    from entry_eval import CERTIFIED_CLASSES, evaluate_entry_log  # noqa: PLC0415
+    run = UNIFIED / "results/final_b75_v9"
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    s = nav["summary"]
+    rows = [json.loads(line) for line in
+            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    route = [(jc["name"], jc["arc"]) for jc in
+             (s.get("preflight") or {}).get("junction_checks") or []]
+    lim = ((s.get("entry_guard") or {}).get("limits") or {})
+    rec = (s.get("controller_effective") or {}).get("recovery") or {}
+    ev = evaluate_entry_log(
+        rows, route,
+        enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
+        enter_steps=int(lim.get("enter_steps") or 3),
+        exit_depth_mm=float(rec.get("sib_exit_depth_mm") or 0.55),
+        deep_depth_mm=float(rec.get("deep_enter_depth") or 2.0),
+        records=[r for r in nav["records"] if r["step"] >= 0])
+    cls = ev["summary"]["classes"]
+    all_cert = all(cls.get(n) in CERTIFIED_CLASSES for n, _ in route)
+    j1 = ev["junctions"]["J1"]["traversal"]
+    j3 = ev["junctions"]["J3"]["traversal"]
+    route_ok = [r["branch"] for r in s["topology_route"]] == \
+        ["b1", "b155", "b96", "b24", "b22", "b75"]
+    ok = (len(route) == 5 and all_cert and route_ok
+          and cls["J1"] == "traversed_target" and cls["J3"] == "traversed_target"
+          and j1["advance_mm"] >= 1.0 and j3["advance_mm"] >= 1.0
+          and j1["deep_pass"] and j3["deep_pass"])
+    check("P08", "b75 五个分岔全部认证（J1/J3 为快速穿越证据）", ok,
+          f"classes={cls} evidence={ev['summary']['evidence']} "
+          f"J1_advance={j1['advance_mm']} J3_advance={j3['advance_mm']} "
+          f"route_ok={route_ok}")
+
+
 def main():
     for fn in (t_success_trajectory, t_success_target_inside_never_released,
-               t_failure_trajectory, t_no_undefined_names):
+               t_failure_trajectory, t_v9_entry_classes, t_shallow_not_counted,
+               t_b49_exit_without_recovery, t_b75_fast_passage,
+               t_no_undefined_names):
         try:
             fn()
         except Exception:  # noqa: BLE001

@@ -100,3 +100,35 @@ LongRangeController (controller_v4)
 - 每步动作先过 `validate_action()`；
 - `safety_stopped`/`simulation_error` 立即停止，不再下发动作；
 - 安全容差、采样步长、VesselSafetyV4、LCP/摩擦/contact/alarm 全部冻结。
+
+## 9. 2026-12-09 审查与唯一控制层改动（D-03）
+
+### 9.1 唯一改动：非有限观测门控
+
+`_competitors_clear` / `_outlets_clear` / `_competitor_captured` / `_j2_state`
+原先直接 `float(x) >= lim` 比较。NaN 参与该比较恒为 False，于是
+**非有限竞争支深度会被判为“已清空”**，直接违反本文件“缺失观测不得认证退出”。
+现统一经 `_finite_or_none()`：非有限值等价于缺失，拒绝认证。
+未改阈值、相位、动作序列、恢复层级。
+
+影响面：3 个归档运行共 832 条分岔观测中非有限值 0 条 → 对 v9 决策无影响；
+R20 覆盖 NaN / Inf / 目标深度 NaN 三种输入。
+
+### 9.2 已复现但本轮**不修**的四处不一致（保留 v9 冻结基线）
+
+| 缺陷 | 现象（离线复现） | 影响 |
+|---|---|---|
+| D-09 阈值重叠 | 深度 0.52 mm 同时 `captured=True` 与 `clear=True`（0.50 进入 vs 0.55 清空） | 0.50–0.55 mm 区间可被放行；滞回方向相反 |
+| D-10 相位门控不一致 | `approach`/`enter` 在竞争支深度 2.0 mm（clear=False）时仍下发 +0.7/+0.55 mm/s；`release` 单帧即可 `j2_success`，`enter` 需 3 帧 | 存在“未清空仍推进”“单帧认证成功”路径 |
+| D-08 预算范围不一致 | `recover_L1:micro_retract` 的 −2.5 mm/s 不计入 `_rec_cum` | 累计回撤/滚转/步数低估真实恢复强度 |
+| D-11 无进展无语义 | 竞争支退出（先退后回，净 0）与空推（弧长恒定）给出同一个 `no_net_progress` | 正常退出会消耗“无进展”预算 |
+
+以上任一修复都会改变动作序列，按冻结原则**必须作为新策略版本**（v10）实施，
+并保留 v9 作为独立回归基线。
+
+### 9.3 分岔进入的权威判据
+
+`entry_eval.py` 把进入分为 `sustained_target / competitor_only /
+shallow_target / transition_only / no_observation`；runner 的
+`sustained_entry`（投影领先 0.15 mm ×3）改名为语义明确的
+`projection_lead_entry`，只作描述，进入认证只认监测器的 `entered_target`。

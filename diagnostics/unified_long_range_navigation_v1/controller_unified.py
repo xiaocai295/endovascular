@@ -45,6 +45,15 @@
 8. `RELEASE / REALIGN / CROSSING` 状态映射按前缀匹配，`j2_roll`、`j2_release`
    被 "j2" 前缀吞掉，全部计成 CROSSING（本轮 REALIGN=0）。
    → 按模式标签显式映射。
+
+9.（v9 冻结后的唯一控制层改动，2026-12-09）**非有限观测门控**：
+   `_competitors_clear` / `_outlets_clear` / `_competitor_captured` 直接用
+   `float(depth) >= lim` 比较，NaN 的该比较恒为 False，于是非有限竞争支深度会被
+   当作“已清空”并放行推进，违反本文件已声明的“缺失观测不得认证退出”契约。
+   → 全部深度/距离先经 `_finite_or_none()`，非有限值等价于缺失（拒绝认证）。
+   该改动对全部观测有限的轨迹（v9/b131_v8/b49_v8 归档中 0 条非有限深度）无影响，
+   不改变任何阈值、层级或动作序列；`policy_hash` 因此与 v9 不同，另记
+   `policy_hash_legacy` 与 `policy_config_hash` 以便逐项对账。
 """
 from __future__ import annotations
 
@@ -53,6 +62,20 @@ from typing import Dict, Optional, Tuple
 import numpy as np
 
 from controller_v3 import V3Controller, _unit
+
+
+def _finite_or_none(x) -> Optional[float]:
+    """有限数才返回 float；None/NaN/Inf/非数值统一返回 None（= 观测缺失）。
+
+    修 9：NaN 参与 `>=`/`<` 比较恒为 False，旧实现会把 NaN 深度当作
+    “竞争支已清空”从而放行推进；此处把非有限值一律降级为“缺失”，
+    与“缺失观测不得认证退出”的既有契约一致。
+    """
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if np.isfinite(v) else None
 
 
 # 统一恢复参数（全部为通用量，不含任何 branch ID / 绝对弧长）
@@ -182,14 +205,20 @@ class UnifiedController(V3Controller):
     # ------------------------------------------------------------------
     def _j2_state(self, st: Dict, name: str) -> Dict:
         out = super()._j2_state(st, name)
+        # 非有限观测一律降级为 None（缺失），避免 NaN 参与比较产生误放行
+        for _k in ("depth", "d_target", "d_sib"):
+            out[_k] = _finite_or_none(out.get(_k))
         es = self._cur_entry or {}
         if es.get("junction") == name:
             comps = es.get("competitors") or {}
-            vals = [v.get("depth_mm") for v in comps.values()]
-            known = [float(v) for v in vals if v is not None]
+            vals = {n: _finite_or_none(v.get("depth_mm"))
+                    for n, v in comps.items()}
+            known = [v for v in vals.values() if v is not None]
             out["sib_depth"] = max(known) if known else None
-            out["sib_inside"] = any(bool(v.get("inside")) for v in comps.values())
-            out["sib_n_unknown"] = int(sum(1 for v in vals if v is None))
+            out["sib_inside"] = any(bool(v.get("inside"))
+                                    for v in comps.values())
+            out["sib_n_unknown"] = int(sum(1 for v in vals.values()
+                                           if v is None))
             out["entry_state"] = es.get("state")
         else:
             out["sib_depth"] = None
@@ -272,16 +301,16 @@ class UnifiedController(V3Controller):
         if not comps:
             info["why"] = "no_competitor_observation"
             return False, info
-        vals = {n: v.get("depth_mm") for n, v in comps.items()}
+        vals = {n: _finite_or_none(v.get("depth_mm")) for n, v in comps.items()}
         info["n_unknown"] = int(sum(1 for v in vals.values() if v is None))
-        info["target_depth"] = es.get("depth_target_mm")
-        known = [float(v) for v in vals.values() if v is not None]
+        info["target_depth"] = _finite_or_none(es.get("depth_target_mm"))
+        known = [v for v in vals.values() if v is not None]
         info["sib_depth"] = max(known) if known else None
         if info["n_unknown"]:
             info["why"] = "competitor_depth_missing"
             return False, info
         lim = float(self.rec["sib_exit_depth_mm"])
-        bad = {n: float(v) for n, v in vals.items() if float(v) >= lim}
+        bad = {n: v for n, v in vals.items() if v >= lim}
         if bad:
             info["why"] = "competitor_still_inside"
             info["bad"] = bad
@@ -297,15 +326,15 @@ class UnifiedController(V3Controller):
         if es.get("junction") != name:
             info["why"] = "junction_observation_missing"
             return False, info
-        tdep = es.get("depth_target_mm")
+        tdep = _finite_or_none(es.get("depth_target_mm"))
         comps = es.get("competitors") or {}
         if not comps:
             info["why"] = "no_competitor_observation"
             return False, info
-        vals = {n: v.get("depth_mm") for n, v in comps.items()}
+        vals = {n: _finite_or_none(v.get("depth_mm")) for n, v in comps.items()}
         n_unknown = int(sum(1 for v in vals.values() if v is None))
         info.update({"target_depth": tdep, "n_unknown": n_unknown,
-                     "sib_depth": max([float(v) for v in vals.values()
+                     "sib_depth": max([v for v in vals.values()
                                        if v is not None], default=None),
                      "sib_inside": any(bool(v.get("inside"))
                                        for v in comps.values())})
@@ -316,12 +345,12 @@ class UnifiedController(V3Controller):
             info["why"] = "competitor_depth_missing"
             return False, info
         lim = float(self.rec["sib_exit_depth_mm"])
-        bad = {n: float(v) for n, v in vals.items() if float(v) >= lim}
+        bad = {n: v for n, v in vals.items() if v >= lim}
         if bad:
             info["why"] = "competitor_still_inside"
             info["bad"] = bad
             return False, info
-        if float(tdep) >= lim:
+        if tdep >= lim:
             info["why"] = "target_still_inside"
             return False, info
         info["known"] = True
@@ -353,21 +382,21 @@ class UnifiedController(V3Controller):
             return False, None, "no_competitor_observation"
         if es.get("junction") is None:
             return False, None, "junction_observation_missing"
-        dT = es.get("d_target_mm")
+        dT = _finite_or_none(es.get("d_target_mm"))
         if dT is None:
             return False, None, "target_distance_missing"
         lim = float(self.rec["sib_enter_depth_mm"])
         best = None
         for n, v in comps.items():
-            d = v.get("depth_mm")
-            dS = v.get("d_mm")
+            d = _finite_or_none(v.get("depth_mm"))
+            dS = _finite_or_none(v.get("d_mm"))
             if d is None or dS is None:
                 continue
-            if float(d) < lim:
+            if d < lim:
                 continue
-            if float(dS) < float(dT) - 0.05:
-                if best is None or float(dS) < best[1]:
-                    best = (n, float(dS))
+            if dS < dT - 0.05:
+                if best is None or dS < best[1]:
+                    best = (n, dS)
         if best is not None:
             return True, best[0], "closer"
         return False, None, "not_captured"

@@ -1,0 +1,35 @@
+{
+ "run": "dev_branch_137_full2",
+ "task_id": "A_branch_137",
+ "controller": "UnifiedController",
+ "evidence_kind": "current_run",
+ "n_steps": 332,
+ "n_substeps": 14520,
+ "final_arc_mm": 78.71395568868675,
+ "goal_distance_mm": 28.05522358886024,
+ "lateral_mm": null,
+ "branch": null,
+ "target_branch": "b137",
+ "min_gap_mm": -0.004016023460109569,
+ "stop_reason": "j2_search_exhausted:J2",
+ "state_counts": {
+  "NORMAL": 90,
+  "APPROACH": 2,
+  "CROSSING": 222,
+  "RELEASE": 16,
+  "REALIGN": 0
+ },
+ "checks": {
+  "goal_distance_ok": false,
+  "arc_progress_ok": false,
+  "lateral_ok": false,
+  "branch_ok": false,
+  "topology_ok": false,
+  "safety_ok": true,
+  "no_safety_latch": true,
+  "no_sim_error": true,
+  "goal_reached": false
+ },
+ "status": "FAIL",
+ "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+}

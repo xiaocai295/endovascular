@@ -63,18 +63,44 @@
 | C15 | v7 b49 J1 阶段 release→deep_retract→roll→approach2 连续 3 轮（v8 同段 130–261），无任何进展判据 | 恢复循环只受单一预算约束，重复无效尝试不会被提前终止 | `_account_progress`/`_next_attempt`：连续 2 次无进展强制深回撤；≥4 次重试或 2 次深回撤 → `j2_no_progress:<name>` 停止 | 离线 R11/R14；v8 b49 仍以 `j2_search_exhausted:J1` 结束（搜索预算先耗尽，未触及新判据） |
 | C16 | v7 b137 J2 `release_done` 时目标支深度已 >0.55，但尖端已在目标支内 | 把目标支深度也当作“能否再次推进”的门控，会把成功路径判成未退出 | `_competitors_clear` 只对**竞争支**门控（目标支不参与）；另设 `_outlets_clear` 保留“目标支+竞争支全清”语义用于 release 完成判定 | 离线 R04–R07、R15、R16；v9 J2 在 5 轮 release 后正常 `j2_restore` |
 | C17 | 上次真实运行在 eval 阶段因 `_unit` 未导入中止 | 控制器依赖未显式导入 | 从 `controller_v3` 显式导入 `_unit`；`tests/test_replay_trajectories.py` P04 增加未定义名字静态检查 | P04 PASS；v9 全程无异常 |
-| C18 | v7 b137 因安全锁存中止时，最后一步子步数 <44、且最后一条子步 `ok=false` | 认证工具把“锁存导致的截断/单条 unsafe”误判为计数错误与漏检；多分岔路线中“离开 J1 目标支去进入下一路线分支”被误判为 J1 失败 | `verify_run.py`：锁存截断不算子步计数错误；锁存时允许唯一 unsafe 子步；分岔判据按路线顺序与目标支切换处理 | 对 v9 全 14 项 PASS；对 v7 b137 仍判 FAIL（锁存本身不可通过） |
+| C18 | v7 b137 因安全锁存中止时，最后一步子步数 <44、且最后一条子步 `ok=false` | 认证工具把“锁存导致的截断/单条 unsafe”误判为计数错误与漏检；多分岔路线中“离开 J1 目标支去进入下一路线分支”被误判为 J1 失败 | `verify_run.py`：锁存截断不算子步计数错误；锁存时允许唯一 unsafe 子步；分岔判据按路线顺序与目标支切换处理 | 对 v9 全 14 项 PASS；对 v7 b137 仍判 FAIL（锁存本身不可通过）；2026-12-09 用严格化后的 verify_run 重认证 v9 为 16/16 PASS（见 D-04） |
 | E13 | 2026-12-08 22:16 v9 首次启动即报 `ModuleNotFoundError: No module named 'eve_bench'` | 启动未加载工程环境（缺 `source activate.sh`） | 启动前必须 `source endovascular/activate.sh`；失败目录为空、未产生脏数据 | v9 22:17 重启成功，`run_meta.argv`/`versions.json` 记录完整 |
 
 ---
 
+## E. 本轮（2026-12-09）只读复核与最小必要收口
+
+### E1. 已修复（工具/证据层，不改变 v9 控制行为）
+
+| ID | 缺陷（证据） | 修复 | 离线回归 |
+|---|---|---|---|
+| D-01 | `tests/test_replay_trajectories.py` P03 的循环体为空（`for r in recs: pass`），只检查“是否出现 j2 停止原因”，即使控制器在竞争支内继续推进也会 PASS | P03 改为逐步检查真实动作权限：竞争支**真实占据**（目标深度 ≤0.25 且竞争支深度 ≥0.50）的 50 个控制步中，正向推进必须为 0；同时要求该构型至少出现 3 次（拒绝空判）；目标支内部的竞争支投影误报（17 步）显式区分 | P03 PASS：占据 50 步、正向推进 0、投影误报 17（全部 `target_depth > 2.0`） |
+| D-02 | 分岔进入存在两套口径：runner `_junction_report` 用“投影领先 ≥0.15 mm × 3 步”，`JunctionEntryMonitor` 用“走廊内 + 深度 ≥0.50 + 连续 3 帧”；b131_v8 J3 在前者下“已进入”，后者从未进入 | 新增 `entry_eval.py`：五级分类 `sustained_target / competitor_only / shallow_target / transition_only / no_observation`，并给出竞争支退出后的恢复情况；runner 写入 `strict_entry` + `entry_class` + `entry_eval.json`；`verify_run.py` V08 只认 `sustained_target`，且报告“投影领先但严格未进入”的显式不一致 | P05（v9 三分岔全 sustained）、P06（b131 J3 shallow）、P07（b49 退出未恢复）；v9 V08 PASS，b131/b49 V08 FAIL |
+| D-03 | 竞争支深度/距离为非有限值（NaN/Inf）时，`float(x) >= lim` 恒为 False，于是 NaN 被当作“已清空”并放行推进，违反“缺失观测不得认证退出”的既有契约 | `_competitors_clear` / `_outlets_clear` / `_competitor_captured` / `_j2_state` 统一先经 `_finite_or_none()`：非有限值等价于缺失，拒绝认证。**未改任何阈值、相位或动作序列** | R20 PASS（NaN/Inf/目标深度 NaN 全部拒绝）；3 个归档运行 832 条分岔观测中非有限值 0 条 → 对 v9 决策无影响 |
+| D-04 | `verify_run.py` 在多处“缺失即默认通过”：`n_below_tol` 缺失按 0、`ok` 非法布尔不计 unsafe、容差硬编码、`policy_hash` 只判存在不复算、心跳只数条数不配对、分岔用投影判据 | 重写为 V00–V14 共 17 项：子步序号必须 0 起连续；`ok`/`n_below_tol` 严格解析；容差必须等于 0.02；胶囊粗略界低于容差必须由精化界认证（V14）；`policy_hash` 必须可复算且与 `controller_effective` 一致；源码与工作区或“历史中包含同一 blob 的提交”比对；心跳逐步成对；守护事件字段必须存在 | v9 16/16 PASS（含复算 `policy_hash=d458faa6…`）；b131/b49 仅 V07 到达与 V08 严格进入 FAIL |
+| D-05 | `policy_hash` 只含 controller 链 + 执行器/露出量 + recovery/j2，缺 LRConfig（70 项）、EntryLimits、Practical 协议、CLI 行为参数；`git_dirty=true` 时源码不可检出 | `policy_hash` 升级为 v2（上述全部 + runner/interface/entry_eval 哈希 + 物理指纹），另记 `policy_hash_legacy`（v9 口径，可复算）与 `policy_config_hash`（仅行为配置，跨路径可比），并写确定性 `code_snapshot.tar.gz`（mtime/uid/gid 归零） | 冒烟运行验证 v2 哈希、legacy 哈希、config 哈希与 9 文件快照均可生成；v9 的 legacy 哈希可离线复算为 `d458faa6…` |
+| D-06 | `make_regression_results.py` 用 `n_env_steps` 当控制步；状态只有 PASS/FAIL/NOT_RUN/UNVERIFIED，预算截断被记成 FAIL，缺 VERSION_MISMATCH | 控制步改用 `n_control_steps`（回退时标注来源）；`analyze_run.py` 引入 `PASS/FAIL/INCOMPLETE/UNVERIFIED/NOT_RUN/VERSION_MISMATCH` 六级并支持 `--rebuild` 重建 CSV；原 CSV 与各 `verdict.json` 分别备份为 `MULTI_PATH_RESULTS_prev.csv`、`verdict_prev.json` | 13 个长程运行重建：PASS 1 / FAIL 7 / INCOMPLETE 5（b137_b3_v8 由 FAIL 纠正为 INCOMPLETE） |
+| D-07 | `watch_run.py` 只在启动时校验一次 PID 身份，随后直接 `killpg`；可能误杀 PID 复用后的其他任务；进程自然退出也写 `watchdog_stop.json` | 每轮循环 + SIGTERM 前 + SIGKILL 前三次复核 `start_ticks`/`cmdline`/`pgid`，并要求 pgid ≠ watchdog 自身进程组；僵尸按已退出处理；`process_exited` 不发信号不写 stop 文件；finalize 期 stall 上限放宽 `--finalize-grace-s` | b75 运行中实测身份校验 `(True,'',24408)`；日志逐轮记录 identity_ok |
+| D-14 | b75 的 J1/J3 被监测器判 `shallow_target`（`cnt_target` 只到 2/3），但深度单调增至 2.60/2.52 mm、越过分岔 2.46/2.70 mm、同帧离目标支近 1.67/1.96 mm，最近分支全程为目标支——**快速穿越被 3 帧滞回漏确认** | `entry_eval.py` 增加 `traversed_target`：深度 ≥ `deep_enter_depth`(2.0，冻结参数) + 同帧距离优势 ≥0.05 mm + 越过分岔弧长 ≥1.0 mm + 拓扑归属为目标支；`verify_run` V08 接受该证据并显式记录 `entry_traversal_only`；**控制行为完全未改** | P08（b75 5/5 认证）；P06/P07 证明 b131 的 J3（0.9985 mm）与 b49 的 J1（0.223 mm）仍不放行；v9 仍 3/3 `sustained_target` |
+
+### E2. 已确认但**本轮不修**的控制层缺陷（保持 v9 冻结基线）
+
+| ID | 缺陷（离线复现） | 影响 | 建议的最小修复（须作为新策略版本） |
+|---|---|---|---|
+| D-08 | 恢复脚本动作未计入统一预算：`recover_L1:micro_retract` 下发 −2.5 mm/s，`_rec_cum["retract_mm"]` 仍为 0（R23） | `max_cum_retract_mm/roll_rad/steps` 低估真实恢复强度；v9 的 12.54 mm 导丝回撤中有一部分不在此预算内 | 把 `V3Controller` 的 script/jr/ego 动作统一送入 `_rec_cum` 记账（纯记账，不改动作） |
+| D-09 | 竞争支“进入 0.50 / 退出 0.55”不是滞回对：深度 0.52 mm 同时满足 `_competitor_captured=True` 与 `_competitors_clear=True`（R19） | 0.50–0.55 mm 区间内，依赖 clear 放行的相位会放行；与“退出要比进入更难”的滞回语义相反 | 令 `sib_exit_depth_mm <= sib_enter_depth_mm`（如 0.40），并对 clear 要求连续 N 帧 |
+| D-10 | `approach` / `enter` 相位不使用竞争支清空门控：竞争支深度 2.0 mm 时 `_competitors_clear=False`，但仍下发 +0.7 / +0.55 mm/s（R22）；`release` 相位单帧即可 `j2_success`，而 `enter` 需 3 帧（R21） | 门控在四个相位不一致，存在“单帧认证成功”和“未清空仍推进”的路径 | 四个相位统一 `_competitors_clear` 前置；`release` 的成功认证改为连续 `enter_steps` 帧 |
+| D-11 | 无进展统计只按窗口净弧长：竞争支退出（先退后回，净 0）与纯空推（弧长恒定）给出同一个 `no_net_progress`（R24） | 无法区分“正在退出竞争支”与“无效空推”，恢复预算可能被正常退出消耗 | `RetryBudget.update_progress` 增加相位标签（push / exit / reestablish），只在 push 相位累计无进展 |
+| D-12 | 分岔口受阻判据的深度盲区：b131 J3 实际卡滞深度 0.375 mm < `jam_min_depth=0.45`，且竞争支深度恒 0（B 判据要求竞争支 ≥0.50），两条判据同时不成立，空推 35 步（进给 5.27 mm / 推进 1.24 mm） | 机械卡滞在 0.45 mm 以下不可见；`enter_depth=0.50` 与 `jam_min_depth=0.45` 之间缺少“进给无效”判据 | 受阻判据增加“材料进给 ≥0.22 mm 且弧长增益 ≤0.10 mm 且 `d_target − R > 0`（中心在管腔外）”分支；不引入新层级 |
+| D-15 | `JunctionEntryMonitor` 只按“连续 3 帧”确认进入：b75 的 J1/J3 因 `inside_corridor` 在口部抖动而漏确认（F-A21） | 高推进速度下会把真实穿越判成未进入，影响任何以监测器状态为门控的后续逻辑 | 确认条件改为“连续 3 帧 **或** 目标支内累计弧长 ≥1.0 mm”；属状态机改动，需 v10 并重跑 |
+
 ## 未完成 / 未验证（不并入上表）
 
-- **branch_131 J3 进入后的保持**：v8 第 194 步持续进入 b131，第 301 步退回 b154；
-  C14 的修复不足，需针对“J3 release→approach2 的出口清理与滚转相位”继续定位；
-- **branch_49 J1 进入**：v7/v8 三次恢复循环均未满足进入判据，且两次运行逐步完全一致；
-- branch_75 / branch_22 / branch_51 / branch_116 / branch_37 统一参数长程未运行；
-- 胶囊细化间隙为负（最小 −1.142 mm）但 `capsule_refined_pass` 全为通过，
-  与 v7 b137 `safety_latch` 的触发口径需要单独审计（不改冻结安全模型）；
+- **branch_131 J3**：已定论为“从未严格进入 + 口部偏心机械卡滞 + 受阻阈值盲区”
+  （F-A16），不再描述为“进入后保持失败”；修复属控制行为变更，需新策略版本；
+- **branch_49 J1**：已定论为“竞争支已退出（第 165 步后深度清零、exit_verified），
+  但退出后未恢复有效推进”（F-A17）；重复运行相同配置无信息量，本轮不再重跑；
+- branch_22 / branch_51 / branch_116 / branch_37 统一参数长程未运行；
+- 胶囊粗略下界与精化界的口径已定论（F-A15、verify_run V14），不改冻结安全模型；
 - 导管 `xtip=0.009 mm` 插值梁为空（F-A01）：只做最小复现，不修改冻结模型；
 - `SimulationMP` + 真实 SOFA 后端仍未验证（沿用上一轮结论）。

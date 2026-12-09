@@ -1,0 +1,37 @@
+{
+ "run": "final_b137_b3_v9",
+ "task_id": "A_branch_137",
+ "controller": "UnifiedController",
+ "evidence_kind": "current_run",
+ "n_steps": 423,
+ "n_substeps": 18612,
+ "final_arc_mm": 117.13421135589637,
+ "goal_distance_mm": 1.9991039168275546,
+ "lateral_mm": 0.5442249980585524,
+ "branch": "b137",
+ "target_branch": "b137",
+ "min_gap_mm": -0.011699638514569205,
+ "stop_reason": "goal_reached",
+ "state_counts": {
+  "NORMAL": 160,
+  "APPROACH": 0,
+  "CROSSING": 174,
+  "RELEASE": 51,
+  "REALIGN": 37
+ },
+ "checks": {
+  "goal_distance_ok": true,
+  "arc_progress_ok": true,
+  "lateral_ok": true,
+  "branch_ok": true,
+  "topology_ok": true,
+  "safety_ok": true,
+  "no_safety_latch": true,
+  "no_sim_error": true,
+  "goal_reached": true
+ },
+ "status": "PASS",
+ "why": "",
+ "verification_status": "PASS",
+ "verification_reasons": []
+}

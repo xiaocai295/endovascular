@@ -1,6 +1,42 @@
 {
  "checks": [
   {
+   "id": "R19",
+   "name": "竞争支进入/退出阈值重叠（0.50 进入 vs 0.55 清空）",
+   "status": "PASS",
+   "detail": "captured=True(closer) clear=True(cleared) 退出阈值=0.55 进入阈值=0.5 → 重叠区间 [0.5, 0.55)"
+  },
+  {
+   "id": "R20",
+   "name": "非有限观测不得认证竞争支清空/捕获",
+   "status": "PASS",
+   "detail": "nan_clear=False/competitor_depth_missing nan_outlets=False nan_captured=False inf_clear=False nan_target_outlets=False/target_depth_missing"
+  },
+  {
+   "id": "R21",
+   "name": "release 单帧认证 vs enter 三帧认证（口径不一致）",
+   "status": "PASS",
+   "detail": "release_1frame_success=True enter_1frame_no_success=True enter_3frames_success=True enter_steps=3"
+  },
+  {
+   "id": "R22",
+   "name": "approach/enter 未使用竞争支清空门控（门控不一致）",
+   "status": "PASS",
+   "detail": "competitors_clear=False/competitor_still_inside v_approach=0.7 v_enter=0.55 v_push=0.0 v_approach2=0.0 modes=['j2[J2:phase]:approach']"
+  },
+  {
+   "id": "R23",
+   "name": "恢复脚本动作未计入统一累计预算（预算范围不一致）",
+   "status": "PASS",
+   "detail": "mode=recover_L0:micro_retract v_w=-2.5 cum_retract_mm=0.0（应计入 0.330）"
+  },
+  {
+   "id": "R24",
+   "name": "无进展统计不区分竞争支退出与空推（语义粒度缺陷）",
+   "status": "PASS",
+   "detail": "exit_reason=no_net_progress void_reason=no_net_progress （窗口 80 步 / 净增益阈值 0.5 mm）"
+  },
+  {
    "id": "R01",
    "name": "偏离目标支受阻判据（目标深度0+竞争支深度+材料进给）",
    "status": "PASS",
@@ -110,6 +146,6 @@
   }
  ],
  "schema": "unified_recovery_offline_v1",
- "n_pass": 18,
+ "n_pass": 24,
  "n_fail": 0
 }

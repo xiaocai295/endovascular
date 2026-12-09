@@ -4,6 +4,7 @@
  "controller": "UnifiedController",
  "evidence_kind": "current_run",
  "n_steps": 385,
+ "n_steps_source": "n_control_steps",
  "n_substeps": 16940,
  "final_arc_mm": 101.34819487561369,
  "goal_distance_mm": 16.550022442474347,
@@ -30,11 +31,28 @@
   "no_sim_error": true,
   "goal_reached": false
  },
- "status": "FAIL",
- "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached",
+ "status": "INCOMPLETE",
+ "why": "stop=wall_budget",
  "verification_status": "FAIL",
  "verification_reasons": [
-  "arrival_checks_failed",
-  "arrival_fields_missing"
- ]
+  "arrival_checks_failed"
+ ],
+ "verification_checks": {
+  "V00": "PASS",
+  "V01": "PASS",
+  "V02": "PASS",
+  "V03": "PASS",
+  "V04a": "PASS",
+  "V04": "PASS",
+  "V05": "PASS",
+  "V14": "PASS",
+  "V06": "PASS",
+  "V07": "FAIL",
+  "V08": "PASS",
+  "V09": "PASS",
+  "V10": "PASS",
+  "V11": "PASS",
+  "V12": "PASS",
+  "V13": "PASS"
+ }
 }

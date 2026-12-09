@@ -1,0 +1,43 @@
+{
+ "run": "final_b137_b3_v7",
+ "task_id": "A_branch_137",
+ "controller": "UnifiedController",
+ "evidence_kind": "current_run",
+ "n_steps": 219,
+ "n_substeps": 9601,
+ "final_arc_mm": 86.55949105873165,
+ "goal_distance_mm": 26.071338942159848,
+ "lateral_mm": null,
+ "branch": null,
+ "target_branch": "b137",
+ "min_gap_mm": -0.008158827755875148,
+ "stop_reason": "safety_latch",
+ "state_counts": {
+  "NORMAL": 101,
+  "APPROACH": 0,
+  "CROSSING": 73,
+  "RELEASE": 24,
+  "REALIGN": 20
+ },
+ "checks": {
+  "goal_distance_ok": false,
+  "arc_progress_ok": false,
+  "lateral_ok": false,
+  "branch_ok": false,
+  "topology_ok": false,
+  "safety_ok": false,
+  "no_safety_latch": false,
+  "no_sim_error": true,
+  "goal_reached": false
+ },
+ "status": "FAIL",
+ "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,safety_ok,no_safety_latch,goal_reached",
+ "verification_status": "FAIL",
+ "verification_reasons": [
+  "safety_latched",
+  "arrival_checks_failed",
+  "arrival_fields_missing",
+  "junction_entry_failed",
+  "source_changed_since_run"
+ ]
+}
