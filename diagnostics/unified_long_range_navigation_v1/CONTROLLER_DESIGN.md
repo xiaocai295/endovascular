@@ -49,13 +49,41 @@ LongRangeController (controller_v4)
 `ct = UNIFIED_CONTROLLER_DEFAULTS`，不读取任务里的 `controller` 字段，
 避免路径专用参数混入。
 
+### 4.1 恢复参数（`RECOVERY_DEFAULTS`，所有路径同一取值）
+
+| 参数 | 值 | 作用 |
+|---|---|---|
+| `sib_enter_depth_mm` / `sib_exit_depth_mm` | 0.50 / 0.55 | 竞争支“已进入/已退出”局部深度 |
+| `release_steps` / `deep_retract_steps` | 8 / 40 | 第一层协同回撤、第二层持续回撤步数 |
+| `release_retreat_mm` | 0.55 | 单层回撤最小有效量 |
+| `max_cum_retract_mm` / `max_cum_roll_rad` | 45.0 / 32.0 | 控制器级累计回撤/滚转预算 |
+| `max_cum_recovery_steps` | 260 | 控制器级累计恢复步数预算 |
+| `enter_v` / `enter_depth` / `enter_steps` | 0.55 / 2.0 / 3 | 分叉进入认证速度、深度、连续步数 |
+| `deep_enter_depth` / `deep_enter_lead_mm` | 2.0 / 0.30 | 贴壁时的深度认证（深度 + 领先竞争支） |
+| `jam_win` / `jam_feed_mm` / `jam_gain_mm` | 4 / 0.22 / 0.10 | 受阻判据窗口、材料进给、弧长增益阈值 |
+| `approach2_v` / `approach2_v_near` | 2.0 / 0.7 | 重推速度（近分叉降速） |
+
 ## 5. 回撤与重对齐
 
 - 普通受阻：`jr` 状态机 `backout → roll → push → eval`，最多
   `jr_max_attempts=4`；累计尝试/步数受 `RetryBudget` 限制；
-- 深层受阻：`j2` 状态机的 `release/deep_retry` 分支；
+- 深层受阻：`j2` 状态机的 `release → deep_retract → roll → approach2` 分支；
 - 回撤后必须重新推进并从真实尖端响应评估，不写节点状态；
 - 连续无净推进/重复失败状态触发 runner 停止，不无限重试。
+
+判据口径（v8 起，逐条对应 `DEFECT_FIX_MAP.md` C12–C17）：
+
+| 判据 | 规则 | 原因 |
+|---|---|---|
+| `_competitors_clear` | **只有竞争支**深度必须已知且 <0.55；目标支不参与推进门控 | 历史成功 D2 在 release 结束时尖端已在目标支内，把目标支当出口会把成功判成失败 |
+| `_outlets_clear` | 目标支与竞争支**全部**深度已知且 <0.55 | `release` 完成、“出口全清”的严格语义 |
+| `_competitor_captured` | 竞争支深度 ≥0.50 **且** `dS < dT − 0.05` | 仅看深度或 `inside` 会在分岔口走廊重叠时虚报 |
+| `_deep_entry_ok` | 目标支深度 ≥2.0 **且** `dS − dT ≥0.30` | 贴壁（`inside=False`）时也能认证真实进入，避免反复重对齐空转 |
+| `_after_release` | 目标支深度 >0.25 时不再滚转，直接 `approach2` | 滚转会把已进入目标支的尖端带回竞争支 |
+| `_next_attempt`/`_account_progress` | 连续 2 次无进展强制深回撤；≥4 次重试或 2 次深回撤 → `j2_no_progress:<name>` | 避免在同一失败构型内耗尽全部预算仍无判定 |
+
+恢复动作全部计入控制器级 `_rec_cum`（步数/回撤/滚转），跨分叉累计，不在
+`_j2_start` 重置；分岔历史 `_hist_by[name]` 独立维护。
 
 ## 6. 与历史控制器的区别
 

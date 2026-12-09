@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "runner_unified.py", line 1299, in run
+    self.navigate()
+  File "runner_unified.py", line 1149, in navigate
+    out = self.ctrl.step(st)
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/controller_unified.py", line 168, in step
+    out = super().step(st)
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v3/controller_v3.py", line 171, in step
+    return super().step(st)
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v1/controller_practical.py", line 473, in step
+    out = self._prac_step(st)
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/controller_unified.py", line 821, in _prac_step
+    return self._stop_j2(st, js, f"j2_exit_unverified:{j['name']}")
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/practical_long_range_navigation_v3/controller_v3.py", line 484, in _prac_step
+    return self._j2_step(st)
+  File "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/controller_unified.py", line 562, in _j2_step
+NameError: name '_unit' is not defined

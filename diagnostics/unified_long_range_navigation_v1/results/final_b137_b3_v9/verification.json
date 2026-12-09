@@ -1,0 +1,111 @@
+{
+ "run": "final_b137_b3_v9",
+ "checks": [
+  {
+   "id": "V00",
+   "name": "run_nav.json 存在",
+   "status": "PASS",
+   "detail": "records=425"
+  },
+  {
+   "id": "V01",
+   "name": "非部分归档且无异常",
+   "status": "PASS",
+   "detail": "partial=False exception=None"
+  },
+  {
+   "id": "V02",
+   "name": "控制步数只统计真实动作周期",
+   "status": "PASS",
+   "detail": "summary=423 实测有动作记录=423 非动作记录=1"
+  },
+  {
+   "id": "V03",
+   "name": "每周期实际子步数",
+   "status": "PASS",
+   "detail": "期望 44/周期；异常 []；合计 18612 vs safety_trace 18612；锁存截断=False"
+  },
+  {
+   "id": "V04",
+   "name": "全部真实子步安全",
+   "status": "PASS",
+   "detail": "n_unsafe=0 latched=False n_below_tol=0 min_gap=-0.011699638514569205 min_capsule=-1.141943751491921"
+  },
+  {
+   "id": "V05",
+   "name": "无安全锁存",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V06",
+   "name": "无非有限观测",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V07",
+   "name": "到达判据全部成立",
+   "status": "PASS",
+   "detail": "{\"goal_reached\": true, \"arrived_flag\": true, \"goal_distance\": true, \"arc_progress\": true, \"lateral\": true, \"topology_branch\": true, \"topology_margin\": true}"
+  },
+  {
+   "id": "V08",
+   "name": "每个必要分岔持续正确进入",
+   "status": "PASS",
+   "detail": "bad=[] route=['J1', 'J2', 'J3']"
+  },
+  {
+   "id": "V09",
+   "name": "物理指纹与冻结基线一致",
+   "status": "PASS",
+   "detail": "physical_config_hash=f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e"
+  },
+  {
+   "id": "V10",
+   "name": "controller 继承链哈希与 policy_hash 完整",
+   "status": "PASS",
+   "detail": "missing=[] policy_hash=d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb"
+  },
+  {
+   "id": "V11",
+   "name": "归档源码与当前工作区一致",
+   "status": "PASS",
+   "detail": "changed_since_run=[]"
+  },
+  {
+   "id": "V12",
+   "name": "逐控制步心跳完整",
+   "status": "PASS",
+   "detail": "begin=423 end=423 run_end=True n_control=423"
+  },
+  {
+   "id": "V13",
+   "name": "无资源/超时守护触发",
+   "status": "PASS",
+   "detail": "n_guard=0 fatal=[]"
+  }
+ ],
+ "status": "PASS",
+ "reasons": [],
+ "evidence": {
+  "min_gap_mm": -0.011699638514569205,
+  "n_substeps": 18612,
+  "latch_capsule_min_gap": -1.141943751491921,
+  "arrival_checks": {
+   "goal_reached": true,
+   "arrived_flag": true,
+   "goal_distance": true,
+   "arc_progress": true,
+   "lateral": true,
+   "topology_branch": true,
+   "topology_margin": true
+  },
+  "policy_hash": "d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb",
+  "git_head": "ead915b233fb65565eaa7decc3a07ae909c31652",
+  "git_dirty": true,
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "heartbeat_records": 848
+ },
+ "exit_code": 0
+}

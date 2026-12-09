@@ -5,6 +5,22 @@
 - 控制器为 `controller_unified.UnifiedController`：所有分叉共享同一套
   几何触发/穿越/释放/重对齐策略；
 - 其余观测、动作校验、安全记录、归档与 runner_mp 保持一致。
+
+工程可靠性（v2，2026-12-07）
+----------------------------
+1. `main()` 具备 try/except/finally：任何异常都写入 `exception.json` + `traceback.txt`，
+   并尽可能完成部分归档（`run_nav.json` 标记 `partial=true`），返回明确非零退出码；
+2. SIGINT/SIGTERM/SIGQUIT 与 `STOP` 文件在同一心跳机制内生效，控制步内干净停止；
+3. 每个控制步开始/完成各写一条心跳（`heartbeat.jsonl`），外部 watchdog 以心跳
+   年龄、PID 启动时间、命令行三重校验身份后才会终止；
+4. 单步墙钟超时、进程 RSS、线程数、系统可用内存、磁盘余量逐项守护，
+   超限以明确 stop_reason 停止并保留证据；
+5. **禁止覆盖已有输出目录**（目录非空即拒绝启动），历史运行证据不可被覆盖；
+6. 严格区分：请求动作 / 校验动作 / 实际执行子步数 / 材料位移 / 旋转变化 / 尖端响应；
+   `n_control_steps` 只统计真实下发过动作的控制周期，非动作记录不再计入；
+7. 控制周期由物理配置唯一确定（dt×子步数），CLI 与之不一致时直接拒绝启动；
+8. 归档完整 controller 继承链源码 SHA256、实际生效配置、policy_hash、
+   task_hash、physical_config_hash、git_dirty。
 """
 
 from __future__ import annotations
@@ -14,9 +30,11 @@ import csv
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -53,7 +71,7 @@ from branch_entry import (  # noqa: E402
 )
 
 # 统一研究入口只允许 B 型（由 research_config 静态解析，不做运行时覆盖）。
-from interface import DURATION, TASK_SCHEMA, validate_action  # noqa: E402
+from interface import DURATION, TASK_SCHEMA, validate_action, classify_stop  # noqa: E402
 
 # 统一通用控制参数：三条成功基线中共同冻结的数值；不读取 task["controller"]，
 # 防止路径专用参数混入。
@@ -70,6 +88,75 @@ UNIFIED_CONTROLLER_DEFAULTS = {
     "ego_push_v_hi": 2.8,
     "ego_max_cycles": 16,
 }
+
+# 统一执行器与露出量（全部路径同一取值；B0/B1/B2/B3 消融只通过 CLI 覆盖）
+UNIFIED_CONTROLLER_PARAMS = {
+    "actuator": "both",
+    "cath_exposure_mm": 2.5,
+}
+
+# controller 继承链（顺序即继承顺序），逐个计算 SHA256 并归档
+CONTROLLER_CHAIN = (
+    "controller_v4.py",
+    "controller_mp.py",
+    "branch_entry.py",
+    "controller_practical.py",
+    "controller_v3.py",
+    "controller_unified.py",
+)
+CHAIN_DIRS = (
+    "diagnostics/long_range_dual_nav_v3",
+    "diagnostics/multi_path_long_range_validation_v1",
+    "diagnostics/practical_long_range_navigation_v1",
+    "diagnostics/practical_long_range_navigation_v3",
+    "diagnostics/unified_long_range_navigation_v1",
+)
+
+# 退出码（非成功运行必须返回非零）
+EXIT_CODES = {
+    "PASS": 0,
+    "FAIL": 10,
+    "SAFETY_STOP": 11,
+    "SIMULATION_ERROR": 12,
+    "LIMIT": 13,
+    "CANCELLED": 14,
+    "INCOMPLETE": 15,
+    "INFRA": 2,
+}
+
+
+def _sha_file(p) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _proc_start_ticks(pid: int):
+    """进程启动时间（/proc/<pid>/stat 第 22 字段），用于 watchdog 身份校验。"""
+    try:
+        raw = Path(f"/proc/{pid}/stat").read_text()
+        rp = raw.rindex(")")
+        return int(raw[rp + 2:].split()[19])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _proc_threads(pid: int):
+    try:
+        for line in Path(f"/proc/{pid}/status").read_text().splitlines():
+            if line.startswith("Threads:"):
+                return int(line.split()[1])
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def _mem_available_mb():
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return float(line.split()[1]) / 1024.0
+    except Exception:  # noqa: BLE001
+        return None
+    return None
 
 
 def key_of(name: str) -> str:
@@ -164,6 +251,13 @@ class MPNav:
         self.ref = load_reference(self.task)
         self.goal = np.asarray(self.task["reference_path"]["goal_mm"], float)
         self.outdir = Path(args.outdir)
+        # ---- 禁止覆盖已有输出目录（历史运行证据不可覆盖）----
+        if self.outdir.exists():
+            existing = [p for p in self.outdir.iterdir()]
+            if existing:
+                raise SystemExit(
+                    f"[infra] 输出目录非空，拒绝覆盖: {self.outdir} "
+                    f"({len(existing)} 个条目)。请使用新的 --outdir。")
         self.outdir.mkdir(parents=True, exist_ok=True)
         self.records = []
         self.checkpoints = {}
@@ -184,12 +278,45 @@ class MPNav:
         self.lcp_config = {}
         self._peak_threads = 0
         self._peak_rss_mb = 0.0
+        # ---- 可靠性状态 ----
+        self.stop_requested = None            # 信号/STOP 文件请求
+        self.started_at = time.time()
+        self.t_start = None
+        self.step_count = 0                   # 真实下发动作的控制周期数
+        self.attempt_count = 0                # 控制器给出动作的次数（含被校验拒绝）
+        self.rejected_actions = 0
+        self.executed_substeps = 0
+        self.step_substeps = []               # 每个控制周期实际执行的子步数
+        self.guard_events = []                # 资源/超时守护事件
+        self._last_heartbeat = 0.0
+        self._hb_fh = None
+        self._exc_info = None
+        self.partial = False
+        self.finished = False
+        self.exit_code = EXIT_CODES["INCOMPLETE"]
 
         self.tip_name = "B"
         if str(getattr(args, "tip", "B")).upper() != "B":
             raise ValueError("统一研究基线只允许 B 型导丝（wire_tip_b_v1）")
         self.research_cfg = resolve_research_config(
             seed=args.seed, verify_assets=True)
+        # ---- 控制周期与物理配置必须一致（禁止 CLI 与真实物理不一致）----
+        _rs = research_config_summary(self.research_cfg)
+        self.phys_summary = _rs
+        _n_sub = int(_rs.get("n_substeps") or 0)
+        _dt = float(_rs.get("dt_simulation_s") or 0.0)
+        if _n_sub != 44 or abs(_dt - 0.003) > 1e-12:
+            raise SystemExit(
+                f"[infra] 物理配置与控制周期不一致: n_substeps={_n_sub} "
+                f"dt={_dt}（冻结基线要求 44 × 0.003）")
+        if abs(float(args.step_dt) - DURATION) > 1e-12:
+            raise SystemExit(
+                f"[infra] --step-dt={args.step_dt} 与接口周期 DURATION={DURATION} 不一致")
+        if abs(DURATION - _n_sub * _dt) > 1e-12:
+            raise SystemExit(
+                f"[infra] DURATION={DURATION} != {_n_sub} × {_dt}")
+        self.control_dt = float(DURATION)
+        self.n_substeps_per_step = int(_n_sub)
         self.tip_cfg = dict(self.research_cfg["devices"]["micro_guidewire"])
         self._tip_radius = float(self.tip_cfg["tip_radius_mm"])
         self._tip_angle_deg = float(self.tip_cfg["tip_angle_deg"])
@@ -292,11 +419,17 @@ class MPNav:
             grp = build_junction_geoms(junc, b_lines, b_radii)
             self.entry_monitors[j["name"]] = JunctionEntryMonitor(junc, grp, lim)
         self.use_guard = True
+        self.actuator = str(getattr(args, "actuator", None)
+                            or UNIFIED_CONTROLLER_PARAMS["actuator"])
+        _cx = getattr(args, "cath_exposure", None)
+        self.cath_exposure_mm = float(
+            UNIFIED_CONTROLLER_PARAMS["cath_exposure_mm"] if _cx is None else _cx)
         self.ctrl = UnifiedController(
             self.ref, self.junctions, self.goal,
             entry_monitors=self.entry_monitors, limits=lim,
             roll_sign=1.0, cfg=self.cfg, step_dt=args.step_dt,
-            junction_checks=self.jchecks)
+            junction_checks=self.jchecks,
+            actuator=self.actuator, cath_exposure_mm=self.cath_exposure_mm)
         self.clearance_s = np.asarray(self.ref.s, float)
         self.clearance_r = np.asarray(
             self.sim._safety_fn.query.signed_clearance_simple(self.ref.points), float)
@@ -319,6 +452,7 @@ class MPNav:
         self._safety_written = 0
         self._last_progress_step = -99
         self._health_fh = open(self.outdir / "health.jsonl", "w", encoding="utf-8")
+        self._hb_fh = open(self.outdir / "heartbeat.jsonl", "w", encoding="utf-8")
         self._write_run_meta()
 
     # ------------------------------------------------------------------
@@ -326,6 +460,8 @@ class MPNav:
         meta = {
             "pid": os.getpid(),
             "ppid": os.getppid(),
+            "pgid": os.getpgid(os.getpid()),
+            "proc_start_ticks": _proc_start_ticks(os.getpid()),
             "argv": sys.argv,
             "cwd": os.getcwd(),
             "hostname": os.uname().nodename,
@@ -341,6 +477,8 @@ class MPNav:
             "tol_mm": float(self.args.tol),
             "safety_step_mm": float(self.args.safety_step_mm),
             "step_dt": float(self.args.step_dt),
+            "control_dt": float(self.control_dt),
+            "n_substeps_per_step": int(self.n_substeps_per_step),
             "max_nav_steps": int(self.max_nav_steps),
             "max_wall_min": float(self.max_wall_min),
             "started_at": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -348,6 +486,10 @@ class MPNav:
                 "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                 "NUMEXPR_NUM_THREADS", "DISPLAY")},
             "controller_class": "UnifiedController",
+            "controller_params": {
+                "actuator": str(self.actuator),
+                "cath_exposure_mm": float(self.cath_exposure_mm),
+            },
             "research_config_summary": research_config_summary(self.research_cfg),
             "fingerprints": {
                 "config_hash": self.research_cfg.get("config_hash"),
@@ -364,18 +506,53 @@ class MPNav:
         def _sha(p):
             return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
+        endo = Path(__file__).resolve().parents[2]
+        chain = {}
+        for name in CONTROLLER_CHAIN:
+            hit = None
+            for d in CHAIN_DIRS:
+                p = endo / d / name
+                if p.is_file():
+                    hit = p
+                    break
+            chain[name] = ({"path": str(hit.relative_to(endo)), "sha256": _sha(hit),
+                            "bytes": hit.stat().st_size}
+                           if hit is not None else {"path": None, "sha256": None})
         try:
             git_head = subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], text=True,
-                stderr=subprocess.DEVNULL).strip()
+                stderr=subprocess.DEVNULL, cwd=str(endo)).strip()
         except Exception:  # noqa: BLE001
             git_head = None
+        try:
+            git_dirty = bool(subprocess.check_output(
+                ["git", "status", "--porcelain"], text=True,
+                stderr=subprocess.DEVNULL, cwd=str(endo)).strip())
+        except Exception:  # noqa: BLE001
+            git_dirty = None
+        payload = {
+            "chain": {k: v.get("sha256") for k, v in chain.items()},
+            "controller_params": meta["controller_params"],
+            "controller_effective": {
+                "recovery": dict(getattr(self.ctrl, "rec", {}) or {}),
+                "j2": dict(getattr(self.ctrl, "j2p", {}) or {}),
+            },
+        }
+        policy_hash = hashlib.sha256(json.dumps(
+            payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        self.policy_hash = policy_hash
         versions = {
             "git_head": git_head,
+            "git_dirty": git_dirty,
             "runner": str(Path(__file__).resolve()),
             "runner_sha256": _sha(__file__),
+            "controller_chain": chain,
             "controller_unified_sha256": _sha(
                 Path(__file__).resolve().parent / "controller_unified.py"),
+            "policy_hash": policy_hash,
+            "policy_payload": payload,
+            "task_hash": self.task_sha,
+            "physical_config_hash": self.research_cfg.get("physical_config_hash"),
             "implementation_sources": self.research_cfg.get(
                 "implementation_sources"),
             "plugins": self.research_cfg.get("plugins"),
@@ -403,6 +580,70 @@ class MPNav:
             self._health_fh.flush()
         except Exception:
             pass
+
+    # ------------------------------------------------------------------
+    # 心跳 / 停止 / 资源守护
+    # ------------------------------------------------------------------
+    def _hb(self, kind: str, step: int, extra: dict = None) -> None:
+        rec = {"t": round(time.time(), 3), "kind": kind, "step": int(step),
+               "phase": self.phase, "pid": os.getpid(),
+               "max_arc_mm": self.max_arc,
+               "stop_reason": self.stop_reason}
+        if extra:
+            rec.update(extra)
+        if self._hb_fh is not None:
+            try:
+                self._hb_fh.write(json.dumps(rec, ensure_ascii=False,
+                                             default=float) + "\n")
+                self._hb_fh.flush()
+            except Exception:  # noqa: BLE001
+                pass
+        self._last_heartbeat = time.monotonic()
+
+    def _check_stop(self):
+        if self.stop_requested:
+            return str(self.stop_requested)
+        try:
+            if (self.outdir / "STOP").exists():
+                return "stop_file"
+        except Exception:  # noqa: BLE001
+            pass
+        return None
+
+    def _resource_guard(self, step: int):
+        st = _proc_status()
+        rss = None
+        thr = None
+        try:
+            rss = float(str(st.get("VmRSS", "0 kB")).split()[0]) / 1024.0
+            thr = int(str(st.get("Threads", "0")).split()[0])
+        except Exception:  # noqa: BLE001
+            pass
+        avail = _mem_available_mb()
+        free_gb = None
+        try:
+            import shutil as _sh
+            free_gb = _sh.disk_usage(str(self.outdir)).free / (1024 ** 3)
+        except Exception:  # noqa: BLE001
+            pass
+        self._peak_threads = max(self._peak_threads, int(thr or 0))
+        self._peak_rss_mb = max(self._peak_rss_mb, float(rss or 0.0))
+        ev = {"step": int(step), "rss_mb": rss, "threads": thr,
+              "mem_available_mb": avail, "disk_free_gb": free_gb}
+        reason = None
+        if rss is not None and rss > float(self.args.max_rss_mb):
+            reason = f"rss_limit:{rss:.0f}MB"
+        elif thr is not None and thr > int(self.args.max_threads):
+            reason = f"thread_limit:{thr}"
+        elif avail is not None and avail < float(self.args.min_mem_avail_mb):
+            reason = f"mem_available_low:{avail:.0f}MB"
+        elif free_gb is not None and free_gb < float(self.args.min_free_gb):
+            reason = f"disk_low:{free_gb:.1f}GB"
+        if reason:
+            ev["reason"] = reason
+            self.guard_events.append(ev)
+            self._hb("guard_trip", step, ev)
+        return reason
 
     def _flush_safety(self):
         trace = self.sim._safety_trace
@@ -666,7 +907,8 @@ class MPNav:
         return {"distances_mm": out, "nearest": best,
                 "margin_mm": round(float(srt[1] - srt[0]), 4) if len(srt) > 1 else None}
 
-    def _record(self, step, mode, tips, proj, ctrl, action=None, step_wall=None):
+    def _record(self, step, mode, tips, proj, ctrl, action=None, step_wall=None,
+                requested_action=None, executed_substeps=None):
         info = self._last_safety()
         tw, tc_ = tips[0], tips[1]
         xtips = np.asarray(self.sim._inserted_lengths, float)
@@ -676,6 +918,30 @@ class MPNav:
         goal_dist = float(np.linalg.norm(p_w - self.goal))
         entry = self._attribution(p_w)
         cap = info.get("capsule_check") or {}
+        # 与上一条记录的增量（只在同一控制步序列内比较；-1/switch_nav 记 None）
+        prev = None
+        for r in reversed(self.records):
+            if r.get("action") is not None:
+                prev = r
+                break
+        d_mat = None
+        d_rot = None
+        d_arc = None
+        d_tip_signed = None
+        if prev is not None and action is not None:
+            d_mat = (float(xtips[0] - prev["material_mm"]),
+                     float(xtips[1] - prev["cath_material_mm"]))
+            d_rot = (float(rots[0] - prev["rotation_rad"]),
+                     float(rots[1] - prev["cath_rotation_rad"]))
+            d_arc = (float(proj[0]["arc_mm"] - prev["arc_mm"]),
+                     float(proj[1]["arc_mm"] - prev["cath_arc_mm"]))
+            try:
+                tan = np.asarray(self.tracker_w.at(
+                    float(prev["arc_mm"]))["tangent"], float)
+                d_tip_signed = float(np.dot(
+                    p_w - np.asarray(prev["tip_pos_mm"], float), tan))
+            except Exception:  # noqa: BLE001
+                d_tip_signed = None
         try:
             dofs_now = self._dofs()
             free_seg = self._free_segment_metrics(float(xtips[0]), float(xtips[1]),
@@ -683,9 +949,24 @@ class MPNav:
         except Exception as exc:
             free_seg = {"error": f"{type(exc).__name__}: {exc}"}
         motion = self._tip_motion(p_w, float(proj[0]["arc_mm"]))
+        act = None if action is None else np.asarray(action, float).reshape(-1).tolist()
         rec = {
             "step": int(step), "phase": self.phase, "mode": mode,
-            "action": None if action is None else np.asarray(action, float).reshape(-1).tolist(),
+            "action": act,
+            "requested_action": (None if requested_action is None
+                                 else np.asarray(requested_action,
+                                                 float).reshape(-1).tolist()),
+            "action_validated": bool(action is not None),
+            "executed_substeps": None if executed_substeps is None
+            else int(executed_substeps),
+            "material_delta_mm": None if d_mat is None else list(d_mat),
+            "rotation_delta_rad": None if d_rot is None else list(d_rot),
+            "arc_delta_mm": None if d_arc is None else list(d_arc),
+            "tip_delta_tangential_mm": d_tip_signed,
+            "nonfinite": bool(not (np.isfinite(p_w).all() and np.isfinite(p_c).all()
+                                   and np.isfinite(float(proj[0]["arc_mm"]))
+                                   and np.isfinite(float(proj[1]["arc_mm"]))
+                                   and np.isfinite(goal_dist))),
             "xtips_mm": xtips.tolist(), "rotations_rad": rots.tolist(),
             "tip_pos_mm": p_w.tolist(), "tip_tangent": tw["tip_tangent"],
             "cath_tip_pos_mm": p_c.tolist(),
@@ -731,6 +1012,20 @@ class MPNav:
                 self.tracker_c.project_continuous(
                     np.asarray(tips[1]["tip_pos_mm"], float))]
 
+    def _exec_step(self, action):
+        """执行一个控制周期并独立统计实际子步数（不把请求动作当执行量）。"""
+        n0 = len(self.sim._safety_trace)
+        t0 = time.time()
+        self.sim.step(action, DURATION)
+        wall = time.time() - t0
+        sub = int(len(self.sim._safety_trace) - n0)
+        self.timing["step_wall_s"].append(wall)
+        self.step_substeps.append(sub)
+        self.executed_substeps += sub
+        self.safety_trace.extend(self.sim._safety_trace[len(self.safety_trace):])
+        self._flush_safety()
+        return wall, sub
+
     # ------------------------------------------------------------------
     def navigate(self):
         self.phase = "nav"
@@ -749,13 +1044,26 @@ class MPNav:
               f"goal_dist={np.linalg.norm(np.asarray(tips[0]['tip_pos_mm'], float)-self.goal):.3f} "
               f"max_steps={self.max_nav_steps} max_wall_min={self.max_wall_min}",
               flush=True)
+        self._hb("nav_begin", step, {"n_substeps": len(self.safety_trace),
+                                     "policy_hash": getattr(self, "policy_hash", None)})
         for _ in range(self.max_nav_steps):
             if self.sim._safety_stopped:
                 self.stop_reason = "safety_latch"
                 break
+            _sr = self._check_stop()
+            if _sr:
+                self.stop_requested = _sr
+                self.stop_reason = "interrupted"
+                self._hb("stop_requested", step, {"source": _sr})
+                break
+            _g = self._resource_guard(step)
+            if _g:
+                self.stop_reason = _g
+                break
             if time.time() - self.t_start > self.max_wall_min * 60.0:
                 self.stop_reason = "wall_budget"
                 break
+            self._hb("step_begin", step)
             tips = self._tips_pair()
             p_w = np.asarray(tips[0]["tip_pos_mm"], float)
             t_w = np.asarray(tips[0]["tip_tangent"], float)
@@ -823,41 +1131,63 @@ class MPNav:
                         "bend": None if bend is None else list(map(float, bend))}
                     action = validate_action(
                         np.array([[0.0, 2.0], [0.0, 0.0]], float), DURATION)
-                    t_step = time.time()
-                    self.sim.step(action, DURATION)
-                    wall = time.time() - t_step
-                    self.timing["step_wall_s"].append(wall)
-                    self.safety_trace.extend(self.sim._safety_trace[len(self.safety_trace):])
-                    self._flush_safety()
+                    wall, sub = self._exec_step(action)
                     tips = self._tips_pair()
                     proj = self._projections(tips)
                     self._record(step, "roll_probe", tips, proj,
                                  {"mode": "roll_probe", "omega_cmd_wire": 2.0},
-                                 action=action, step_wall=wall)
+                                 action=action, step_wall=wall,
+                                 executed_substeps=sub)
+                    self.step_count += 1
+                    self.attempt_count += 1
+                    self._hb("step_end", step, {"mode": "roll_probe",
+                                                "wall_s": wall, "substeps": sub})
                     print(f"[probe] step={step} arc={proj[0]['arc_mm']:.2f} 纯滚转标定",
                           flush=True)
                     step += 1
                     continue
             out = self.ctrl.step(st)
             log = out["log"]
+            self.attempt_count += 1
             log["tip_angle_vs_path_deg"] = tip_angle
             log["goal_distance_mm"] = float(np.linalg.norm(p_w - self.goal))
             if out.get("action") is None:
                 self._record(step, "stopped", tips, proj, log, None, 0.0)
                 self.stop_reason = out.get("stop", "stopped")
+                self._hb("step_end", step, {"mode": "stopped",
+                                          "stop_reason": self.stop_reason})
                 break
-            action = validate_action(out["action"], DURATION)
-            t_step = time.time()
-            self.sim.step(action, DURATION)
-            wall = time.time() - t_step
-            self.timing["step_wall_s"].append(wall)
-            self.safety_trace.extend(self.sim._safety_trace[len(self.safety_trace):])
-            self._flush_safety()
+            try:
+                action = validate_action(out["action"], DURATION)
+            except Exception as exc:  # noqa: BLE001
+                self.rejected_actions += 1
+                self._hb("action_rejected", step,
+                         {"error": f"{type(exc).__name__}: {exc}"})
+                raise
+            requested = np.asarray(out["action"], float).reshape(2, 2).tolist()
+            wall, sub = self._exec_step(action)
             tips = self._tips_pair()
             proj = self._projections(tips)
             arc_now = float(proj[0]["arc_mm"])
             rec = self._record(step, log.get("mode", "nav"), tips, proj, log,
-                               action=action, step_wall=wall)
+                               action=action, step_wall=wall,
+                               requested_action=requested,
+                               executed_substeps=sub)
+            self.step_count += 1
+            self._hb("step_end", step, {
+                "mode": log.get("mode"), "wall_s": wall, "substeps": sub,
+                "arc_mm": arc_now, "action": requested,
+                "safety_ok": bool(rec["safety"].get("ok")),
+                "min_gap_mm": rec["safety"].get("min_surface_gap")})
+            if sub != self.n_substeps_per_step:
+                self.guard_events.append(
+                    {"step": int(step), "event": "substep_count_mismatch",
+                     "executed": int(sub), "expected": int(self.n_substeps_per_step)})
+            if wall > float(self.args.step_timeout_s):
+                self.stop_reason = f"step_timeout:{wall:.0f}s"
+                self.guard_events.append(
+                    {"step": int(step), "event": "step_timeout", "wall_s": wall})
+                break
             self._dump_progress(step)
             if log.get("mode") == "pre_align_roll":
                 pure_roll_used += 1
@@ -962,12 +1292,84 @@ class MPNav:
     # ------------------------------------------------------------------
     def run(self):
         self.t_start = time.time()
-        self.preflight()
-        self._log_health("start", -1)
-        self.navigate()
-        self.timing["run_s"] = time.time() - self.t_start
-        self.safety_trace.extend(self.sim._safety_trace[len(self.safety_trace):])
-        self._finalize()
+        exc = None
+        try:
+            self.preflight()
+            self._log_health("start", -1)
+            self.navigate()
+        except BaseException as e:  # noqa: BLE001
+            exc = e
+            self.partial = True
+            tb = traceback.format_exc()
+            self._exc_info = {"type": type(e).__name__, "msg": str(e),
+                              "step": int(self.step_count), "traceback": tb}
+            if self.stop_reason is None:
+                self.stop_reason = f"exception:{type(e).__name__}: {e}"
+            for name, payload in (
+                    ("traceback.txt", tb),
+                    ("exception.json", json.dumps(
+                        _jsonable(self._exc_info), ensure_ascii=False, indent=1))):
+                try:
+                    (self.outdir / name).write_text(payload, encoding="utf-8")
+                except Exception:  # noqa: BLE001
+                    pass
+            print(f"[run] 异常中止: {type(e).__name__}: {e}", flush=True)
+        finally:
+            try:
+                self.timing["run_s"] = time.time() - self.t_start
+                self.safety_trace.extend(
+                    self.sim._safety_trace[len(self.safety_trace):])
+            except Exception:  # noqa: BLE001
+                pass
+            try:
+                self._finalize()
+            except Exception as fe:  # noqa: BLE001
+                print(f"[run] finalize 失败，改存部分归档: {fe}", flush=True)
+                try:
+                    self._emergency_dump(fe)
+                except Exception:  # noqa: BLE001
+                    pass
+            self.finished = True
+            try:
+                if self._hb_fh is not None:
+                    self._hb("run_end", self.step_count,
+                             {"stop_reason": self.stop_reason,
+                              "arrived": bool(self.arrived)})
+                    self._hb_fh.close()
+            except Exception:  # noqa: BLE001
+                pass
+        if exc is not None:
+            return
+        return
+
+    def _emergency_dump(self, err) -> None:
+        payload = {
+            "summary": {
+                "case": "unified_long_range_navigation_v1",
+                "partial": True,
+                "finalize_error": f"{type(err).__name__}: {err}",
+                "task_id": self.task.get("task_id"),
+                "stop_reason": self.stop_reason,
+                "arrived": bool(self.arrived),
+                "n_control_steps": int(self.step_count),
+                "executed_substeps": int(self.executed_substeps),
+                "exception": self._exc_info,
+                "policy_hash": getattr(self, "policy_hash", None),
+            },
+            "records": self.records,
+        }
+        (self.outdir / "run_nav.partial.json").write_text(
+            json.dumps(_jsonable(payload), ensure_ascii=False, indent=1),
+            encoding="utf-8")
+        with open(self.outdir / "actions.partial.csv", "w", newline="",
+                  encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["step", "mode", "v_w_cmd", "w_w_cmd", "v_c_cmd",
+                        "w_c_cmd", "executed_substeps"])
+            for r in self.records:
+                a = r.get("action") or [None, None, None, None]
+                w.writerow([r.get("step"), r.get("mode"), a[0], a[1], a[2], a[3],
+                            r.get("executed_substeps")])
 
     # ------------------------------------------------------------------
     def _junction_report(self) -> list:
@@ -1152,8 +1554,34 @@ class MPNav:
                 "endgame_exposure_min_mm", "endgame_cath_max_v",
                 "endgame_min_step_gain_mm", "ego_push_v", "ego_push_v_hi",
                 "ego_success_mm", "ego_max_cycles", "ego_no_response_stop")},
-            "n_env_steps": int(len([r for r in self.records if r["step"] >= 0])),
+            "n_control_steps": int(self.step_count),
+            "n_env_steps": int(self.step_count),
+            "n_records": int(len([r for r in self.records if r["step"] >= 0])),
+            "n_non_action_records": int(len([r for r in self.records
+                                             if r["step"] >= 0
+                                             and r["action"] is None])),
+            "n_attempts": int(self.attempt_count),
+            "n_rejected_actions": int(self.rejected_actions),
+            "executed_substeps": int(self.executed_substeps),
+            "step_substeps_summary": {
+                "n": len(self.step_substeps),
+                "min": int(min(self.step_substeps)) if self.step_substeps else None,
+                "max": int(max(self.step_substeps)) if self.step_substeps else None,
+                "n_expected": int(self.n_substeps_per_step),
+                "n_deviating": int(sum(1 for s in self.step_substeps
+                                       if s != self.n_substeps_per_step)),
+            },
             "n_substeps": len(self.safety_trace),
+            "partial": bool(self.partial),
+            "guard_events": self.guard_events,
+            "exception": self._exc_info,
+            "controller_params": {"actuator": str(self.actuator),
+                                  "cath_exposure_mm": float(self.cath_exposure_mm)},
+            "controller_effective": {
+                "recovery": dict(getattr(self.ctrl, "rec", {}) or {}),
+                "j2": dict(getattr(self.ctrl, "j2p", {}) or {}),
+            },
+            "policy_hash": getattr(self, "policy_hash", None),
             "stop_reason": self.stop_reason,
             "safety_stopped": bool(self.sim._safety_stopped),
             "arrived": bool(self.arrived),
@@ -1377,7 +1805,32 @@ class MPNav:
             pass
 
 
-def main():
+def _install_signal_handlers(nav: "MPNav"):
+    """SIGINT/SIGTERM/SIGQUIT → 写 STOP 文件 + 置位；控制步内干净停止。
+
+    SOFA 可能在场景构建时覆盖 SIGINT，构建完成后再次安装（best effort）。
+    """
+    def _handler(signum, _frame):
+        name = {signal.SIGINT: "sigint", signal.SIGTERM: "sigterm",
+                getattr(signal, "SIGQUIT", None): "sigquit"}.get(signum,
+                                                                 str(signum))
+        nav.stop_requested = name
+        try:
+            (nav.outdir / "STOP").write_text(name, encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+
+    for sig in (signal.SIGINT, signal.SIGTERM,
+                getattr(signal, "SIGQUIT", None)):
+        if sig is None:
+            continue
+        try:
+            signal.signal(sig, _handler)
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True, help="任务配置 JSON（select_paths.py 生成）")
     ap.add_argument("--outdir", required=True)
@@ -1392,6 +1845,15 @@ def main():
     ap.add_argument("--probe-arc-mm", type=float, default=8.0)
     ap.add_argument("--max-nav-steps", type=int, default=None)
     ap.add_argument("--max-wall-min", type=float, default=None)
+    # 统一执行器与露出量（B0/B1/B2/B3 控制变量实验唯一允许的差异项）
+    ap.add_argument("--actuator", default=None, choices=["wire", "both"])
+    ap.add_argument("--cath-exposure", type=float, default=None)
+    # 工程守护（不影响物理与控制动作）
+    ap.add_argument("--step-timeout-s", type=float, default=600.0)
+    ap.add_argument("--max-rss-mb", type=float, default=4096.0)
+    ap.add_argument("--max-threads", type=int, default=32)
+    ap.add_argument("--min-mem-avail-mb", type=float, default=2048.0)
+    ap.add_argument("--min-free-gb", type=float, default=5.0)
     # 控制器参数默认取任务配置（与 v5 实际生效值一致），命令行仅用于消融
     ap.add_argument("--carina-roll", type=int, default=None)
     ap.add_argument("--carina-v", type=float, default=None)
@@ -1415,9 +1877,38 @@ def main():
     ap.add_argument("--no-progress-min-events", type=int, default=2)
     ap.add_argument("--no-entry-guard", action="store_true",
                     help="复现 A/B 旧路径：使用 controller_v4 原版分叉判定与重试（无预算保护）")
-    args = ap.parse_args()
-    MPNav(args).run()
+    args = ap.parse_args(argv)
+
+    try:
+        nav = MPNav(args)
+    except SystemExit as se:
+        print(str(se), flush=True)
+        return EXIT_CODES["INFRA"]
+    _install_signal_handlers(nav)
+    try:
+        nav.run()
+    finally:
+        _install_signal_handlers(nav)
+    sim = getattr(nav, "sim", None)
+    safety_stopped = bool(getattr(sim, "_safety_stopped", False))
+    sim_error = bool(getattr(sim, "simulation_error", False))
+    status = classify_stop(nav.stop_reason, arrived=bool(nav.arrived),
+                           safety_stopped=safety_stopped,
+                           simulation_error=sim_error)
+    if nav._exc_info is not None and status == "FAIL":
+        status = "INCOMPLETE"
+    if nav.partial and status == "PASS":
+        status = "INCOMPLETE"
+    code = EXIT_CODES.get(status, EXIT_CODES["FAIL"])
+    print(json.dumps({"status": status, "exit_code": int(code),
+                      "stop_reason": nav.stop_reason,
+                      "arrived": bool(nav.arrived),
+                      "n_control_steps": int(nav.step_count),
+                      "executed_substeps": int(nav.executed_substeps),
+                      "policy_hash": getattr(nav, "policy_hash", None)},
+                     ensure_ascii=False), flush=True)
+    return int(code)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

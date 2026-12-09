@@ -1,0 +1,184 @@
+{
+ "git_head": "ead915b233fb65565eaa7decc3a07ae909c31652",
+ "git_dirty": true,
+ "runner": "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/runner_unified.py",
+ "runner_sha256": "27e990f6b6aab194507f95afa4416d289ec6cd5722ad37c33a65e16d54655881",
+ "controller_chain": {
+  "controller_v4.py": {
+   "path": "diagnostics/long_range_dual_nav_v3/controller_v4.py",
+   "sha256": "30c8d9c64a5ad84e082dc4bae3eabfe163b1b48e432f8dd101a4c8c7dd2cd344",
+   "bytes": 52055
+  },
+  "controller_mp.py": {
+   "path": "diagnostics/multi_path_long_range_validation_v1/controller_mp.py",
+   "sha256": "43dc6c00f90be58ce3574fc4885245c8ca016b1f0e1f8a9a388f5736fd6cd8bf",
+   "bytes": 11000
+  },
+  "branch_entry.py": {
+   "path": "diagnostics/multi_path_long_range_validation_v1/branch_entry.py",
+   "sha256": "64595bf2f1d9b74dee3959005480bc476ee3907fcdb7e8c34371cbd00c3a8a15",
+   "bytes": 11674
+  },
+  "controller_practical.py": {
+   "path": "diagnostics/practical_long_range_navigation_v1/controller_practical.py",
+   "sha256": "3fde56c220795e8ae5e0fb7f3bdfcf2010a396a09698a9dd4fc3d14b8817b41c",
+   "bytes": 23550
+  },
+  "controller_v3.py": {
+   "path": "diagnostics/practical_long_range_navigation_v3/controller_v3.py",
+   "sha256": "4e0a2dcdcb75559f23f85ec013bb8ac580d023d57384b997a0ac730172d01ebe",
+   "bytes": 44238
+  },
+  "controller_unified.py": {
+   "path": "diagnostics/unified_long_range_navigation_v1/controller_unified.py",
+   "sha256": "880d49d2b16bade46c3ca7a7211256772d0da73cac7fee67d1ca03e6575d42c2",
+   "bytes": 46809
+  }
+ },
+ "controller_unified_sha256": "880d49d2b16bade46c3ca7a7211256772d0da73cac7fee67d1ca03e6575d42c2",
+ "policy_hash": "3498c7cad54b2588d03ed6159f9be3cd5a38d9b7059387fcc64921f24947648f",
+ "policy_payload": {
+  "chain": {
+   "controller_v4.py": "30c8d9c64a5ad84e082dc4bae3eabfe163b1b48e432f8dd101a4c8c7dd2cd344",
+   "controller_mp.py": "43dc6c00f90be58ce3574fc4885245c8ca016b1f0e1f8a9a388f5736fd6cd8bf",
+   "branch_entry.py": "64595bf2f1d9b74dee3959005480bc476ee3907fcdb7e8c34371cbd00c3a8a15",
+   "controller_practical.py": "3fde56c220795e8ae5e0fb7f3bdfcf2010a396a09698a9dd4fc3d14b8817b41c",
+   "controller_v3.py": "4e0a2dcdcb75559f23f85ec013bb8ac580d023d57384b997a0ac730172d01ebe",
+   "controller_unified.py": "880d49d2b16bade46c3ca7a7211256772d0da73cac7fee67d1ca03e6575d42c2"
+  },
+  "controller_params": {
+   "actuator": "wire",
+   "cath_exposure_mm": 3.0
+  },
+  "controller_effective": {
+   "recovery": {
+    "sib_enter_depth_mm": 0.5,
+    "sib_exit_depth_mm": 0.55,
+    "release_depth": 0.55,
+    "release_steps": 8,
+    "release_v": -2.5,
+    "deep_retract_steps": 40,
+    "deep_retract_v": -3.0,
+    "release_retreat_mm": 0.55,
+    "keep_expo_mm": 3.2,
+    "max_cum_retract_mm": 45.0,
+    "max_cum_roll_rad": 32.0,
+    "max_cum_recovery_steps": 260,
+    "roll_omega": 2.5,
+    "roll_rad": 1.31,
+    "roll_max": 6,
+    "push_v": 1.0,
+    "push_steps": 5,
+    "probe_steps": 3,
+    "approach2_v": 2.0,
+    "approach2_v_near": 0.7,
+    "approach2_steps": 24,
+    "reapproach_max": 6,
+    "enter_v": 0.55,
+    "enter_dither_w": 0.3,
+    "enter_dither_every": 2,
+    "enter_depth": 2.0,
+    "enter_steps": 3,
+    "enter_budget": 40,
+    "eval_tol_mm": 0.1,
+    "cfm_tol_mm": 0.0,
+    "pre_enter_depth": 0.0,
+    "jam_win": 4,
+    "jam_feed_mm": 0.22,
+    "jam_gain_mm": 0.1,
+    "jam_depth_mm": 0.15,
+    "jam_min_depth": 0.45,
+    "align_hold_err_rad": 1.0,
+    "align_hold_mm": 2.5,
+    "align_hold_max_steps": 6,
+    "roll_sup_window": 3,
+    "roll_sup_min_gain_rad": 0.02,
+    "roll_flip_max": 2
+   },
+   "j2": {
+    "names": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "jam_pre_mm": 0.0,
+    "eval_tol_mm": 0.1,
+    "cfm_tol_mm": 0.0,
+    "require_sustained": false,
+    "entry_sustained_mm": 0.3,
+    "entry_lead_mm": 0.15,
+    "release_require_all_outlets": false,
+    "release_half_roll_on_partial": false,
+    "enter_timeout_push": false,
+    "enter_budget_refresh": 0,
+    "deep_enter_depth": 0.0,
+    "deep_enter_lead_mm": 0.3,
+    "deep_enter_align_deg": 45.0,
+    "plan": "phase",
+    "handover": "jam",
+    "act_s": 77.4,
+    "pre_enter_depth": 0.0,
+    "jam_win": 4,
+    "jam_feed_mm": 0.22,
+    "jam_gain_mm": 0.1,
+    "jam_depth_mm": 0.15,
+    "jam_min_depth": 0.45,
+    "release_v": -2.5,
+    "release_depth": 0.55,
+    "release_retreat_mm": 0.55,
+    "release_steps": 8,
+    "keep_expo": 3.2,
+    "roll_omega": 2.5,
+    "roll_rad": 1.31,
+    "roll_max": 6,
+    "push_v": 1.0,
+    "push_steps": 5,
+    "probe_steps": 3,
+    "dither_w": 0.0,
+    "enter_v": 0.55,
+    "enter_dither_w": 0.3,
+    "enter_dither_every": 2,
+    "enter_depth": 2.0,
+    "enter_steps": 3,
+    "enter_budget": 24,
+    "expo_target": 2.5,
+    "long_expo": 6.0,
+    "cath_retract_v": -1.8,
+    "cath_retract_steps": 12,
+    "max_steps": 132,
+    "deep_retry_steps": 26
+   }
+  }
+ },
+ "task_hash": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "implementation_sources": {
+  "config/device_profile.json": "085b2bbe51fefd46638b1d062b415398b67a337341425f8fd68c0b96f226d789",
+  "repositories/stEVE_bench/eve_bench/device_profile.py": "898ad9799700a57740a0a385526f39691dba1d099694594457d2e291224ed8b9",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/scene.py": "d6dac38878f8a84031cc9f9c0ee72ac4b64dd5594d11f7e6e15f637237334cc1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/sofabeamadapter_v33.py": "103fda903b3a5cc0f084bc2a535b246cff94058dcac6931432b2a1d58741d435",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/instrument_kinematics.py": "b70c620efd8fb396ff01a672061258caf814d5c5e7ff05e97a124827636fcb40",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v2.py": "8e5e0229e6ac1e161e7557c9a09a8e88a5fe387507267a3b4099f8f25758f1c1",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v3.py": "1b9e87e7d80d56aded9f0575a8517b985f856d95eb92b499fbc9936c97062b1f",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/vessel_safety_v4.py": "175631da29e32ffec4430c2f9e5c748c06a4a1b9b224aa6f3088a5579db85d44",
+  "diagnostics/brain_first_bifurcation_navigation/candidate_env/reference_path.py": "80262cb0343ab38a994405e9e69ac44ebe6923f71eafff9a40b0b6c76ced3299"
+ },
+ "plugins": {
+  "sofa_root": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux",
+  "sofa_version": "23.06.00",
+  "sofa_root_exists": true,
+  "beamadapter_lib": "/data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so",
+  "beamadapter_lib_exists": true,
+  "diagnostic_plugin": "/data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so",
+  "diagnostic_plugin_exists": true,
+  "beamadapter_lib_sha256": "8fd88f1b86b5a430c53ef50954a97889bc1de79a35cd2237ee9cbda18c9f7b4e",
+  "diagnostic_plugin_sha256": "5478ae5bf0b31ea068b149a2ba5efb7818979f04ce0aa25998b4b56c36187573"
+ },
+ "fingerprints": {
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ },
+ "written_at": "2026-12-07T19:11:06+0800"
+}

@@ -1,0 +1,31 @@
+{
+ "checks": [
+  {
+   "id": "P01",
+   "name": "成功轨迹（D2 404 步）不回撤升级、不退出失败、能认证进入",
+   "status": "PASS",
+   "detail": "n=405 stop=None release=1 deep=0 unverified=0 j2_success=1 err=None"
+  },
+  {
+   "id": "P02",
+   "name": "成功轨迹中目标支内状态不升级深回撤",
+   "status": "PASS",
+   "detail": "target_closer_steps=282 bad=[]"
+  },
+  {
+   "id": "P03",
+   "name": "失败轨迹（full2 332 步）给出明确 J2 停止原因",
+   "status": "PASS",
+   "detail": "n=242 stop=j2_exit_unverified:J2 err=None"
+  },
+  {
+   "id": "P04",
+   "name": "静态检查无未定义名字",
+   "status": "PASS",
+   "detail": "[]"
+  }
+ ],
+ "schema": "unified_replay_regression_v1",
+ "n_pass": 4,
+ "n_fail": 0
+}

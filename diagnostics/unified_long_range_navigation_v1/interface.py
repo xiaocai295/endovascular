@@ -5,7 +5,12 @@
 - 禁止直接写 DOF、尖端坐标或血管网格。
 
 终止语义统一为：
-PASS / FAIL / SAFETY_STOP / SIMULATION_ERROR / CANCELLED / LIMIT。
+PASS / FAIL / SAFETY_STOP / SIMULATION_ERROR / CANCELLED / LIMIT / INCOMPLETE。
+
+控制周期唯一来源：`N_SUBSTEPS × DT_SIMULATION = 44 × 0.003 = 0.132 s`。
+历史上本文件写成 `1/7.5 = 0.1333…`，虽然 `int(duration/dt)` 仍截断为 44 个子步、
+物理行为等同 0.132 s，但与控制器 `step_dt=0.132` 的记账口径不一致。
+v2 起固定为 0.132，并由 runner 校验 `DURATION == step_dt == n_substeps × dt`。
 """
 from __future__ import annotations
 
@@ -13,7 +18,9 @@ from typing import Any, Dict
 
 import numpy as np
 
-DURATION = 1.0 / 7.5
+DT_SIMULATION = 0.003
+N_SUBSTEPS = 44
+DURATION = N_SUBSTEPS * DT_SIMULATION
 TASK_SCHEMA = "multi_path_long_range_task_v1"
 
 ACTION_LAYOUT = ("v_w", "omega_w", "v_c", "omega_c")
@@ -49,14 +56,19 @@ def classify_stop(reason: Any, arrived: bool = False,
     r = "" if reason is None else str(reason)
     if arrived and r == "goal_reached":
         return "PASS"
+    if r.startswith("exception"):
+        return "INCOMPLETE"
     if safety_stopped or r.startswith("safety"):
         return "SAFETY_STOP"
     if simulation_error or r.startswith("simulation"):
         return "SIMULATION_ERROR"
-    if r in ("interrupted", "sigint", "sigterm", "user_stop"):
+    if r in ("interrupted", "sigint", "sigterm", "sigquit", "user_stop",
+             "stop_file"):
         return "CANCELLED"
-    if r in ("max_nav_steps", "max_wall_min", "no_net_progress",
-             "incomplete_steps", "timeout"):
+    if r in ("max_nav_steps", "max_wall_min", "wall_budget", "no_net_progress",
+             "incomplete_steps", "timeout") \
+            or r.startswith(("step_timeout", "rss_limit", "thread_limit",
+                             "mem_available_low", "disk_low")):
         return "LIMIT"
     return "FAIL"
 

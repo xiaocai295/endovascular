@@ -1,0 +1,2535 @@
+{
+ "schema": "action_capability_v2",
+ "task_id": "A_branch_137",
+ "seed": 0,
+ "config_summary": {
+  "schema": "research_backend_v1",
+  "device_profile": "simplified_research_v1",
+  "device_variant": "wire_tip_b_v1",
+  "physics_profile": "simplified_sphere_line_v1",
+  "collision_model": "sphere_line",
+  "contact_distance_mm": 0.02,
+  "dt_simulation_s": 0.003,
+  "safety_backend": "VesselSafetyV4",
+  "safety_tol_mm": 0.02,
+  "n_substeps": 44,
+  "duration_effective_s": 0.132,
+  "controller_step_dt_s": 0.132,
+  "safety_step_mm": 0.02,
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302",
+  "run_config_hash": "bd0488843468e63c62bb6d1df790f0a83de90616c0906e9dbd3275d3b4100d97"
+ },
+ "fingerprints": {
+  "config_hash": "ae197576a0c28cf6a15957800ecf934cd9c250d383214ac5f3f75891b3c1428b",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "implementation_hash": "b9c20d55bb5a37730cf153ca59739072d5d5e61edbe61ca442b5b9d52445c302"
+ },
+ "control_dt": 0.132,
+ "prefix_steps": 47,
+ "status": "ok",
+ "stop_reason": "script_completed",
+ "total_s": 3419.1,
+ "n_control_steps": 68,
+ "n_substeps": 2992,
+ "segments": [
+  {
+   "name": "historical_prefix",
+   "n_steps": 47,
+   "final_arc_mm": [
+    37.26062102312745,
+    30.683257016326177
+   ],
+   "final_exposure_material_mm": 8.799150280608671,
+   "all_substeps_44": true,
+   "all_safe": true
+  },
+  {
+   "segment": "zero_hold",
+   "command": {
+    "v_w": 0.0,
+    "w_w": 0.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 2,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": 0.0,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    1.3160275310355403,
+    0.4587520412116371
+   ],
+   "arc_delta_mm": [
+    1.0530585995296917,
+    0.4323221472819192
+   ],
+   "lateral_after_mm": [
+    1.6205050551540485,
+    0.49642746042021896
+   ],
+   "exposure_material_after_mm": 8.799150280608671,
+   "min_gap_mm": 0.018020495481409937,
+   "n_substeps": 88,
+   "checks": {
+    "substeps": true,
+    "n_substeps": 88
+   },
+   "reasons": [],
+   "classification": "zero_action_hold",
+   "tip_direction": {},
+   "status": "ok"
+  },
+  {
+   "segment": "wire_retract",
+   "command": {
+    "v_w": -2.0,
+    "w_w": 0.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 3,
+   "expected": {
+    "v_w": -0.792,
+    "v_c": 0.0,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    -0.79200000000003,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.8916474696378511,
+    0.5943330911607159
+   ],
+   "arc_delta_mm": [
+    1.086200309164532,
+    0.6651674005435773
+   ],
+   "lateral_after_mm": [
+    1.5518786846986317,
+    0.4922078450734694
+   ],
+   "exposure_material_after_mm": 8.007150280608641,
+   "min_gap_mm": 0.020028583618679374,
+   "n_substeps": 132,
+   "checks": {
+    "v_w_material": true,
+    "v_w_material_sign": true,
+    "v_w_tip_moved": true,
+    "v_w_tip_direction": false,
+    "substeps": true,
+    "n_substeps": 132
+   },
+   "reasons": [
+    "v_w:tip_wrong_direction"
+   ],
+   "classification": "tip_wrong_direction",
+   "tip_direction": {
+    "v_w": {
+     "signed_tip_mm": 0.8916474696378511,
+     "expected_mm": -0.792,
+     "blocked": false,
+     "wrong_direction": true
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "segment": "hold_after_wire",
+   "command": {
+    "v_w": 0.0,
+    "w_w": 0.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 1,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": 0.0,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.06305082786771427,
+    0.06648932895960653
+   ],
+   "arc_delta_mm": [
+    0.06364679273144702,
+    0.09297482610825725
+   ],
+   "lateral_after_mm": [
+    1.539187503575947,
+    0.5216686879015874
+   ],
+   "exposure_material_after_mm": 8.007150280608641,
+   "min_gap_mm": 0.02000204855774429,
+   "n_substeps": 44,
+   "checks": {
+    "substeps": true,
+    "n_substeps": 44
+   },
+   "reasons": [],
+   "classification": "zero_action_hold",
+   "tip_direction": {},
+   "status": "ok"
+  },
+  {
+   "segment": "cath_retract",
+   "command": {
+    "v_w": 0.0,
+    "w_w": 0.0,
+    "v_c": -3.0,
+    "w_c": 0.0
+   },
+   "n_steps": 3,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": -1.1880000000000002,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    -1.188000000000045
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.34399114071624753,
+    -0.42225060742566217
+   ],
+   "arc_delta_mm": [
+    0.29424256557311423,
+    -0.6457074576821853
+   ],
+   "lateral_after_mm": [
+    1.5169160263411638,
+    0.866543113328058
+   ],
+   "exposure_material_after_mm": 9.195150280608686,
+   "min_gap_mm": 0.019582272000259457,
+   "n_substeps": 132,
+   "checks": {
+    "v_c_material": true,
+    "v_c_material_sign": true,
+    "v_c_tip_moved": true,
+    "v_c_tip_direction": true,
+    "substeps": true,
+    "n_substeps": 132
+   },
+   "reasons": [],
+   "classification": "response_ok",
+   "tip_direction": {
+    "v_c": {
+     "signed_tip_mm": -0.42225060742566217,
+     "expected_mm": -1.1880000000000002,
+     "blocked": false,
+     "wrong_direction": false
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "segment": "hold_after_cath",
+   "command": {
+    "v_w": 0.0,
+    "w_w": 0.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 1,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": 0.0,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.15317677725623455,
+    -0.19490364264458182
+   ],
+   "arc_delta_mm": [
+    0.145406231702637,
+    -0.15817465408914444
+   ],
+   "lateral_after_mm": [
+    1.5125424196411894,
+    1.0142084091170636
+   ],
+   "exposure_material_after_mm": 9.195150280608686,
+   "min_gap_mm": 0.018912008308672207,
+   "n_substeps": 44,
+   "checks": {
+    "substeps": true,
+    "n_substeps": 44
+   },
+   "reasons": [],
+   "classification": "zero_action_hold",
+   "tip_direction": {},
+   "status": "ok"
+  },
+  {
+   "segment": "both_retract",
+   "command": {
+    "v_w": -2.0,
+    "w_w": 0.0,
+    "v_c": -3.0,
+    "w_c": 0.0
+   },
+   "n_steps": 3,
+   "expected": {
+    "v_w": -0.792,
+    "v_c": -1.1880000000000002,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    -0.79200000000003,
+    -1.188000000000045
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    -0.20076851470075827,
+    -0.8679205707573362
+   ],
+   "arc_delta_mm": [
+    -0.1937197501895227,
+    -1.1924483087152211
+   ],
+   "lateral_after_mm": [
+    1.5308870791519447,
+    1.4399592702233937
+   ],
+   "exposure_material_after_mm": 9.591150280608701,
+   "min_gap_mm": 0.013853659320463702,
+   "n_substeps": 132,
+   "checks": {
+    "v_w_material": true,
+    "v_w_material_sign": true,
+    "v_c_material": true,
+    "v_c_material_sign": true,
+    "v_w_tip_moved": true,
+    "v_w_tip_direction": true,
+    "v_c_tip_moved": true,
+    "v_c_tip_direction": true,
+    "substeps": true,
+    "n_substeps": 132
+   },
+   "reasons": [],
+   "classification": "response_ok",
+   "tip_direction": {
+    "v_w": {
+     "signed_tip_mm": -0.20076851470075827,
+     "expected_mm": -0.792,
+     "blocked": false,
+     "wrong_direction": false
+    },
+    "v_c": {
+     "signed_tip_mm": -0.8679205707573362,
+     "expected_mm": -1.1880000000000002,
+     "blocked": false,
+     "wrong_direction": false
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "segment": "hold_after_both",
+   "command": {
+    "v_w": 0.0,
+    "w_w": 0.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 1,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": 0.0,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    -0.14952285654610192,
+    -0.18199105911388583
+   ],
+   "arc_delta_mm": [
+    -0.12076927366300083,
+    -0.16523077729056013
+   ],
+   "lateral_after_mm": [
+    1.5257866252083934,
+    1.4561609888328453
+   ],
+   "exposure_material_after_mm": 9.591150280608701,
+   "min_gap_mm": 0.018498538413891097,
+   "n_substeps": 44,
+   "checks": {
+    "substeps": true,
+    "n_substeps": 44
+   },
+   "reasons": [],
+   "classification": "zero_action_hold",
+   "tip_direction": {},
+   "status": "ok"
+  },
+  {
+   "segment": "wire_repush",
+   "command": {
+    "v_w": 2.0,
+    "w_w": 0.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 3,
+   "expected": {
+    "v_w": 0.792,
+    "v_c": 0.0,
+    "w_w": 0.0,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.79200000000003,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.0,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.09673872651971,
+    -0.2619867556006864
+   ],
+   "arc_delta_mm": [
+    0.08358974988028223,
+    -0.24527992504119212
+   ],
+   "lateral_after_mm": [
+    1.5342230920654727,
+    1.4871376049172536
+   ],
+   "exposure_material_after_mm": 10.383150280608731,
+   "min_gap_mm": 0.018223239833872154,
+   "n_substeps": 132,
+   "checks": {
+    "v_w_material": true,
+    "v_w_material_sign": true,
+    "v_w_tip_moved": true,
+    "v_w_tip_direction": true,
+    "substeps": true,
+    "n_substeps": 132
+   },
+   "reasons": [],
+   "classification": "response_ok",
+   "tip_direction": {
+    "v_w": {
+     "signed_tip_mm": 0.09673872651971,
+     "expected_mm": 0.792,
+     "blocked": false,
+     "wrong_direction": false
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "segment": "roll_pos",
+   "command": {
+    "v_w": 0.0,
+    "w_w": 2.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 2,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": 0.0,
+    "w_w": 0.528,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    0.52800000000002,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.25464900209816055,
+    -0.04792865764379358
+   ],
+   "arc_delta_mm": [
+    0.23470845992971334,
+    -0.06427064383683856
+   ],
+   "lateral_after_mm": [
+    1.526398567407269,
+    1.4801957793528897
+   ],
+   "exposure_material_after_mm": 10.383150280608731,
+   "min_gap_mm": 0.019433326312457005,
+   "n_substeps": 88,
+   "checks": {
+    "w_w_rotation": true,
+    "w_w_rotation_sign": true,
+    "substeps": true,
+    "n_substeps": 88
+   },
+   "reasons": [],
+   "classification": "response_ok",
+   "tip_direction": {},
+   "status": "ok"
+  },
+  {
+   "segment": "roll_neg",
+   "command": {
+    "v_w": 0.0,
+    "w_w": -2.0,
+    "v_c": 0.0,
+    "w_c": 0.0
+   },
+   "n_steps": 2,
+   "expected": {
+    "v_w": 0.0,
+    "v_c": 0.0,
+    "w_w": -0.528,
+    "w_c": 0.0
+   },
+   "material_delta_mm": [
+    0.0,
+    0.0
+   ],
+   "rotation_delta_rad": [
+    -0.52800000000002,
+    0.0
+   ],
+   "tip_tangential_mm": [
+    0.11286496720196683,
+    0.015717204313630186
+   ],
+   "arc_delta_mm": [
+    0.12325468271795614,
+    0.015749479067530103
+   ],
+   "lateral_after_mm": [
+    1.5265350209482218,
+    1.4758837839246262
+   ],
+   "exposure_material_after_mm": 10.383150280608731,
+   "min_gap_mm": 0.017398452174524487,
+   "n_substeps": 88,
+   "checks": {
+    "w_w_rotation": true,
+    "w_w_rotation_sign": true,
+    "substeps": true,
+    "n_substeps": 88
+   },
+   "reasons": [],
+   "classification": "response_ok",
+   "tip_direction": {},
+   "status": "ok"
+  }
+ ],
+ "rows": [
+  {
+   "segment": "zero_hold",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 38.142399999999675,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.60987805879742,
+       102.41631742482868,
+       18.483034381322998
+      ],
+      "tip_tangent": [
+       0.5066165485895598,
+       -0.8567478451672961,
+       0.09655466066636573
+      ],
+      "beam": 26,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.799150280608671,
+      "tip_spatial_distance_mm": 7.313943516357316
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 29.343249719391004,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       72.7317084374325,
+       100.52529686533605,
+       13.372136989549823
+      ],
+      "tip_tangent": [
+       0.5874621528824189,
+       0.7838355936723311,
+       -0.20122122408706683
+      ],
+      "beam": 19,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.7559135291206971,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.799150280608671,
+      "tip_spatial_distance_mm": 7.313943516357316
+     }
+    ],
+    "xtips_mm": [
+     38.142399999999675,
+     29.343249719391004
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.60987805879742,
+      102.41631742482868,
+      18.483034381322998
+     ],
+     [
+      72.7317084374325,
+      100.52529686533605,
+      13.372136989549823
+     ]
+    ],
+    "arc_mm": [
+     37.893958808632476,
+     30.960500441963458
+    ],
+    "lateral_mm": [
+     1.6279559492289204,
+     0.5755927788246545
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.010438662764367612,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "zero_hold",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 38.142399999999675,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.58973417512107,
+       102.6498666471959,
+       18.96716525209748
+      ],
+      "tip_tangent": [
+       0.6732390175960501,
+       -0.7359578843375089,
+       0.07152074991052024
+      ],
+      "beam": 26,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.799150280608671,
+      "tip_spatial_distance_mm": 7.544153133786837
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 29.343249719391004,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       72.93538122751056,
+       100.46991455260097,
+       13.444570390045195
+      ],
+      "tip_tangent": [
+       0.5015244742444235,
+       0.859716010228099,
+       -0.0967552762971289
+      ],
+      "beam": 19,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.7559135291206971,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.799150280608671,
+      "tip_spatial_distance_mm": 7.544153133786837
+     }
+    ],
+    "xtips_mm": [
+     38.142399999999675,
+     29.343249719391004
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.58973417512107,
+      102.6498666471959,
+      18.96716525209748
+     ],
+     [
+      72.93538122751056,
+      100.46991455260097,
+      13.444570390045195
+     ]
+    ],
+    "arc_mm": [
+     38.31367962265714,
+     31.115579163608096
+    ],
+    "lateral_mm": [
+     1.6205050551540485,
+     0.49642746042021896
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.018020495481409937,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "wire_retract",
+   "action": [
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.878399999999665,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.47452841521911,
+       102.97331008973165,
+       19.40619069964692
+      ],
+      "tip_tangent": [
+       0.8298517818403528,
+       -0.5538803065982587,
+       0.06754721414692287
+      ],
+      "beam": 26,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.535150280608661,
+      "tip_spatial_distance_mm": 7.701708431933909
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 29.343249719391004,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       73.15516269411896,
+       100.44965934875148,
+       13.550374832028043
+      ],
+      "tip_tangent": [
+       0.4455821722997092,
+       0.8947524205481636,
+       0.02957420585365887
+      ],
+      "beam": 19,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.019913529120707,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.535150280608661,
+      "tip_spatial_distance_mm": 7.701708431933909
+     }
+    ],
+    "xtips_mm": [
+     37.878399999999665,
+     29.343249719391004
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.47452841521911,
+      102.97331008973165,
+      19.40619069964692
+     ],
+     [
+      73.15516269411896,
+      100.44965934875148,
+      13.550374832028043
+     ]
+    ],
+    "arc_mm": [
+     38.860101333263835,
+     31.307217138510723
+    ],
+    "lateral_mm": [
+     1.6080878475482059,
+     0.4753615420176622
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.018021184356931286,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "wire_retract",
+   "action": [
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.614399999999655,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.32010002026162,
+       103.22702012754127,
+       19.69266929942019
+      ],
+      "tip_tangent": [
+       0.9364064839252239,
+       -0.3471344470908305,
+       0.0513865012016084
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.271150280608651,
+      "tip_spatial_distance_mm": 7.728749758649933
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 29.343249719391004,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       73.30573716379354,
+       100.51771751912705,
+       13.669535309172195
+      ],
+      "tip_tangent": [
+       0.4028104804001708,
+       0.9021819061907054,
+       0.15430983449504643
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.283913529120717,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.271150280608651,
+      "tip_spatial_distance_mm": 7.728749758649933
+     }
+    ],
+    "xtips_mm": [
+     37.614399999999655,
+     29.343249719391004
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.32010002026162,
+      103.22702012754127,
+      19.69266929942019
+     ],
+     [
+      73.30573716379354,
+      100.51771751912705,
+      13.669535309172195
+     ]
+    ],
+    "arc_mm": [
+     39.22919158996462,
+     31.54414196083795
+    ],
+    "lateral_mm": [
+     1.5764038692471483,
+     0.5008054478821385
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.017729441273066415,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "wire_retract",
+   "action": [
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.14587422221545,
+       103.417278048171,
+       19.842284626979875
+      ],
+      "tip_tangent": [
+       0.98831979868099,
+       -0.1471782545552378,
+       0.03952893777020946
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.007150280608641,
+      "tip_spatial_distance_mm": 7.661689561231632
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 29.343249719391004,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       73.44448189421536,
+       100.578923334901,
+       13.764050978248873
+      ],
+      "tip_tangent": [
+       0.36731504441449464,
+       0.8940308559846324,
+       0.2564926640162705
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.547913529120727,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.007150280608641,
+      "tip_spatial_distance_mm": 7.661689561231632
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     29.343249719391004
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.14587422221545,
+      103.417278048171,
+      19.842284626979875
+     ],
+     [
+      73.44448189421536,
+      100.578923334901,
+      13.764050978248873
+     ]
+    ],
+    "arc_mm": [
+     39.39987993182167,
+     31.780746564151674
+    ],
+    "lateral_mm": [
+     1.5518786846986317,
+     0.4922078450734694
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.020028583618679374,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "hold_after_wire",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.01940276136018,
+       103.51391609387517,
+       19.88436876989682
+      ],
+      "tip_tangent": [
+       0.9998380218369426,
+       0.004581653225481034,
+       0.017405129787250617
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.007150280608641,
+      "tip_spatial_distance_mm": 7.594172980364654
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 29.343249719391004,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       73.45729671615776,
+       100.63630384836496,
+       13.826133751104416
+      ],
+      "tip_tangent": [
+       0.3535989908746534,
+       0.8761971934287631,
+       0.3274847048031183
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.547913529120727,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.007150280608641,
+      "tip_spatial_distance_mm": 7.594172980364654
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     29.343249719391004
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.01940276136018,
+      103.51391609387517,
+      19.88436876989682
+     ],
+     [
+      73.45729671615776,
+      100.63630384836496,
+      13.826133751104416
+     ]
+    ],
+    "arc_mm": [
+     39.46352672455312,
+     31.87372139025993
+    ],
+    "lateral_mm": [
+     1.539187503575947,
+     0.5216686879015874
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.02000204855774429,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "cath_retract",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.92193555193475,
+       103.58763243138631,
+       19.948538772656462
+      ],
+      "tip_tangent": [
+       0.9934569647730173,
+       0.11420707978552017,
+       -4.550657011600735e-05
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.403150280608656,
+      "tip_spatial_distance_mm": 7.672713295731009
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 28.94724971939099,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       73.37420069438491,
+       100.59022965296886,
+       13.841192107946119
+      ],
+      "tip_tangent": [
+       0.3539355305367987,
+       0.863244737482443,
+       0.3599141056314727
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.151913529120712,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.403150280608656,
+      "tip_spatial_distance_mm": 7.672713295731009
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     28.94724971939099
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.92193555193475,
+      103.58763243138631,
+      19.948538772656462
+     ],
+     [
+      73.37420069438491,
+      100.59022965296886,
+      13.841192107946119
+     ]
+    ],
+    "arc_mm": [
+     39.52528413347742,
+     31.781710652367735
+    ],
+    "lateral_mm": [
+     1.5317084650136645,
+     0.592668033228474
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.017993646007777517,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "cath_retract",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.89983189420752,
+       103.61967520105657,
+       20.05669813981434
+      ],
+      "tip_tangent": [
+       0.9833568914888031,
+       0.17928835162060763,
+       -0.029409368144245197
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 8.799150280608671,
+      "tip_spatial_distance_mm": 7.891861656118814
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 28.551249719390974,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       73.17620464372483,
+       100.46837823293293,
+       13.853037291776635
+      ],
+      "tip_tangent": [
+       0.35932368213622456,
+       0.858520104280167,
+       0.36582744839997544
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.7559135291206971,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -8.799150280608671,
+      "tip_spatial_distance_mm": 7.891861656118814
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     28.551249719390974
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.89983189420752,
+      103.61967520105657,
+      20.05669813981434
+     ],
+     [
+      73.17620464372483,
+      100.46837823293293,
+      13.853037291776635
+     ]
+    ],
+    "arc_mm": [
+     39.61957191896331,
+     31.491231711019264
+    ],
+    "lateral_mm": [
+     1.5225564704599073,
+     0.7289621452321061
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.015207506749482458,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "cath_retract",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.92924153907036,
+       103.63520010273174,
+       20.209992519247628
+      ],
+      "tip_tangent": [
+       0.9726725743260394,
+       0.2259287278768581,
+       -0.05351890389292581
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.195150280608686,
+      "tip_spatial_distance_mm": 8.203866881897312
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 28.15524971939096,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       72.90827949288072,
+       100.3589274254341,
+       13.85378819724956
+      ],
+      "tip_tangent": [
+       0.37331958486008393,
+       0.8525586269020538,
+       0.36575439198289766
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.3599135291206821,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.195150280608686,
+      "tip_spatial_distance_mm": 8.203866881897312
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     28.15524971939096
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.92924153907036,
+      103.63520010273174,
+      20.209992519247628
+     ],
+     [
+      72.90827949288072,
+      100.3589274254341,
+      13.85378819724956
+     ]
+    ],
+    "arc_mm": [
+     39.757769290126234,
+     31.228013932577745
+    ],
+    "lateral_mm": [
+     1.5169160263411638,
+     0.866543113328058
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.019582272000259457,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "hold_after_cath",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.93903363196662,
+       103.66154441220202,
+       20.360947543201963
+      ],
+      "tip_tangent": [
+       0.9659084777789265,
+       0.25032089308110106,
+       -0.06603228787401821
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.195150280608686,
+      "tip_spatial_distance_mm": 8.457036693569169
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 28.15524971939096,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       72.69629627378066,
+       100.24884107739392,
+       13.889927121783236
+      ],
+      "tip_tangent": [
+       0.3887767599756752,
+       0.8464719082338599,
+       0.3637828191019255
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.3599135291206821,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.195150280608686,
+      "tip_spatial_distance_mm": 8.457036693569169
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     28.15524971939096
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.93903363196662,
+      103.66154441220202,
+      20.360947543201963
+     ],
+     [
+      72.69629627378066,
+      100.24884107739392,
+      13.889927121783236
+     ]
+    ],
+    "arc_mm": [
+     39.90317552182887,
+     31.0698392784886
+    ],
+    "lateral_mm": [
+     1.5125424196411894,
+     1.0142084091170636
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.018912008308672207,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "both_retract",
+   "action": [
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.086399999999635,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.00367539425055,
+       103.63179611555974,
+       20.40455157026241
+      ],
+      "tip_tangent": [
+       0.9600820374419233,
+       0.26459744372033384,
+       -0.09072306298858022
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.327150280608691,
+      "tip_spatial_distance_mm": 8.629962961616615
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 27.759249719390944,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       72.49348637271028,
+       100.15521909851721,
+       13.920118830737394
+      ],
+      "tip_tangent": [
+       0.40362911288556697,
+       0.8386063412360375,
+       0.36581818389729753
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.22791352912067708,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.327150280608691,
+      "tip_spatial_distance_mm": 8.629962961616615
+     }
+    ],
+    "xtips_mm": [
+     37.086399999999635,
+     27.759249719390944
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.00367539425055,
+      103.63179611555974,
+      20.40455157026241
+     ],
+     [
+      72.49348637271028,
+      100.15521909851721,
+      13.920118830737394
+     ]
+    ],
+    "arc_mm": [
+     39.94049196095962,
+     30.932925737856312
+    ],
+    "lateral_mm": [
+     1.5141122381735375,
+     1.1573775145375735
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.01952144391363081,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "both_retract",
+   "action": [
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 36.822399999999625,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.92344859739745,
+       103.6695636834973,
+       20.358333139067568
+      ],
+      "tip_tangent": [
+       0.9555891557363759,
+       0.2766294199812274,
+       -0.10161461233449634
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.459150280608696,
+      "tip_spatial_distance_mm": 8.781119354773612
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 27.36324971939093,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       72.30553171664455,
+       99.9075059309559,
+       13.906215481136933
+      ],
+      "tip_tangent": [
+       0.41129619613966895,
+       0.8426389982825415,
+       0.3475556899468541
+      ],
+      "beam": 18,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.09591352912067208,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.459150280608696,
+      "tip_spatial_distance_mm": 8.781119354773612
+     }
+    ],
+    "xtips_mm": [
+     36.822399999999625,
+     27.36324971939093
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.92344859739745,
+      103.6695636834973,
+      20.358333139067568
+     ],
+     [
+      72.30553171664455,
+      99.9075059309559,
+      13.906215481136933
+     ]
+    ],
+    "arc_mm": [
+     39.90206114237017,
+     30.74908920279798
+    ],
+    "lateral_mm": [
+     1.5117848135684377,
+     1.3016191979355614
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.019653237286924558,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "both_retract",
+   "action": [
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 36.558399999999615,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.07728345267806,
+       103.54183054859455,
+       20.179614396819684
+      ],
+      "tip_tangent": [
+       0.9529426916098334,
+       0.2679488829248904,
+       -0.1417872443018397
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.591150280608701,
+      "tip_spatial_distance_mm": 9.059771874457269
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.95321022474471,
+       99.60170396996614,
+       13.831485340446488
+      ],
+      "tip_tangent": [
+       0.48553572698674086,
+       0.8251047535267544,
+       0.2888896043941544
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.623598878779358,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.591150280608701,
+      "tip_spatial_distance_mm": 9.059771874457269
+     }
+    ],
+    "xtips_mm": [
+     36.558399999999615,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.07728345267806,
+      103.54183054859455,
+      20.179614396819684
+     ],
+     [
+      71.95321022474471,
+      99.60170396996614,
+      13.831485340446488
+     ]
+    ],
+    "arc_mm": [
+     39.70945577163935,
+     29.87739096977338
+    ],
+    "lateral_mm": [
+     1.5308870791519447,
+     1.4399592702233937
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.013853659320463702,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "hold_after_both",
+   "action": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 36.558399999999615,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.94253119682043,
+       103.58740479669925,
+       20.01857389949063
+      ],
+      "tip_tangent": [
+       0.9565896533579636,
+       0.2568073625676009,
+       -0.13779046998818067
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.591150280608701,
+      "tip_spatial_distance_mm": 9.066134951009376
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.82475117643452,
+       99.45639567510446,
+       13.778550321798534
+      ],
+      "tip_tangent": [
+       0.45873048964588137,
+       0.8472843316740506,
+       0.26772298961595986
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.623598878779358,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.591150280608701,
+      "tip_spatial_distance_mm": 9.066134951009376
+     }
+    ],
+    "xtips_mm": [
+     36.558399999999615,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.94253119682043,
+      103.58740479669925,
+      20.01857389949063
+     ],
+     [
+      71.82475117643452,
+      99.45639567510446,
+      13.778550321798534
+     ]
+    ],
+    "arc_mm": [
+     39.58868649797635,
+     29.71216019248282
+    ],
+    "lateral_mm": [
+     1.5257866252083934,
+     1.4561609888328453
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.018498538413891097,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "wire_repush",
+   "action": [
+    [
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 36.822399999999625,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       76.97124602248614,
+       103.56009744090531,
+       19.961874228056146
+      ],
+      "tip_tangent": [
+       0.9648254348225349,
+       0.22528679988320868,
+       -0.13549073074527865
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 9.855150280608711,
+      "tip_spatial_distance_mm": 9.116849788880671
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.72013937316117,
+       99.42102641531183,
+       13.764219826952356
+      ],
+      "tip_tangent": [
+       0.44589464025271713,
+       0.8600482827209595,
+       0.24798169525718713
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.359598878779348,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -9.855150280608711,
+      "tip_spatial_distance_mm": 9.116849788880671
+     }
+    ],
+    "xtips_mm": [
+     36.822399999999625,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      76.97124602248614,
+      103.56009744090531,
+      19.961874228056146
+     ],
+     [
+      71.72013937316117,
+      99.42102641531183,
+      13.764219826952356
+     ]
+    ],
+    "arc_mm": [
+     39.53205024131992,
+     29.616119295037436
+    ],
+    "lateral_mm": [
+     1.5316909882947056,
+     1.4729072402555226
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.019078410845233706,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "wire_repush",
+   "action": [
+    [
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.086399999999635,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.06088841948679,
+       103.51476173094065,
+       20.002652376395694
+      ],
+      "tip_tangent": [
+       0.9740374409089382,
+       0.18510963526191387,
+       -0.13032838002817373
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 10.119150280608721,
+      "tip_spatial_distance_mm": 9.240409863256899
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.62755442533826,
+       99.40476729921325,
+       13.759896420876117
+      ],
+      "tip_tangent": [
+       0.43957524449870927,
+       0.870133233697858,
+       0.22280430884165744
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 1.095598878779338,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -10.119150280608721,
+      "tip_spatial_distance_mm": 9.240409863256899
+     }
+    ],
+    "xtips_mm": [
+     37.086399999999635,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.06088841948679,
+      103.51476173094065,
+      20.002652376395694
+     ],
+     [
+      71.62755442533826,
+      99.40476729921325,
+      13.759896420876117
+     ]
+    ],
+    "arc_mm": [
+     39.561540597509655,
+     29.530699806919685
+    ],
+    "lateral_mm": [
+     1.5372178841863307,
+     1.4916904072068184
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.011384999100686188,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "wire_repush",
+   "action": [
+    [
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.0872946301813,
+       103.52548345428052,
+       20.131150971677158
+      ],
+      "tip_tangent": [
+       0.9810109843683584,
+       0.15890335786116871,
+       -0.11120778484022495
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 10.383150280608731,
+      "tip_spatial_distance_mm": 9.41032742194983
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.5803097390167,
+       99.36747766101992,
+       13.732841240193617
+      ],
+      "tip_tangent": [
+       0.43463274608798824,
+       0.8783352873304427,
+       0.19905149850770518
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.831598878779328,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -10.383150280608731,
+      "tip_spatial_distance_mm": 9.41032742194983
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.0872946301813,
+      103.52548345428052,
+      20.131150971677158
+     ],
+     [
+      71.5803097390167,
+      99.36747766101992,
+      13.732841240193617
+     ]
+    ],
+    "arc_mm": [
+     39.67227624785663,
+     29.466880267441628
+    ],
+    "lateral_mm": [
+     1.5342230920654727,
+     1.4871376049172536
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.018223239833872154,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "roll_pos",
+   "action": [
+    [
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.08690057989944,
+       103.5558632750097,
+       20.274151965875383
+      ],
+      "tip_tangent": [
+       0.972872334227167,
+       0.21292089744788736,
+       -0.09046608605090546
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 10.383150280608731,
+      "tip_spatial_distance_mm": 9.556125529008474
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.5479203129443,
+       99.35091442445105,
+       13.719944317911018
+      ],
+      "tip_tangent": [
+       0.4319701565590246,
+       0.8822963286477205,
+       0.18696248901083168
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.831598878779328,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -10.383150280608731,
+      "tip_spatial_distance_mm": 9.556125529008474
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.7181483150145445,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.08690057989944,
+      103.5558632750097,
+      20.274151965875383
+     ],
+     [
+      71.5479203129443,
+      99.35091442445105,
+      13.719944317911018
+     ]
+    ],
+    "arc_mm": [
+     39.79750894269184,
+     29.411950959220842
+    ],
+    "lateral_mm": [
+     1.5287951240332776,
+     1.4863304128031147
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.01631053081135142,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "roll_pos",
+   "action": [
+    [
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.09187384356193,
+       103.57571191612142,
+       20.38094716108357
+      ],
+      "tip_tangent": [
+       0.929051839753037,
+       0.3641654174444568,
+       -0.06516308609175818
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 10.383150280608731,
+      "tip_spatial_distance_mm": 9.651389430996524
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.53995167759263,
+       99.35097362668755,
+       13.711834431674845
+      ],
+      "tip_tangent": [
+       0.4303643646719211,
+       0.8831019040517237,
+       0.18686235758106565
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.831598878779328,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -10.383150280608731,
+      "tip_spatial_distance_mm": 9.651389430996524
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.9821483150145545,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.09187384356193,
+      103.57571191612142,
+      20.38094716108357
+     ],
+     [
+      71.53995167759263,
+      99.35097362668755,
+      13.711834431674845
+     ]
+    ],
+    "arc_mm": [
+     39.90698470778634,
+     29.40260962360479
+    ],
+    "lateral_mm": [
+     1.526398567407269,
+     1.4801957793528897
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.019433326312457005,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "roll_neg",
+   "action": [
+    [
+     0.0,
+     -2.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.09066687919393,
+       103.59493189275167,
+       20.463024190221425
+      ],
+      "tip_tangent": [
+       0.8950655630773138,
+       0.4412949372114391,
+       -0.06415930318078156
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 10.383150280608731,
+      "tip_spatial_distance_mm": 9.705877230606557
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.550521931056,
+       99.34647270243049,
+       13.720514177073207
+      ],
+      "tip_tangent": [
+       0.4305430109451746,
+       0.8816764543725419,
+       0.19307859936131175
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.831598878779328,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -10.383150280608731,
+      "tip_spatial_distance_mm": 9.705877230606557
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.7181483150145445,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.09066687919393,
+      103.59493189275167,
+      20.463024190221425
+     ],
+     [
+      71.550521931056,
+      99.34647270243049,
+      13.720514177073207
+     ]
+    ],
+    "arc_mm": [
+     40.00161211801886,
+     29.41265431628706
+    ],
+    "lateral_mm": [
+     1.5244248029645837,
+     1.4877651111875876
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.014981047552947269,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  },
+  {
+   "segment": "roll_neg",
+   "action": [
+    [
+     0.0,
+     -2.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "state": {
+    "tips": [
+     {
+      "device": "micro_guidewire",
+      "inserted_length_mm": 37.350399999999645,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       77.0861738805598,
+       103.60815757362793,
+       20.489409562468772
+      ],
+      "tip_tangent": [
+       0.9214200108578127,
+       0.3822307433646579,
+       -0.06989150461743934
+      ],
+      "beam": 25,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.6283185307179622,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_1_mm": 10.383150280608731,
+      "tip_spatial_distance_mm": 9.731030490652328
+     },
+     {
+      "device": "micro_catheter",
+      "inserted_length_mm": 26.967249719390914,
+      "rest_tip_coordinate_mm": 300.0,
+      "tip_pos_mm": [
+       71.56409030873436,
+       99.34020611859812,
+       13.708249056088627
+      ],
+      "tip_tangent": [
+       0.42933414531001945,
+       0.8808862696378253,
+       0.19927762452034464
+      ],
+      "beam": 17,
+      "bary": 1.0,
+      "beam_rest_length_mm": 0.831598878779328,
+      "zero_insertion": false,
+      "tip_definition": "beam_interpolation",
+      "material_protrusion_vs_0_mm": -10.383150280608731,
+      "tip_spatial_distance_mm": 9.731030490652328
+     }
+    ],
+    "xtips_mm": [
+     37.350399999999645,
+     26.967249719390914
+    ],
+    "rotations_rad": [
+     5.4541483150145345,
+     1.6951199159934145
+    ],
+    "tip_pos_mm": [
+     [
+      77.0861738805598,
+      103.60815757362793,
+      20.489409562468772
+     ],
+     [
+      71.56409030873436,
+      99.34020611859812,
+      13.708249056088627
+     ]
+    ],
+    "arc_mm": [
+     40.0302393905043,
+     29.41835910267232
+    ],
+    "lateral_mm": [
+     1.5265350209482218,
+     1.4758837839246262
+    ],
+    "safety_ok": true,
+    "min_surface_gap_mm": 0.017398452174524487,
+    "safety_stopped": false,
+    "simulation_error": false
+   }
+  }
+ ],
+ "note": "response_ok 需同时满足：材料位移方向与幅值、基端旋转、有符号尖端切向位移、每周期 44 子步且全部安全。入口 20 步（action_capability_entry*）不作为完整尖端回撤 PASS。"
+}

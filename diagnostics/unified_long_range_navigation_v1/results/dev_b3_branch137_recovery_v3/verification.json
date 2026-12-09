@@ -1,0 +1,115 @@
+{
+ "run": "dev_b3_branch137_recovery_v3",
+ "checks": [
+  {
+   "id": "V00",
+   "name": "run_nav.json 存在",
+   "status": "PASS",
+   "detail": "records=5"
+  },
+  {
+   "id": "V01",
+   "name": "非部分归档且无异常",
+   "status": "PASS",
+   "detail": "partial=False exception=None"
+  },
+  {
+   "id": "V02",
+   "name": "控制步数只统计真实动作周期",
+   "status": "PASS",
+   "detail": "summary=3 实测有动作记录=3 非动作记录=1"
+  },
+  {
+   "id": "V03",
+   "name": "每周期实际子步数",
+   "status": "PASS",
+   "detail": "期望 44/周期；异常 []；合计 132 vs safety_trace 132"
+  },
+  {
+   "id": "V04",
+   "name": "全部真实子步安全",
+   "status": "PASS",
+   "detail": "ok_all=True n_below_tol=0 min_gap=1.4356709935777827 min_capsule=None"
+  },
+  {
+   "id": "V05",
+   "name": "无安全锁存",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V06",
+   "name": "无非有限观测",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V07",
+   "name": "到达判据全部成立",
+   "status": "FAIL",
+   "detail": "{\"goal_reached\": false, \"arrived_flag\": false, \"goal_distance\": false, \"arc_progress\": false, \"lateral\": false, \"topology_branch\": false, \"topology_margin\": false}"
+  },
+  {
+   "id": "V08",
+   "name": "每个必要分岔持续正确进入",
+   "status": "FAIL",
+   "detail": "bad=['J1:no_sustained_entry', 'J2:no_sustained_entry', 'J3:no_sustained_entry'] route=['J1', 'J2', 'J3']"
+  },
+  {
+   "id": "V09",
+   "name": "物理指纹与冻结基线一致",
+   "status": "PASS",
+   "detail": "physical_config_hash=f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e"
+  },
+  {
+   "id": "V10",
+   "name": "controller 继承链哈希与 policy_hash 完整",
+   "status": "PASS",
+   "detail": "missing=[] policy_hash=05346a10b47b1434775682ba6952cd14e637b51f4e2b9e8823f1b257d06af733"
+  },
+  {
+   "id": "V11",
+   "name": "归档源码与当前工作区一致",
+   "status": "VERSION_MISMATCH",
+   "detail": "changed_since_run=['controller_unified.py']"
+  },
+  {
+   "id": "V12",
+   "name": "逐控制步心跳完整",
+   "status": "PASS",
+   "detail": "begin=3 end=3 run_end=True n_control=3"
+  },
+  {
+   "id": "V13",
+   "name": "无资源/超时守护触发",
+   "status": "PASS",
+   "detail": "n_guard=0 fatal=[]"
+  }
+ ],
+ "status": "FAIL",
+ "reasons": [
+  "arrival_checks_failed",
+  "arrival_fields_missing",
+  "junction_entry_failed",
+  "source_changed_since_run"
+ ],
+ "evidence": {
+  "min_gap_mm": 1.4356709935777827,
+  "n_substeps": 132,
+  "arrival_checks": {
+   "goal_reached": false,
+   "arrived_flag": false,
+   "goal_distance": false,
+   "arc_progress": false,
+   "lateral": false,
+   "topology_branch": false,
+   "topology_margin": false
+  },
+  "policy_hash": "05346a10b47b1434775682ba6952cd14e637b51f4e2b9e8823f1b257d06af733",
+  "git_head": "ead915b233fb65565eaa7decc3a07ae909c31652",
+  "git_dirty": true,
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "heartbeat_records": 9
+ },
+ "exit_code": 20
+}

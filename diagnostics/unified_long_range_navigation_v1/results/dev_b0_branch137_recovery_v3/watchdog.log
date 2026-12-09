@@ -1,0 +1,2 @@
+{"ts": "2026-12-07T15:44:02+0800", "pid": 1621182, "pgid": 1621181, "step": null, "hb_age_s": 16.7, "hb_kind": "step_begin", "mode": null, "arc": null, "rss_mb": 617.2, "threads": 1, "free_gb": 354.5, "stall_s": 0.0, "identity_ok": true}
+{"ts": "2026-12-07T15:45:02+0800", "pid": 1621182, "pgid": 1621181, "step": 1, "hb_age_s": 33.8, "hb_kind": "step_begin", "mode": null, "arc": null, "rss_mb": 617.3, "threads": 1, "free_gb": 354.5, "stall_s": 0.0, "identity_ok": true}

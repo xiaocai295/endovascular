@@ -1,0 +1,28 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014770855154538484,
+  "cath_arc_mm": 2.7349857887206133e-08
+ },
+ "arc_10.0mm": {
+  "step": 16,
+  "arc_mm": 10.170125537401084,
+  "goal_distance_mm": 48.39255514644274
+ },
+ "arc_20.0mm": {
+  "step": 30,
+  "arc_mm": 20.48143774744259,
+  "goal_distance_mm": 46.168929501143445
+ },
+ "arc_30.0mm": {
+  "step": 39,
+  "arc_mm": 30.320708251202824,
+  "goal_distance_mm": 49.557283381539136
+ },
+ "final": {
+  "step": 44,
+  "arc_mm": 34.153038470884056,
+  "goal_distance_mm": 47.282851567987976,
+  "stop_reason": "interrupted"
+ }
+}

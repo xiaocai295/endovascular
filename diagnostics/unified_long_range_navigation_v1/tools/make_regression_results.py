@@ -34,7 +34,8 @@ def main(argv=None) -> int:
         if s.get("case") != "unified_long_range_navigation_v1":
             continue
         if not (d.name.startswith("formal_")
-                or d.name.startswith("dev_branch_")):
+                or d.name.startswith("dev_branch_")
+                or d.name.startswith("final_")):
             continue
         v = _load(d / "verdict.json") or {}
         runs.append({

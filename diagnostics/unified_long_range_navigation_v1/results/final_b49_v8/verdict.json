@@ -1,0 +1,41 @@
+{
+ "run": "final_b49_v8",
+ "task_id": "branch_49",
+ "controller": "UnifiedController",
+ "evidence_kind": "current_run",
+ "n_steps": 261,
+ "n_substeps": 11484,
+ "final_arc_mm": 60.100073304986275,
+ "goal_distance_mm": 21.31711969335056,
+ "lateral_mm": null,
+ "branch": null,
+ "target_branch": "b49",
+ "min_gap_mm": 8.690130812027963e-05,
+ "stop_reason": "j2_search_exhausted:J1",
+ "state_counts": {
+  "NORMAL": 90,
+  "APPROACH": 0,
+  "CROSSING": 77,
+  "RELEASE": 68,
+  "REALIGN": 26
+ },
+ "checks": {
+  "goal_distance_ok": false,
+  "arc_progress_ok": false,
+  "lateral_ok": false,
+  "branch_ok": false,
+  "topology_ok": false,
+  "safety_ok": true,
+  "no_safety_latch": true,
+  "no_sim_error": true,
+  "goal_reached": false
+ },
+ "status": "FAIL",
+ "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached",
+ "verification_status": "FAIL",
+ "verification_reasons": [
+  "arrival_checks_failed",
+  "arrival_fields_missing",
+  "junction_entry_failed"
+ ]
+}

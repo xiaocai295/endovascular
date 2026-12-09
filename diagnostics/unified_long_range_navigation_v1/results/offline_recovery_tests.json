@@ -1,0 +1,115 @@
+{
+ "checks": [
+  {
+   "id": "R01",
+   "name": "偏离目标支受阻判据（目标深度0+竞争支深度+材料进给）",
+   "status": "PASS",
+   "detail": "jam=True"
+  },
+  {
+   "id": "R02",
+   "name": "正常推进不误判受阻",
+   "status": "PASS",
+   "detail": "jam=False"
+  },
+  {
+   "id": "R03",
+   "name": "目标支口部受阻判据（历史语义）保持",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R04",
+   "name": "竞争支仍在 → 不得认证退出",
+   "status": "PASS",
+   "detail": "False/competitor_still_inside"
+  },
+  {
+   "id": "R05",
+   "name": "竞争支深度缺失 → 不得认证退出",
+   "status": "PASS",
+   "detail": "False/competitor_depth_missing"
+  },
+  {
+   "id": "R06",
+   "name": "分岔观测冲突（观测属于其他分岔）→ 不得认证退出",
+   "status": "PASS",
+   "detail": "False/junction_observation_missing"
+  },
+  {
+   "id": "R07",
+   "name": "全部出口深度 < 阈值 → 认证退出",
+   "status": "PASS",
+   "detail": "True/cleared"
+  },
+  {
+   "id": "R08",
+   "name": "受阻历史按分岔独立（J1 历史不影响 J2）",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R15",
+   "name": "竞争支清空即允许重推进（目标支内不算错误支）",
+   "status": "PASS",
+   "detail": "competitors_clear=True/cleared outlets_clear=False"
+  },
+  {
+   "id": "R16",
+   "name": "竞争支占用/缺失/观测冲突均不得放行",
+   "status": "PASS",
+   "detail": "False/False/False"
+  },
+  {
+   "id": "R17",
+   "name": "竞争支捕获判据：J1 两种虚报形态均不触发，J2 真实进入可识别",
+   "status": "PASS",
+   "detail": "J1a=False/not_captured J1b=False/not_captured J2=True/closer"
+  },
+  {
+   "id": "R18",
+   "name": "eval 阶段可执行（_unit 导入修复）",
+   "status": "PASS",
+   "detail": "action=set stop=None"
+  },
+  {
+   "id": "R09",
+   "name": "日志状态映射 RELEASE/REALIGN/CROSSING 修正",
+   "status": "PASS",
+   "detail": "{\"roll\": \"REALIGN\", \"release\": \"RELEASE\", \"deep\": \"RELEASE\", \"prac_creep\": \"CROSSING\", \"push\": \"NORMAL\", \"probe\": \"CROSSING\", \"jr\": \"RELEASE\", \"recover\": \"RELEASE\", \"align\": \"REALIGN\"}"
+  },
+  {
+   "id": "R10",
+   "name": "统一默认执行器 both / 露出 2.5 / 分岔策略统一",
+   "status": "PASS",
+   "detail": "actuator=both expo=2.5"
+  },
+  {
+   "id": "R11",
+   "name": "累计回撤/旋转/步数预算生效",
+   "status": "PASS",
+   "detail": "recovery_budget_retract_exhausted:J2/recovery_budget_roll_exhausted:J2/recovery_budget_steps_exhausted:J2"
+  },
+  {
+   "id": "R12",
+   "name": "回撤未真实退出 → 不推进且明确停止",
+   "status": "PASS",
+   "detail": "pushes=0 stop=j2_exit_unverified:J2 events=['release_escalate', 'release_unverified', 'j2_stop']"
+  },
+  {
+   "id": "R13",
+   "name": "弧长饱和时 deep_retract 不把预算耗尽当退出",
+   "status": "PASS",
+   "detail": "stop=j2_exit_unverified:J2"
+  },
+  {
+   "id": "R14",
+   "name": "真实失败序列上不再空推，且给出明确 J2 停止原因",
+   "status": "PASS",
+   "detail": "stop=j2_exit_unverified:J2 forward_push_with_competitor=0 n_events=7 head=['prac_abort_competitor', 'j2_begin', 'j2_begin_unified', 'release_begin', 'release_escalate', 'release_unverified']"
+  }
+ ],
+ "schema": "unified_recovery_offline_v1",
+ "n_pass": 18,
+ "n_fail": 0
+}

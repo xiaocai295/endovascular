@@ -1,0 +1,298 @@
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux
+---------------------------------------
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/plugins/BeamAdapter/lib/libBeamAdapter.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/diagnostics/brain_first_bifurcation_navigation/candidate_env/libDiagBeamMapping.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.AnimationLoop.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Algorithm.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Detection.Intersection.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Collision.Response.Contact.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.LinearSolver.Direct.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.IO.Mesh.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.ODESolver.Backward.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Constraint.Lagrangian.Correction.so
+[INFO]    [PluginManager] Loaded plugin: /data1/wangtao/lerobot_training/endovascular/sofa/SOFA_v23.06.00_Linux/lib/libSofa.Component.Topology.Mapping.so
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] found topology named meshLines_micro_guidewire
+[INFO]    [WireRestShape(rest_shape_micro_guidewire)] WireRestShape end init
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] found topology named meshLines_micro_catheter
+[INFO]    [WireRestShape(rest_shape_micro_catheter)] WireRestShape end init
+[INFO]    [InterventionalRadiologyController(m_ircontroller)] 2 instrument(s) found (WireBeamInterpolation)
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildStiffnessMatrix not implemented: for compatibility reason, the deprecated API (addKToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addKToMatrix has been replaced by buildStiffnessMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildMassMatrix not implemented: for compatibility reason, the deprecated API (addMToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addMToMatrix has been replaced by buildMassMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_guidewire)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[WARNING] [AdaptiveBeamForceFieldAndMass(ForceField_micro_catheter)] buildDampingMatrix not implemented: for compatibility reason, the deprecated API (addBToMatrix) will be used. This compatibility will disapear in the future, and will cause issues in simulations. Please update the code of AdaptiveBeamForceFieldAndMass to ensure right behavior: the function addBToMatrix has been replaced by buildDampingMatrix
+[preflight] task=branch_49 route=b1->b156->b48->b49 L=92.615 goal=[93.234, 99.212, 38.948] junctions=[('J1', 66.777), ('J2', 78.654), ('J3', 86.128)] path_clear_min=0.729mm init_rot=[4.002148315014479, 1.6951199159934145]
+[nav] 冷启动 arc=0.001 carc=0.000 goal_dist=50.506 max_steps=369 max_wall_min=470.0
+[nav 001] push                       arc=  0.290 lat= 0.12 carc=  0.000 v=7.0 w=0.0 xw=   0.10 xc=   0.00 gap=1.8293 cap=None gd=50.403 wall= 43.4s
+[nav 002] push                       arc=  0.733 lat= 0.42 carc=  0.000 v=7.0 w=0.0 xw=   1.02 xc=   0.00 gap=1.5937 cap=None gd=50.256 wall= 43.6s
+[nav 003] push                       arc=  1.429 lat= 0.61 carc=  0.000 v=7.0 w=0.0 xw=   1.95 xc=   0.00 gap=1.4357 cap=None gd=50.010 wall= 43.8s
+[nav 004] push                       arc=  2.246 lat= 0.69 carc=  0.000 v=7.0 w=0.0 xw=   2.87 xc=   0.00 gap=1.3503 cap=None gd=49.712 wall= 43.9s
+[nav 005] push                       arc=  3.075 lat= 0.74 carc=  0.000 v=7.0 w=0.0 xw=   3.80 xc=   0.00 gap=1.2990 cap=None gd=49.395 wall= 44.1s
+[nav 006] push                       arc=  4.018 lat= 0.74 carc=  0.000 v=7.0 w=0.0 xw=   4.72 xc=   0.00 gap=1.2656 cap=None gd=49.074 wall= 44.1s
+[nav 007] push                       arc=  4.695 lat= 0.73 carc=  0.000 v=2.0 w=1.5 xw=   5.64 xc=   0.00 gap=1.2446 cap=None gd=48.786 wall= 44.2s
+[nav 008] push                       arc=  5.180 lat= 0.74 carc=  0.000 v=2.0 w=1.5 xw=   5.91 xc=   0.00 gap=1.2514 cap=None gd=48.533 wall= 44.3s
+[nav 009] push                       arc=  5.572 lat= 0.73 carc=  0.000 v=2.0 w=1.5 xw=   6.17 xc=   0.00 gap=1.2786 cap=None gd=48.299 wall= 44.5s
+[nav 010] push                       arc=  6.120 lat= 0.71 carc=  0.000 v=7.0 w=1.5 xw=   6.44 xc=   0.00 gap=1.3206 cap=None gd=48.021 wall= 44.7s
+[nav 011] push                       arc=  6.828 lat= 0.66 carc=  0.000 v=7.0 w=1.5 xw=   7.36 xc=   0.00 gap=1.3376 cap=None gd=47.687 wall= 44.7s
+[nav 012] push                       arc=  7.580 lat= 0.66 carc=  0.000 v=7.0 w=1.5 xw=   8.28 xc=   0.00 gap=1.3274 cap=None gd=47.340 wall= 44.8s
+[nav 013] push                       arc=  8.202 lat= 1.34 carc=  0.713 v=7.0 w=1.5 xw=   9.21 xc=   0.00 gap=0.1791 cap=1.621 gd=47.740 wall= 45.1s
+[probe] step=14 arc=8.75 纯滚转标定
+[probe] roll_sign=+1 meas={'measured_rotation_rad': 0.09578218120844466, 'roll_sign': 1.0, 'arc_mm': 8.748842635986309}
+[nav 015] push                       arc=  9.163 lat= 1.41 carc=  1.025 v=6.3 w=0.0 xw=  10.13 xc=   1.18 gap=0.0200 cap=0.01 gd=46.895 wall= 45.6s
+[nav 016] push                       arc=  9.620 lat= 1.32 carc=  1.750 v=6.3 w=0.0 xw=  10.96 xc=   1.18 gap=0.0178 cap=0.008 gd=46.423 wall= 45.8s
+[nav 017] push                       arc=  9.979 lat= 1.43 carc=  2.777 v=6.3 w=0.0 xw=  11.80 xc=   2.39 gap=0.0173 cap=0.008 gd=46.133 wall= 47.1s
+[checkpoint] arc_10.0mm step=18 arc=10.582 goal_dist=45.426
+[nav 018] push                       arc= 10.582 lat= 1.55 carc=  3.627 v=6.3 w=0.0 xw=  12.63 xc=   3.52 gap=0.0199 cap=0.01 gd=45.426 wall= 47.1s
+[nav 019] push                       arc= 11.268 lat= 1.66 carc=  3.974 v=6.3 w=0.0 xw=  13.46 xc=   4.58 gap=0.0198 cap=0.01 gd=44.634 wall= 47.0s
+[nav 020] push                       arc= 12.209 lat= 1.67 carc=  4.981 v=6.3 w=0.0 xw=  14.29 xc=   4.58 gap=0.0200 cap=0.01 gd=43.649 wall= 47.7s
+[nav 021] push                       arc= 13.380 lat= 1.58 carc=  6.271 v=6.3 w=0.0 xw=  15.12 xc=   5.77 gap=0.0201 cap=0.01 gd=42.188 wall= 48.0s
+[nav 022] push                       arc= 14.213 lat= 1.53 carc=  7.363 v=6.3 w=0.0 xw=  15.95 xc=   6.89 gap=0.0201 cap=0.011 gd=41.261 wall= 48.6s
+[nav 023] push                       arc= 14.915 lat= 1.51 carc=  7.585 v=6.3 w=0.0 xw=  16.78 xc=   7.95 gap=0.0198 cap=0.01 gd=40.650 wall= 50.0s
+[nav 024] push                       arc= 15.620 lat= 1.48 carc=  8.518 v=6.3 w=0.0 xw=  17.62 xc=   7.95 gap=0.0200 cap=0.01 gd=40.001 wall= 48.5s
+[nav 025] push                       arc= 16.724 lat= 1.47 carc=  9.685 v=6.3 w=0.0 xw=  18.45 xc=   9.13 gap=0.0198 cap=0.01 gd=39.037 wall= 48.9s
+[nav 026] push                       arc= 17.408 lat= 1.50 carc= 10.586 v=6.3 w=0.0 xw=  19.28 xc=  10.24 gap=0.0178 cap=0.009 gd=38.614 wall= 50.2s
+[nav 027] push                       arc= 17.779 lat= 1.52 carc= 10.668 v=6.3 w=0.0 xw=  20.11 xc=  11.29 gap=0.0181 cap=0.008 gd=38.346 wall= 50.6s
+[nav 028] push                       arc= 18.264 lat= 1.58 carc= 11.394 v=6.3 w=0.0 xw=  20.94 xc=  11.29 gap=0.0200 cap=0.01 gd=37.966 wall= 50.6s
+[nav 029] push                       arc= 19.271 lat= 1.62 carc= 12.397 v=6.3 w=0.0 xw=  21.77 xc=  12.47 gap=0.0178 cap=0.009 gd=37.418 wall= 50.8s
+[nav 030] push                       arc= 19.910 lat= 1.57 carc= 13.145 v=6.3 w=0.0 xw=  22.61 xc=  13.58 gap=0.0167 cap=0.007 gd=37.217 wall= 50.1s
+[checkpoint] arc_20.0mm step=31 arc=20.844 goal_dist=37.051
+[nav 031] push                       arc= 20.844 lat= 1.46 carc= 13.510 v=6.3 w=0.0 xw=  23.44 xc=  14.63 gap=0.0194 cap=0.01 gd=37.051 wall= 49.4s
+[nav 032] push                       arc= 22.214 lat= 1.35 carc= 14.736 v=6.3 w=0.0 xw=  24.27 xc=  14.63 gap=0.0168 cap=0.008 gd=36.746 wall= 50.6s
+[nav 033] push                       arc= 23.576 lat= 1.21 carc= 16.017 v=6.3 w=0.0 xw=  25.10 xc=  15.81 gap=0.0184 cap=0.008 gd=36.604 wall= 51.5s
+[nav 034] push                       arc= 25.107 lat= 1.05 carc= 17.537 v=6.3 w=0.0 xw=  25.93 xc=  16.91 gap=0.0195 cap=0.008 gd=36.522 wall= 52.3s
+[nav 035] push                       arc= 26.150 lat= 1.01 carc= 18.104 v=6.3 w=0.0 xw=  26.76 xc=  17.96 gap=0.0189 cap=0.009 gd=36.473 wall= 52.8s
+[nav 036] push                       arc= 27.123 lat= 1.06 carc= 19.403 v=6.3 w=0.0 xw=  27.60 xc=  17.96 gap=0.0188 cap=0.009 gd=36.312 wall= 53.3s
+[nav 037] push                       arc= 27.949 lat= 1.18 carc= 20.447 v=6.3 w=-1.5 xw=  28.43 xc=  19.14 gap=0.0200 cap=0.01 gd=36.024 wall= 52.6s
+[nav 038] push                       arc= 28.785 lat= 1.35 carc= 21.635 v=6.3 w=0.0 xw=  29.26 xc=  20.24 gap=0.0190 cap=0.01 gd=35.624 wall= 52.8s
+[nav 039] push                       arc= 29.578 lat= 1.40 carc= 22.101 v=6.3 w=0.0 xw=  30.09 xc=  21.29 gap=0.0184 cap=0.007 gd=34.915 wall= 52.9s
+[checkpoint] arc_30.0mm step=40 arc=30.377 goal_dist=34.103
+[nav 040] push                       arc= 30.377 lat= 1.50 carc= 23.134 v=6.3 w=0.0 xw=  30.92 xc=  21.29 gap=0.0184 cap=0.008 gd=34.103 wall= 52.7s
+[nav 041] push                       arc= 31.373 lat= 1.56 carc= 24.344 v=6.3 w=0.0 xw=  31.75 xc=  22.46 gap=0.0179 cap=0.008 gd=33.122 wall= 52.9s
+[nav 042] push                       arc= 32.191 lat= 1.59 carc= 25.243 v=6.3 w=0.0 xw=  32.59 xc=  23.57 gap=0.0175 cap=0.008 gd=32.113 wall= 53.0s
+[nav 043] push                       arc= 32.942 lat= 1.54 carc= 25.719 v=6.3 w=0.0 xw=  33.42 xc=  24.61 gap=0.0183 cap=0.008 gd=31.228 wall= 53.3s
+[nav 044] push                       arc= 33.617 lat= 1.56 carc= 26.676 v=6.3 w=0.0 xw=  34.25 xc=  24.61 gap=0.0180 cap=0.008 gd=30.258 wall= 53.6s
+[nav 045] push                       arc= 34.824 lat= 1.66 carc= 28.104 v=6.3 w=0.0 xw=  35.08 xc=  25.79 gap=0.0168 cap=0.005 gd=28.876 wall= 53.5s
+[nav 046] push                       arc= 35.481 lat= 1.72 carc= 29.134 v=6.3 w=0.0 xw=  35.91 xc=  26.89 gap=0.0195 cap=0.01 gd=28.074 wall= 55.0s
+[nav 047] push                       arc= 36.452 lat= 1.71 carc= 29.434 v=6.3 w=0.0 xw=  36.74 xc=  27.94 gap=0.0170 cap=0.008 gd=27.212 wall= 55.5s
+[nav 048] push                       arc= 37.468 lat= 1.66 carc= 30.456 v=6.3 w=0.0 xw=  37.57 xc=  27.94 gap=0.0160 cap=0.008 gd=26.245 wall= 55.5s
+[nav 049] push                       arc= 38.746 lat= 1.62 carc= 31.777 v=6.3 w=0.0 xw=  38.41 xc=  29.12 gap=0.0194 cap=0.011 gd=25.067 wall= 55.6s
+[nav 050] push                       arc= 39.549 lat= 1.60 carc= 32.613 v=6.3 w=0.0 xw=  39.24 xc=  30.22 gap=0.0184 cap=0.009 gd=24.518 wall= 57.2s
+[checkpoint] arc_40.0mm step=51 arc=40.460 goal_dist=23.967
+[nav 051] push                       arc= 40.460 lat= 1.59 carc= 32.853 v=6.3 w=0.0 xw=  40.07 xc=  31.27 gap=0.0199 cap=0.01 gd=23.967 wall= 57.0s
+[nav 052] push                       arc= 41.395 lat= 1.55 carc= 33.664 v=6.3 w=0.0 xw=  40.90 xc=  31.27 gap=0.0198 cap=0.01 gd=23.453 wall= 55.7s
+[nav 053] push                       arc= 42.463 lat= 1.48 carc= 34.659 v=6.3 w=-1.5 xw=  41.73 xc=  32.44 gap=0.0178 cap=0.007 gd=22.978 wall= 55.7s
+[nav 054] push                       arc= 43.144 lat= 1.36 carc= 35.154 v=2.0 w=-1.5 xw=  42.56 xc=  33.55 gap=0.0190 cap=0.005 gd=22.932 wall= 56.4s
+[nav 055] push                       arc= 43.478 lat= 1.33 carc= 35.097 v=2.0 w=1.5 xw=  42.83 xc=  34.03 gap=0.0184 cap=-0.001 gd=22.864 wall= 56.8s
+[nav 056] push                       arc= 43.999 lat= 1.14 carc= 35.760 v=6.3 w=0.0 xw=  43.09 xc=  34.03 gap=0.0166 cap=0.008 gd=22.761 wall= 58.3s
+[nav 057] push                       arc= 44.734 lat= 0.70 carc= 35.969 v=6.3 w=0.0 xw=  43.92 xc=  35.08 gap=0.0193 cap=0.009 gd=22.704 wall= 57.8s
+[nav 058] push                       arc= 45.479 lat= 0.33 carc= 37.079 v=7.0 w=0.0 xw=  44.76 xc=  35.08 gap=0.0186 cap=0.008 gd=22.617 wall= 57.6s
+[nav 059] push                       arc= 46.275 lat= 0.97 carc= 38.083 v=7.0 w=0.0 xw=  45.68 xc=  36.36 gap=0.0175 cap=0.009 gd=22.673 wall= 58.0s
+[nav 060] push                       arc= 47.111 lat= 1.28 carc= 39.341 v=6.3 w=0.0 xw=  46.60 xc=  37.56 gap=0.0176 cap=0.008 gd=22.280 wall= 58.2s
+[nav 061] push                       arc= 48.115 lat= 1.42 carc= 39.943 v=6.3 w=0.0 xw=  47.44 xc=  38.61 gap=0.0198 cap=0.01 gd=21.917 wall= 58.3s
+[nav 062] push                       arc= 49.437 lat= 1.38 carc= 41.276 v=6.3 w=0.0 xw=  48.27 xc=  38.61 gap=0.0120 cap=0.003 gd=22.343 wall= 57.5s
+[checkpoint] arc_50.0mm step=63 arc=50.974 goal_dist=23.449
+[nav 063] push                       arc= 50.974 lat= 1.33 carc= 42.784 v=6.3 w=0.0 xw=  49.10 xc=  39.80 gap=0.0183 cap=0.008 gd=23.449 wall= 58.9s
+[nav 064] push                       arc= 52.768 lat= 1.25 carc= 44.333 v=6.3 w=0.0 xw=  49.93 xc=  40.90 gap=0.0181 cap=0.01 gd=24.510 wall= 60.6s
+[nav 065] push                       arc= 54.061 lat= 1.18 carc= 45.834 v=6.3 w=0.0 xw=  50.76 xc=  41.95 gap=0.0196 cap=0.008 gd=25.086 wall= 58.9s
+[nav 066] push                       arc= 55.052 lat= 1.11 carc= 47.037 v=6.3 w=0.0 xw=  51.59 xc=  43.27 gap=0.0195 cap=0.009 gd=25.087 wall= 56.8s
+[nav 067] push                       arc= 55.450 lat= 0.88 carc= 48.651 v=6.3 w=0.0 xw=  52.42 xc=  44.59 gap=0.0188 cap=0.008 gd=25.563 wall= 56.3s
+[nav 068] push                       arc= 55.265 lat= 1.10 carc= 49.400 v=6.3 w=0.0 xw=  53.26 xc=  45.91 gap=0.0184 cap=0.008 gd=26.299 wall= 57.0s
+[nav 069] push                       arc= 55.462 lat= 1.17 carc= 49.921 v=6.3 w=0.0 xw=  54.09 xc=  47.23 gap=0.0150 cap=0.006 gd=26.387 wall= 58.4s
+[nav 070] push                       arc= 55.462 lat= 1.17 carc= 50.726 v=6.3 w=0.0 xw=  54.92 xc=  48.55 gap=0.0196 cap=0.01 gd=26.377 wall= 59.0s
+[nav 071] push                       arc= 55.462 lat= 1.17 carc= 51.251 v=6.3 w=0.0 xw=  55.75 xc=  49.87 gap=0.0132 cap=0.003 gd=26.364 wall= 59.5s
+[nav 072] push                       arc= 55.462 lat= 1.17 carc= 51.447 v=6.3 w=0.0 xw=  56.58 xc=  51.10 gap=0.0187 cap=0.009 gd=26.363 wall= 62.0s
+[nav 073] push                       arc= 55.462 lat= 1.18 carc= 51.627 v=6.3 w=0.0 xw=  57.41 xc=  52.24 gap=0.0106 cap=0.0 gd=26.374 wall= 61.2s
+[nav 074] push                       arc= 55.462 lat= 1.17 carc= 51.277 v=6.3 w=0.0 xw=  58.25 xc=  53.32 gap=0.0183 cap=0.009 gd=26.340 wall= 61.3s
+[nav 075] stall_detected_L1          arc= 55.462 lat= 1.17 carc= 51.362 v=6.3 w=0.0 xw=  59.08 xc=  53.32 gap=0.0187 cap=0.01 gd=26.339 wall= 61.5s
+[nav 076] recover_L1:micro_retract   arc= 55.462 lat= 1.17 carc= 51.207 v=-2.5 w=0.0 xw=  59.91 xc=  54.53 gap=0.0187 cap=0.01 gd=26.345 wall= 61.7s
+[nav 077] recover_L1:micro_retract   arc= 55.446 lat= 1.17 carc= 51.260 v=-2.5 w=0.0 xw=  59.58 xc=  54.53 gap=0.0174 cap=0.009 gd=26.326 wall= 61.4s
+[nav 078] recover_L1:micro_retract   arc= 55.269 lat= 1.17 carc= 51.356 v=-2.5 w=0.0 xw=  59.25 xc=  54.53 gap=0.0185 cap=0.01 gd=26.429 wall= 62.0s
+[nav 079] recover_L1:micro_retract   arc= 55.166 lat= 1.19 carc= 51.547 v=-2.5 w=0.0 xw=  58.92 xc=  54.53 gap=0.0155 cap=0.006 gd=26.519 wall= 62.4s
+[nav 080] recover_L1:hold            arc= 55.049 lat= 1.21 carc= 51.710 v=0.0 w=0.0 xw=  58.59 xc=  54.53 gap=0.0186 cap=0.009 gd=26.589 wall= 61.7s
+[nav 081] recover_L1:realign         arc= 54.996 lat= 1.21 carc= 51.803 v=0.0 w=-1.5 xw=  58.59 xc=  54.53 gap=0.0167 cap=0.008 gd=26.604 wall= 61.3s
+[nav 082] recover_L1:realign         arc= 55.006 lat= 1.21 carc= 51.867 v=0.0 w=-1.5 xw=  58.59 xc=  54.53 gap=0.0192 cap=0.009 gd=26.614 wall= 61.3s
+[nav 083] recover_L1:realign         arc= 55.003 lat= 1.21 carc= 51.907 v=0.0 w=-1.5 xw=  58.59 xc=  54.53 gap=0.0160 cap=0.006 gd=26.614 wall= 61.4s
+[nav 084] recover_L1:realign         arc= 54.965 lat= 1.21 carc= 51.837 v=0.0 w=-1.5 xw=  58.59 xc=  54.53 gap=0.0187 cap=0.009 gd=26.618 wall= 61.5s
+[nav 085] recover_L1:realign         arc= 54.869 lat= 1.20 carc= 51.753 v=0.0 w=-1.5 xw=  58.59 xc=  54.53 gap=0.0131 cap=0.005 gd=26.652 wall= 60.9s
+[nav 086] recover_L1:realign         arc= 54.780 lat= 1.21 carc= 51.705 v=0.0 w=-1.5 xw=  58.59 xc=  54.53 gap=0.0168 cap=0.008 gd=26.665 wall= 61.2s
+[nav 087] recover_L1:retry_push      arc= 54.723 lat= 1.21 carc= 51.544 v=2.5 w=0.0 xw=  58.59 xc=  54.53 gap=0.0134 cap=-0.002 gd=26.689 wall= 61.1s
+[nav 088] recover_L1:retry_push      arc= 54.681 lat= 1.21 carc= 51.067 v=2.5 w=0.0 xw=  58.92 xc=  54.53 gap=0.0193 cap=0.009 gd=26.696 wall= 61.0s
+[nav 089] recover_L1:retry_push      arc= 54.770 lat= 1.21 carc= 50.947 v=2.5 w=0.0 xw=  59.25 xc=  54.53 gap=0.0170 cap=0.007 gd=26.679 wall= 61.0s
+[nav 090] recover_L1:retry_push      arc= 54.770 lat= 1.20 carc= 51.021 v=2.5 w=0.0 xw=  59.58 xc=  54.53 gap=0.0168 cap=0.007 gd=26.654 wall= 61.2s
+[nav 091] recover_L1_continue        arc= 54.770 lat= 1.21 carc= 50.964 v=0.0 w=0.0 xw=  59.91 xc=  55.08 gap=0.0129 cap=0.005 gd=26.663 wall= 61.4s
+[nav 092] push                       arc= 54.770 lat= 1.21 carc= 50.832 v=2.0 w=-1.5 xw=  59.91 xc=  55.08 gap=0.0154 cap=0.006 gd=26.673 wall= 61.4s
+[nav 093] push                       arc= 54.837 lat= 1.20 carc= 51.041 v=2.0 w=-1.5 xw=  60.17 xc=  55.08 gap=0.0163 cap=0.006 gd=26.643 wall= 61.5s
+[nav 094] push                       arc= 54.869 lat= 1.20 carc= 50.910 v=2.0 w=-1.5 xw=  60.44 xc=  55.57 gap=0.0140 cap=0.004 gd=26.625 wall= 61.9s
+[nav 095] push                       arc= 54.883 lat= 1.21 carc= 51.128 v=6.3 w=0.0 xw=  60.70 xc=  55.57 gap=0.0178 cap=0.008 gd=26.638 wall= 62.7s
+[nav 096] push                       arc= 55.038 lat= 1.21 carc= 50.879 v=6.3 w=0.0 xw=  61.53 xc=  56.64 gap=0.0124 cap=0.003 gd=26.605 wall= 63.5s
+[nav 097] push                       arc= 55.114 lat= 1.19 carc= 51.021 v=6.3 w=0.0 xw=  62.36 xc=  56.64 gap=0.0120 cap=0.002 gd=26.544 wall= 66.1s
+[nav 098] push                       arc= 55.431 lat= 1.17 carc= 51.403 v=6.3 w=0.0 xw=  63.20 xc=  57.84 gap=0.0192 cap=0.009 gd=26.347 wall= 69.7s
+[nav 099] push                       arc= 55.504 lat= 1.16 carc= 51.657 v=6.3 w=0.0 xw=  64.03 xc=  58.96 gap=0.0103 cap=0.002 gd=26.248 wall= 70.5s
+[nav 100] push                       arc= 55.581 lat= 1.14 carc= 51.684 v=6.3 w=0.0 xw=  64.86 xc=  60.01 gap=0.0153 cap=0.005 gd=26.170 wall= 71.0s
+[nav 101] push                       arc= 55.758 lat= 1.15 carc= 52.228 v=6.3 w=0.0 xw=  65.69 xc=  60.01 gap=0.0144 cap=0.003 gd=26.013 wall= 71.7s
+[nav 102] push                       arc= 55.880 lat= 1.14 carc= 52.726 v=6.3 w=0.0 xw=  66.52 xc=  61.20 gap=0.0153 cap=0.005 gd=25.883 wall= 72.8s
+[nav 103] push                       arc= 56.054 lat= 1.14 carc= 52.938 v=6.3 w=0.0 xw=  67.35 xc=  62.31 gap=0.0141 cap=0.005 gd=25.674 wall= 74.4s
+[nav 104] push                       arc= 56.427 lat= 1.12 carc= 52.980 v=6.3 w=0.0 xw=  68.19 xc=  62.31 gap=0.0142 cap=0.004 gd=25.246 wall= 74.2s
+[nav 105] push                       arc= 57.048 lat= 1.08 carc= 52.994 v=6.3 w=0.0 xw=  69.02 xc=  62.31 gap=0.0143 cap=0.005 gd=24.528 wall= 76.7s
+[nav 106] push                       arc= 57.796 lat= 1.06 carc= 53.096 v=3.6 w=0.0 xw=  69.85 xc=  62.31 gap=0.0104 cap=0.002 gd=23.766 wall= 76.6s
+[nav 107] push                       arc= 58.423 lat= 1.04 carc= 53.146 v=3.6 w=0.0 xw=  70.32 xc=  62.31 gap=0.0173 cap=0.009 gd=23.173 wall= 76.7s
+[nav 108] push                       arc= 59.096 lat= 1.04 carc= 53.297 v=3.6 w=0.0 xw=  70.80 xc=  62.31 gap=0.0119 cap=0.002 gd=22.510 wall= 75.4s
+[nav 109] prac[J1]:settle            arc= 59.705 lat= 1.01 carc= 53.328 v=0.0 w=0.0 xw=  71.27 xc=  62.31 gap=0.0126 cap=0.002 gd=22.076 wall= 73.9s
+[nav 110] prac[J1]:probe_pos         arc= 59.954 lat= 0.99 carc= 53.370 v=0.0 w=2.4 xw=  71.27 xc=  62.31 gap=0.0155 cap=0.005 gd=21.837 wall= 75.0s
+[checkpoint] arc_60.0mm step=111 arc=60.026 goal_dist=21.745
+[nav 111] prac[J1]:probe_pos         arc= 60.026 lat= 0.92 carc= 53.433 v=0.0 w=2.4 xw=  71.27 xc=  62.31 gap=0.0139 cap=0.005 gd=21.745 wall= 74.9s
+[nav 112] prac[J1]:measure_pos       arc= 60.076 lat= 0.84 carc= 53.461 v=0.0 w=0.0 xw=  71.27 xc=  62.31 gap=0.0144 cap=0.006 gd=21.643 wall= 74.7s
+[nav 113] prac[J1]:probe_neg         arc= 60.074 lat= 0.89 carc= 53.438 v=0.0 w=-2.4 xw=  71.27 xc=  62.31 gap=0.0131 cap=0.005 gd=21.668 wall= 74.5s
+[nav 114] prac[J1]:probe_neg         arc= 60.099 lat= 0.99 carc= 53.448 v=0.0 w=-2.4 xw=  71.27 xc=  62.31 gap=0.0135 cap=0.005 gd=21.677 wall= 75.2s
+[nav 115] prac[J1]:measure_neg       arc= 60.199 lat= 0.98 carc= 53.464 v=0.0 w=0.0 xw=  71.27 xc=  62.31 gap=0.0144 cap=0.006 gd=21.548 wall= 74.7s
+[nav 116] prac[J1]:align_done        arc= 60.280 lat= 0.99 carc= 53.502 v=0.0 w=0.0 xw=  71.27 xc=  62.31 gap=0.0166 cap=0.008 gd=21.438 wall= 74.7s
+[nav 117] prac[J1]:creep             arc= 60.435 lat= 0.99 carc= 54.242 v=2.0 w=1.5 xw=  71.27 xc=  62.31 gap=0.0188 cap=0.009 gd=21.291 wall= 76.6s
+[nav 118] prac[J1]:creep             arc= 60.774 lat= 1.00 carc= 55.265 v=2.0 w=1.5 xw=  71.54 xc=  63.63 gap=0.0150 cap=0.006 gd=21.091 wall= 79.6s
+[nav 119] prac[J1]:creep             arc= 61.011 lat= 0.82 carc= 55.939 v=2.0 w=1.5 xw=  71.80 xc=  64.95 gap=0.0128 cap=0.004 gd=20.747 wall= 88.1s
+[nav 120] prac[J1]:creep             arc= 61.226 lat= 0.63 carc= 56.785 v=2.0 w=1.5 xw=  72.07 xc=  66.13 gap=0.0173 cap=0.008 gd=20.449 wall= 88.6s
+[nav 121] prac[J1]:creep             arc= 61.839 lat= 0.43 carc= 57.680 v=2.0 w=1.5 xw=  72.33 xc=  67.12 gap=0.0131 cap=0.004 gd=19.936 wall= 80.3s
+[nav 122] prac[J1]:creep             arc= 62.612 lat= 0.36 carc= 58.970 v=2.0 w=1.5 xw=  72.59 xc=  67.96 gap=0.0130 cap=0.005 gd=19.352 wall= 81.0s
+[nav 123] prac[J1]:creep             arc= 63.392 lat= 0.47 carc= 60.255 v=2.0 w=0.0 xw=  72.86 xc=  68.67 gap=0.0188 cap=0.006 gd=18.807 wall= 78.9s
+[nav 124] prac[J1]:creep             arc= 64.102 lat= 0.37 carc= 61.284 v=2.0 w=0.0 xw=  73.12 xc=  69.29 gap=0.0089 cap=-0.001 gd=18.532 wall= 78.1s
+[nav 125] prac[J1]:creep             arc= 64.799 lat= 0.31 carc= 62.042 v=2.0 w=-1.5 xw=  73.39 xc=  69.84 gap=0.0133 cap=0.004 gd=18.574 wall= 76.0s
+[nav 126] prac[J1]:creep             arc= 65.469 lat= 0.36 carc= 62.612 v=2.0 w=-1.5 xw=  73.65 xc=  70.32 gap=0.0184 cap=0.003 gd=18.367 wall= 75.5s
+[nav 127] prac[J1]:pause_realign     arc= 66.023 lat= 0.52 carc= 63.196 v=0.0 w=-1.5 xw=  73.91 xc=  70.32 gap=0.0090 cap=0.0 gd=18.235 wall= 75.2s
+[nav 128] prac[J1]:pause_realign     arc= 66.411 lat= 0.72 carc= 63.784 v=0.0 w=-1.5 xw=  73.91 xc=  70.55 gap=0.0175 cap=0.007 gd=18.137 wall= 75.2s
+[nav 129] prac[J1]:pause_realign     arc= 66.766 lat= 0.84 carc= 64.220 v=0.0 w=-1.5 xw=  73.91 xc=  70.55 gap=0.0187 cap=0.009 gd=17.921 wall= 73.7s
+[nav 130] j2[J1:phase]:release_begin arc= 66.963 lat= 1.01 carc= 64.605 v=0.0 w=0.0 xw=  73.91 xc=  70.55 gap=0.0174 cap=0.006 gd=17.808 wall= 74.2s
+[nav 131] j2[J1:phase]:release       arc= 66.963 lat= 1.27 carc= 64.971 v=-2.5 w=0.0 xw=  73.91 xc=  70.55 gap=0.0155 cap=0.004 gd=17.960 wall= 74.6s
+[nav 132] j2[J1:phase]:release       arc= 66.963 lat= 1.49 carc= 65.341 v=-2.5 w=0.0 xw=  73.58 xc=  70.55 gap=0.0164 cap=0.003 gd=18.080 wall= 75.1s
+[nav 133] j2[J1:phase]:release       arc= 66.970 lat= 1.68 carc= 65.593 v=-2.5 w=0.0 xw=  73.25 xc=  70.22 gap=0.0134 cap=0.005 gd=18.141 wall= 74.7s
+[nav 134] j2[J1:phase]:release       arc= 67.040 lat= 1.86 carc= 65.819 v=-2.5 w=0.0 xw=  72.92 xc=  69.89 gap=0.0150 cap=0.006 gd=18.174 wall= 73.5s
+[nav 135] j2[J1:phase]:release       arc= 67.040 lat= 2.03 carc= 66.021 v=-2.5 w=0.0 xw=  72.59 xc=  69.56 gap=0.0140 cap=0.005 gd=18.264 wall= 70.9s
+[nav 136] j2[J1:phase]:release       arc= 67.061 lat= 2.03 carc= 66.034 v=-2.5 w=0.0 xw=  72.26 xc=  69.23 gap=0.0163 cap=0.006 gd=18.244 wall= 69.7s
+[nav 137] j2[J1:phase]:release       arc= 67.034 lat= 2.11 carc= 66.104 v=-2.5 w=0.0 xw=  71.93 xc=  68.90 gap=0.0074 cap=-0.002 gd=18.311 wall= 70.8s
+[nav 138] j2[J1:phase]:deep_retract  arc= 67.031 lat= 2.20 carc= 66.207 v=-3.0 w=0.0 xw=  71.60 xc=  68.57 gap=0.0172 cap=0.009 gd=18.362 wall= 68.6s
+[nav 139] j2[J1:phase]:deep_retract  arc= 67.002 lat= 2.25 carc= 66.230 v=-3.0 w=0.0 xw=  71.21 xc=  68.18 gap=0.0118 cap=0.003 gd=18.413 wall= 68.1s
+[nav 140] j2[J1:phase]:deep_retract  arc= 66.977 lat= 2.37 carc= 66.340 v=-3.0 w=0.0 xw=  70.81 xc=  67.78 gap=0.0079 cap=-0.002 gd=18.499 wall= 65.4s
+[nav 141] j2[J1:phase]:deep_retract  arc= 66.979 lat= 2.42 carc= 66.398 v=-3.0 w=0.0 xw=  70.42 xc=  67.39 gap=0.0151 cap=0.007 gd=18.523 wall= 64.6s
+[nav 142] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.49 carc= 66.442 v=-3.0 w=0.0 xw=  70.02 xc=  66.99 gap=0.0166 cap=0.008 gd=18.574 wall= 65.9s
+[nav 143] j2[J1:phase]:deep_retract  arc= 66.964 lat= 2.52 carc= 66.481 v=-3.0 w=0.0 xw=  69.62 xc=  66.59 gap=0.0134 cap=0.004 gd=18.590 wall= 66.7s
+[nav 144] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.60 carc= 66.522 v=-3.0 w=0.0 xw=  69.23 xc=  66.20 gap=0.0171 cap=0.007 gd=18.656 wall= 67.0s
+[nav 145] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.64 carc= 66.560 v=-3.0 w=0.0 xw=  68.83 xc=  65.80 gap=0.0147 cap=0.006 gd=18.665 wall= 66.9s
+[nav 146] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.74 carc= 66.626 v=-3.0 w=0.0 xw=  68.44 xc=  65.41 gap=0.0132 cap=0.004 gd=18.743 wall= 67.5s
+[nav 147] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.82 carc= 66.667 v=-3.0 w=0.0 xw=  68.04 xc=  65.01 gap=0.0159 cap=0.006 gd=18.810 wall= 67.3s
+[nav 148] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.92 carc= 66.736 v=-3.0 w=0.0 xw=  67.64 xc=  64.61 gap=0.0122 cap=0.003 gd=18.843 wall= 67.7s
+[nav 149] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.06 carc= 66.802 v=-3.0 w=0.0 xw=  67.25 xc=  64.22 gap=0.0147 cap=0.006 gd=18.911 wall= 68.0s
+[nav 150] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.09 carc= 66.827 v=-3.0 w=0.0 xw=  66.85 xc=  63.82 gap=0.0134 cap=0.005 gd=18.898 wall= 68.0s
+[nav 151] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.12 carc= 66.843 v=-3.0 w=0.0 xw=  66.46 xc=  63.43 gap=0.0125 cap=0.004 gd=18.925 wall= 68.1s
+[nav 152] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.17 carc= 66.859 v=-3.0 w=0.0 xw=  66.06 xc=  63.03 gap=0.0176 cap=0.008 gd=18.976 wall= 68.0s
+[nav 153] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.21 carc= 66.864 v=-3.0 w=0.0 xw=  65.66 xc=  62.63 gap=0.0167 cap=0.007 gd=19.001 wall= 64.9s
+[nav 154] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.25 carc= 66.868 v=-3.0 w=0.0 xw=  65.27 xc=  62.24 gap=0.0125 cap=0.0 gd=19.036 wall= 64.6s
+[nav 155] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.27 carc= 66.876 v=-3.0 w=0.0 xw=  64.87 xc=  61.84 gap=0.0118 cap=0.003 gd=19.045 wall= 65.3s
+[nav 156] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.26 carc= 66.866 v=-3.0 w=0.0 xw=  64.48 xc=  61.45 gap=0.0191 cap=0.009 gd=19.035 wall= 64.6s
+[nav 157] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.26 carc= 66.864 v=-3.0 w=0.0 xw=  64.08 xc=  61.05 gap=0.0171 cap=0.008 gd=19.036 wall= 62.8s
+[nav 158] j2[J1:phase]:deep_retract  arc= 66.963 lat= 3.17 carc= 66.855 v=-3.0 w=0.0 xw=  63.68 xc=  60.65 gap=0.0111 cap=0.003 gd=18.960 wall= 63.5s
+[nav 159] j2[J1:phase]:deep_retract  arc= 66.968 lat= 2.90 carc= 66.708 v=-3.0 w=0.0 xw=  63.29 xc=  60.26 gap=0.0176 cap=0.007 gd=18.786 wall= 63.1s
+[nav 160] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.56 carc= 66.426 v=-3.0 w=0.0 xw=  62.89 xc=  59.86 gap=0.0182 cap=0.008 gd=18.636 wall= 62.5s
+[nav 161] j2[J1:phase]:deep_retract  arc= 66.963 lat= 2.15 carc= 65.967 v=-3.0 w=0.0 xw=  62.50 xc=  59.47 gap=0.0190 cap=0.008 gd=18.447 wall= 63.3s
+[nav 162] j2[J1:phase]:deep_retract  arc= 66.963 lat= 1.77 carc= 65.632 v=-3.0 w=0.0 xw=  62.10 xc=  59.07 gap=0.0153 cap=0.002 gd=18.237 wall= 63.1s
+[nav 163] j2[J1:phase]:deep_retract  arc= 66.927 lat= 1.39 carc= 65.259 v=-3.0 w=0.0 xw=  61.70 xc=  58.67 gap=0.0123 cap=0.002 gd=18.098 wall= 64.0s
+[nav 164] j2[J1:phase]:deep_retract  arc= 66.823 lat= 1.08 carc= 64.857 v=-3.0 w=0.0 xw=  61.31 xc=  58.28 gap=0.0145 cap=0.005 gd=18.067 wall= 63.4s
+[nav 165] j2[J1:phase]:deep_retract  arc= 66.667 lat= 0.86 carc= 64.509 v=-3.0 w=0.0 xw=  60.91 xc=  57.88 gap=0.0185 cap=0.008 gd=18.109 wall= 62.6s
+[nav 166] j2[J1:phase]:deep_retract  arc= 66.479 lat= 0.78 carc= 64.243 v=-3.0 w=0.0 xw=  60.52 xc=  57.49 gap=0.0181 cap=0.009 gd=18.244 wall= 62.4s
+[nav 167] j2[J1:phase]:release_done  arc= 66.332 lat= 0.69 carc= 64.035 v=0.0 w=0.0 xw=  60.12 xc=  57.09 gap=0.0162 cap=0.004 gd=18.294 wall= 62.2s
+[nav 168] j2[J1:phase]:roll          arc= 66.264 lat= 0.52 carc= 63.868 v=0.0 w=2.5 xw=  60.12 xc=  57.09 gap=0.0165 cap=0.007 gd=18.266 wall= 62.1s
+[nav 169] j2[J1:phase]:roll          arc= 66.329 lat= 0.27 carc= 63.683 v=0.0 w=2.5 xw=  60.12 xc=  57.09 gap=0.0140 cap=0.004 gd=17.975 wall= 62.6s
+[nav 170] j2[J1:phase]:roll          arc= 66.458 lat= 0.83 carc= 63.529 v=0.0 w=2.5 xw=  60.12 xc=  57.09 gap=0.0145 cap=0.005 gd=17.489 wall= 61.9s
+[nav 171] j2[J1:phase]:roll          arc= 66.515 lat= 0.87 carc= 63.430 v=0.0 w=2.5 xw=  60.12 xc=  57.09 gap=0.0158 cap=0.006 gd=17.315 wall= 63.6s
+[nav 172] j2[J1:phase]:approach2     arc= 66.535 lat= 0.88 carc= 63.381 v=0.7 w=0.0 xw=  60.12 xc=  57.09 gap=0.0137 cap=0.005 gd=17.273 wall= 63.6s
+[nav 173] j2[J1:phase]:approach2     arc= 66.532 lat= 0.90 carc= 63.297 v=0.7 w=0.0 xw=  60.21 xc=  57.09 gap=0.0168 cap=0.007 gd=17.247 wall= 63.1s
+[nav 174] j2[J1:phase]:approach2     arc= 66.534 lat= 0.88 carc= 63.238 v=0.7 w=0.0 xw=  60.31 xc=  57.09 gap=0.0162 cap=0.007 gd=17.274 wall= 63.1s
+[nav 175] j2[J1:phase]:approach2     arc= 66.518 lat= 0.87 carc= 63.154 v=0.7 w=0.0 xw=  60.40 xc=  57.09 gap=0.0152 cap=0.006 gd=17.306 wall= 62.8s
+[nav 176] j2[J1:phase]:approach2     arc= 66.493 lat= 0.87 carc= 63.049 v=0.7 w=0.0 xw=  60.49 xc=  57.09 gap=0.0147 cap=0.005 gd=17.331 wall= 62.9s
+[nav 177] j2[J1:phase]:approach2     arc= 66.457 lat= 0.86 carc= 62.972 v=0.7 w=0.0 xw=  60.58 xc=  57.09 gap=0.0170 cap=0.008 gd=17.376 wall= 61.0s
+[nav 178] j2[J1:phase]:approach2     arc= 66.389 lat= 0.87 carc= 62.909 v=0.7 w=0.0 xw=  60.67 xc=  57.09 gap=0.0146 cap=0.005 gd=17.401 wall= 61.3s
+[nav 179] j2[J1:phase]:approach2     arc= 66.341 lat= 0.87 carc= 62.912 v=0.7 w=0.0 xw=  60.77 xc=  57.41 gap=0.0163 cap=0.006 gd=17.466 wall= 60.8s
+[nav 180] j2[J1:phase]:approach2     arc= 66.336 lat= 0.87 carc= 62.889 v=0.7 w=0.0 xw=  60.86 xc=  57.41 gap=0.0130 cap=0.003 gd=17.482 wall= 61.1s
+[nav 181] j2[J1:phase]:approach2     arc= 66.319 lat= 0.87 carc= 62.907 v=0.7 w=0.0 xw=  60.95 xc=  57.41 gap=0.0132 cap=0.004 gd=17.489 wall= 61.2s
+[nav 182] j2[J1:phase]:approach2     arc= 66.293 lat= 0.87 carc= 62.911 v=0.7 w=0.0 xw=  61.04 xc=  57.72 gap=0.0149 cap=0.004 gd=17.508 wall= 60.0s
+[nav 183] j2[J1:phase]:approach2     arc= 66.267 lat= 0.86 carc= 62.891 v=0.7 w=0.0 xw=  61.14 xc=  57.72 gap=0.0186 cap=0.009 gd=17.541 wall= 60.7s
+[nav 184] j2[J1:phase]:approach2     arc= 66.246 lat= 0.87 carc= 62.903 v=0.7 w=0.0 xw=  61.23 xc=  57.72 gap=0.0198 cap=0.01 gd=17.545 wall= 60.4s
+[nav 185] j2[J1:phase]:approach2     arc= 66.233 lat= 0.87 carc= 62.914 v=0.7 w=0.0 xw=  61.32 xc=  58.03 gap=0.0196 cap=0.011 gd=17.558 wall= 60.8s
+[nav 186] j2[J1:phase]:approach2     arc= 66.239 lat= 0.87 carc= 62.904 v=0.7 w=0.0 xw=  61.41 xc=  58.03 gap=0.0174 cap=0.008 gd=17.561 wall= 60.8s
+[nav 187] j2[J1:phase]:approach2     arc= 66.250 lat= 0.86 carc= 62.862 v=0.7 w=0.0 xw=  61.51 xc=  58.03 gap=0.0199 cap=0.009 gd=17.569 wall= 60.0s
+[nav 188] j2[J1:phase]:approach2     arc= 66.251 lat= 0.86 carc= 62.893 v=0.7 w=0.0 xw=  61.60 xc=  58.03 gap=0.0187 cap=0.009 gd=17.577 wall= 61.5s
+[nav 189] j2[J1:phase]:approach2     arc= 66.249 lat= 0.86 carc= 62.917 v=0.7 w=0.0 xw=  61.69 xc=  58.35 gap=0.0196 cap=0.009 gd=17.604 wall= 62.0s
+[nav 190] j2[J1:phase]:approach2     arc= 66.247 lat= 0.85 carc= 62.905 v=0.7 w=0.0 xw=  61.78 xc=  58.35 gap=0.0187 cap=0.009 gd=17.623 wall= 62.3s
+[nav 191] j2[J1:phase]:approach2     arc= 66.247 lat= 0.85 carc= 62.926 v=0.7 w=0.0 xw=  61.88 xc=  58.35 gap=0.0193 cap=0.01 gd=17.613 wall= 62.7s
+[nav 192] j2[J1:phase]:approach2     arc= 66.255 lat= 0.85 carc= 62.973 v=0.7 w=0.0 xw=  61.97 xc=  58.66 gap=0.0192 cap=0.01 gd=17.624 wall= 63.0s
+[nav 193] j2[J1:phase]:approach2     arc= 66.262 lat= 0.85 carc= 62.959 v=0.7 w=0.0 xw=  62.06 xc=  58.66 gap=0.0172 cap=0.007 gd=17.636 wall= 62.7s
+[nav 194] j2[J1:phase]:approach2     arc= 66.287 lat= 0.84 carc= 62.930 v=0.7 w=0.0 xw=  62.15 xc=  58.66 gap=0.0185 cap=0.009 gd=17.641 wall= 63.7s
+[nav 195] j2[J1:phase]:release_begin arc= 66.309 lat= 0.84 carc= 62.909 v=0.0 w=0.0 xw=  62.25 xc=  58.66 gap=0.0194 cap=0.01 gd=17.625 wall= 64.5s
+[nav 196] j2[J1:phase]:release       arc= 66.313 lat= 0.81 carc= 62.982 v=-2.5 w=0.0 xw=  62.25 xc=  58.66 gap=0.0194 cap=0.01 gd=17.624 wall= 64.1s
+[nav 197] j2[J1:phase]:release       arc= 66.319 lat= 0.84 carc= 63.158 v=-2.5 w=0.0 xw=  61.92 xc=  58.66 gap=0.0192 cap=0.008 gd=17.573 wall= 62.5s
+[nav 198] j2[J1:phase]:release       arc= 66.293 lat= 0.85 carc= 63.297 v=-2.5 w=0.0 xw=  61.59 xc=  58.66 gap=0.0177 cap=0.008 gd=17.563 wall= 63.1s
+[nav 199] j2[J1:phase]:release       arc= 66.315 lat= 0.83 carc= 63.416 v=-2.5 w=0.0 xw=  61.26 xc=  58.33 gap=0.0175 cap=0.008 gd=17.579 wall= 61.1s
+[nav 200] j2[J1:phase]:release       arc= 66.269 lat= 0.80 carc= 63.430 v=-2.5 w=0.0 xw=  60.93 xc=  58.00 gap=0.0076 cap=-0.002 gd=17.604 wall= 61.0s
+[nav 201] j2[J1:phase]:release       arc= 66.208 lat= 0.77 carc= 63.406 v=-2.5 w=0.0 xw=  60.60 xc=  57.67 gap=0.0192 cap=0.011 gd=17.671 wall= 60.8s
+[nav 202] j2[J1:phase]:release       arc= 66.190 lat= 0.76 carc= 63.407 v=-2.5 w=0.0 xw=  60.27 xc=  57.34 gap=0.0199 cap=0.008 gd=17.704 wall= 61.1s
+[nav 203] j2[J1:phase]:release_done  arc= 66.109 lat= 0.78 carc= 63.336 v=0.0 w=0.0 xw=  59.94 xc=  57.01 gap=0.0204 cap=0.012 gd=17.726 wall= 61.4s
+[nav 204] j2[J1:phase]:roll          arc= 66.031 lat= 0.88 carc= 63.253 v=0.0 w=2.5 xw=  59.94 xc=  57.01 gap=0.0192 cap=0.01 gd=17.702 wall= 62.1s
+[nav 205] j2[J1:phase]:roll          arc= 66.013 lat= 0.90 carc= 63.181 v=0.0 w=2.5 xw=  59.94 xc=  57.01 gap=0.0158 cap=0.007 gd=17.604 wall= 61.2s
+[nav 206] j2[J1:phase]:roll          arc= 66.041 lat= 0.91 carc= 63.150 v=0.0 w=2.5 xw=  59.94 xc=  57.01 gap=0.0146 cap=0.006 gd=17.478 wall= 62.5s
+[nav 207] j2[J1:phase]:roll          arc= 66.020 lat= 0.94 carc= 63.090 v=0.0 w=2.5 xw=  59.94 xc=  57.01 gap=0.0133 cap=0.004 gd=17.378 wall= 60.9s
+[nav 208] j2[J1:phase]:approach2     arc= 66.018 lat= 0.95 carc= 63.040 v=0.7 w=0.0 xw=  59.94 xc=  57.01 gap=0.0166 cap=0.006 gd=17.356 wall= 61.1s
+[nav 209] j2[J1:phase]:approach2     arc= 66.007 lat= 0.94 carc= 62.964 v=0.7 w=0.0 xw=  60.03 xc=  57.01 gap=0.0169 cap=0.008 gd=17.400 wall= 61.7s
+[nav 210] j2[J1:phase]:approach2     arc= 65.937 lat= 0.94 carc= 62.874 v=0.7 w=0.0 xw=  60.12 xc=  57.01 gap=0.0132 cap=0.002 gd=17.422 wall= 61.2s
+[nav 211] j2[J1:phase]:approach2     arc= 65.832 lat= 0.94 carc= 62.751 v=0.7 w=0.0 xw=  60.21 xc=  57.01 gap=0.0182 cap=0.009 gd=17.479 wall= 60.2s
+[nav 212] j2[J1:phase]:approach2     arc= 65.823 lat= 0.95 carc= 62.662 v=0.7 w=0.0 xw=  60.31 xc=  57.01 gap=0.0163 cap=0.008 gd=17.531 wall= 60.7s
+[nav 213] j2[J1:phase]:approach2     arc= 65.746 lat= 0.95 carc= 62.566 v=0.7 w=0.0 xw=  60.40 xc=  57.01 gap=0.0196 cap=0.01 gd=17.542 wall= 61.9s
+[nav 214] j2[J1:phase]:approach2     arc= 65.745 lat= 0.95 carc= 62.490 v=0.7 w=0.0 xw=  60.49 xc=  57.01 gap=0.0154 cap=0.003 gd=17.543 wall= 62.1s
+[nav 215] j2[J1:phase]:approach2     arc= 65.717 lat= 0.96 carc= 62.471 v=0.7 w=0.0 xw=  60.58 xc=  57.01 gap=0.0193 cap=0.009 gd=17.562 wall= 61.9s
+[nav 216] j2[J1:phase]:approach2     arc= 65.633 lat= 0.96 carc= 62.464 v=0.7 w=0.0 xw=  60.67 xc=  57.33 gap=0.0136 cap=0.005 gd=17.580 wall= 62.5s
+[nav 217] j2[J1:phase]:approach2     arc= 65.548 lat= 0.97 carc= 62.403 v=0.7 w=0.0 xw=  60.77 xc=  57.33 gap=0.0148 cap=0.005 gd=17.596 wall= 63.2s
+[nav 218] j2[J1:phase]:approach2     arc= 65.511 lat= 0.98 carc= 62.400 v=0.7 w=0.0 xw=  60.86 xc=  57.33 gap=0.0146 cap=0.004 gd=17.626 wall= 63.1s
+[nav 219] j2[J1:phase]:approach2     arc= 65.437 lat= 0.98 carc= 62.410 v=0.7 w=0.0 xw=  60.95 xc=  57.64 gap=0.0165 cap=0.008 gd=17.637 wall= 62.7s
+[nav 220] j2[J1:phase]:approach2     arc= 65.428 lat= 0.98 carc= 62.374 v=0.7 w=0.0 xw=  61.04 xc=  57.64 gap=0.0183 cap=0.009 gd=17.637 wall= 63.4s
+[nav 221] j2[J1:phase]:approach2     arc= 65.414 lat= 0.98 carc= 62.303 v=0.7 w=0.0 xw=  61.14 xc=  57.64 gap=0.0173 cap=0.008 gd=17.647 wall= 64.5s
+[nav 222] j2[J1:phase]:approach2     arc= 65.356 lat= 0.98 carc= 62.311 v=0.7 w=0.0 xw=  61.23 xc=  57.64 gap=0.0184 cap=0.009 gd=17.655 wall= 63.4s
+[nav 223] j2[J1:phase]:approach2     arc= 65.328 lat= 0.98 carc= 62.316 v=0.7 w=0.0 xw=  61.32 xc=  57.96 gap=0.0158 cap=0.006 gd=17.668 wall= 65.4s
+[nav 224] j2[J1:phase]:approach2     arc= 65.219 lat= 0.99 carc= 62.210 v=0.7 w=0.0 xw=  61.41 xc=  57.96 gap=0.0201 cap=0.01 gd=17.670 wall= 66.1s
+[nav 225] j2[J1:phase]:approach2     arc= 65.240 lat= 0.99 carc= 62.566 v=2.0 w=0.0 xw=  61.51 xc=  57.96 gap=0.0188 cap=0.009 gd=17.662 wall= 66.6s
+[nav 226] j2[J1:phase]:approach2     arc= 65.156 lat= 0.99 carc= 62.362 v=2.0 w=0.0 xw=  61.77 xc=  58.44 gap=0.0143 cap=0.005 gd=17.659 wall= 66.7s
+[nav 227] j2[J1:phase]:approach2     arc= 65.116 lat= 1.00 carc= 62.497 v=2.0 w=0.0 xw=  62.03 xc=  58.44 gap=0.0190 cap=0.011 gd=17.647 wall= 67.4s
+[nav 228] j2[J1:phase]:approach2     arc= 65.103 lat= 1.00 carc= 62.310 v=2.0 w=0.0 xw=  62.30 xc=  58.94 gap=0.0155 cap=0.007 gd=17.625 wall= 65.4s
+[nav 229] j2[J1:phase]:approach2     arc= 65.158 lat= 0.99 carc= 62.522 v=2.0 w=0.0 xw=  62.56 xc=  58.94 gap=0.0177 cap=0.008 gd=17.640 wall= 65.4s
+[nav 230] j2[J1:phase]:approach2     arc= 65.173 lat= 0.99 carc= 62.361 v=2.0 w=0.0 xw=  62.83 xc=  59.44 gap=0.0187 cap=0.01 gd=17.646 wall= 66.7s
+[nav 231] j2[J1:phase]:release_begin arc= 65.248 lat= 0.99 carc= 62.256 v=0.0 w=0.0 xw=  63.09 xc=  59.44 gap=0.0184 cap=0.01 gd=17.649 wall= 67.7s
+[nav 232] j2[J1:phase]:release       arc= 65.245 lat= 0.99 carc= 62.278 v=-2.5 w=0.0 xw=  63.09 xc=  59.44 gap=0.0182 cap=0.008 gd=17.653 wall= 68.5s
+[nav 233] j2[J1:phase]:release       arc= 65.239 lat= 0.99 carc= 62.443 v=-2.5 w=0.0 xw=  62.76 xc=  59.44 gap=0.0195 cap=0.003 gd=17.671 wall= 67.9s
+[nav 234] j2[J1:phase]:release       arc= 65.240 lat= 0.99 carc= 62.590 v=-2.5 w=0.0 xw=  62.43 xc=  59.44 gap=0.0177 cap=0.005 gd=17.697 wall= 67.4s
+[nav 235] j2[J1:phase]:release       arc= 65.259 lat= 0.98 carc= 62.682 v=-2.5 w=0.0 xw=  62.10 xc=  59.11 gap=0.0186 cap=0.008 gd=17.705 wall= 66.8s
+[nav 236] j2[J1:phase]:release       arc= 65.238 lat= 0.99 carc= 62.709 v=-2.5 w=0.0 xw=  61.77 xc=  58.78 gap=0.0134 cap=0.004 gd=17.701 wall= 67.0s
+[nav 237] j2[J1:phase]:release       arc= 65.233 lat= 0.98 carc= 62.715 v=-2.5 w=0.0 xw=  61.44 xc=  58.45 gap=0.0119 cap=0.003 gd=17.729 wall= 65.9s
+[nav 238] j2[J1:phase]:release       arc= 65.214 lat= 0.98 carc= 62.711 v=-2.5 w=0.0 xw=  61.11 xc=  58.12 gap=0.0191 cap=0.01 gd=17.726 wall= 65.1s
+[nav 239] j2[J1:phase]:release_done  arc= 65.231 lat= 0.98 carc= 62.726 v=0.0 w=0.0 xw=  60.78 xc=  57.79 gap=0.0197 cap=0.01 gd=17.712 wall= 63.6s
+[nav 240] j2[J1:phase]:roll          arc= 65.235 lat= 0.99 carc= 62.721 v=0.0 w=2.5 xw=  60.78 xc=  57.79 gap=0.0198 cap=0.01 gd=17.696 wall= 62.9s
+[nav 241] j2[J1:phase]:roll          arc= 65.170 lat= 1.00 carc= 62.660 v=0.0 w=2.5 xw=  60.78 xc=  57.79 gap=0.0153 cap=0.007 gd=17.624 wall= 63.9s
+[nav 242] j2[J1:phase]:roll          arc= 65.103 lat= 1.02 carc= 62.569 v=0.0 w=2.5 xw=  60.78 xc=  57.79 gap=0.0180 cap=0.009 gd=17.542 wall= 64.7s
+[nav 243] j2[J1:phase]:roll          arc= 65.001 lat= 1.03 carc= 62.460 v=0.0 w=2.5 xw=  60.78 xc=  57.79 gap=0.0129 cap=0.002 gd=17.510 wall= 62.2s
+[nav 244] j2[J1:phase]:approach2     arc= 64.974 lat= 1.03 carc= 62.346 v=2.0 w=0.0 xw=  60.78 xc=  57.79 gap=0.0088 cap=-0.0 gd=17.521 wall= 62.5s
+[nav 245] j2[J1:phase]:approach2     arc= 64.615 lat= 1.05 carc= 61.876 v=2.0 w=0.0 xw=  61.04 xc=  57.79 gap=0.0176 cap=0.007 gd=17.595 wall= 65.4s
+[nav 246] j2[J1:phase]:approach2     arc= 64.149 lat= 1.07 carc= 61.663 v=2.0 w=0.0 xw=  61.31 xc=  57.79 gap=0.0113 cap=0.003 gd=17.696 wall= 65.5s
+[nav 247] j2[J1:phase]:approach2     arc= 63.836 lat= 1.04 carc= 61.243 v=2.0 w=0.0 xw=  61.57 xc=  58.27 gap=0.0155 cap=0.003 gd=17.829 wall= 65.2s
+[nav 248] j2[J1:phase]:approach2     arc= 63.504 lat= 1.05 carc= 60.974 v=2.0 w=0.0 xw=  61.84 xc=  58.27 gap=0.0153 cap=-0.001 gd=18.013 wall= 66.1s
+[nav 249] j2[J1:phase]:approach2     arc= 62.976 lat= 1.08 carc= 60.361 v=2.0 w=0.0 xw=  62.10 xc=  58.76 gap=0.0185 cap=0.001 gd=18.258 wall= 66.2s
+[nav 250] j2[J1:phase]:approach2     arc= 62.413 lat= 1.05 carc= 59.982 v=2.0 w=0.0 xw=  62.36 xc=  58.76 gap=0.0183 cap=0.008 gd=18.721 wall= 66.4s
+[nav 251] j2[J1:phase]:approach2     arc= 61.623 lat= 1.03 carc= 58.833 v=2.0 w=0.0 xw=  62.63 xc=  59.26 gap=0.0144 cap=0.006 gd=19.635 wall= 64.7s
+[nav 252] j2[J1:phase]:approach2     arc= 61.040 lat= 1.07 carc= 58.479 v=2.0 w=0.0 xw=  62.89 xc=  59.26 gap=0.0146 cap=0.006 gd=20.185 wall= 63.7s
+[nav 253] j2[J1:phase]:approach2     arc= 60.739 lat= 1.06 carc= 57.990 v=2.0 w=0.0 xw=  63.16 xc=  59.76 gap=0.0178 cap=0.008 gd=20.501 wall= 62.8s
+[nav 254] j2[J1:phase]:approach2     arc= 60.598 lat= 1.05 carc= 58.014 v=2.0 w=0.0 xw=  63.42 xc=  59.76 gap=0.0198 cap=0.009 gd=20.690 wall= 63.8s
+[nav 255] j2[J1:phase]:approach2     arc= 60.488 lat= 1.05 carc= 57.694 v=2.0 w=0.0 xw=  63.68 xc=  60.27 gap=0.0183 cap=0.006 gd=20.831 wall= 63.9s
+[nav 256] j2[J1:phase]:approach2     arc= 60.359 lat= 1.05 carc= 57.769 v=2.0 w=0.0 xw=  63.95 xc=  60.27 gap=0.0151 cap=0.006 gd=20.972 wall= 63.9s
+[nav 257] j2[J1:phase]:approach2     arc= 60.318 lat= 1.05 carc= 57.521 v=2.0 w=0.0 xw=  64.21 xc=  60.78 gap=0.0165 cap=0.001 gd=21.043 wall= 64.3s
+[nav 258] j2[J1:phase]:approach2     arc= 60.257 lat= 1.05 carc= 57.656 v=2.0 w=0.0 xw=  64.48 xc=  60.78 gap=0.0177 cap=0.008 gd=21.107 wall= 65.1s
+[nav 259] j2[J1:phase]:approach2     arc= 60.206 lat= 1.05 carc= 57.405 v=2.0 w=0.0 xw=  64.74 xc=  61.30 gap=0.0164 cap=0.0 gd=21.190 wall= 65.4s
+[nav 260] j2[J1:phase]:approach2     arc= 60.187 lat= 1.05 carc= 57.571 v=2.0 w=0.0 xw=  65.00 xc=  61.30 gap=0.0182 cap=0.009 gd=21.213 wall= 65.7s
+[nav 261] j2[J1:phase]:approach2     arc= 60.100 lat= 1.05 carc= 57.306 v=2.0 w=0.0 xw=  65.27 xc=  61.82 gap=0.0167 cap=0.005 gd=21.317 wall= 66.5s
+{"task_id": "branch_49", "n_env_steps": 261, "n_substeps": 11484, "stop_reason": "j2_search_exhausted:J1", "arrived": false, "max_arc_mm": 67.06133943378167, "final_arc_mm": 60.100073304986275, "final_cath_arc_mm": 57.30562222825967, "final_goal_distance_mm": 21.31711969335056, "min_surface_gap_all_substeps_mm": 8.690130812027963e-05, "n_substeps_below_minus_tol": 0, "n_refinement_failed_substeps": 0}
+{"status": "FAIL", "exit_code": 10, "stop_reason": "j2_search_exhausted:J1", "arrived": false, "n_control_steps": 261, "executed_substeps": 11484, "policy_hash": "d618a31a11f0df57d0da37edf58519ef071d276973b519f8b53522efad6cfc73"}

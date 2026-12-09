@@ -1,0 +1,41 @@
+{
+ "run": "final_b131_v8",
+ "task_id": "REG_branch_131",
+ "controller": "UnifiedController",
+ "evidence_kind": "current_run",
+ "n_steps": 369,
+ "n_substeps": 16236,
+ "final_arc_mm": 77.37180337155559,
+ "goal_distance_mm": 17.391264123722568,
+ "lateral_mm": null,
+ "branch": null,
+ "target_branch": "b131",
+ "min_gap_mm": -0.004015628640454488,
+ "stop_reason": "j2_search_exhausted:J3",
+ "state_counts": {
+  "NORMAL": 91,
+  "APPROACH": 0,
+  "CROSSING": 178,
+  "RELEASE": 54,
+  "REALIGN": 46
+ },
+ "checks": {
+  "goal_distance_ok": false,
+  "arc_progress_ok": false,
+  "lateral_ok": false,
+  "branch_ok": false,
+  "topology_ok": false,
+  "safety_ok": true,
+  "no_safety_latch": true,
+  "no_sim_error": true,
+  "goal_reached": false
+ },
+ "status": "FAIL",
+ "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached",
+ "verification_status": "FAIL",
+ "verification_reasons": [
+  "arrival_checks_failed",
+  "arrival_fields_missing",
+  "junction_entry_failed"
+ ]
+}

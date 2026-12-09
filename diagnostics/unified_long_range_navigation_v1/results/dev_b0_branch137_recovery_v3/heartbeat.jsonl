@@ -1,0 +1,9 @@
+{"t": 1796629425.784, "kind": "nav_begin", "step": 1, "phase": "nav", "pid": 1621182, "max_arc_mm": 0.0014770855154538484, "stop_reason": null, "n_substeps": 0, "policy_hash": "2bb4aa2d64e793b5480866d8f0df77ed78eba7cd7e6b1a86e1adfa82ecc775e6"}
+{"t": 1796629425.784, "kind": "step_begin", "step": 1, "phase": "nav", "pid": 1621182, "max_arc_mm": 0.0014770855154538484, "stop_reason": null}
+{"t": 1796629468.692, "kind": "step_end", "step": 1, "phase": "nav", "pid": 1621182, "max_arc_mm": 0.2888979734218494, "stop_reason": null, "mode": "push", "wall_s": 42.90477514266968, "substeps": 44, "arc_mm": 0.2888979734218494, "action": [[7.0, 0.0], [0.0, 0.0]], "safety_ok": true, "min_gap_mm": 1.8292950568959756}
+{"t": 1796629468.694, "kind": "step_begin", "step": 2, "phase": "nav", "pid": 1621182, "max_arc_mm": 0.2888979734218494, "stop_reason": null}
+{"t": 1796629511.579, "kind": "step_end", "step": 2, "phase": "nav", "pid": 1621182, "max_arc_mm": 0.7362116748741321, "stop_reason": null, "mode": "push", "wall_s": 42.88234543800354, "substeps": 44, "arc_mm": 0.7362116748741321, "action": [[7.0, 0.0], [0.0, 0.0]], "safety_ok": true, "min_gap_mm": 1.5937241111993963}
+{"t": 1796629511.579, "kind": "step_begin", "step": 3, "phase": "nav", "pid": 1621182, "max_arc_mm": 0.7362116748741321, "stop_reason": null}
+{"t": 1796629554.795, "kind": "step_end", "step": 3, "phase": "nav", "pid": 1621182, "max_arc_mm": 1.414277665507958, "stop_reason": null, "mode": "push", "wall_s": 43.213621854782104, "substeps": 44, "arc_mm": 1.414277665507958, "action": [[7.0, 0.0], [0.0, 0.0]], "safety_ok": true, "min_gap_mm": 1.4356709935777827}
+{"t": 1796629554.796, "kind": "stop_requested", "step": 4, "phase": "nav", "pid": 1621182, "max_arc_mm": 1.414277665507958, "stop_reason": "interrupted", "source": "stop_file"}
+{"t": 1796629554.827, "kind": "run_end", "step": 3, "phase": "nav", "pid": 1621182, "max_arc_mm": 1.414277665507958, "stop_reason": "interrupted", "arrived": false}

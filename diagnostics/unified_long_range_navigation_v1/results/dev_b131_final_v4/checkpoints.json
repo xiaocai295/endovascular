@@ -1,0 +1,48 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014772498927324098,
+  "cath_arc_mm": 1.8740277353840523e-08
+ },
+ "arc_10.0mm": {
+  "step": 17,
+  "arc_mm": 10.023495458136813,
+  "goal_distance_mm": 55.994773309804096
+ },
+ "arc_20.0mm": {
+  "step": 31,
+  "arc_mm": 20.84214356395823,
+  "goal_distance_mm": 46.99198464949483
+ },
+ "arc_30.0mm": {
+  "step": 40,
+  "arc_mm": 30.388987691958388,
+  "goal_distance_mm": 44.738678626048554
+ },
+ "arc_40.0mm": {
+  "step": 51,
+  "arc_mm": 40.485389536542904,
+  "goal_distance_mm": 34.974302731056376
+ },
+ "arc_50.0mm": {
+  "step": 62,
+  "arc_mm": 50.63699483792648,
+  "goal_distance_mm": 26.04206438540872
+ },
+ "arc_60.0mm": {
+  "step": 110,
+  "arc_mm": 60.07704255684394,
+  "goal_distance_mm": 20.771366825246414
+ },
+ "arc_70.0mm": {
+  "step": 136,
+  "arc_mm": 70.24038785377354,
+  "goal_distance_mm": 21.248157136685574
+ },
+ "final": {
+  "step": 241,
+  "arc_mm": 78.94188057060673,
+  "goal_distance_mm": 15.926792931455582,
+  "stop_reason": "exception:NameError: name '_unit' is not defined"
+ }
+}
