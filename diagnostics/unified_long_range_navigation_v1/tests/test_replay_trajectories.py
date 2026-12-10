@@ -29,14 +29,21 @@ from test_unified_recovery import (  # noqa: E402
     make_ctrl, load_task, load_records, st_from,
 )
 
-RESULTS = {"checks": [], "schema": "unified_replay_regression_v1"}
+RESULTS = {"checks": [], "schema": "unified_replay_regression_v2"}
+# 类型：regression=正常回归（成功/失败轨迹、进入评价、静态检查）
+DEFAULT_KIND = "regression"
+KIND_SEMANTICS = {
+    "regression": "正常回归测试：PASS 表示当前实现满足该契约",
+    "known_defect": "已知缺陷复现测试：PASS 表示缺陷仍存在，不代表已修复",
+}
 
 
-def check(cid, name, cond, detail=""):
+def check(cid, name, cond, detail="", kind=None):
+    kind = kind or DEFAULT_KIND
     st = "PASS" if cond else "FAIL"
     RESULTS["checks"].append({"id": cid, "name": name, "status": st,
-                              "detail": str(detail)})
-    print(f"[{st}] {cid} {name} {detail}")
+                              "kind": kind, "detail": str(detail)})
+    print(f"[{st}][{kind}] {cid} {name} {detail}")
 
 
 def _load_records(path: Path):
@@ -349,7 +356,12 @@ def main():
             check(fn.__name__, "EXC", False, traceback.format_exc()[-900:])
     n_pass = sum(1 for c in RESULTS["checks"] if c["status"] == "PASS")
     n_fail = sum(1 for c in RESULTS["checks"] if c["status"] == "FAIL")
-    RESULTS.update({"n_pass": n_pass, "n_fail": n_fail})
+    by_kind = {}
+    for c in RESULTS["checks"]:
+        d = by_kind.setdefault(c["kind"], {"pass": 0, "fail": 0})
+        d["pass" if c["status"] == "PASS" else "fail"] += 1
+    RESULTS.update({"n_pass": n_pass, "n_fail": n_fail, "by_kind": by_kind,
+                    "kind_semantics": KIND_SEMANTICS})
     (UNIFIED / "results/offline_replay_regression.json").write_text(
         json.dumps(RESULTS, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{n_pass} PASS / {n_fail} FAIL")

@@ -104,3 +104,15 @@
 - 胶囊粗略下界与精化界的口径已定论（F-A15、verify_run V14），不改冻结安全模型；
 - 导管 `xtip=0.009 mm` 插值梁为空（F-A01）：只做最小复现，不修改冻结模型；
 - `SimulationMP` + 真实 SOFA 后端仍未验证（沿用上一轮结论）。
+
+## F. 2026-12-10 证据层收口（只改评价/认证，不改控制行为）
+
+| ID | 缺陷（证据） | 修复 | 回归/证据 |
+|---|---|---|---|
+| D-16 | `entry_eval` 的穿越认证在拓扑证据缺失时默认通过：`nearest is None` 也算 `topology_ok` | 拓扑证据必须存在且等于目标支，缺失即 `topology_ok=False`（不可用穿越证据认证）；无 records 的历史运行同样不得通过 | P05–P08 仍成立；无 records 的构造用例返回未认证 |
+| D-17 | 分岔观测步号与 `run_nav` 控制步错位：控制器内部计数从 −1 起，滚转标定步再多差 1；b75 实测 272/276 条观测满足 `record_step = entry_step + 1` | 新运行由 runner 写入 `control_step`；历史运行按参考弧长做单调精确匹配（容差 1e-6 mm），输出 `alignment.method/offset_mode/n_unmatched`，对齐不完整写入 `reasons` | 四个归档运行对齐后 `offset_mode=1`、`n_unmatched=0`；认证步统一为控制步口径 |
+| D-18 | 分岔评价只看单点进入，缺“必要分支顺序”和“竞争支退出后恢复”的证据 | `entry_eval` 增加：认证步严格递增、到达分岔前 1.0 mm 处最近分支须为上一目标支、进入竞争支后必须最终认证目标支；任一不满足 V08 FAIL | b131（缺 J3）、b49（竞争支未恢复）均被正确判 FAIL；v9/b75 PASS |
+| D-19 | `verify_run` 只比较快照文件自身哈希，不校验快照内部源码，且快照损坏只记 reason 不改变认证 | 新增 V15：快照存在时必须自洽（文件哈希 + 9 个成员各自的 SHA256 与 `controller_chain`/`runner`/`interface`/`entry_eval` 归档值一致）；损坏/缺成员 → FAIL | 负向测试：翻转 1 字节后 V15 FAIL、`code_snapshot_corrupt`；原样副本 PASS |
+| D-20 | 测试把“已知缺陷复现 PASS”与“功能正常 PASS”混在一起，容易被读成缺陷已修复 | 三个测试套件统一引入 `kind`：`contract` / `regression` / `known_defect`；汇总输出 `by_kind` 与语义说明；R19/R21/R22/R23/R24 标为 `known_defect` | recovery 24（known_defect 5）、contract 7、replay 8；汇总 JSON 含 `test_kinds` |
+| D-21 | 报告中把“超出监测器走廊半径”写成“在血管腔外”，口径不严谨 | 统一改为“超出监测器走廊半径（中心线半径模型）”，并明确判定口部受阻依赖进给/推进比 + 深度停滞 + 横向偏差三条证据组合 | `REPORT.md` §6.2、`FAILURE_ANALYSIS.md` F-A16 |
+| D-22 | 安全间隙、控制步、累计回撤、分岔认证、版本配置在各文档中口径不一致 | `EXPERIMENT_PROTOCOL.md` §9 给出唯一口径表；`REGRESSION_RESULTS.json` 写入 `metrics_definitions`；控制步统一 `n_control_steps`（`n_env_steps` 为兼容字段） | 汇总脚本与认证工具均按该口径输出 |

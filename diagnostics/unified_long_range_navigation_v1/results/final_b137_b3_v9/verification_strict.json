@@ -63,9 +63,9 @@
   },
   {
    "id": "V08",
-   "name": "必要分岔进入认证（监测器 entered_target 或完整穿越证据）",
+   "name": "必要分岔进入、顺序与竞争支恢复认证",
    "status": "PASS",
-   "detail": "route=['J1', 'J2', 'J3'] bad=[] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=[] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'sustained_target'}"
+   "detail": "route=['J1', 'J2', 'J3'] bad=[] seq_bad=[] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=[] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'sustained_target'} alignment=arc_state_monotone/offset=1"
   },
   {
    "id": "V09",
@@ -83,7 +83,13 @@
    "id": "V11",
    "name": "归档源码与工作区或记录提交一致",
    "status": "PASS",
-   "detail": "当前工作区不一致=[]；历史中也找不到一致 blob=[]；已核对=5；检出提交绑定={'controller_unified.py': 'f27bf00236f88535dbf8cc56e43a7b1f025dcf81'}；code_snapshot=None 校验=None"
+   "detail": "当前工作区不一致=[]；历史中也找不到一致 blob=[]；已核对=5；检出提交绑定={'controller_unified.py': 'f27bf00236f88535dbf8cc56e43a7b1f025dcf81'}；code_snapshot=None"
+  },
+  {
+   "id": "V15",
+   "name": "源码快照完整性",
+   "status": "PASS",
+   "detail": "无 code_snapshot（legacy 归档），源码一致性由 V11 的 git blob 绑定兜底"
   },
   {
    "id": "V12",
@@ -124,6 +130,42 @@
    "J3": "monitor"
   },
   "entry_traversal_only": [],
+  "entry_certified_at_step": {
+   "J1": 138,
+   "J2": 179,
+   "J3": 365
+  },
+  "entry_alignment": {
+   "method": "arc_state_monotone",
+   "n_obs": 340,
+   "n_aligned": 340,
+   "n_unmatched": 0,
+   "offset_mode": 1,
+   "complete": true,
+   "tol_mm": 1e-06,
+   "n_declared": 0
+  },
+  "entry_sequence": {
+   "J1": {
+    "order_index": 0,
+    "previous_target_ok": true,
+    "certified_order": 0
+   },
+   "J2": {
+    "order_index": 1,
+    "previous_target_ok": true,
+    "near_before_junction": "b156",
+    "expected_previous_target": "b156",
+    "certified_order": 1
+   },
+   "J3": {
+    "order_index": 2,
+    "previous_target_ok": true,
+    "near_before_junction": "b153",
+    "expected_previous_target": "b153",
+    "certified_order": 2
+   }
+  },
   "policy_hash": "d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb",
   "policy_hash_schema": "legacy_v1",
   "git_head": "ead915b233fb65565eaa7decc3a07ae909c31652",
@@ -149,7 +191,7 @@
   "heartbeat_records": 848
  },
  "exit_code": 0,
- "n_pass": 16,
+ "n_pass": 17,
  "n_fail": 0,
  "n_incomplete": 0
 }

@@ -1,0 +1,48 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014770890104935726,
+  "cath_arc_mm": 1.5807648900357267e-08
+ },
+ "arc_10.0mm": {
+  "step": 18,
+  "arc_mm": 10.619335566333266,
+  "goal_distance_mm": 50.88755349482
+ },
+ "arc_20.0mm": {
+  "step": 31,
+  "arc_mm": 20.866494012665832,
+  "goal_distance_mm": 41.50847973784113
+ },
+ "arc_30.0mm": {
+  "step": 40,
+  "arc_mm": 30.38244776008815,
+  "goal_distance_mm": 37.297864684202544
+ },
+ "arc_40.0mm": {
+  "step": 51,
+  "arc_mm": 40.44750488177063,
+  "goal_distance_mm": 26.801460571927635
+ },
+ "arc_50.0mm": {
+  "step": 62,
+  "arc_mm": 50.60590378412096,
+  "goal_distance_mm": 22.67114827870038
+ },
+ "arc_60.0mm": {
+  "step": 114,
+  "arc_mm": 60.38419791977863,
+  "goal_distance_mm": 18.48638581555828
+ },
+ "arc_70.0mm": {
+  "step": 152,
+  "arc_mm": 70.20965251592125,
+  "goal_distance_mm": 15.915117832640002
+ },
+ "final": {
+  "step": 335,
+  "arc_mm": 77.69079080607295,
+  "goal_distance_mm": 18.767022953724478,
+  "stop_reason": "j2_search_exhausted:J2"
+ }
+}

@@ -4,46 +4,64 @@
    "id": "U01",
    "name": "动作形状/有限性/限速/duration 校验并复制",
    "status": "PASS",
+   "kind": "contract",
    "detail": "bad=[]"
   },
   {
    "id": "U02",
    "name": "终止语义映射 PASS/FAIL/SAFETY/SIM/CANCELLED/LIMIT",
    "status": "PASS",
+   "kind": "contract",
    "detail": ""
   },
   {
    "id": "U03",
    "name": "统一入口使用 research_config，无 apply_tip/安全类替换/分支专用动作",
    "status": "PASS",
+   "kind": "contract",
    "detail": ""
   },
   {
    "id": "U04",
    "name": "所有分叉共享同一几何穿越策略，状态标签正确",
    "status": "PASS",
+   "kind": "contract",
    "detail": "names=('J1', 'J2', 'J3') states={'push': 'NORMAL', 'j2[J2:phase]:enter': 'CROSSING', 'jr_backout[J2]': 'RELEASE', 'pre_align_roll': 'REALIGN', 'recover_L1:hold': 'RELEASE'}"
   },
   {
    "id": "U05",
    "name": "window_exit 明确拒绝 JUNCTION_UNKNOWN 作为退出证据",
    "status": "PASS",
+   "kind": "contract",
    "detail": "good=True bad=state_not_exit_evidence:JUNCTION_UNKNOWN"
   },
   {
    "id": "U06",
    "name": "三条统一任务可加载且参考路径 SHA/形状/长度通过",
    "status": "PASS",
+   "kind": "contract",
    "detail": "bad=[]"
   },
   {
    "id": "U07",
    "name": "历史成功动作含推进/回撤/滚转/导管主动推进证据",
    "status": "PASS",
+   "kind": "contract",
    "detail": "{\"branch_131\": {\"n\": 258, \"push\": 237, \"retract\": 7, \"roll\": 37, \"cath_push\": 154, \"cath_retract\": 3, \"both_push\": 154}, \"branch_75\": {\"n\": 360, \"push\": 323, \"retract\": 8, \"roll\": 48, \"cath_push\": 169, \"cath_retract\": 0, \"both_push\": 166}, \"branch_137\": {\"n\": 404, \"push\": 333, \"retract\": 20, \"roll\": 98, \"cath_push\": 152, \"cath_retract\": 7, \"both_push\": 150}}"
   }
  ],
  "n_pass": 7,
  "n_fail": 0,
- "n_not_run": 0
+ "n_not_run": 0,
+ "by_kind": {
+  "contract": {
+   "pass": 7,
+   "fail": 0
+  }
+ },
+ "kind_semantics": {
+  "contract": "接口契约测试：PASS 表示当前实现满足文档化契约",
+  "regression": "正常回归测试：PASS 表示行为与已冻结基线一致",
+  "known_defect": "已知缺陷复现测试：PASS 表示缺陷**仍然存在且被稳定复现**，不代表缺陷已修复；修复后该测试应转为 FAIL 并改写为回归测试"
+ }
 }

@@ -4,52 +4,70 @@
    "id": "P01",
    "name": "成功轨迹（D2 404 步）不回撤升级、不退出失败、能认证进入",
    "status": "PASS",
+   "kind": "regression",
    "detail": "n=405 stop=None release=1 deep=0 unverified=0 j2_success=1 err=None"
   },
   {
    "id": "P02",
    "name": "成功轨迹中目标支内状态不升级深回撤",
    "status": "PASS",
+   "kind": "regression",
    "detail": "target_closer_steps=282 bad=[]"
   },
   {
    "id": "P03",
    "name": "失败轨迹（full2 332 步）竞争支占据时无正向推进且明确 J2 停止",
    "status": "PASS",
+   "kind": "regression",
    "detail": "n=242 stop=j2_exit_unverified:J2 真实占据步数=50 占据期正向命令=0 最大正向=0.0 占据期模式=['j2[J2:phase]:deep_retract', 'j2[J2:phase]:hold', 'j2[J2:phase]:release', 'j2[J2:phase]:release_begin', 'stopped_j2'] 目标支内投影误报=17(全部在目标支内=True) err=None"
   },
   {
    "id": "P05",
    "name": "v9 真实轨迹三个必要分岔均由监测器严格认证进入",
    "status": "PASS",
+   "kind": "regression",
    "detail": "route=['J1', 'J2', 'J3'] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'sustained_target'} max_depths={'J1': 5.872868679715977, 'J2': 9.702379432340075, 'J3': 11.504720895275563}"
   },
   {
    "id": "P06",
    "name": "b131_v8 J3 判定为浅层/过渡进入（非严格进入）",
    "status": "PASS",
+   "kind": "regression",
    "detail": "class=shallow_target n=219 trans=216 entered=0 inside=0 max_depth=0.9985201347376504"
   },
   {
    "id": "P07",
    "name": "b49_v8 竞争支已退出但未恢复目标方向推进",
    "status": "PASS",
+   "kind": "regression",
    "detail": "class=competitor_only last_comp=165 clear_step=166 max_target_depth_after=0.04391883782801023 s_w_progress=0.20254694119243766"
   },
   {
    "id": "P08",
    "name": "b75 五个分岔全部认证（J1/J3 为快速穿越证据）",
    "status": "PASS",
+   "kind": "regression",
    "detail": "classes={'J1': 'traversed_target', 'J2': 'sustained_target', 'J3': 'traversed_target', 'J4': 'sustained_target', 'J5': 'sustained_target'} evidence={'J1': 'traversal', 'J2': 'monitor', 'J3': 'traversal', 'J4': 'monitor', 'J5': 'monitor'} J1_advance=2.4629754339662213 J3_advance=2.69687501542073 route_ok=True"
   },
   {
    "id": "P04",
    "name": "静态检查无未定义名字",
    "status": "PASS",
+   "kind": "regression",
    "detail": "[]"
   }
  ],
- "schema": "unified_replay_regression_v1",
+ "schema": "unified_replay_regression_v2",
  "n_pass": 8,
- "n_fail": 0
+ "n_fail": 0,
+ "by_kind": {
+  "regression": {
+   "pass": 8,
+   "fail": 0
+  }
+ },
+ "kind_semantics": {
+  "regression": "正常回归测试：PASS 表示当前实现满足该契约",
+  "known_defect": "已知缺陷复现测试：PASS 表示缺陷仍存在，不代表已修复"
+ }
 }

@@ -1,0 +1,242 @@
+{
+ "run": "final_b22_v9",
+ "checks": [
+  {
+   "id": "V00",
+   "name": "run_nav.json 与统一 schema / 记录",
+   "status": "PASS",
+   "detail": "case=unified_long_range_navigation_v1 records=409 action_records=406"
+  },
+  {
+   "id": "V01",
+   "name": "非部分归档且无异常",
+   "status": "PASS",
+   "detail": "partial=False exception=None"
+  },
+  {
+   "id": "V02",
+   "name": "控制步数只统计真实动作周期",
+   "status": "PASS",
+   "detail": "summary: n_control=406 n_records=408 n_non_action=2；实测: action=406 non_action=2 missing=[]"
+  },
+  {
+   "id": "V03",
+   "name": "每周期实际子步数与 safety_trace 连续",
+   "status": "PASS",
+   "detail": "期望 44/周期；逐周期缺失=[]；异常 []；合计 17864 / executed=17864 / n_substeps=17864 / safety_trace 17864；序号连续=True"
+  },
+  {
+   "id": "V04a",
+   "name": "安全容差等于冻结值",
+   "status": "PASS",
+   "detail": "tol=0.02 期望 0.02"
+  },
+  {
+   "id": "V04",
+   "name": "全部真实子步安全",
+   "status": "PASS",
+   "detail": "ok!=True 0 例 []；n_below_tol!=0 0 例；gap<-tol 0 例 []；缺列 0；锁存行=None；min_gap=-0.009653595702303341 min_capsule=-0.5822712075013577"
+  },
+  {
+   "id": "V05",
+   "name": "无安全锁存",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V14",
+   "name": "胶囊粗略下界低于容差时以精细界认证",
+   "status": "PASS",
+   "detail": "粗略低于 -tol 的子步=90；精细未通过=0 []；缺精细字段=0"
+  },
+  {
+   "id": "V06",
+   "name": "无非有限观测",
+   "status": "PASS",
+   "detail": "nonfinite=True/非法=[]"
+  },
+  {
+   "id": "V07",
+   "name": "到达判据全部成立",
+   "status": "FAIL",
+   "detail": "{\"goal_reached\": false, \"arrived_flag\": false, \"goal_distance\": false, \"arc_progress\": false, \"lateral\": false, \"topology_branch\": false, \"topology_margin\": false}"
+  },
+  {
+   "id": "V08",
+   "name": "必要分岔进入、顺序与竞争支恢复认证",
+   "status": "FAIL",
+   "detail": "route=['J1', 'J2', 'J3', 'J4'] bad=['J3:competitor_only(max_depth=1.589726135791188)', 'J4:no_observation'] seq_bad=['certified_order_not_increasing', \"previous_target_mismatch=['J4']\"] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=['J3:projection_lead_but_competitor_only'] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'competitor_only', 'J4': 'no_observation'} alignment=declared_control_step/offset=None"
+  },
+  {
+   "id": "V09",
+   "name": "物理指纹与冻结基线一致",
+   "status": "PASS",
+   "detail": "physical_config_hash=f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e"
+  },
+  {
+   "id": "V10",
+   "name": "policy_hash 可复算且配置一致",
+   "status": "PASS",
+   "detail": "policy_hash=f81962dfb8a59149515b95d1d9afbb2e18c0e5b2ea196f33837b3457fad32c4d 复算=f81962dfb8a59149515b95d1d9afbb2e18c0e5b2ea196f33837b3457fad32c4d schema=unified_policy_v2 chain_missing=[] 配置一致=True"
+  },
+  {
+   "id": "V11",
+   "name": "归档源码与工作区或记录提交一致",
+   "status": "PASS",
+   "detail": "当前工作区不一致=[]；历史中也找不到一致 blob=[]；已核对=6；检出提交绑定={}；code_snapshot=code_snapshot.tar.gz"
+  },
+  {
+   "id": "V15",
+   "name": "源码快照完整性",
+   "status": "PASS",
+   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9}"
+  },
+  {
+   "id": "V12",
+   "name": "逐控制步心跳成对且无多余",
+   "status": "PASS",
+   "detail": "未配对=[] 多余=[] run_end=True n_record_steps=407 n_control=406 begins=407 ends=407"
+  },
+  {
+   "id": "V13",
+   "name": "无资源/超时守护触发",
+   "status": "PASS",
+   "detail": "n_guard=0 fatal=[]"
+  }
+ ],
+ "status": "FAIL",
+ "reasons": [
+  "arrival_checks_failed",
+  "junction_entry_failed"
+ ],
+ "evidence": {
+  "min_gap_mm": -0.009653595702303341,
+  "n_substeps": 17864,
+  "n_coarse_capsule_below_tol": 90,
+  "arrival_checks": {
+   "goal_reached": false,
+   "arrived_flag": false,
+   "goal_distance": false,
+   "arc_progress": false,
+   "lateral": false,
+   "topology_branch": false,
+   "topology_margin": false
+  },
+  "entry_classes": {
+   "J1": "sustained_target",
+   "J2": "sustained_target",
+   "J3": "competitor_only",
+   "J4": "no_observation"
+  },
+  "entry_evidence": {
+   "J1": "monitor",
+   "J2": "monitor",
+   "J3": null,
+   "J4": null
+  },
+  "entry_traversal_only": [],
+  "entry_certified_at_step": {
+   "J1": 168,
+   "J2": 213,
+   "J3": null,
+   "J4": null
+  },
+  "entry_alignment": {
+   "method": "declared_control_step",
+   "n_obs": 297,
+   "n_aligned": 297,
+   "n_unmatched": 0,
+   "offset_mode": null,
+   "complete": true,
+   "tol_mm": 1e-06,
+   "n_declared": 297
+  },
+  "entry_sequence": {
+   "J1": {
+    "order_index": 0,
+    "previous_target_ok": true,
+    "certified_order": 0
+   },
+   "J2": {
+    "order_index": 1,
+    "previous_target_ok": true,
+    "near_before_junction": "b155",
+    "expected_previous_target": "b155",
+    "certified_order": 1
+   },
+   "J3": {
+    "order_index": 2,
+    "previous_target_ok": true,
+    "near_before_junction": "b96",
+    "expected_previous_target": "b96"
+   },
+   "J4": {
+    "order_index": 3,
+    "previous_target_ok": false,
+    "near_before_junction": null,
+    "expected_previous_target": "b24"
+   }
+  },
+  "policy_hash": "f81962dfb8a59149515b95d1d9afbb2e18c0e5b2ea196f33837b3457fad32c4d",
+  "policy_hash_schema": "unified_policy_v2",
+  "git_head": "e08f3e710d8f96b04cfa22c6176ed9bc90bd47d9",
+  "git_dirty": true,
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "practical_config": {
+   "prac_on": true,
+   "prep_mm": 8.0,
+   "prep_settle": 1,
+   "probe_omega": 2.4,
+   "probe_steps": 2,
+   "align_tol": 0.22,
+   "align_max": 8,
+   "creep_v": 2.0,
+   "creep_after_mm": 2.5,
+   "align_gain": 0.8,
+   "deadband": 0.2,
+   "err_pause": 0.9,
+   "pause_max": 3,
+   "omega_max": 1.5,
+   "g_min": 0.15,
+   "creep_far_mm": 1.5,
+   "creep_v_mid": 1.2,
+   "creep_v_near": 0.7,
+   "prac_max_steps": 90,
+   "servo": "roll_error",
+   "score_target": 0.35,
+   "score_deadband": 0.08,
+   "cf_cath_steps": 10,
+   "cf_push_steps": 26,
+   "cf_push_v": 0.9,
+   "cf_release_steps": 8,
+   "cf_retract_steps": 6
+  },
+  "config_digest": "ee4a3e1b0f1a68967004192c85be6b432c82ffc6fdcc0f84d3f3b94c14a78e35",
+  "config_digest_fields": [
+   "cli",
+   "controller_class",
+   "controller_params",
+   "device_profile",
+   "entry_limits",
+   "j2",
+   "lr_config_reported",
+   "physical_config_hash",
+   "physics_profile",
+   "recovery",
+   "tip"
+  ],
+  "source_commit_binding": {},
+  "code_snapshot": {
+   "file": "code_snapshot.tar.gz",
+   "sha_ok": true,
+   "member_mismatch": [],
+   "missing_members": [],
+   "n_members": 9
+  },
+  "heartbeat_records": 816
+ },
+ "exit_code": 20,
+ "n_pass": 15,
+ "n_fail": 2,
+ "n_incomplete": 0
+}

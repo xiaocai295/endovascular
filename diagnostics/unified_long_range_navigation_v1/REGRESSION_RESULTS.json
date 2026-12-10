@@ -1,53 +1,105 @@
 {
- "schema": "unified_navigation_regression_v2",
+ "schema": "unified_navigation_regression_v3",
+ "metrics_definitions": {
+  "control_step": "真实下发并执行动作的控制周期数；记录 step 从 1 开始，0 为接管、-1 为初始",
+  "n_control_steps": "控制步权威字段（n_env_steps 为同值兼容字段）",
+  "substeps": "safety_trace 行数；每控制步 44（44×0.003 s）",
+  "entry_step_alignment": "分岔观测的 control_step 与 runner 控制步按物理状态对齐（历史运行偏移 1）",
+  "min_surface_gap": "离散采样点到网格的最小有符号距离，判据 >= -tol",
+  "capsule_min_gap": "胶囊离散采样+slack 的保守下界，仅用于触发精化，不得解释为穿壁",
+  "capsule_refined_bound": "局部连续精化界；安全认证以它为准（>= -tol 且 refined_pass）",
+  "n_below_tol": "子步内低于容差的采样点数，必须为 0",
+  "cum_retract": "按器械 sum(max(0,-Δxtip))；负命令周期数单列为回撤周期",
+  "junction_certification": "sustained_target（监测器）或 traversed_target（深度≥2.0+优势≥0.05+越过分岔≥1.0+拓扑一致）",
+  "version_config": "policy_hash 绑定源码+全配置+任务声明；policy_hash_legacy 为 v9 口径；policy_config_hash 为同任务配置；config_digest 跨路径可比；physical_config_hash 为物理环境指纹"
+ },
+ "test_kinds": {
+  "recovery": {
+   "contract": {
+    "pass": 7,
+    "fail": 0
+   }
+  },
+  "replay": {
+   "regression": {
+    "pass": 8,
+    "fail": 0
+   }
+  },
+  "contract": {
+   "contract": {
+    "pass": 7,
+    "fail": 0
+   }
+  },
+  "note": "known_defect 的 PASS 表示缺陷仍存在且被复现，不代表已修复"
+ },
  "offline": {
   "checks": [
    {
     "id": "U01",
     "name": "动作形状/有限性/限速/duration 校验并复制",
     "status": "PASS",
+    "kind": "contract",
     "detail": "bad=[]"
    },
    {
     "id": "U02",
     "name": "终止语义映射 PASS/FAIL/SAFETY/SIM/CANCELLED/LIMIT",
     "status": "PASS",
+    "kind": "contract",
     "detail": ""
    },
    {
     "id": "U03",
     "name": "统一入口使用 research_config，无 apply_tip/安全类替换/分支专用动作",
     "status": "PASS",
+    "kind": "contract",
     "detail": ""
    },
    {
     "id": "U04",
     "name": "所有分叉共享同一几何穿越策略，状态标签正确",
     "status": "PASS",
+    "kind": "contract",
     "detail": "names=('J1', 'J2', 'J3') states={'push': 'NORMAL', 'j2[J2:phase]:enter': 'CROSSING', 'jr_backout[J2]': 'RELEASE', 'pre_align_roll': 'REALIGN', 'recover_L1:hold': 'RELEASE'}"
    },
    {
     "id": "U05",
     "name": "window_exit 明确拒绝 JUNCTION_UNKNOWN 作为退出证据",
     "status": "PASS",
+    "kind": "contract",
     "detail": "good=True bad=state_not_exit_evidence:JUNCTION_UNKNOWN"
    },
    {
     "id": "U06",
     "name": "三条统一任务可加载且参考路径 SHA/形状/长度通过",
     "status": "PASS",
+    "kind": "contract",
     "detail": "bad=[]"
    },
    {
     "id": "U07",
     "name": "历史成功动作含推进/回撤/滚转/导管主动推进证据",
     "status": "PASS",
+    "kind": "contract",
     "detail": "{\"branch_131\": {\"n\": 258, \"push\": 237, \"retract\": 7, \"roll\": 37, \"cath_push\": 154, \"cath_retract\": 3, \"both_push\": 154}, \"branch_75\": {\"n\": 360, \"push\": 323, \"retract\": 8, \"roll\": 48, \"cath_push\": 169, \"cath_retract\": 0, \"both_push\": 166}, \"branch_137\": {\"n\": 404, \"push\": 333, \"retract\": 20, \"roll\": 98, \"cath_push\": 152, \"cath_retract\": 7, \"both_push\": 150}}"
    }
   ],
   "n_pass": 7,
   "n_fail": 0,
-  "n_not_run": 0
+  "n_not_run": 0,
+  "by_kind": {
+   "contract": {
+    "pass": 7,
+    "fail": 0
+   }
+  },
+  "kind_semantics": {
+   "contract": "接口契约测试：PASS 表示当前实现满足文档化契约",
+   "regression": "正常回归测试：PASS 表示行为与已冻结基线一致",
+   "known_defect": "已知缺陷复现测试：PASS 表示缺陷**仍然存在且被稳定复现**，不代表缺陷已修复；修复后该测试应转为 FAIL 并改写为回归测试"
+  }
  },
  "replay_regression": {
   "checks": [
@@ -55,54 +107,72 @@
     "id": "P01",
     "name": "成功轨迹（D2 404 步）不回撤升级、不退出失败、能认证进入",
     "status": "PASS",
+    "kind": "regression",
     "detail": "n=405 stop=None release=1 deep=0 unverified=0 j2_success=1 err=None"
    },
    {
     "id": "P02",
     "name": "成功轨迹中目标支内状态不升级深回撤",
     "status": "PASS",
+    "kind": "regression",
     "detail": "target_closer_steps=282 bad=[]"
    },
    {
     "id": "P03",
     "name": "失败轨迹（full2 332 步）竞争支占据时无正向推进且明确 J2 停止",
     "status": "PASS",
+    "kind": "regression",
     "detail": "n=242 stop=j2_exit_unverified:J2 真实占据步数=50 占据期正向命令=0 最大正向=0.0 占据期模式=['j2[J2:phase]:deep_retract', 'j2[J2:phase]:hold', 'j2[J2:phase]:release', 'j2[J2:phase]:release_begin', 'stopped_j2'] 目标支内投影误报=17(全部在目标支内=True) err=None"
    },
    {
     "id": "P05",
     "name": "v9 真实轨迹三个必要分岔均由监测器严格认证进入",
     "status": "PASS",
+    "kind": "regression",
     "detail": "route=['J1', 'J2', 'J3'] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'sustained_target'} max_depths={'J1': 5.872868679715977, 'J2': 9.702379432340075, 'J3': 11.504720895275563}"
    },
    {
     "id": "P06",
     "name": "b131_v8 J3 判定为浅层/过渡进入（非严格进入）",
     "status": "PASS",
+    "kind": "regression",
     "detail": "class=shallow_target n=219 trans=216 entered=0 inside=0 max_depth=0.9985201347376504"
    },
    {
     "id": "P07",
     "name": "b49_v8 竞争支已退出但未恢复目标方向推进",
     "status": "PASS",
+    "kind": "regression",
     "detail": "class=competitor_only last_comp=165 clear_step=166 max_target_depth_after=0.04391883782801023 s_w_progress=0.20254694119243766"
    },
    {
     "id": "P08",
     "name": "b75 五个分岔全部认证（J1/J3 为快速穿越证据）",
     "status": "PASS",
+    "kind": "regression",
     "detail": "classes={'J1': 'traversed_target', 'J2': 'sustained_target', 'J3': 'traversed_target', 'J4': 'sustained_target', 'J5': 'sustained_target'} evidence={'J1': 'traversal', 'J2': 'monitor', 'J3': 'traversal', 'J4': 'monitor', 'J5': 'monitor'} J1_advance=2.4629754339662213 J3_advance=2.69687501542073 route_ok=True"
    },
    {
     "id": "P04",
     "name": "静态检查无未定义名字",
     "status": "PASS",
+    "kind": "regression",
     "detail": "[]"
    }
   ],
-  "schema": "unified_replay_regression_v1",
+  "schema": "unified_replay_regression_v2",
   "n_pass": 8,
-  "n_fail": 0
+  "n_fail": 0,
+  "by_kind": {
+   "regression": {
+    "pass": 8,
+    "fail": 0
+   }
+  },
+  "kind_semantics": {
+   "regression": "正常回归测试：PASS 表示当前实现满足该契约",
+   "known_defect": "已知缺陷复现测试：PASS 表示缺陷仍存在，不代表已修复"
+  }
  },
  "prefix_regression": {
   "d2_20steps": {
@@ -478,6 +548,39 @@
    "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
   },
   {
+   "run": "final_b116_v9",
+   "task_id": "D_branch_116",
+   "n_steps": 334,
+   "n_steps_source": "n_control_steps",
+   "n_substeps": 14696,
+   "arrived": false,
+   "stop_reason": "j2_search_exhausted:J2",
+   "final_arc_mm": 77.69079080607295,
+   "final_goal_distance_mm": 18.767022953724478,
+   "min_surface_gap_mm": -0.004175733230239592,
+   "n_capsule_below_tol": 40,
+   "n_refinement_passed": 40,
+   "n_substeps_below_minus_tol": 0,
+   "state_counts": {
+    "NORMAL": 91,
+    "APPROACH": 0,
+    "CROSSING": 131,
+    "RELEASE": 74,
+    "REALIGN": 38
+   },
+   "entry_classes": {
+    "J1": "sustained_target",
+    "J2": "competitor_only",
+    "J3": "no_observation",
+    "J4": "no_observation",
+    "J5": "no_observation"
+   },
+   "policy_hash": "fd88be47774cfa509b957b264863d5eb79a46ea94c89351eaf7f006c3e59747a",
+   "policy_config_hash": "100677b05b8bf442538393955aa6ab0d6e7ef77fe8153d952bc05436114942c3",
+   "status": "FAIL",
+   "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+  },
+  {
    "run": "final_b131_v6",
    "task_id": "REG_branch_131",
    "n_steps": 49,
@@ -721,6 +824,38 @@
    "why": ""
   },
   {
+   "run": "final_b22_v9",
+   "task_id": "branch_22",
+   "n_steps": 406,
+   "n_steps_source": "n_control_steps",
+   "n_substeps": 17864,
+   "arrived": false,
+   "stop_reason": "j2_search_exhausted:J3",
+   "final_arc_mm": 83.99675929392059,
+   "final_goal_distance_mm": 9.965929252434568,
+   "min_surface_gap_mm": -0.009653595702303341,
+   "n_capsule_below_tol": 90,
+   "n_refinement_passed": 90,
+   "n_substeps_below_minus_tol": 0,
+   "state_counts": {
+    "NORMAL": 117,
+    "APPROACH": 0,
+    "CROSSING": 176,
+    "RELEASE": 62,
+    "REALIGN": 51
+   },
+   "entry_classes": {
+    "J1": "sustained_target",
+    "J2": "sustained_target",
+    "J3": "competitor_only",
+    "J4": "no_observation"
+   },
+   "policy_hash": "f81962dfb8a59149515b95d1d9afbb2e18c0e5b2ea196f33837b3457fad32c4d",
+   "policy_config_hash": "3510ef68a4c59773134903aebb8fe9a613c559ad72fa83986a6fa93ce3b813c7",
+   "status": "FAIL",
+   "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached"
+  },
+  {
    "run": "final_b49_v6",
    "task_id": "branch_49",
    "n_steps": 49,
@@ -836,9 +971,9 @@
   }
  ],
  "summary": {
-  "n_long_runs": 14,
+  "n_long_runs": 16,
   "n_pass": 2,
-  "n_fail": 7,
+  "n_fail": 9,
   "n_incomplete": 5,
   "n_unverified": 0,
   "n_version_mismatch": 0,

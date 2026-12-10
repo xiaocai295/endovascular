@@ -1202,6 +1202,7 @@ class MPNav:
                 "probe_done": True,
                 "pure_roll_budget": pure_roll_used,
                 "attribution": attribution,
+                "control_step": int(step),
             }
             # ---- 冷启动滚转方向标定（1 步纯滚转 + 1 步测量；与 v5 相同）----
             if not self.probe_done:
@@ -1254,6 +1255,14 @@ class MPNav:
                     step += 1
                     continue
             out = self.ctrl.step(st)
+            # 步号口径统一：把真实控制步写入本步产生的分岔观测，
+            # 避免 entry_states.jsonl 的控制器内部计数与 run_nav 步号错位
+            _elog = getattr(self.ctrl, "entry_log", None)
+            if _elog:
+                _last = _elog[-1]
+                if _last.get("step") == getattr(self.ctrl, "_step_idx", None) \
+                        and _last.get("control_step") is None:
+                    _last["control_step"] = int(step)
             log = out["log"]
             self.attempt_count += 1
             log["tip_angle_vs_path_deg"] = tip_angle

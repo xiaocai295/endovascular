@@ -22,22 +22,21 @@
 
 | 文件 | SHA256（前 16 位） | 字节 | 说明 |
 |---|---|---|---|
-| `runner_unified.py` | `9e10c74a3c76edb9` | 104,819 | 新增：`policy_hash` v2、`policy_config`/`policy_hash_legacy`/`policy_config_hash`、`code_snapshot.tar.gz`、`entry_eval.json`、`strict_entry`/`entry_class`；`_entry_eval()` 传入分岔弧长与 records 以支持穿越证据 |
-| `entry_eval.py` | `0fd9216af51bacd0` | 14,807 | 新增：分岔进入六级评价（sustained / traversed / competitor_only / shallow / transition / none） |
+| `runner_unified.py` | `94f5141d3ecb2f2b` | 105,352 | `policy_hash` v2、`code_snapshot`、`entry_eval.json`；写入 `control_step` 统一步号；`_entry_eval()` 传入分岔弧长与 records |
+| `entry_eval.py` | `e6c51a68e5986f39` | 21,740 | 六级进入分级 + 步号按物理状态对齐 + 分支顺序/竞争支恢复证据；拓扑缺失不得默认通过 |
 | `interface.py` | `798647e7861f612f` | 3,916 | 无 |
-| `tools/verify_run.py` | `e46a732e815f8a2d` | 32,421 | 重写：V00–V14 严格认证（`policy_hash` 复算、源码 blob 绑定、心跳配对、胶囊精化界、穿越证据） |
-| `tools/analyze_run.py` | `7660eb417509cb70` | 11,248 | 重写：六级状态（PASS/FAIL/INCOMPLETE/UNVERIFIED/NOT_RUN/VERSION_MISMATCH）、`--rebuild` |
-| `tools/make_regression_results.py` | `2be07b6fdb174f6a` | 5,771 | 修正控制步计数与状态汇总 |
+| `tools/verify_run.py` | `89a984e8f818be01` | 36,414 | V00–V15：严格认证 + 快照内部源码哈希校验（V15） |
+| `tools/analyze_run.py` | `7660eb417509cb70` | 11,248 | 六级状态（PASS/FAIL/INCOMPLETE/UNVERIFIED/NOT_RUN/VERSION_MISMATCH）、`--rebuild` |
+| `tools/make_regression_results.py` | `526861b705895b26` | 7,477 | 控制步计数、六级状态、统计口径与测试分类写入汇总 |
 | `tools/watch_run.py` | `13805c8631102945` | 10,648 | v3：每轮 + 信号前二次身份复核、退出语义修正、归档余量 |
 | `tools/compare_runs.py` | `1451423faa8f57f8` | 5,387 | 无 |
-| `tests/test_replay_trajectories.py` | `cc836df94b442926` | 17,502 | 新增 P03 真实检查、P05/P06/P07/P08 |
-| `tests/test_unified_recovery.py` | 见文件 | — | 新增 R19–R24（控制逻辑审查） |
+| `tests/test_replay_trajectories.py` | `27ed8129515b146f` | 18,134 | P01–P08；`kind` 分类（regression） |
+| `tests/test_unified_recovery.py` | `2c9f6a3a7548a8dc` | 32,470 | R01–R24；R19/R21/R22/R23/R24 标为 `known_defect` |
+| `tests/test_unified_offline.py` | `f1c62120de6cbccd` | 9,220 | U01–U07；`kind=contract` |
 
-> `branch_75` 正式运行（`results/final_b75_v9`）使用 `runner_unified.py` 的
-> **上一版**（`5672618a79901db1`，`code_snapshot.tar.gz` 已逐字节保存）；
-> 之后仅把分岔弧长与 records 传入 `_entry_eval()`，不改变任何动作计算。
-> 运行期的 `entry_eval.json` 仍是监测器口径；权威结果是同目录
-> `entry_eval_strict.json`（含穿越证据）。
+> 冻结策略长程运行（`final_b137_b3_v9`、`final_b75_v9`）分别绑定到其运行时刻的
+> `code_snapshot.tar.gz`；`final_b75_v9` 使用上一版 runner（`5672618a79901db1`），
+> 之后仅新增证据层逻辑，不改变动作计算（见 §4 `config_digest`）。
 
 ## 3. 历史依赖（只读，不修改）
 
@@ -49,7 +48,7 @@
 | `eve_bench.device_profile` | `repositories/stEVE_bench/` | 器件剖面（`simplified_research_v1`）与物理剖面（`simplified_sphere_line_v1`） |
 | `stEVE` / `stEVE_bench` / `SOFA_v23.06.00_Linux` + `BeamAdapter` | `repositories/`、`sofa/` | 仿真后端（BeamAdapter 梁模型、LCP 求解器） |
 | `config/device_profile.json` | 工程根 | 器件几何/材料参数 |
-| 任务 JSON（`task_branch_*.json`） | `diagnostics/unified_long_range_navigation_v1/tasks/` | 路径、分叉、预算、到达判据（运行目录内复制为 `task_used.json`） |
+| 任务 JSON（`task_branch_*.json`） | `diagnostics/unified_long_range_navigation_v1/tasks/` | 路径、分叉、预算、到达判据（运行目录内复制为 `task_used.json`）；本轮新增 `task_branch_116.json`（同一冻结生成器） |
 | 参考路径/分支 npz | `data/ica_paths/brain/` | 路径点（运行内校验 SHA256、长度、起终点） |
 
 ## 4. 冻结指纹
@@ -61,7 +60,18 @@
 | 安全容差 / 采样步长 | −0.020 mm / 0.02 mm |
 | 物理周期 | 44 子步 × 0.003 s = 0.132 s |
 | 执行器 / 导管露出 | `both` / 2.5 mm |
-| 行为配置摘要 `config_digest` | `7d762f22f82e393b…`（v9 / b131_v8 / b49_v8 三者一致，由 `verify_run.py` 计算） |
+| 行为配置摘要 `config_digest` | `ee4a3e1b0f1a6896…`（排除路径派生项与分岔数量后，v9 / b75 / b116 / b22 四者一致，由 `verify_run.py` 计算） |
+
+## 4.1 统一控制器长程运行状态（2026-12-10）
+
+| 运行 | 任务 | 步数 | 状态 | 认证 |
+|---|---|---|---|---|
+| final_b137_b3_v9 | A_branch_137 | 423 | PASS | 17/17 |
+| final_b75_v9 | C_branch_75 | 444 | PASS | 17/17（J1/J3 traversed） |
+| final_b116_v9 | D_branch_116 | 334 | FAIL | 15/17（J2 进入竞争支 b153） |
+| final_b22_v9 | branch_22 | 406 | FAIL | 15/17（J3 进入竞争支 b41） |
+| final_b131_v8 | REG_branch_131 | 369 | FAIL | 15/17（J3 shallow） |
+| final_b49_v8 | branch_49 | 261 | FAIL | 15/17（J1 competitor_only） |
 
 ## 5. 源码可检出性
 

@@ -1,0 +1,60 @@
+{
+ "run": "final_b116_v9",
+ "task_id": "D_branch_116",
+ "controller": "UnifiedController",
+ "evidence_kind": "current_run",
+ "n_steps": 334,
+ "n_steps_source": "n_control_steps",
+ "n_substeps": 14696,
+ "final_arc_mm": 77.69079080607295,
+ "goal_distance_mm": 18.767022953724478,
+ "lateral_mm": null,
+ "branch": null,
+ "target_branch": "b116",
+ "min_gap_mm": -0.004175733230239592,
+ "stop_reason": "j2_search_exhausted:J2",
+ "state_counts": {
+  "NORMAL": 91,
+  "APPROACH": 0,
+  "CROSSING": 131,
+  "RELEASE": 74,
+  "REALIGN": 38
+ },
+ "checks": {
+  "goal_distance_ok": false,
+  "arc_progress_ok": false,
+  "lateral_ok": false,
+  "branch_ok": false,
+  "topology_ok": false,
+  "safety_ok": true,
+  "no_safety_latch": true,
+  "no_sim_error": true,
+  "goal_reached": false
+ },
+ "status": "FAIL",
+ "why": "goal_distance_ok,arc_progress_ok,lateral_ok,branch_ok,topology_ok,goal_reached",
+ "verification_status": "FAIL",
+ "verification_reasons": [
+  "arrival_checks_failed",
+  "junction_entry_failed"
+ ],
+ "verification_checks": {
+  "V00": "PASS",
+  "V01": "PASS",
+  "V02": "PASS",
+  "V03": "PASS",
+  "V04a": "PASS",
+  "V04": "PASS",
+  "V05": "PASS",
+  "V14": "PASS",
+  "V06": "PASS",
+  "V07": "FAIL",
+  "V08": "FAIL",
+  "V09": "PASS",
+  "V10": "PASS",
+  "V11": "PASS",
+  "V15": "PASS",
+  "V12": "PASS",
+  "V13": "PASS"
+ }
+}

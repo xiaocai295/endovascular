@@ -1,0 +1,53 @@
+{
+ "initial": {
+  "step": -1,
+  "arc_mm": 0.0014772764224523862,
+  "cath_arc_mm": 3.598315115352336e-08
+ },
+ "arc_10.0mm": {
+  "step": 18,
+  "arc_mm": 10.121449713025752,
+  "goal_distance_mm": 32.64958776211795
+ },
+ "arc_20.0mm": {
+  "step": 30,
+  "arc_mm": 20.293672475641102,
+  "goal_distance_mm": 28.656266066511623
+ },
+ "arc_30.0mm": {
+  "step": 48,
+  "arc_mm": 30.25669143775183,
+  "goal_distance_mm": 32.81459658480315
+ },
+ "arc_40.0mm": {
+  "step": 68,
+  "arc_mm": 40.17101721216168,
+  "goal_distance_mm": 29.023286501068252
+ },
+ "arc_50.0mm": {
+  "step": 84,
+  "arc_mm": 50.10853879219867,
+  "goal_distance_mm": 22.78077531671584
+ },
+ "arc_60.0mm": {
+  "step": 133,
+  "arc_mm": 60.04280819947595,
+  "goal_distance_mm": 25.373226814929087
+ },
+ "arc_70.0mm": {
+  "step": 171,
+  "arc_mm": 70.04993078842085,
+  "goal_distance_mm": 22.40454295189315
+ },
+ "arc_80.0mm": {
+  "step": 254,
+  "arc_mm": 80.05555338947678,
+  "goal_distance_mm": 13.917621954330988
+ },
+ "final": {
+  "step": 407,
+  "arc_mm": 83.99675929392059,
+  "goal_distance_mm": 9.965929252434568,
+  "stop_reason": "j2_search_exhausted:J3"
+ }
+}

@@ -197,3 +197,29 @@ python diagnostics/unified_long_range_navigation_v1/tools/verify_run.py \
 - 不改冻结物理/安全参数；只下发基端动作；
 - 每个实验独立输出目录，禁止覆盖；
 - 结果需同时给出 `xtip/s_w/深度/d_target` 四列，避免只用弧长判断。
+
+## 9. 统计口径（唯一口径，2026-12-10 统一）
+
+所有报告、汇总与认证必须使用下列定义；字段名以归档 JSON 为准。
+
+| 口径 | 定义 | 权威字段 |
+|---|---|---|
+| 控制步 | 真实下发并执行动作的控制周期数。记录步号 `step` 从 1 开始；`step=0` 为接管记录，`step=-1` 为初始状态，两者都不计控制步 | `n_control_steps`（`n_env_steps` 为同值兼容字段） |
+| 物理子步 | `safety_trace.csv` 行数；每个控制步应为 44（44×0.003 s） | `n_substeps` / `executed_substeps` / `step_substeps_summary` |
+| 分岔观测步号 | 控制器的内部计数与 runner 控制步不同：历史运行相差 1（滚转标定步再多差 1）。统一按物理状态对齐到控制步，并记录对齐方法与偏移 | `entry_states.jsonl[*].control_step`（新运行）、`entry_eval.json.alignment` |
+| 离散安全间隙 | 器械采样点到碰撞网格的最小有符号距离（mm），判据 `>= -tol` | `min_surface_gap` |
+| 胶囊粗略界 | 沿胶囊轴离散采样 + slack 的**保守下界**，只用于触发精化，**不得**解释为穿壁 | `capsule_min_gap` |
+| 胶囊精化界 | 局部连续精化的有符号界；安全认证以它为准（`>= -tol` 且 `refined_pass=true`） | `capsule_refined_bound_mm` / `refined_bound_mm` |
+| 低于容差计数 | 子步内低于容差的采样点数，必须为 0；胶囊粗略界越界的子步数单列 | `n_below_tol`、`n_capsule_below_minus_tol` |
+| 累计回撤 | 按器械分别计算 `sum(max(0, -Δxtip))`（mm）；命令为负的周期数单列为“回撤周期” | `actions.csv` 的 `d_xtip_w` / `d_xtip_c` |
+| 分岔认证 | `sustained_target`（监测器 `entered_target`）或 `traversed_target`（深度 ≥2.0 mm + 距离优势 ≥0.05 mm + 越过分岔 ≥1.0 mm + 拓扑一致）；必须记录认证步、顺序递增、前一分岔目标支先行；竞争支进入必须最终恢复认证 | `entry_eval_strict.json` / `verification.json.evidence.entry_*` |
+| 版本配置 | `policy_hash` 绑定源码链+全量配置+任务声明；`policy_hash_legacy` 为 v9 口径；`policy_config_hash` 为同任务配置；`config_digest` 排除路径派生项与分岔数量，**跨路径可比**；`physical_config_hash` 为物理环境指纹 | `versions.json` / `verification.json.evidence.config_digest` |
+
+## 10. 测试分类（不与“缺陷已修复”混用）
+
+- `contract`：接口契约（动作校验、终止语义、任务加载）；
+- `regression`：正常回归（成功/失败轨迹、进入评价、静态检查）；
+- `known_defect`：**已知缺陷复现**。PASS 表示缺陷仍然存在且被稳定复现，
+  **不代表已修复**；缺陷修复后该测试应转为 FAIL 并改写为回归测试。
+  当前 known_defect 项：R19（阈值重叠）、R21（release 单帧认证）、
+  R22（approach/enter 无清空门控）、R23（预算范围）、R24（无进展语义）。

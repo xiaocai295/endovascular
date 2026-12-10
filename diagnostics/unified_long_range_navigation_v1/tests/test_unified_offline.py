@@ -24,13 +24,22 @@ for _p in (ROOT / "repositories/stEVE", ROOT / "repositories/stEVE_bench",
 import numpy as np  # noqa: E402
 
 RESULTS = {"checks": []}
+# 测试类型：contract=接口契约；regression=正常回归；known_defect=已知缺陷复现
+DEFAULT_KIND = "contract"
+KIND_SEMANTICS = {
+    "contract": "接口契约测试：PASS 表示当前实现满足文档化契约",
+    "regression": "正常回归测试：PASS 表示行为与已冻结基线一致",
+    "known_defect": ("已知缺陷复现测试：PASS 表示缺陷**仍然存在且被稳定复现**，"
+                     "不代表缺陷已修复；修复后该测试应转为 FAIL 并改写为回归测试"),
+}
 
 
-def check(cid, name, cond, detail=""):
+def check(cid, name, cond, detail="", kind=None):
+    kind = kind or DEFAULT_KIND
     st = "PASS" if cond else "FAIL"
     RESULTS["checks"].append({"id": cid, "name": name, "status": st,
-                              "detail": str(detail)})
-    print(f"[{st}] {cid} {name} {detail}")
+                              "kind": kind, "detail": str(detail)})
+    print(f"[{st}][{kind}] {cid} {name} {detail}")
 
 
 def case_action():
@@ -184,8 +193,13 @@ def main():
             check(fn.__name__, "EXC", False, traceback.format_exc()[-1500:])
     n_pass = sum(1 for c in RESULTS["checks"] if c["status"] == "PASS")
     n_fail = sum(1 for c in RESULTS["checks"] if c["status"] == "FAIL")
+    by_kind = {}
+    for c in RESULTS["checks"]:
+        d = by_kind.setdefault(c["kind"], {"pass": 0, "fail": 0})
+        d["pass" if c["status"] == "PASS" else "fail"] += 1
     RESULTS.update({"n_pass": n_pass, "n_fail": n_fail,
-                    "n_not_run": 0})
+                    "n_not_run": 0, "by_kind": by_kind,
+                    "kind_semantics": KIND_SEMANTICS})
     out = UNIFIED / "results/offline_tests.json"
     out.write_text(json.dumps(RESULTS, ensure_ascii=False, indent=1),
                    encoding="utf-8")

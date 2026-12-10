@@ -42,14 +42,23 @@ from controller_unified import UnifiedController  # noqa: E402
 from controller_v4 import LRConfig  # noqa: E402
 from reference_path import BranchSet, Polyline, _arc_lengths, _curvature, _tangents  # noqa: E402
 
-RESULTS = {"checks": [], "schema": "unified_recovery_offline_v1"}
+RESULTS = {"checks": [], "schema": "unified_recovery_offline_v2"}
+# 测试类型：regression=正常回归；known_defect=已知缺陷复现（PASS 表示缺陷仍存在）
+DEFAULT_KIND = "regression"
+KIND_SEMANTICS = {
+    "regression": "正常回归测试：PASS 表示当前实现满足该契约",
+    "known_defect": ("已知缺陷复现测试：PASS 表示缺陷**仍然存在且被稳定复现**，"
+                     "不代表缺陷已修复；缺陷修复后本测试应转为 FAIL，"
+                     "并改写为正常回归测试（见 DEFECT_FIX_MAP E2）"),
+}
 
 
-def check(cid, name, cond, detail=""):
+def check(cid, name, cond, detail="", kind=None):
+    kind = kind or DEFAULT_KIND
     st = "PASS" if cond else "FAIL"
     RESULTS["checks"].append({"id": cid, "name": name, "status": st,
-                              "detail": str(detail)})
-    print(f"[{st}] {cid} {name} {detail}")
+                              "kind": kind, "detail": str(detail)})
+    print(f"[{st}][{kind}] {cid} {name} {detail}")
 
 
 # ----------------------------------------------------------------------
@@ -177,7 +186,8 @@ def t_threshold_overlap():
           f"captured={cap}({why}) clear={clear}({info.get('why')}) "
           f"退出阈值={ctrl.rec['sib_exit_depth_mm']} "
           f"进入阈值={ctrl.rec['sib_enter_depth_mm']} → 重叠区间 "
-          f"[{ctrl.rec['sib_enter_depth_mm']}, {ctrl.rec['sib_exit_depth_mm']})")
+          f"[{ctrl.rec['sib_enter_depth_mm']}, {ctrl.rec['sib_exit_depth_mm']})",
+          kind="known_defect")
 
 
 def t_nonfinite_observation():
@@ -235,7 +245,7 @@ def t_release_single_frame_success():
     check("R21", "release 单帧认证 vs enter 三帧认证（口径不一致）", ok,
           f"release_1frame_success={rel_one} enter_1frame_no_success={one_frame_no} "
           f"enter_3frames_success={three_frames_yes} "
-          f"enter_steps={ctrl2.rec['enter_steps']}")
+          f"enter_steps={ctrl2.rec['enter_steps']}", kind="known_defect")
 
 
 def t_error_branch_gating():
@@ -268,7 +278,8 @@ def t_error_branch_gating():
     check("R22", "approach/enter 未使用竞争支清空门控（门控不一致）", ok,
           f"competitors_clear={clear}/{info.get('why')} "
           f"v_approach={v_app} v_enter={v_enter} v_push={v_push} "
-          f"v_approach2={v_app2} modes={[out_app.get('log', {}).get('mode')]}")
+          f"v_approach2={v_app2} modes={[out_app.get('log', {}).get('mode')]}",
+          kind="known_defect")
 
 
 def t_budget_scope():
@@ -283,7 +294,8 @@ def t_budget_scope():
     ok = (v_w is not None and v_w < 0 and counted == 0.0)
     check("R23", "恢复脚本动作未计入统一累计预算（预算范围不一致）", ok,
           f"mode={out.get('log', {}).get('mode')} v_w={v_w} "
-          f"cum_retract_mm={counted}（应计入 {abs(v_w) * ctrl.step_dt:.3f}）")
+          f"cum_retract_mm={counted}（应计入 {abs(v_w) * ctrl.step_dt:.3f}）",
+          kind="known_defect")
 
 
 def t_no_progress_distinction():
@@ -313,7 +325,7 @@ def t_no_progress_distinction():
     check("R24", "无进展统计不区分竞争支退出与空推（语义粒度缺陷）", ok,
           f"exit_reason={r_exit} void_reason={r_void} "
           f"（窗口 {ctrl_no_progress_window()} 步 / 净增益阈值 "
-          f"{ctrl_no_progress_gain()} mm）")
+          f"{ctrl_no_progress_gain()} mm）", kind="known_defect")
 
 
 def ctrl_no_progress_window():
@@ -659,11 +671,18 @@ def main():
             check(fn.__name__, "EXC", False, traceback.format_exc()[-1200:])
     n_pass = sum(1 for c in RESULTS["checks"] if c["status"] == "PASS")
     n_fail = sum(1 for c in RESULTS["checks"] if c["status"] == "FAIL")
-    RESULTS.update({"n_pass": n_pass, "n_fail": n_fail})
+    by_kind = {}
+    for c in RESULTS["checks"]:
+        d = by_kind.setdefault(c["kind"], {"pass": 0, "fail": 0})
+        d["pass" if c["status"] == "PASS" else "fail"] += 1
+    RESULTS.update({"n_pass": n_pass, "n_fail": n_fail,
+                    "by_kind": by_kind, "kind_semantics": KIND_SEMANTICS})
     out = UNIFIED / "results/offline_recovery_tests.json"
     out.write_text(json.dumps(RESULTS, ensure_ascii=False, indent=1),
                    encoding="utf-8")
-    print(f"{n_pass} PASS / {n_fail} FAIL")
+    kd = by_kind.get("known_defect", {})
+    print(f"{n_pass} PASS / {n_fail} FAIL；其中 known_defect 复现 "
+          f"{kd.get('pass', 0)} 项仍存在（不代表已修复）")
     return 0 if n_fail == 0 else 1
 
 

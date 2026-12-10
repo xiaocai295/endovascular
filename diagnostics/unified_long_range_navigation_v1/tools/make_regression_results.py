@@ -9,6 +9,22 @@ HERE = Path(__file__).resolve().parent
 UNIFIED = HERE.parent
 RESULTS = UNIFIED / "results"
 
+METRICS_DEFINITIONS = {
+    "control_step": "真实下发并执行动作的控制周期数；记录 step 从 1 开始，0 为接管、-1 为初始",
+    "n_control_steps": "控制步权威字段（n_env_steps 为同值兼容字段）",
+    "substeps": "safety_trace 行数；每控制步 44（44×0.003 s）",
+    "entry_step_alignment": "分岔观测的 control_step 与 runner 控制步按物理状态对齐（历史运行偏移 1）",
+    "min_surface_gap": "离散采样点到网格的最小有符号距离，判据 >= -tol",
+    "capsule_min_gap": "胶囊离散采样+slack 的保守下界，仅用于触发精化，不得解释为穿壁",
+    "capsule_refined_bound": "局部连续精化界；安全认证以它为准（>= -tol 且 refined_pass）",
+    "n_below_tol": "子步内低于容差的采样点数，必须为 0",
+    "cum_retract": "按器械 sum(max(0,-Δxtip))；负命令周期数单列为回撤周期",
+    "junction_certification": "sustained_target（监测器）或 traversed_target（深度≥2.0+优势≥0.05+越过分岔≥1.0+拓扑一致）",
+    "version_config": ("policy_hash 绑定源码+全配置+任务声明；policy_hash_legacy 为 v9 口径；"
+                       "policy_config_hash 为同任务配置；config_digest 跨路径可比；"
+                       "physical_config_hash 为物理环境指纹"),
+}
+
 
 def _load(p: Path):
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
@@ -82,7 +98,14 @@ def main(argv=None) -> int:
         })
 
     out = {
-        "schema": "unified_navigation_regression_v2",
+        "schema": "unified_navigation_regression_v3",
+        "metrics_definitions": METRICS_DEFINITIONS,
+        "test_kinds": {
+            "recovery": (offline or {}).get("by_kind"),
+            "replay": (replay or {}).get("by_kind"),
+            "contract": (offline or {}).get("by_kind"),
+            "note": "known_defect 的 PASS 表示缺陷仍存在且被复现，不代表已修复",
+        },
         "offline": offline,
         "replay_regression": replay,
         "prefix_regression": {

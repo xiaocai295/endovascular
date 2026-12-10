@@ -447,6 +447,18 @@ def verify(run_dir: Path) -> dict:
                 else:
                     weak.append(f"{n}:traversed(advance={t.get('advance_mm'):.2f}mm,"
                                 f"depth={jr.get('max_target_depth_mm'):.2f}mm)")
+            cr = jr.get("competitor_recovery") or {}
+            if cr.get("entered_competitor") and cr.get("recovered_to_target") is not True:
+                bad.append(f"{n}:competitor_entry_not_recovered")
+        # 必要分支顺序与“前一目标支先行”证据
+        seq_bad = []
+        if not ev["summary"].get("order_strictly_increasing", True):
+            seq_bad.append("certified_order_not_increasing")
+        if not ev["summary"].get("previous_target_ok", True):
+            missing = [n for n in route_j
+                       if (ev["junctions"].get(n, {}).get("sequence") or {}
+                           ).get("previous_target_ok") is False]
+            seq_bad.append(f"previous_target_mismatch={missing}")
         # 报告自评与统一口径不一致（旧“投影领先”判据）必须是显式差异，不是通过
         mismatch = []
         for j in juncs:
@@ -455,19 +467,30 @@ def verify(run_dir: Path) -> dict:
                     CERTIFIED_CLASSES:
                 mismatch.append(f"{j.get('name')}:projection_lead_but_"
                                 f"{jev.get('entry_class')}")
-        j_ok = not bad and not mismatch
-        add("V08", "必要分岔进入认证（监测器 entered_target 或完整穿越证据）",
+        j_ok = not bad and not seq_bad and not mismatch
+        add("V08", "必要分岔进入、顺序与竞争支恢复认证",
             "PASS" if j_ok else "FAIL",
-            f"route={route_j} bad={bad} 快速穿越(非监测器确认)={weak} "
+            f"route={route_j} bad={bad} seq_bad={seq_bad} "
+            f"快速穿越(非监测器确认)={weak} "
             f"projection_vs_strict_mismatch={mismatch} "
-            f"classes={ev.get('summary', {}).get('classes')}")
+            f"classes={ev.get('summary', {}).get('classes')} "
+            f"alignment={ev.get('alignment', {}).get('method')}"
+            f"/offset={ev.get('alignment', {}).get('offset_mode')}")
         if not j_ok:
             out["reasons"].append("junction_entry_failed")
         if weak:
             out["reasons"].append("junction_entry_traversal_only")
+        if ev.get("alignment", {}).get("complete") is False:
+            out["reasons"].append("entry_step_alignment_incomplete")
         out["evidence"]["entry_classes"] = ev.get("summary", {}).get("classes")
         out["evidence"]["entry_evidence"] = ev.get("summary", {}).get("evidence")
         out["evidence"]["entry_traversal_only"] = weak
+        out["evidence"]["entry_certified_at_step"] = \
+            ev.get("summary", {}).get("certified_at_step")
+        out["evidence"]["entry_alignment"] = ev.get("alignment")
+        out["evidence"]["entry_sequence"] = {
+            n: (ev["junctions"].get(n, {}).get("sequence") or {})
+            for n in route_j}
 
     # ---------- 7. 物理/控制器版本一致性 ----------
     ver = {}
@@ -595,12 +618,62 @@ def verify(run_dir: Path) -> dict:
         "PASS" if not now_mismatch else "VERSION_MISMATCH",
         f"当前工作区不一致={now_mismatch}；历史中也找不到一致 blob={git_mismatch}；"
         f"已核对={checked}；检出提交绑定={bound_commit}；"
-        f"code_snapshot={snap.get('file')} 校验={snap_ok}")
+        f"code_snapshot={snap.get('file')}")
     if now_mismatch:
         out["reasons"].append("source_changed_since_run")
     out["evidence"]["source_commit_binding"] = bound_commit
-    if snap.get("file") and snap_ok is False:
-        out["reasons"].append("code_snapshot_corrupt")
+
+    # ---- 源码快照完整性（存在即必须自洽；损坏必须导致认证不通过）----
+    if not snap.get("file"):
+        add("V15", "源码快照完整性", "PASS",
+            "无 code_snapshot（legacy 归档），源码一致性由 V11 的 git blob 绑定兜底")
+    else:
+        import tarfile
+        sp = run / snap["file"]
+        detail = {"file": snap.get("file"), "sha_ok": snap_ok,
+                  "member_mismatch": [], "missing_members": [],
+                  "n_members": 0}
+        if not sp.is_file():
+            add("V15", "源码快照完整性", "FAIL", f"快照文件缺失: {sp}")
+            out["reasons"].append("code_snapshot_missing")
+        else:
+            want = {}
+            for name, info in chain.items():
+                if (info or {}).get("path") and (info or {}).get("sha256"):
+                    want[info["path"]] = (name, info["sha256"])
+            for k in ("runner_sha256", "interface_sha256",
+                      "entry_eval_sha256"):
+                rel = {"runner_sha256":
+                       "diagnostics/unified_long_range_navigation_v1/runner_unified.py",
+                       "interface_sha256":
+                       "diagnostics/unified_long_range_navigation_v1/interface.py",
+                       "entry_eval_sha256":
+                       "diagnostics/unified_long_range_navigation_v1/entry_eval.py"}[k]
+                if ver.get(k):
+                    want[rel] = (k, ver[k])
+            try:
+                with tarfile.open(sp, "r:gz") as tf:
+                    members = {m.name: m for m in tf.getmembers() if m.isfile()}
+                    detail["n_members"] = len(members)
+                    for rel, (name, sha) in want.items():
+                        m = members.get(rel)
+                        if m is None:
+                            detail["missing_members"].append(rel)
+                            continue
+                        got = hashlib.sha256(
+                            tf.extractfile(m).read()).hexdigest()
+                        if got != sha:
+                            detail["member_mismatch"].append(
+                                {"file": rel, "archived": sha, "snapshot": got})
+            except Exception as exc:  # noqa: BLE001
+                detail["error"] = f"{type(exc).__name__}: {exc}"
+            ok15 = (snap_ok is True and not detail["member_mismatch"]
+                    and not detail["missing_members"] and "error" not in detail)
+            add("V15", "源码快照完整性", "PASS" if ok15 else "FAIL",
+                json.dumps(detail, ensure_ascii=False)[:600])
+            if not ok15:
+                out["reasons"].append("code_snapshot_corrupt")
+            out["evidence"]["code_snapshot"] = detail
 
     # ---------- 8. 心跳（逐步配对）----------
     hp = run / "heartbeat.jsonl"
