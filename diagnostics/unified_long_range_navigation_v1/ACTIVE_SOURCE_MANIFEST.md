@@ -23,14 +23,14 @@
 | 文件 | SHA256（前 16 位） | 字节 | 说明 |
 |---|---|---|---|
 | `runner_unified.py` | `2f6f17a16fd6ff73` | 105,676 | `policy_hash` v2、`code_snapshot`、`entry_eval.json`；写入 `decision_step` / `observation_id_before|after`（执行前后物步子步）；`_entry_eval()` 传入分岔弧长与 records |
-| `entry_eval.py` | `26e12e6d0389252f` | 28,230 | 六级进入分级；四元编号（decision_step / obs id before-after / aligned_record_step）逐条弧长验证；exit/resume/reenter 三事件；拓扑缺失不得通过 |
+| `entry_eval.py` | `e440440da5893a95` | 33,456 | 六级进入分级；四元编号逐条验证（优先真实物步子步编号）；严格事件（深度候选/拓扑退出/松弛/试探/有效推进/重进入）；拓扑缺失不得通过 |
 | `interface.py` | `798647e7861f612f` | 3,916 | 无 |
-| `tools/verify_run.py` | `12a46590eab25bae` | 38,736 | V00–V15：严格认证；V08 纳入对齐有效性；V15 从 policy_payload 读哈希并校验 9 成员 |
+| `tools/verify_run.py` | `2fb462c887575e5b` | 40,028 | V00–V15：严格认证；V08 纳入对齐有效性与严格事件；V15 固定 9 个必需成员并逐项校验 |
 | `tools/analyze_run.py` | `7660eb417509cb70` | 11,248 | 六级状态（PASS/FAIL/INCOMPLETE/UNVERIFIED/NOT_RUN/VERSION_MISMATCH）、`--rebuild` |
 | `tools/make_regression_results.py` | `526861b705895b26` | 7,477 | 控制步计数、六级状态、统计口径与测试分类写入汇总 |
 | `tools/watch_run.py` | `13805c8631102945` | 10,648 | v3：每轮 + 信号前二次身份复核、退出语义修正、归档余量 |
 | `tools/compare_runs.py` | `1451423faa8f57f8` | 5,387 | 无 |
-| `tests/test_replay_trajectories.py` | `c36945e745e8a67b` | 23,517 | P01–P08；`kind` 分类（regression） |
+| `tests/test_replay_trajectories.py` | `93cdbadd27a575a4` | 25,893 | P01–P08；`kind` 分类（regression） |
 | `tests/test_unified_recovery.py` | `2c9f6a3a7548a8dc` | 32,470 | R01–R24；R19/R21/R22/R23/R24 标为 `known_defect` |
 | `tests/test_unified_offline.py` | `f1c62120de6cbccd` | 9,220 | U01–U07；`kind=contract` |
 

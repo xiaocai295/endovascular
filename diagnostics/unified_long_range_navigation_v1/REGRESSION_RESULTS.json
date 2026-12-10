@@ -22,7 +22,7 @@
   },
   "replay": {
    "regression": {
-    "pass": 11,
+    "pass": 12,
     "fail": 0
    }
   },
@@ -143,7 +143,7 @@
     "name": "b49_v8 竞争支已退出但未恢复目标方向推进",
     "status": "PASS",
     "kind": "regression",
-    "detail": "class=competitor_only last_comp=165 clear_step=166 max_target_depth_after=0.04391883782801023 s_w_progress=0.20254694119243766"
+    "detail": "class=competitor_only last_comp=165 clear_step=166 exit=167 probe=172 reenter=None"
    },
    {
     "id": "P08",
@@ -161,10 +161,10 @@
    },
    {
     "id": "P10",
-    "name": "退出/恢复推进/重新进入三事件可分，恢复取最后一次竞争支之后",
+    "name": "退出需多帧拓扑一致；零动作/回撤不得认证推进恢复",
     "status": "PASS",
     "kind": "regression",
-    "detail": "final_b116_v9.J2:exit=234,resume=264,reenter=None,recov=False final_b22_v9.J3:exit=304,resume=369,reenter=None,recov=False final_b49_v8.J1:exit=167,resume=172,reenter=None,recov=False"
+    "detail": "b116.J2:cand=234,exit=234,probe=240,resume=257,reenter=None b22.J3:cand=304,exit=307,probe=310,resume=354,reenter=None b49.J1:cand=167,exit=167,probe=172,resume=None,reenter=None"
    },
    {
     "id": "P11",
@@ -172,6 +172,13 @@
     "status": "PASS",
     "kind": "regression",
     "detail": "required=9 members=9 missing=[] mismatch=[] schema=unified_policy_v2"
+   },
+   {
+    "id": "P12",
+    "name": "声明的物步子步编号必须与累计子步一致",
+    "status": "PASS",
+    "kind": "regression",
+    "detail": "good_inv=0 bad_inv=269/269 bad_complete=False"
    },
    {
     "id": "P04",
@@ -182,11 +189,11 @@
    }
   ],
   "schema": "unified_replay_regression_v2",
-  "n_pass": 11,
+  "n_pass": 12,
   "n_fail": 0,
   "by_kind": {
    "regression": {
-    "pass": 11,
+    "pass": 12,
     "fail": 0
    }
   },

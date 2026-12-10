@@ -146,11 +146,42 @@
   "entry_events": {
    "J1": {
     "last_competitor_record_step": 166,
-    "exit_record_step": 167,
-    "resume_record_step": 172,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": 167,
+    "exit_confirmed_record_step": 167,
+    "exit_topology": {
+     "nearest": [
+      "b1",
+      "b1",
+      "b1"
+     ]
+    },
+    "relaxation": null,
+    "resume_probe": {
+     "record_step": 172,
+     "v_w": 0.7,
+     "feed_mm": 0.09239999999994097,
+     "ds_mm": 0.01965613526861887,
+     "transmission": 0.21272873667350026
+    },
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
-    "resumed": true,
-    "reentered": false
+    "resumed": false,
+    "reentered": false,
+    "reasons": [],
+    "arc_gain_under_zero_action": {
+     "record_step": 169,
+     "v_w": 0.0,
+     "feed_mm": 0.0,
+     "ds_mm": 0.06507234869221179
+    },
+    "arc_gain_under_retraction": {
+     "record_step": 199,
+     "v_w": -2.5,
+     "feed_mm": -0.3300000000000125,
+     "ds_mm": 0.021859872336804642
+    }
    },
    "J2": {},
    "J3": {}

@@ -89,7 +89,7 @@
    "id": "V15",
    "name": "源码快照完整性",
    "status": "PASS",
-   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9, \"required\": 9, \"schema\": \"unified_policy_v2\"}"
+   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9, \"required\": 9, \"schema\": \"unified_policy_v2\", \"hash_missing\": [], \"n_required_present\": 9}"
   },
   {
    "id": "V12",
@@ -156,43 +156,78 @@
   "entry_events": {
    "J1": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J2": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J3": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J4": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J5": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    }
   },
   "entry_alignment": {
@@ -299,7 +334,9 @@
    "missing_members": [],
    "n_members": 9,
    "required": 9,
-   "schema": "unified_policy_v2"
+   "schema": "unified_policy_v2",
+   "hash_missing": [],
+   "n_required_present": 9
   },
   "heartbeat_records": 890
  },

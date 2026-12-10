@@ -89,7 +89,7 @@
    "id": "V15",
    "name": "源码快照完整性",
    "status": "PASS",
-   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9, \"required\": 9, \"schema\": \"unified_policy_v2\"}"
+   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9, \"required\": 9, \"schema\": \"unified_policy_v2\", \"hash_missing\": [], \"n_required_present\": 9}"
   },
   {
    "id": "V12",
@@ -154,19 +154,66 @@
   "entry_events": {
    "J1": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J2": {
     "last_competitor_record_step": 207,
-    "exit_record_step": 234,
-    "resume_record_step": 264,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": 234,
+    "exit_confirmed_record_step": 234,
+    "exit_topology": {
+     "nearest": [
+      "b156",
+      "b156",
+      "b156"
+     ]
+    },
+    "relaxation": null,
+    "resume_probe": {
+     "record_step": 240,
+     "v_w": 0.7,
+     "feed_mm": 0.09239999999994097,
+     "ds_mm": -0.07453935176549464,
+     "transmission": -0.8067029411855223
+    },
+    "resume_confirmed_record_step": 257,
+    "resume_confirmed_evidence": {
+     "record_steps": [
+      255,
+      256,
+      257
+     ],
+     "feed_mm": 0.2771999999998229,
+     "ds_mm": 0.2532173345809383,
+     "transmission": 0.9134824479837665
+    },
     "reenter_record_step": null,
     "resumed": true,
-    "reentered": false
+    "reentered": false,
+    "reasons": [],
+    "arc_gain_under_zero_action": {
+     "record_step": 263,
+     "v_w": 0.0,
+     "feed_mm": 0.0,
+     "ds_mm": 0.11002136638840909
+    },
+    "arc_gain_under_retraction": {
+     "record_step": 264,
+     "v_w": -2.5,
+     "feed_mm": -0.32999999999969987,
+     "ds_mm": 0.051094895567956655
+    }
    },
    "J3": {},
    "J4": {},
@@ -272,7 +319,9 @@
    "missing_members": [],
    "n_members": 9,
    "required": 9,
-   "schema": "unified_policy_v2"
+   "schema": "unified_policy_v2",
+   "hash_missing": [],
+   "n_required_present": 9
   },
   "heartbeat_records": 672
  },

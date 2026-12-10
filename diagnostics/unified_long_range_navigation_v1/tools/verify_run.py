@@ -40,6 +40,18 @@ if str(UNIFIED) not in sys.path:
 
 FROZEN_PHYSICAL = "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e"
 FROZEN_TOL_MM = 0.02
+# 正式定义的 9 个必需源码成员（快照必须逐项存在且哈希一致）
+REQUIRED_SNAPSHOT_FILES = (
+    "diagnostics/long_range_dual_nav_v3/controller_v4.py",
+    "diagnostics/multi_path_long_range_validation_v1/controller_mp.py",
+    "diagnostics/multi_path_long_range_validation_v1/branch_entry.py",
+    "diagnostics/practical_long_range_navigation_v1/controller_practical.py",
+    "diagnostics/practical_long_range_navigation_v3/controller_v3.py",
+    "diagnostics/unified_long_range_navigation_v1/controller_unified.py",
+    "diagnostics/unified_long_range_navigation_v1/runner_unified.py",
+    "diagnostics/unified_long_range_navigation_v1/entry_eval.py",
+    "diagnostics/unified_long_range_navigation_v1/interface.py",
+)
 N_SUBSTEPS = 44
 
 
@@ -673,10 +685,13 @@ def verify(run_dir: Path) -> dict:
             add("V15", "源码快照完整性", "FAIL", f"快照文件缺失: {sp}")
             out["reasons"].append("code_snapshot_missing")
         else:
-            want = {}
+            want, want_missing = {}, []
             for name, info in chain.items():
-                if (info or {}).get("path") and (info or {}).get("sha256"):
-                    want[info["path"]] = (name, info["sha256"])
+                if (info or {}).get("path"):
+                    want[info["path"]] = (name, (info or {}).get("sha256"))
+            for rel in REQUIRED_SNAPSHOT_FILES:
+                if rel not in want:
+                    want[rel] = (rel, None)
             # 运行器/接口/评价工具的实际哈希位于 policy_payload（v2），
             # 顶层字段仅作旧格式回退——此前只读顶层导致这两项从未被校验
             for rel, keys in (
@@ -689,9 +704,11 @@ def verify(run_dir: Path) -> dict:
                 sha = None
                 for k in keys:
                     sha = ver.get(k) or _pl.get(k) or sha
-                if sha:
-                    want[rel] = (keys[0], sha)
-            detail["required"] = len(want)
+                want[rel] = (keys[0], sha)
+            want_missing = sorted(rel for rel, (n, sh) in want.items()
+                                  if not sh)
+            detail["required"] = len(REQUIRED_SNAPSHOT_FILES)
+            detail["hash_missing"] = want_missing
             try:
                 with tarfile.open(sp, "r:gz") as tf:
                     members = {m.name: m for m in tf.getmembers() if m.isfile()}
@@ -708,8 +725,12 @@ def verify(run_dir: Path) -> dict:
                                 {"file": rel, "archived": sha, "snapshot": got})
             except Exception as exc:  # noqa: BLE001
                 detail["error"] = f"{type(exc).__name__}: {exc}"
+            detail["n_required_present"] = int(sum(
+                1 for rel in REQUIRED_SNAPSHOT_FILES if rel in want and want[rel][1]))
             ok15 = (snap_ok is True and not detail["member_mismatch"]
-                    and not detail["missing_members"] and "error" not in detail)
+                    and not detail["missing_members"] and not want_missing
+                    and detail["n_required_present"] == len(REQUIRED_SNAPSHOT_FILES)
+                    and "error" not in detail)
             add("V15", "源码快照完整性", "PASS" if ok15 else "FAIL",
                 json.dumps(detail, ensure_ascii=False)[:600])
             if not ok15:

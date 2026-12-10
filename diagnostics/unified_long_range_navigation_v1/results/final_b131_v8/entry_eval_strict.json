@@ -65,11 +65,18 @@
    "recovery_certified_at_record_step": null,
    "events": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "traversal": {
     "deep_depth_mm": 2.0,
@@ -96,11 +103,18 @@
     "recovered_to_target": null,
     "events": {
      "last_competitor_record_step": null,
-     "exit_record_step": null,
-     "resume_record_step": null,
+     "exit_confirm_frames": 3,
+     "depth_clear_candidate_record_step": null,
+     "exit_confirmed_record_step": null,
+     "exit_topology": null,
+     "relaxation": null,
+     "resume_probe": null,
+     "resume_confirmed_record_step": null,
+     "resume_confirmed_evidence": null,
      "reenter_record_step": null,
      "resumed": null,
-     "reentered": null
+     "reentered": null,
+     "reasons": []
     }
    },
    "sequence": {
@@ -146,11 +160,18 @@
    "recovery_certified_at_record_step": null,
    "events": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "traversal": {
     "deep_depth_mm": 2.0,
@@ -177,11 +198,18 @@
     "recovered_to_target": null,
     "events": {
      "last_competitor_record_step": null,
-     "exit_record_step": null,
-     "resume_record_step": null,
+     "exit_confirm_frames": 3,
+     "depth_clear_candidate_record_step": null,
+     "exit_confirmed_record_step": null,
+     "exit_topology": null,
+     "relaxation": null,
+     "resume_probe": null,
+     "resume_confirmed_record_step": null,
+     "resume_confirmed_evidence": null,
      "reenter_record_step": null,
      "resumed": null,
-     "reentered": null
+     "reentered": null,
+     "reasons": []
     }
    },
    "sequence": {
@@ -229,11 +257,18 @@
    "recovery_certified_at_record_step": null,
    "events": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "traversal": {
     "deep_depth_mm": 2.0,
@@ -260,11 +295,18 @@
     "recovered_to_target": null,
     "events": {
      "last_competitor_record_step": null,
-     "exit_record_step": null,
-     "resume_record_step": null,
+     "exit_confirm_frames": 3,
+     "depth_clear_candidate_record_step": null,
+     "exit_confirmed_record_step": null,
+     "exit_topology": null,
+     "relaxation": null,
+     "resume_probe": null,
+     "resume_confirmed_record_step": null,
+     "resume_confirmed_evidence": null,
      "reenter_record_step": null,
      "resumed": null,
-     "reentered": null
+     "reentered": null,
+     "reasons": []
     }
    },
    "sequence": {
@@ -314,27 +356,48 @@
   "events": {
    "J1": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J2": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J3": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    }
   }
  },

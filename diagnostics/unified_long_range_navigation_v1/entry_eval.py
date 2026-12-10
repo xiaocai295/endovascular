@@ -52,6 +52,13 @@ ENTRY_CLASSES = ("sustained_target", "traversed_target", "competitor_only",
 CERTIFIED_CLASSES = ("sustained_target", "traversed_target")
 
 ALIGN_TOL_MM = 1e-6
+# 严格事件判据（本轮修正）：退出需多帧且拓扑一致；推进恢复需正向进给
+EXIT_CONFIRM_FRAMES = 3
+RESUME_WIN = 3
+RESUME_MIN_FEED_MM = 0.15
+RESUME_MIN_ADVANCE_MM = 0.20
+RESUME_MIN_TRANSMISSION = 0.30
+PROBE_MIN_FEED_MM = 0.05
 
 
 def _finite(x) -> Optional[float]:
@@ -146,7 +153,24 @@ def align_control_steps(entry_rows: List[Dict], records,
         declared = int(dec) if dec is not None else (
             int(ctl) if ctl is not None else None)
         hit, method = None, None
-        if declared is not None:
+        oid = _finite(o.get("observation_id_before"))
+        if oid is not None:
+            # 优先：真实物理子步编号 → 唯一对应“已执行子步数 == oid”的记录
+            cands = [st for st in steps if cum.get(st) == int(oid)]
+            for cand in cands:
+                r = recs.get(cand)
+                a = _finite(r.get("arc_mm")) if r else None
+                if a is not None and s_w is not None and abs(a - s_w) <= tol_mm:
+                    hit, method = cand, "substep_id_validated"
+                    break
+            if hit is None:
+                # 子步编号存在但无法与任何记录的状态一致 → 明确判无效
+                info["n_unmatched"] += 1
+                info["n_invalid"] += 1
+                o["alignment_valid"] = False
+                o["alignment_method"] = "substep_id_mismatch"
+                continue
+        if hit is None and declared is not None:
             # 观测在动作执行前采样 → 对应 decision_step−1 的后执行状态
             for cand, m in ((declared - 1, "declared_decision_minus_1"),
                             (declared, "declared_decision")):
@@ -163,11 +187,25 @@ def align_control_steps(entry_rows: List[Dict], records,
             info["n_invalid"] += 1
             o["alignment_valid"] = False
             continue
+        cb = int(cum.get(hit, 0))
+        ca = int(cum.get(hit + 1, cb))
+        bad_id = []
+        if oid is not None and int(oid) != cb:
+            bad_id.append(f"before {int(oid)}!={cb}")
+        oid_after = _finite(o.get("observation_id_after"))
+        if oid_after is not None and int(oid_after) != ca:
+            bad_id.append(f"after {int(oid_after)}!={ca}")
         o["decision_step"] = declared
         o["aligned_record_step"] = int(hit)
-        o["observation_id_before"] = int(cum.get(hit, 0))
-        o["observation_id_after"] = int(cum.get(hit + 1, cum.get(hit, 0)))
+        o["observation_id_before"] = cb
+        o["observation_id_after"] = ca
         o["alignment_method"] = method
+        if bad_id:
+            o["alignment_valid"] = False
+            o["alignment_id_mismatch"] = "; ".join(bad_id)
+            info["n_unmatched"] += 1
+            info["n_invalid"] += 1
+            continue
         o["alignment_valid"] = True
         if declared is not None:
             offsets[int(hit) - declared] = offsets.get(int(hit) - declared, 0) + 1
@@ -411,99 +449,163 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
         elif rec["n_transition"] > 0:
             rec["entry_class"] = "transition_only"
 
-        # ---- 三个独立事件：退出 / 恢复推进 / 重新进入（统一 record step 编号）----
+        # ---- 严格事件：深度清空候选 / 拓扑一致退出 / 松弛 / 有效推进 / 重进入 ----
         last_c = rec["last_entered_competitor_step"]
         last_c_rec = rec["last_entered_competitor_record_step"]
+        comp_names = set((rows[0].get("competitors") or {}).keys())
+
+        def _near(rs):
+            return None if rs is None else nearest_at.get(int(rs))
+
+        def _act(r):
+            a = r.get("action") or []
+            md = r.get("material_delta_mm") or [None, None]
+            ad = r.get("arc_delta_mm") or [None, None]
+            v = _finite(a[0]) if len(a) > 1 else None
+            f = _finite(md[0]) if len(md) > 1 else None
+            d = _finite(ad[0]) if len(ad) > 1 else None
+            return v, f, d
+
         ev = {"last_competitor_record_step": last_c_rec,
-              "exit_record_step": None, "resume_record_step": None,
+              "exit_confirm_frames": int(EXIT_CONFIRM_FRAMES),
+              "depth_clear_candidate_record_step": None,
+              "exit_confirmed_record_step": None,
+              "exit_topology": None,
+              "relaxation": None, "resume_probe": None,
+              "resume_confirmed_record_step": None,
+              "resume_confirmed_evidence": None,
               "reenter_record_step": None,
-              "resumed": None, "reentered": None}
+              "resumed": None, "reentered": None, "reasons": []}
         if last_c is not None:
-            idx = next(i for i, o in enumerate(rows)
-                       if int(o["step"]) == int(last_c))
-            # 退出：最后一次竞争支进入之后，首次全部竞争支深度 < 退出阈值
-            clear_i = None
-            for i in range(idx + 1, len(rows)):
-                cm = comp_max[i]
-                if cm is not None and cm < float(exit_depth_mm):
-                    clear_i = i
-                    break
-            if clear_i is not None:
-                ev["exit_record_step"] = rows[clear_i].get("aligned_record_step")
-                s0 = _finite(rows[clear_i].get("s_w"))
-                # 恢复推进：退出后首次弧长前进 >= 0.20 mm（且未重新进入竞争支）
-                for i in range(clear_i + 1, len(rows)):
-                    s = _finite(rows[i].get("s_w"))
-                    cm = comp_max[i]
-                    if s is None or s0 is None:
+            idx = next(i for i, o in enumerate(rows) if int(o["step"]) == int(last_c))
+            cand_i = next((i for i in range(idx + 1, len(rows))
+                           if comp_max[i] is not None
+                           and comp_max[i] < float(exit_depth_mm)), None)
+            if cand_i is None:
+                ev["reasons"].append("competitor_depth_never_below_exit")
+            else:
+                ev["depth_clear_candidate_record_step"] = \
+                    rows[cand_i].get("aligned_record_step")
+                conf_i = None
+                for i in range(cand_i, len(rows) - EXIT_CONFIRM_FRAMES + 1):
+                    if any(comp_max[j] is None
+                           or comp_max[j] >= float(exit_depth_mm)
+                           for j in range(i, i + EXIT_CONFIRM_FRAMES)):
                         continue
-                    if cm is not None and cm >= float(exit_depth_mm):
+                    nears = [_near(rows[j].get("aligned_record_step"))
+                             for j in range(i, i + EXIT_CONFIRM_FRAMES)]
+                    if any(n is None or str(n) in comp_names for n in nears):
+                        continue
+                    conf_i = i
+                    break
+                if conf_i is None:
+                    ev["reasons"].append("exit_topology_not_consistent")
+                else:
+                    exit_rec = rows[conf_i].get("aligned_record_step")
+                    ev["exit_confirmed_record_step"] = exit_rec
+                    ev["exit_topology"] = {
+                        "nearest": [_near(rows[j].get("aligned_record_step"))
+                                    for j in range(conf_i, conf_i + EXIT_CONFIRM_FRAMES)]}
+                    after = [recs[st] for st in sorted(recs)
+                             if exit_rec is not None and st > int(exit_rec)]
+                    for r in after:
+                        v, f, d = _act(r)
+                        if d is None:
+                            continue
+                        positive = bool(v is not None and v > 0.05
+                                        and f is not None and f > 0.05)
+                        # 松弛/惯性：弧长回升但没有正向进给（零动作或回撤）
+                        if ev["relaxation"] is None and d >= RESUME_MIN_ADVANCE_MM \
+                                and not positive:
+                            ev["relaxation"] = {"record_step": int(r["step"]),
+                                                "v_w": v, "feed_mm": f, "ds_mm": d}
+                        # 细分证据：回撤中的弧长回升 / 零动作下的弧长回升
+                        if ev.get("arc_gain_under_retraction") is None \
+                                and v is not None and v < -0.05 and d > 0.02:
+                            ev["arc_gain_under_retraction"] = {
+                                "record_step": int(r["step"]), "v_w": v,
+                                "feed_mm": f, "ds_mm": d}
+                        if ev.get("arc_gain_under_zero_action") is None \
+                                and v is not None and abs(v) <= 0.05 and d > 0.02:
+                            ev["arc_gain_under_zero_action"] = {
+                                "record_step": int(r["step"]), "v_w": v,
+                                "feed_mm": f, "ds_mm": d}
+                        # 正向试探（即使未达有效推进也要如实记录）
+                        if ev["resume_probe"] is None and positive:
+                            ev["resume_probe"] = {
+                                "record_step": int(r["step"]), "v_w": v,
+                                "feed_mm": f, "ds_mm": d,
+                                "transmission": (d / f) if (d is not None and f > 1e-9) else None}
+                    seq = [(_act(r), int(r["step"])) for r in after]
+                    for k in range(len(seq) - RESUME_WIN + 1):
+                        w = seq[k:k + RESUME_WIN]
+                        vs = [x[0][0] for x in w]
+                        fs = [x[0][1] for x in w]
+                        ds = [x[0][2] for x in w]
+                        if any(x is None for x in vs + fs + ds):
+                            continue
+                        if not all(v > 0.05 for v in vs):
+                            continue
+                        tf = sum(fs)
+                        td = sum(ds)
+                        if tf < RESUME_MIN_FEED_MM or td < RESUME_MIN_ADVANCE_MM:
+                            continue
+                        if td / tf < RESUME_MIN_TRANSMISSION:
+                            continue
+                        ev["resume_confirmed_record_step"] = w[-1][1]
+                        ev["resume_confirmed_evidence"] = {
+                            "record_steps": [x[1] for x in w], "feed_mm": tf,
+                            "ds_mm": td, "transmission": td / tf}
                         break
-                    if s - s0 >= 0.20:
-                        ev["resume_record_step"] = rows[i].get("aligned_record_step")
-                        break
-            # 重新进入：最后一次竞争支进入之后的有效目标支认证
-            if (last_c_rec is not None and rec["certified"]
-                    and rec["certified_at_record_step"] is not None
-                    and rec["certified_at_record_step"] > last_c_rec):
+            base = ev["exit_confirmed_record_step"] \
+                if ev["exit_confirmed_record_step"] is not None else last_c_rec
+            if (rec["certified"] and rec["certified_at_record_step"] is not None
+                    and base is not None
+                    and rec["certified_at_record_step"] > base):
                 ev["reenter_record_step"] = rec["certified_at_record_step"]
-            elif rec["entry_evidence"] == "monitor":
-                # 监测器在竞争支之后再次确认 entered_target 也算重新进入
-                rt = [int(rows[i]["aligned_record_step"]) for i in range(len(rows))
-                      if states[i] == "entered_target"
-                      and rows[i].get("aligned_record_step") is not None
-                      and last_c_rec is not None
-                      and int(rows[i]["aligned_record_step"]) > last_c_rec]
-                if rt:
-                    ev["reenter_record_step"] = min(rt)
-            ev["resumed"] = ev["resume_record_step"] is not None
+            ev["resumed"] = ev["resume_confirmed_record_step"] is not None
             ev["reentered"] = ev["reenter_record_step"] is not None
             rec["recovery_certified_at_record_step"] = ev["reenter_record_step"]
         rec["events"] = ev
         cr = {"entered_competitor": bool(rec["n_entered_competitor"] > 0),
               "last_entered_competitor_step": last_c,
               "last_entered_competitor_record_step": last_c_rec,
-              "recovered_to_target": (None if last_c_rec is None
+              "recovered_to_target": (None if last_c is None
                                       else bool(ev["reentered"])),
               "events": ev}
         rec["competitor_recovery"] = cr
 
-        # ---- 竞争支退出后的推进恢复量（沿用窗口统计，编号统一为 record step）----
-        if last_c is not None:
-            idx = next(i for i, o in enumerate(rows)
-                       if int(o["step"]) == int(last_c))
-            clear_i = next((i for i in range(idx + 1, len(rows))
-                            if comp_max[i] is not None
-                            and comp_max[i] < float(exit_depth_mm)), None)
-            if clear_i is None:
-                rec["exit_recovery"] = {"competitor_cleared": False,
-                                        "note": "最后一次竞争支进入之后未再观测到全部竞争支深度 < 退出阈值"}
-            else:
-                win = rows[clear_i:clear_i + int(recovery_window)]
-                d_win = [_finite(o.get("depth_target_mm")) for o in win]
-                s_win = [_finite(o.get("s_w")) for o in win]
-                rec["exit_recovery"] = {
-                    "competitor_cleared": True,
-                    "clear_record_step": rows[clear_i].get("aligned_record_step"),
-                    "clear_step": int(rows[clear_i]["step"]),
-                    "s_w_at_clear_mm": _finite(rows[clear_i].get("s_w")),
-                    "max_target_depth_after_clear_mm":
-                        max([d for d in d_win if d is not None], default=None),
-                    "n_target_inside_after_clear": int(sum(
-                        1 for o in win if o.get("target_inside"))),
-                    "s_w_max_after_clear_mm":
-                        max([s for s in s_win if s is not None], default=None),
-                    "s_w_progress_after_clear_mm": (
-                        (max([s for s in s_win if s is not None])
-                         - _finite(rows[clear_i].get("s_w")))
-                        if any(s is not None for s in s_win)
-                        and _finite(rows[clear_i].get("s_w")) is not None else None),
-                    "window_steps": len(win),
-                }
-                er = rec["exit_recovery"]
-                er["target_recovered"] = bool(
-                    (er["max_target_depth_after_clear_mm"] or 0.0)
-                    >= float(enter_depth_mm))
+        # ---- 深度清空候选后的窗口统计（仅诊断，不再等同于“退出”）----
+        if last_c is not None and ev["depth_clear_candidate_record_step"] is not None:
+            ci = next(i for i, o in enumerate(rows)
+                      if o.get("aligned_record_step")
+                      == ev["depth_clear_candidate_record_step"])
+            win = rows[ci:ci + int(recovery_window)]
+            d_win = [_finite(o.get("depth_target_mm")) for o in win]
+            s_win = [_finite(o.get("s_w")) for o in win]
+            rec["exit_recovery"] = {
+                "depth_clear_only": True,
+                "clear_record_step": rows[ci].get("aligned_record_step"),
+                "clear_step": int(rows[ci]["step"]),
+                "topology_exit_record_step": ev["exit_confirmed_record_step"],
+                "s_w_at_clear_mm": _finite(rows[ci].get("s_w")),
+                "max_target_depth_after_clear_mm":
+                    max([d for d in d_win if d is not None], default=None),
+                "n_target_inside_after_clear": int(sum(
+                    1 for o in win if o.get("target_inside"))),
+                "s_w_max_after_clear_mm":
+                    max([s for s in s_win if s is not None], default=None),
+                "s_w_progress_after_clear_mm": (
+                    (max([s for s in s_win if s is not None])
+                     - _finite(rows[ci].get("s_w")))
+                    if any(s is not None for s in s_win)
+                    and _finite(rows[ci].get("s_w")) is not None else None),
+                "window_steps": len(win),
+            }
+            er = rec["exit_recovery"]
+            er["target_recovered"] = bool(
+                (er["max_target_depth_after_clear_mm"] or 0.0)
+                >= float(enter_depth_mm))
         out["junctions"][name] = rec
 
     # ---- 必要分支顺序：认证步必须严格递增，且前一分岔目标支先于后一分岔出现 ----

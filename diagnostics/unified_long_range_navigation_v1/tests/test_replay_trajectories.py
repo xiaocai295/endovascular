@@ -240,68 +240,23 @@ def t_shallow_not_counted():
 
 
 def t_b49_exit_without_recovery():
-    """b49_v8：最后一次竞争支进入在第 165 步，之后竞争支深度清零但未恢复推进。"""
-    from entry_eval import evaluate_entry_log  # noqa: PLC0415
-    run = UNIFIED / "results/final_b49_v8"
-    rows = [json.loads(line) for line in
-            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
-            if line.strip()]
-    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
-    lim = ((nav["summary"].get("entry_guard") or {}).get("limits") or {})
-    route = [jc["name"] for jc in
-             (nav["summary"].get("preflight") or {}).get("junction_checks") or []]
-    ev = evaluate_entry_log(rows, route,
-                            enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
-                            enter_steps=int(lim.get("enter_steps") or 3))
+    """b49_v8：竞争支已退出（拓扑一致），之后未重新进入目标支。"""
+    ev = _eval_run(UNIFIED / "results/final_b49_v8")
     j1 = ev["junctions"]["J1"]
     er = j1.get("exit_recovery") or {}
+    e = j1.get("events") or {}
     ok = (j1["entry_class"] == "competitor_only"
           and j1["last_entered_competitor_step"] == 165
-          and er.get("competitor_cleared") is True
+          and er.get("depth_clear_only") is True
           and er.get("clear_step") == 166
-          and er.get("target_recovered") is False)
+          and e.get("exit_confirmed_record_step") is not None
+          and e.get("reenter_record_step") is None
+          and (j1.get("competitor_recovery") or {}).get("recovered_to_target") is False)
     check("P07", "b49_v8 竞争支已退出但未恢复目标方向推进", ok,
           f"class={j1['entry_class']} last_comp={j1['last_entered_competitor_step']} "
-          f"clear_step={er.get('clear_step')} "
-          f"max_target_depth_after={er.get('max_target_depth_after_clear_mm')} "
-          f"s_w_progress={er.get('s_w_progress_after_clear_mm')}")
-
-
-def t_no_undefined_names():
-    """控制器/runner 不允许出现未定义名字（曾因 `_unit` 未导入中止真实运行）。"""
-    import ast
-    bad = []
-    for rel in ("controller_unified.py", "runner_unified.py", "entry_eval.py",
-                "tools/verify_run.py", "tools/compare_runs.py",
-                "tools/action_capability.py", "tools/analyze_run.py",
-                "tools/make_regression_results.py", "tools/watch_run.py"):
-        p = UNIFIED / rel
-        src = p.read_text(encoding="utf-8")
-        tree = ast.parse(src, filename=str(p))
-        defined = set(dir(__builtins__)) | {"__name__", "__file__", "__doc__"}
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                for a in node.names:
-                    defined.add((a.asname or a.name).split(".")[0])
-            elif isinstance(node, ast.ImportFrom):
-                for a in node.names:
-                    defined.add(a.asname or a.name)
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
-                                   ast.ClassDef)):
-                defined.add(node.name)
-            elif isinstance(node, ast.arg):
-                defined.add(node.arg)
-            elif isinstance(node, ast.ExceptHandler):
-                if node.name:
-                    defined.add(node.name)
-            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-                defined.add(node.id)
-        used = {n.id for n in ast.walk(tree)
-                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-        missing = sorted(used - defined)
-        if missing:
-            bad.append(f"{rel}:{missing}")
-    check("P04", "静态检查无未定义名字", not bad, str(bad)[:600])
+          f"clear_step={er.get('clear_step')} exit={e.get('exit_confirmed_record_step')} "
+          f"probe={None if not e.get('resume_probe') else e['resume_probe']['record_step']} "
+          f"reenter={e.get('reenter_record_step')}")
 
 
 def t_b75_fast_passage():
@@ -413,26 +368,48 @@ def _eval_run_broken(run, rows, records):
 
 
 def t_recovery_after_last_competitor():
-    """P10：恢复必须取“最后一次竞争支进入之后”的目标支认证，并区分三事件。"""
-    cases = []
-    ok = True
-    for name, jn in (("final_b116_v9", "J2"), ("final_b22_v9", "J3"),
-                     ("final_b49_v8", "J1")):
-        ev = _eval_run(UNIFIED / "results" / name)
-        j = ev["junctions"][jn]
-        e = j.get("events") or {}
-        cr = j.get("competitor_recovery") or {}
-        cases.append(f"{name}.{jn}:exit={e.get('exit_record_step')}"
-                     f",resume={e.get('resume_record_step')}"
-                     f",reenter={e.get('reenter_record_step')}"
-                     f",recov={cr.get('recovered_to_target')}")
-        ok = ok and e.get("last_competitor_record_step") is not None \
-            and e.get("exit_record_step") is not None \
-            and e.get("resumed") is True \
-            and e.get("reentered") is False \
-            and cr.get("recovered_to_target") is False
-    check("P10", "退出/恢复推进/重新进入三事件可分，恢复取最后一次竞争支之后",
-          ok, " ".join(cases))
+    """P10：严格事件语义——深度清空候选 ≠ 拓扑一致退出；零动作/回撤不得认证推进恢复。
+
+    修正点（2026-12-10）：
+    - b22 的深度清空候选在 304，但最近分支直到 307 才离开 b41 → 退出确认 307；
+    - 旧 resume 标签（b116 264 为 −2.5 回撤、b22 369 为零动作、b49 172 仅 0.02 mm 推进）
+      不得再作为“有效推进恢复”；
+    - 目标支重进入必须晚于退出确认，三条失败运行均为空。
+    """
+    ev116 = _eval_run(UNIFIED / "results/final_b116_v9")["junctions"]["J2"]["events"]
+    ev22 = _eval_run(UNIFIED / "results/final_b22_v9")["junctions"]["J3"]["events"]
+    ev49 = _eval_run(UNIFIED / "results/final_b49_v8")["junctions"]["J1"]["events"]
+    ok = (
+        # 候选 vs 拓扑退出（b22：304 候选 / 307 确认）
+        ev22["depth_clear_candidate_record_step"] == 304
+        and ev22["exit_confirmed_record_step"] == 307
+        # 回撤中的弧长回升被识别为松弛，而不是推进恢复
+        and (ev116.get("arc_gain_under_retraction") or {}).get("record_step") == 264
+        and (ev116.get("arc_gain_under_retraction") or {}).get("v_w") < 0
+        and ev116.get("resume_confirmed_record_step") != 264
+        # 零动作下的弧长回升
+        and (ev22.get("arc_gain_under_zero_action") or {}).get("record_step") is not None
+        and (ev22.get("arc_gain_under_zero_action") or {}).get("v_w") is not None
+        and abs((ev22.get("arc_gain_under_zero_action") or {}).get("v_w")) <= 0.05
+        and ev22.get("resume_confirmed_record_step") != 369
+        # b49：正向试探存在但不足以认证（0.02 mm 推进）
+        and (ev49.get("resume_probe") or {}).get("record_step") == 172
+        and ev49.get("resume_confirmed_record_step") is None
+        # 三条失败运行都没有目标支重进入
+        and ev116.get("reenter_record_step") is None
+        and ev22.get("reenter_record_step") is None
+        and ev49.get("reenter_record_step") is None
+    )
+    detail = []
+    for tag, e in (("b116.J2", ev116), ("b22.J3", ev22), ("b49.J1", ev49)):
+        detail.append(
+            f"{tag}:cand={e['depth_clear_candidate_record_step']}"
+            f",exit={e['exit_confirmed_record_step']}"
+            f",probe={None if not e['resume_probe'] else e['resume_probe']['record_step']}"
+            f",resume={e['resume_confirmed_record_step']}"
+            f",reenter={e['reenter_record_step']}")
+    check("P10", "退出需多帧拓扑一致；零动作/回撤不得认证推进恢复", ok,
+          " ".join(detail))
 
 
 def t_snapshot_members():
@@ -451,12 +428,77 @@ def t_snapshot_members():
           f"schema={d.get('schema')}")
 
 
+def t_no_undefined_names():
+    """控制器/runner 不允许出现未定义名字（曾因 `_unit` 未导入中止真实运行）。"""
+    import ast
+    bad = []
+    for rel in ("controller_unified.py", "runner_unified.py", "entry_eval.py",
+                "tools/verify_run.py", "tools/compare_runs.py",
+                "tools/action_capability.py", "tools/analyze_run.py",
+                "tools/make_regression_results.py", "tools/watch_run.py"):
+        p = UNIFIED / rel
+        src = p.read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=str(p))
+        defined = set(dir(__builtins__)) | {"__name__", "__file__", "__doc__"}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    defined.add((a.asname or a.name).split(".")[0])
+            elif isinstance(node, ast.ImportFrom):
+                for a in node.names:
+                    defined.add(a.asname or a.name)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                   ast.ClassDef)):
+                defined.add(node.name)
+            elif isinstance(node, ast.arg):
+                defined.add(node.arg)
+            elif isinstance(node, ast.ExceptHandler):
+                if node.name:
+                    defined.add(node.name)
+            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                defined.add(node.id)
+        used = {n.id for n in ast.walk(tree)
+                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+        missing = sorted(used - defined)
+        if missing:
+            bad.append(f"{rel}:{missing}")
+    check("P04", "静态检查无未定义名字", not bad, str(bad)[:600])
+
+
+def t_observation_id_validated():
+    """P12：声明的 observation_id_before/after 必须与累计物理子步一致。
+
+    注入错误编号（统一 +44）后，对齐必须全部判无效，而不是因为字段存在就通过。
+    """
+    run = UNIFIED / "results/final_b116_v9"
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    rows = [json.loads(line) for line in
+            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    recs = [r for r in nav["records"] if r["step"] >= 0]
+    good = _eval_run_broken(run, rows, recs)
+    bad_rows = [dict(r) for r in rows]
+    for r in bad_rows:
+        r["observation_id_before"] = 44  # 错误编号
+        r["observation_id_after"] = 88
+    bad = _eval_run_broken(run, bad_rows, recs)
+    ok = (good["alignment"]["complete"] is True
+          and good["alignment"]["n_invalid"] == 0
+          and bad["alignment"]["n_invalid"] == len(bad_rows)
+          and bad["alignment"]["complete"] is False)
+    check("P12", "声明的物步子步编号必须与累计子步一致", ok,
+          f"good_inv={good['alignment']['n_invalid']} "
+          f"bad_inv={bad['alignment']['n_invalid']}/{len(bad_rows)} "
+          f"bad_complete={bad['alignment']['complete']}")
+
+
 def main():
     for fn in (t_success_trajectory, t_success_target_inside_never_released,
                t_failure_trajectory, t_v9_entry_classes, t_shallow_not_counted,
                t_b49_exit_without_recovery, t_b75_fast_passage,
                t_alignment_validated, t_recovery_after_last_competitor,
-               t_snapshot_members, t_no_undefined_names):
+               t_snapshot_members, t_observation_id_validated,
+               t_no_undefined_names):
         try:
             fn()
         except Exception:  # noqa: BLE001

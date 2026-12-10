@@ -65,11 +65,18 @@
    "recovery_certified_at_record_step": null,
    "events": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "traversal": {
     "deep_depth_mm": 2.0,
@@ -96,11 +103,18 @@
     "recovered_to_target": null,
     "events": {
      "last_competitor_record_step": null,
-     "exit_record_step": null,
-     "resume_record_step": null,
+     "exit_confirm_frames": 3,
+     "depth_clear_candidate_record_step": null,
+     "exit_confirmed_record_step": null,
+     "exit_topology": null,
+     "relaxation": null,
+     "resume_probe": null,
+     "resume_confirmed_record_step": null,
+     "resume_confirmed_evidence": null,
      "reenter_record_step": null,
      "resumed": null,
-     "reentered": null
+     "reentered": null,
+     "reasons": []
     }
    },
    "sequence": {
@@ -146,11 +160,18 @@
    "recovery_certified_at_record_step": null,
    "events": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "traversal": {
     "deep_depth_mm": 2.0,
@@ -177,11 +198,18 @@
     "recovered_to_target": null,
     "events": {
      "last_competitor_record_step": null,
-     "exit_record_step": null,
-     "resume_record_step": null,
+     "exit_confirm_frames": 3,
+     "depth_clear_candidate_record_step": null,
+     "exit_confirmed_record_step": null,
+     "exit_topology": null,
+     "relaxation": null,
+     "resume_probe": null,
+     "resume_confirmed_record_step": null,
+     "resume_confirmed_evidence": null,
      "reenter_record_step": null,
      "resumed": null,
-     "reentered": null
+     "reentered": null,
+     "reasons": []
     }
    },
    "sequence": {
@@ -229,11 +257,51 @@
    "recovery_certified_at_record_step": null,
    "events": {
     "last_competitor_record_step": 303,
-    "exit_record_step": 304,
-    "resume_record_step": 369,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": 304,
+    "exit_confirmed_record_step": 307,
+    "exit_topology": {
+     "nearest": [
+      "b96",
+      "b96",
+      "b96"
+     ]
+    },
+    "relaxation": null,
+    "resume_probe": {
+     "record_step": 310,
+     "v_w": 0.7,
+     "feed_mm": 0.09239999999994097,
+     "ds_mm": -0.009767296865021535,
+     "transmission": -0.10570667602843913
+    },
+    "resume_confirmed_record_step": 354,
+    "resume_confirmed_evidence": {
+     "record_steps": [
+      352,
+      353,
+      354
+     ],
+     "feed_mm": 0.620399999999961,
+     "ds_mm": 0.2674954840863961,
+     "transmission": 0.4311661574571453
+    },
     "reenter_record_step": null,
     "resumed": true,
-    "reentered": false
+    "reentered": false,
+    "reasons": [],
+    "arc_gain_under_zero_action": {
+     "record_step": 333,
+     "v_w": 0.0,
+     "feed_mm": 0.0,
+     "ds_mm": 0.0933030606208689
+    },
+    "arc_gain_under_retraction": {
+     "record_step": 334,
+     "v_w": -2.5,
+     "feed_mm": -0.32999999999969987,
+     "ds_mm": 0.08094793714580817
+    }
    },
    "traversal": {
     "deep_depth_mm": 2.0,
@@ -253,9 +321,10 @@
     "traversed": false
    },
    "exit_recovery": {
-    "competitor_cleared": true,
+    "depth_clear_only": true,
     "clear_record_step": 304,
     "clear_step": 303,
+    "topology_exit_record_step": 307,
     "s_w_at_clear_mm": 83.274455922173,
     "max_target_depth_after_clear_mm": 0.0,
     "n_target_inside_after_clear": 0,
@@ -271,11 +340,51 @@
     "recovered_to_target": false,
     "events": {
      "last_competitor_record_step": 303,
-     "exit_record_step": 304,
-     "resume_record_step": 369,
+     "exit_confirm_frames": 3,
+     "depth_clear_candidate_record_step": 304,
+     "exit_confirmed_record_step": 307,
+     "exit_topology": {
+      "nearest": [
+       "b96",
+       "b96",
+       "b96"
+      ]
+     },
+     "relaxation": null,
+     "resume_probe": {
+      "record_step": 310,
+      "v_w": 0.7,
+      "feed_mm": 0.09239999999994097,
+      "ds_mm": -0.009767296865021535,
+      "transmission": -0.10570667602843913
+     },
+     "resume_confirmed_record_step": 354,
+     "resume_confirmed_evidence": {
+      "record_steps": [
+       352,
+       353,
+       354
+      ],
+      "feed_mm": 0.620399999999961,
+      "ds_mm": 0.2674954840863961,
+      "transmission": 0.4311661574571453
+     },
      "reenter_record_step": null,
      "resumed": true,
-     "reentered": false
+     "reentered": false,
+     "reasons": [],
+     "arc_gain_under_zero_action": {
+      "record_step": 333,
+      "v_w": 0.0,
+      "feed_mm": 0.0,
+      "ds_mm": 0.0933030606208689
+     },
+     "arc_gain_under_retraction": {
+      "record_step": 334,
+      "v_w": -2.5,
+      "feed_mm": -0.32999999999969987,
+      "ds_mm": 0.08094793714580817
+     }
     }
    },
    "sequence": {
@@ -376,27 +485,81 @@
   "events": {
    "J1": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J2": {
     "last_competitor_record_step": null,
-    "exit_record_step": null,
-    "resume_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
     "reenter_record_step": null,
     "resumed": null,
-    "reentered": null
+    "reentered": null,
+    "reasons": []
    },
    "J3": {
     "last_competitor_record_step": 303,
-    "exit_record_step": 304,
-    "resume_record_step": 369,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": 304,
+    "exit_confirmed_record_step": 307,
+    "exit_topology": {
+     "nearest": [
+      "b96",
+      "b96",
+      "b96"
+     ]
+    },
+    "relaxation": null,
+    "resume_probe": {
+     "record_step": 310,
+     "v_w": 0.7,
+     "feed_mm": 0.09239999999994097,
+     "ds_mm": -0.009767296865021535,
+     "transmission": -0.10570667602843913
+    },
+    "resume_confirmed_record_step": 354,
+    "resume_confirmed_evidence": {
+     "record_steps": [
+      352,
+      353,
+      354
+     ],
+     "feed_mm": 0.620399999999961,
+     "ds_mm": 0.2674954840863961,
+     "transmission": 0.4311661574571453
+    },
     "reenter_record_step": null,
     "resumed": true,
-    "reentered": false
+    "reentered": false,
+    "reasons": [],
+    "arc_gain_under_zero_action": {
+     "record_step": 333,
+     "v_w": 0.0,
+     "feed_mm": 0.0,
+     "ds_mm": 0.0933030606208689
+    },
+    "arc_gain_under_retraction": {
+     "record_step": 334,
+     "v_w": -2.5,
+     "feed_mm": -0.32999999999969987,
+     "ds_mm": 0.08094793714580817
+    }
    },
    "J4": {}
   }
