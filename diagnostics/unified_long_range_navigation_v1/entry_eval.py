@@ -91,65 +91,97 @@ def _records_by_step(records) -> Dict[int, Dict]:
 
 def align_control_steps(entry_rows: List[Dict], records,
                         tol_mm: float = ALIGN_TOL_MM) -> Dict:
-    """把监测观测映射到 runner 控制步（按物理状态单调对齐）。
+    """把监测观测按**物理状态**对齐到 run_nav 记录步，并给出四种编号。
 
-    优先使用观测内已有的 `control_step`（新运行由 runner 写入）；否则用
-    `s_w` 与 `records[*].arc_mm` 精确单调匹配。返回对齐元数据，并就地写入
-    `control_step`。
+    语义（2026-12-10 修正）
+    ----------------------
+    - `decision_step`：做出该决策的控制步 s（观测在**执行动作前**采样）；
+    - `observation_id_before`：采样时刻已执行的物理子步数（= 记录 s−1 的累计子步）；
+    - `observation_id_after`：执行动作 s 之后的累计子步数；
+    - `aligned_record_step`：与该观测状态**弧长精确匹配**的 run_nav 记录步，
+      即 s−1（后执行状态）。
+
+    关键：声明字段只作为候选，**必须**用 `s_w` 与 `records[*].arc_mm` 在
+    容差内验证；验证失败计入 `n_invalid`，不得因字段存在而认证。
+    实测 branch_116：269 条观测中 266 条与 `control_step` 不一致、
+    269 条与 `control_step−1` 一致；branch_22 为 295/297 与 297/297。
     """
     recs = _records_by_step(records)
-    declared = sum(1 for o in entry_rows if _finite(o.get("control_step")) is not None)
-    info = {"method": None, "n_obs": len(entry_rows), "n_aligned": 0,
-            "n_unmatched": 0, "offset_mode": None, "complete": False,
-            "tol_mm": float(tol_mm), "n_declared": declared}
-    if declared == len(entry_rows) and entry_rows:
-        for o in entry_rows:
-            o["control_step"] = int(float(o["control_step"]))
-        info.update({"method": "declared_control_step", "n_aligned": len(entry_rows),
-                     "complete": True})
-        return info
     steps = sorted(recs)
     arc = {s: _finite(recs[s].get("arc_mm")) for s in steps}
-    cursor = 0
+    cum, tot = {}, 0
+    for s in steps:
+        ex = _finite(recs[s].get("executed_substeps"))
+        tot += int(ex) if ex is not None else 0
+        cum[s] = tot
+    info = {"n_obs": len(entry_rows), "n_aligned": 0, "n_invalid": 0,
+            "n_unmatched": 0, "offset_mode": None, "complete": False,
+            "tol_mm": float(tol_mm), "method": None,
+            "n_declared_decision": 0, "n_declared_control": 0,
+            "expected_offset": -1}
     offsets: Dict[int, int] = {}
+    cursor = 0
+
+    def _arc_hit(s_w, start=0):
+        if s_w is None:
+            return None, start
+        i = start
+        while i < len(steps):
+            a = arc[steps[i]]
+            if a is not None and abs(a - s_w) <= tol_mm:
+                return steps[i], i
+            if a is not None and a > s_w + tol_mm:
+                return None, i
+            i += 1
+        return None, i
+
     for o in entry_rows:
         s_w = _finite(o.get("s_w"))
-        hit = None
-        if s_w is not None:
-            i = cursor
-            while i < len(steps):
-                a = arc[steps[i]]
-                if a is not None and abs(a - s_w) <= tol_mm:
-                    hit = steps[i]
+        dec = _finite(o.get("decision_step"))
+        ctl = _finite(o.get("control_step"))
+        if dec is not None:
+            info["n_declared_decision"] += 1
+        if ctl is not None:
+            info["n_declared_control"] += 1
+        declared = int(dec) if dec is not None else (
+            int(ctl) if ctl is not None else None)
+        hit, method = None, None
+        if declared is not None:
+            # 观测在动作执行前采样 → 对应 decision_step−1 的后执行状态
+            for cand, m in ((declared - 1, "declared_decision_minus_1"),
+                            (declared, "declared_decision")):
+                r = recs.get(cand)
+                a = _finite(r.get("arc_mm")) if r else None
+                if a is not None and s_w is not None and abs(a - s_w) <= tol_mm:
+                    hit, method = cand, m
                     break
-                if a is not None and a > s_w + tol_mm:
-                    break
-                i += 1
         if hit is None:
-            # 回退：全量搜索最近的记录步（仅用于报告，不越过容差放宽判据）
-            best, bd = None, None
-            if s_w is not None:
-                for s in steps:
-                    a = arc[s]
-                    if a is None:
-                        continue
-                    d = abs(a - s_w)
-                    if bd is None or d < bd:
-                        best, bd = s, d
-            if best is not None and bd is not None and bd <= tol_mm:
-                hit = best
+            hit, cursor = _arc_hit(s_w, cursor)
+            method = "arc_state_monotone"
         if hit is None:
             info["n_unmatched"] += 1
+            info["n_invalid"] += 1
+            o["alignment_valid"] = False
             continue
-        o["control_step"] = int(hit)
-        offsets[int(hit) - int(o.get("step", 0))] = \
-            offsets.get(int(hit) - int(o.get("step", 0)), 0) + 1
+        o["decision_step"] = declared
+        o["aligned_record_step"] = int(hit)
+        o["observation_id_before"] = int(cum.get(hit, 0))
+        o["observation_id_after"] = int(cum.get(hit + 1, cum.get(hit, 0)))
+        o["alignment_method"] = method
+        o["alignment_valid"] = True
+        if declared is not None:
+            offsets[int(hit) - declared] = offsets.get(int(hit) - declared, 0) + 1
         info["n_aligned"] += 1
-        cursor = steps.index(hit) + 1
-    info["method"] = "arc_state_monotone"
+        if method == "arc_state_monotone":
+            cursor = steps.index(hit) + 1
     if offsets:
         info["offset_mode"] = max(offsets.items(), key=lambda kv: kv[1])[0]
-    info["complete"] = (info["n_unmatched"] == 0 and info["n_aligned"] > 0)
+    info["complete"] = bool(entry_rows) and info["n_invalid"] == 0 \
+        and info["n_aligned"] == info["n_obs"]
+    info["method"] = ("declared_validated"
+                      if (info["n_declared_decision"] + info["n_declared_control"]
+                          == info["n_obs"] and info["n_obs"] > 0)
+                      else "mixed_validated")
     return info
 
 
@@ -202,9 +234,10 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
            "junctions": {}}
 
     def _key(o):
-        cs = o.get("control_step")
-        return (int(cs) if cs is not None else 10 ** 9,
-                int(o.get("step") or 0))
+        # 时序必须按监测器内部计数（单调），不能用对齐后的 record step：
+        # 尖端在口部振荡时 record step 会非单调，排序会打乱事件顺序
+        st = o.get("step")
+        return (int(st) if st is not None else 10 ** 9, 0)
 
     for name in names:
         rows = sorted(by[name], key=_key)
@@ -213,20 +246,27 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
                "n_approach": 0, "n_transition": 0, "n_entered_target": 0,
                "n_entered_competitor": 0,
                "first_step": None, "last_step": None,
-               "first_control_step": None, "last_control_step": None,
+               "first_record_step": None, "last_record_step": None,
+               "first_decision_step": None, "last_decision_step": None,
                "first_transition_step": None,
                "first_entered_target_step": None,
+               "first_entered_target_record_step": None,
                "first_entered_competitor_step": None,
                "last_entered_competitor_step": None,
+               "last_entered_competitor_record_step": None,
                "max_target_depth_mm": None, "max_competitor_depth_mm": None,
                "n_target_inside": 0, "n_depth_ge_enter": 0,
                "max_run_target_inside_depth": 0,
                "max_run_depth_ge_enter": 0,
                "max_run_entered_target": 0,
+               "n_alignment_invalid": 0,
                "entry_class": "no_observation",
                "entry_evidence": None,
                "certified": False,
                "certified_at_step": None,
+               "certified_at_record_step": None,
+               "recovery_certified_at_record_step": None,
+               "events": None,
                "traversal": None,
                "exit_recovery": None,
                "competitor_recovery": None,
@@ -234,20 +274,27 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
         if not rows:
             out["junctions"][name] = rec
             continue
-        cs = [o.get("control_step") for o in rows]
+        cs = [o.get("aligned_record_step") for o in rows]
         rec["target"] = rows[0].get("target")
         rec["first_step"] = int(rows[0]["step"])
         rec["last_step"] = int(rows[-1]["step"])
+        rec["n_alignment_invalid"] = int(sum(
+            1 for o in rows if o.get("alignment_valid") is not True))
         if cs[0] is not None:
-            rec["first_control_step"] = int(cs[0])
-            rec["last_control_step"] = int(cs[-1])
+            rec["first_record_step"] = int(cs[0])
+            rec["last_record_step"] = int(cs[-1])
+        ds = [o.get("decision_step") for o in rows if o.get("decision_step") is not None]
+        if ds:
+            rec["first_decision_step"] = int(min(ds))
+            rec["last_decision_step"] = int(max(ds))
         depth = [_finite(o.get("depth_target_mm")) for o in rows]
         inside = [bool(o.get("target_inside")) for o in rows]
         states = [str(o.get("state") or "") for o in rows]
         comp_max = [max([v for v in _comp_depths(o) if v is not None], default=None)
-                    for o in rows]
+                    for i, o in enumerate(rows)]
         for i, o in enumerate(rows):
             stt = states[i]
+            rstep = o.get("aligned_record_step")
             if stt == "approach":
                 rec["n_approach"] += 1
             elif stt == "transition":
@@ -258,11 +305,16 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
                 rec["n_entered_target"] += 1
                 if rec["first_entered_target_step"] is None:
                     rec["first_entered_target_step"] = int(o["step"])
+                if rec["first_entered_target_record_step"] is None \
+                        and rstep is not None:
+                    rec["first_entered_target_record_step"] = int(rstep)
             elif stt == "entered_competitor":
                 rec["n_entered_competitor"] += 1
                 if rec["first_entered_competitor_step"] is None:
                     rec["first_entered_competitor_step"] = int(o["step"])
                 rec["last_entered_competitor_step"] = int(o["step"])
+                if rstep is not None:
+                    rec["last_entered_competitor_record_step"] = int(rstep)
             if inside[i]:
                 rec["n_target_inside"] += 1
             d = depth[i]
@@ -288,8 +340,9 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
                 "lead_mm": float(lead_mm), "deep_pass": False,
                 "lead_ok": False, "advance_mm": None,
                 "nearest_at_max_depth": None, "advance_ok": False,
-                "topology_ok": False, "control_step": None,
-                "step_at_max_depth": None, "d_target_at_max_depth_mm": None,
+                "topology_ok": False, "decision_step": None,
+                "record_step": None, "step_at_max_depth": None,
+                "d_target_at_max_depth_mm": None,
                 "competitor_min_d_at_max_depth_mm": None}
         imax = None
         for i in range(len(rows)):
@@ -301,15 +354,16 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
             o = rows[imax]
             stp = int(o["step"])
             trav["step_at_max_depth"] = stp
-            trav["control_step"] = o.get("control_step")
+            trav["decision_step"] = o.get("decision_step")
+            trav["record_step"] = o.get("aligned_record_step")
             dmax = depth[imax]
             comp_d = [v for v in _comp_distances(o) if v is not None]
             cmin = min(comp_d) if comp_d else None
             trav["d_target_at_max_depth_mm"] = _finite(o.get("d_target_mm"))
             trav["competitor_min_d_at_max_depth_mm"] = cmin
-            cstep = o.get("control_step")
+            rstep = o.get("aligned_record_step")
             trav["nearest_at_max_depth"] = (
-                None if cstep is None else nearest_at.get(int(cstep)))
+                None if rstep is None else nearest_at.get(int(rstep)))
             trav["deep_pass"] = bool(dmax is not None
                                      and dmax >= float(deep_depth_mm))
             dT = trav["d_target_at_max_depth_mm"]
@@ -329,22 +383,27 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
                                        and str(near) == str(tgt))
             trav["traversed"] = bool(
                 trav["deep_pass"] and trav["lead_ok"] and trav["advance_ok"]
-                and trav["topology_ok"])
+                and trav["topology_ok"] and o.get("alignment_valid") is True)
         rec["traversal"] = trav
 
         if rec["n_entered_target"] > 0:
             rec["entry_class"] = "sustained_target"
             rec["entry_evidence"] = "monitor"
             rec["certified"] = True
-            steps_t = [int(rows[i].get("control_step") or 0)
-                       for i in range(len(rows)) if states[i] == "entered_target"]
-            rec["certified_at_step"] = min(steps_t) if steps_t else None
+            rt = [int(rows[i]["aligned_record_step"]) for i in range(len(rows))
+                  if states[i] == "entered_target"
+                  and rows[i].get("aligned_record_step") is not None]
+            rec["certified_at_record_step"] = min(rt) if rt else None
+            ds2 = [int(rows[i].get("decision_step") or 0) for i in range(len(rows))
+                   if states[i] == "entered_target"
+                   and rows[i].get("decision_step") is not None]
+            rec["certified_at_step"] = min(ds2) if ds2 else None
         elif trav.get("traversed"):
             rec["entry_class"] = "traversed_target"
             rec["entry_evidence"] = "traversal"
             rec["certified"] = True
-            cstep = trav.get("control_step")
-            rec["certified_at_step"] = None if cstep is None else int(cstep)
+            rec["certified_at_record_step"] = trav.get("record_step")
+            rec["certified_at_step"] = trav.get("decision_step")
         elif rec["n_entered_competitor"] > 0:
             rec["entry_class"] = "competitor_only"
         elif rec["n_depth_ge_enter"] > 0:
@@ -352,26 +411,70 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
         elif rec["n_transition"] > 0:
             rec["entry_class"] = "transition_only"
 
-        # ---- 竞争支进入后的恢复（进入本身合法，但必须最终认证目标支）----
+        # ---- 三个独立事件：退出 / 恢复推进 / 重新进入（统一 record step 编号）----
         last_c = rec["last_entered_competitor_step"]
-        cr = {"entered_competitor": bool(rec["n_entered_competitor"] > 0),
-              "last_entered_competitor_step": last_c,
-              "recovered_to_target": None}
+        last_c_rec = rec["last_entered_competitor_record_step"]
+        ev = {"last_competitor_record_step": last_c_rec,
+              "exit_record_step": None, "resume_record_step": None,
+              "reenter_record_step": None,
+              "resumed": None, "reentered": None}
         if last_c is not None:
-            cert = rec["certified_at_step"]
-            cr["recovered_to_target"] = bool(
-                rec["certified"] and cert is not None and cert > last_c)
-        rec["competitor_recovery"] = cr
-
-        # ---- 竞争支退出后的恢复（区分“未退出”与“退出后未恢复推进”）----
-        if last_c is not None:
-            idx = next(i for i, o in enumerate(rows) if int(o["step"]) == last_c)
+            idx = next(i for i, o in enumerate(rows)
+                       if int(o["step"]) == int(last_c))
+            # 退出：最后一次竞争支进入之后，首次全部竞争支深度 < 退出阈值
             clear_i = None
             for i in range(idx + 1, len(rows)):
                 cm = comp_max[i]
                 if cm is not None and cm < float(exit_depth_mm):
                     clear_i = i
                     break
+            if clear_i is not None:
+                ev["exit_record_step"] = rows[clear_i].get("aligned_record_step")
+                s0 = _finite(rows[clear_i].get("s_w"))
+                # 恢复推进：退出后首次弧长前进 >= 0.20 mm（且未重新进入竞争支）
+                for i in range(clear_i + 1, len(rows)):
+                    s = _finite(rows[i].get("s_w"))
+                    cm = comp_max[i]
+                    if s is None or s0 is None:
+                        continue
+                    if cm is not None and cm >= float(exit_depth_mm):
+                        break
+                    if s - s0 >= 0.20:
+                        ev["resume_record_step"] = rows[i].get("aligned_record_step")
+                        break
+            # 重新进入：最后一次竞争支进入之后的有效目标支认证
+            if (last_c_rec is not None and rec["certified"]
+                    and rec["certified_at_record_step"] is not None
+                    and rec["certified_at_record_step"] > last_c_rec):
+                ev["reenter_record_step"] = rec["certified_at_record_step"]
+            elif rec["entry_evidence"] == "monitor":
+                # 监测器在竞争支之后再次确认 entered_target 也算重新进入
+                rt = [int(rows[i]["aligned_record_step"]) for i in range(len(rows))
+                      if states[i] == "entered_target"
+                      and rows[i].get("aligned_record_step") is not None
+                      and last_c_rec is not None
+                      and int(rows[i]["aligned_record_step"]) > last_c_rec]
+                if rt:
+                    ev["reenter_record_step"] = min(rt)
+            ev["resumed"] = ev["resume_record_step"] is not None
+            ev["reentered"] = ev["reenter_record_step"] is not None
+            rec["recovery_certified_at_record_step"] = ev["reenter_record_step"]
+        rec["events"] = ev
+        cr = {"entered_competitor": bool(rec["n_entered_competitor"] > 0),
+              "last_entered_competitor_step": last_c,
+              "last_entered_competitor_record_step": last_c_rec,
+              "recovered_to_target": (None if last_c_rec is None
+                                      else bool(ev["reentered"])),
+              "events": ev}
+        rec["competitor_recovery"] = cr
+
+        # ---- 竞争支退出后的推进恢复量（沿用窗口统计，编号统一为 record step）----
+        if last_c is not None:
+            idx = next(i for i, o in enumerate(rows)
+                       if int(o["step"]) == int(last_c))
+            clear_i = next((i for i in range(idx + 1, len(rows))
+                            if comp_max[i] is not None
+                            and comp_max[i] < float(exit_depth_mm)), None)
             if clear_i is None:
                 rec["exit_recovery"] = {"competitor_cleared": False,
                                         "note": "最后一次竞争支进入之后未再观测到全部竞争支深度 < 退出阈值"}
@@ -381,6 +484,7 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
                 s_win = [_finite(o.get("s_w")) for o in win]
                 rec["exit_recovery"] = {
                     "competitor_cleared": True,
+                    "clear_record_step": rows[clear_i].get("aligned_record_step"),
                     "clear_step": int(rows[clear_i]["step"]),
                     "s_w_at_clear_mm": _finite(rows[clear_i].get("s_w")),
                     "max_target_depth_after_clear_mm":
@@ -406,7 +510,7 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
     order_steps = []
     for n in names:
         r = out["junctions"][n]
-        order_steps.append(r["certified_at_step"] if r["certified"] else None)
+        order_steps.append(r["certified_at_record_step"] if r["certified"] else None)
     strictly_increasing = all(
         order_steps[i] is not None and order_steps[i + 1] is not None
         and order_steps[i] < order_steps[i + 1]
@@ -443,8 +547,15 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
         "n_junctions": len(names),
         "classes": {n: out["junctions"][n]["entry_class"] for n in names},
         "evidence": {n: out["junctions"][n]["entry_evidence"] for n in names},
+        "certified_at_record_step": {
+            n: out["junctions"][n]["certified_at_record_step"] for n in names},
         "certified_at_step": {n: out["junctions"][n]["certified_at_step"]
                               for n in names},
+        "recovery_certified_at_record_step": {
+            n: out["junctions"][n]["recovery_certified_at_record_step"]
+            for n in names},
+        "alignment_complete": bool(align.get("complete")),
+        "n_alignment_invalid": int(align.get("n_invalid") or 0),
         "n_sustained": sum(1 for n in names
                            if out["junctions"][n]["entry_class"] == "sustained_target"),
         "n_traversed": sum(1 for n in names
@@ -456,5 +567,6 @@ def evaluate_entry_log(entry_log: List[Dict], junctions,
         "competitor_recovery_ok": all(
             (out["junctions"][n]["competitor_recovery"] or {}).get(
                 "recovered_to_target") is not False for n in names),
+        "events": {n: (out["junctions"][n].get("events") or {}) for n in names},
     }
     return out

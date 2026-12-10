@@ -1254,15 +1254,19 @@ class MPNav:
                           flush=True)
                     step += 1
                     continue
+            _obs_before = int(self.executed_substeps)
             out = self.ctrl.step(st)
-            # 步号口径统一：把真实控制步写入本步产生的分岔观测，
-            # 避免 entry_states.jsonl 的控制器内部计数与 run_nav 步号错位
+            # 编号口径：decision_step 是做出决策的控制步；观测在执行前采样，
+            # 因此对应 decision_step−1 的后执行状态（由 entry_eval 按弧长验证）
             _elog = getattr(self.ctrl, "entry_log", None)
+            _obs_ref = None
             if _elog:
                 _last = _elog[-1]
                 if _last.get("step") == getattr(self.ctrl, "_step_idx", None) \
-                        and _last.get("control_step") is None:
-                    _last["control_step"] = int(step)
+                        and _last.get("decision_step") is None:
+                    _last["decision_step"] = int(step)
+                    _last["observation_id_before"] = _obs_before
+                    _obs_ref = _last
             log = out["log"]
             self.attempt_count += 1
             log["tip_angle_vs_path_deg"] = tip_angle
@@ -1282,6 +1286,8 @@ class MPNav:
                 raise
             requested = np.asarray(out["action"], float).reshape(2, 2).tolist()
             wall, sub = self._exec_step(action)
+            if _obs_ref is not None:
+                _obs_ref["observation_id_after"] = int(self.executed_substeps)
             tips = self._tips_pair()
             proj = self._projections(tips)
             arc_now = float(proj[0]["arc_mm"])

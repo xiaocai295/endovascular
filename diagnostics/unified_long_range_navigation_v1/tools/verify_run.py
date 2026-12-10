@@ -459,6 +459,29 @@ def verify(run_dir: Path) -> dict:
                        if (ev["junctions"].get(n, {}).get("sequence") or {}
                            ).get("previous_target_ok") is False]
             seq_bad.append(f"previous_target_mismatch={missing}")
+        # 观测对齐有效性：字段存在不算通过，必须逐条弧长验证
+        al = ev.get("alignment") or {}
+        align_bad = []
+        if al.get("complete") is not True:
+            align_bad.append(f"incomplete(n_invalid={al.get('n_invalid')},"
+                             f"n_aligned={al.get('n_aligned')}/{al.get('n_obs')})")
+        if int(al.get("n_invalid") or 0) > 0:
+            align_bad.append(f"n_invalid={al.get('n_invalid')}")
+        for n in route_j:
+            jr = ev["junctions"].get(n) or {}
+            if int(jr.get("n_alignment_invalid") or 0) > 0:
+                align_bad.append(f"{n}:invalid={jr.get('n_alignment_invalid')}")
+        # 竞争支捕获与目标支恢复使用同一 record-step 编号；恢复必须是
+        # 最后一次竞争支进入之后的目标支认证
+        rec_bad = []
+        for n in route_j:
+            jr = ev["junctions"].get(n) or {}
+            cr = jr.get("competitor_recovery") or {}
+            if cr.get("entered_competitor"):
+                if cr.get("recovered_to_target") is not True:
+                    rec_bad.append(f"{n}:no_target_certification_after_last_comp")
+                elif jr.get("recovery_certified_at_record_step") is None:
+                    rec_bad.append(f"{n}:recovery_step_missing")
         # 报告自评与统一口径不一致（旧“投影领先”判据）必须是显式差异，不是通过
         mismatch = []
         for j in juncs:
@@ -467,27 +490,33 @@ def verify(run_dir: Path) -> dict:
                     CERTIFIED_CLASSES:
                 mismatch.append(f"{j.get('name')}:projection_lead_but_"
                                 f"{jev.get('entry_class')}")
-        j_ok = not bad and not seq_bad and not mismatch
-        add("V08", "必要分岔进入、顺序与竞争支恢复认证",
+        j_ok = (not bad and not seq_bad and not mismatch
+                and not align_bad and not rec_bad)
+        add("V08", "必要分岔进入、顺序、竞争支恢复与观测对齐认证",
             "PASS" if j_ok else "FAIL",
             f"route={route_j} bad={bad} seq_bad={seq_bad} "
+            f"align_bad={align_bad} competitor_recovery_bad={rec_bad} "
             f"快速穿越(非监测器确认)={weak} "
             f"projection_vs_strict_mismatch={mismatch} "
             f"classes={ev.get('summary', {}).get('classes')} "
-            f"alignment={ev.get('alignment', {}).get('method')}"
-            f"/offset={ev.get('alignment', {}).get('offset_mode')}")
+            f"alignment={al.get('method')}/offset={al.get('offset_mode')}")
         if not j_ok:
             out["reasons"].append("junction_entry_failed")
+        if align_bad:
+            out["reasons"].append("entry_step_alignment_invalid")
         if weak:
             out["reasons"].append("junction_entry_traversal_only")
-        if ev.get("alignment", {}).get("complete") is False:
+        if al.get("complete") is False:
             out["reasons"].append("entry_step_alignment_incomplete")
         out["evidence"]["entry_classes"] = ev.get("summary", {}).get("classes")
         out["evidence"]["entry_evidence"] = ev.get("summary", {}).get("evidence")
         out["evidence"]["entry_traversal_only"] = weak
-        out["evidence"]["entry_certified_at_step"] = \
-            ev.get("summary", {}).get("certified_at_step")
-        out["evidence"]["entry_alignment"] = ev.get("alignment")
+        out["evidence"]["entry_certified_at_record_step"] = \
+            ev.get("summary", {}).get("certified_at_record_step")
+        out["evidence"]["entry_recovery_certified_at_record_step"] = \
+            ev.get("summary", {}).get("recovery_certified_at_record_step")
+        out["evidence"]["entry_events"] = ev.get("summary", {}).get("events")
+        out["evidence"]["entry_alignment"] = al
         out["evidence"]["entry_sequence"] = {
             n: (ev["junctions"].get(n, {}).get("sequence") or {})
             for n in route_j}
@@ -624,15 +653,22 @@ def verify(run_dir: Path) -> dict:
     out["evidence"]["source_commit_binding"] = bound_commit
 
     # ---- 源码快照完整性（存在即必须自洽；损坏必须导致认证不通过）----
+    _pl = payload if isinstance(payload, dict) else {}
+    _v2 = _pl.get("schema") == "unified_policy_v2"
     if not snap.get("file"):
-        add("V15", "源码快照完整性", "PASS",
-            "无 code_snapshot（legacy 归档），源码一致性由 V11 的 git blob 绑定兜底")
+        if _v2:
+            add("V15", "源码快照完整性", "FAIL",
+                "unified_policy_v2 归档缺少 code_snapshot.tar.gz")
+            out["reasons"].append("code_snapshot_missing")
+        else:
+            add("V15", "源码快照完整性", "PASS",
+                "无 code_snapshot（legacy 归档），源码一致性由 V11 的 git blob 绑定兜底")
     else:
         import tarfile
         sp = run / snap["file"]
         detail = {"file": snap.get("file"), "sha_ok": snap_ok,
                   "member_mismatch": [], "missing_members": [],
-                  "n_members": 0}
+                  "n_members": 0, "required": 0, "schema": _pl.get("schema")}
         if not sp.is_file():
             add("V15", "源码快照完整性", "FAIL", f"快照文件缺失: {sp}")
             out["reasons"].append("code_snapshot_missing")
@@ -641,16 +677,21 @@ def verify(run_dir: Path) -> dict:
             for name, info in chain.items():
                 if (info or {}).get("path") and (info or {}).get("sha256"):
                     want[info["path"]] = (name, info["sha256"])
-            for k in ("runner_sha256", "interface_sha256",
-                      "entry_eval_sha256"):
-                rel = {"runner_sha256":
-                       "diagnostics/unified_long_range_navigation_v1/runner_unified.py",
-                       "interface_sha256":
-                       "diagnostics/unified_long_range_navigation_v1/interface.py",
-                       "entry_eval_sha256":
-                       "diagnostics/unified_long_range_navigation_v1/entry_eval.py"}[k]
-                if ver.get(k):
-                    want[rel] = (k, ver[k])
+            # 运行器/接口/评价工具的实际哈希位于 policy_payload（v2），
+            # 顶层字段仅作旧格式回退——此前只读顶层导致这两项从未被校验
+            for rel, keys in (
+                    ("diagnostics/unified_long_range_navigation_v1/runner_unified.py",
+                     ("runner_sha256",)),
+                    ("diagnostics/unified_long_range_navigation_v1/interface.py",
+                     ("interface_sha256",)),
+                    ("diagnostics/unified_long_range_navigation_v1/entry_eval.py",
+                     ("entry_eval_sha256",))):
+                sha = None
+                for k in keys:
+                    sha = ver.get(k) or _pl.get(k) or sha
+                if sha:
+                    want[rel] = (keys[0], sha)
+            detail["required"] = len(want)
             try:
                 with tarfile.open(sp, "r:gz") as tf:
                     members = {m.name: m for m in tf.getmembers() if m.isfile()}

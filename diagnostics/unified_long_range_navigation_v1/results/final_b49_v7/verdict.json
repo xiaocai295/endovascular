@@ -13,6 +13,7 @@
  "target_branch": "b49",
  "min_gap_mm": 8.690130812027963e-05,
  "stop_reason": "j2_search_exhausted:J1",
+ "failure_layer": "control_decision",
  "state_counts": {
   "NORMAL": 90,
   "APPROACH": 0,
@@ -54,6 +55,7 @@
   "V09": "PASS",
   "V10": "PASS",
   "V11": "VERSION_MISMATCH",
+  "V15": "PASS",
   "V12": "PASS",
   "V13": "PASS"
  }

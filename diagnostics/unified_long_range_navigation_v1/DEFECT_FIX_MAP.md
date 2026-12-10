@@ -116,3 +116,8 @@
 | D-20 | 测试把“已知缺陷复现 PASS”与“功能正常 PASS”混在一起，容易被读成缺陷已修复 | 三个测试套件统一引入 `kind`：`contract` / `regression` / `known_defect`；汇总输出 `by_kind` 与语义说明；R19/R21/R22/R23/R24 标为 `known_defect` | recovery 24（known_defect 5）、contract 7、replay 8；汇总 JSON 含 `test_kinds` |
 | D-21 | 报告中把“超出监测器走廊半径”写成“在血管腔外”，口径不严谨 | 统一改为“超出监测器走廊半径（中心线半径模型）”，并明确判定口部受阻依赖进给/推进比 + 深度停滞 + 横向偏差三条证据组合 | `REPORT.md` §6.2、`FAILURE_ANALYSIS.md` F-A16 |
 | D-22 | 安全间隙、控制步、累计回撤、分岔认证、版本配置在各文档中口径不一致 | `EXPERIMENT_PROTOCOL.md` §9 给出唯一口径表；`REGRESSION_RESULTS.json` 写入 `metrics_definitions`；控制步统一 `n_control_steps`（`n_env_steps` 为兼容字段） | 汇总脚本与认证工具均按该口径输出 |
+
+| D-23 | 观测编号与执行后记录错位（b116 266/269、b22 295/297） | `decision_step`/`observation_id_before|after`/`aligned_record_step` 四元编号，逐条弧长验证；时序按内部计数 | P09 |
+| D-24 | V08 未纳入对齐有效性；恢复用首次认证 | 对齐无效即 FAIL；恢复取最后一次竞争支之后的认证；exit/resume/reenter 分离 | P10 + 六运行 invalid=0 |
+| D-25 | V15 读错字段，interface/entry_eval 从未校验 | 从 `policy_payload` 读取；v2 必须 9 成员逐项一致 | P11 + 翻转字节负向测试 |
+| D-26 | 统计口径混用（16 运行当成功率、锁存归控制失败、回撤不分全程/局部、旧“未运行”表述、走廊≠管腔、10 mm 普适） | 报告/汇总统一修正，新增 `failure_layer` | `MULTI_PATH_RESULTS.csv` 分布 |

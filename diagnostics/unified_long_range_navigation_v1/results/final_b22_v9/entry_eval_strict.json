@@ -1,14 +1,17 @@
 {
  "schema": "junction_entry_eval_v2",
  "alignment": {
-  "method": "declared_control_step",
   "n_obs": 297,
   "n_aligned": 297,
+  "n_invalid": 0,
   "n_unmatched": 0,
-  "offset_mode": null,
+  "offset_mode": -1,
   "complete": true,
   "tol_mm": 1e-06,
-  "n_declared": 297
+  "method": "declared_validated",
+  "n_declared_decision": 0,
+  "n_declared_control": 297,
+  "expected_offset": -1
  },
  "criteria": {
   "enter_depth_mm": 0.5,
@@ -36,12 +39,16 @@
    "n_entered_competitor": 0,
    "first_step": 94,
    "last_step": 169,
-   "first_control_step": 96,
-   "last_control_step": 171,
+   "first_record_step": 95,
+   "last_record_step": 170,
+   "first_decision_step": 96,
+   "last_decision_step": 171,
    "first_transition_step": 157,
    "first_entered_target_step": 166,
+   "first_entered_target_record_step": 167,
    "first_entered_competitor_step": null,
    "last_entered_competitor_step": null,
+   "last_entered_competitor_record_step": null,
    "max_target_depth_mm": 2.659101706944294,
    "max_competitor_depth_mm": 0.0,
    "n_target_inside": 6,
@@ -49,10 +56,21 @@
    "max_run_target_inside_depth": 3,
    "max_run_depth_ge_enter": 6,
    "max_run_entered_target": 4,
+   "n_alignment_invalid": 0,
    "entry_class": "sustained_target",
    "entry_evidence": "monitor",
    "certified": true,
    "certified_at_step": 168,
+   "certified_at_record_step": 167,
+   "recovery_certified_at_record_step": null,
+   "events": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
    "traversal": {
     "deep_depth_mm": 2.0,
     "min_advance_mm": 1.0,
@@ -63,7 +81,8 @@
     "nearest_at_max_depth": "b155",
     "advance_ok": true,
     "topology_ok": true,
-    "control_step": 171,
+    "decision_step": 171,
+    "record_step": 170,
     "step_at_max_depth": 169,
     "d_target_at_max_depth_mm": 0.7822306220104124,
     "competitor_min_d_at_max_depth_mm": 2.574390176146775,
@@ -73,7 +92,16 @@
    "competitor_recovery": {
     "entered_competitor": false,
     "last_entered_competitor_step": null,
-    "recovered_to_target": null
+    "last_entered_competitor_record_step": null,
+    "recovered_to_target": null,
+    "events": {
+     "last_competitor_record_step": null,
+     "exit_record_step": null,
+     "resume_record_step": null,
+     "reenter_record_step": null,
+     "resumed": null,
+     "reentered": null
+    }
    },
    "sequence": {
     "order_index": 0,
@@ -92,12 +120,16 @@
    "n_entered_competitor": 0,
    "first_step": 170,
    "last_step": 241,
-   "first_control_step": 172,
-   "last_control_step": 243,
+   "first_record_step": 171,
+   "last_record_step": 242,
+   "first_decision_step": 172,
+   "last_decision_step": 243,
    "first_transition_step": 172,
    "first_entered_target_step": 211,
+   "first_entered_target_record_step": 212,
    "first_entered_competitor_step": null,
    "last_entered_competitor_step": null,
+   "last_entered_competitor_record_step": null,
    "max_target_depth_mm": 5.428919568303789,
    "max_competitor_depth_mm": 0.32502091823688056,
    "n_target_inside": 35,
@@ -105,10 +137,21 @@
    "max_run_target_inside_depth": 33,
    "max_run_depth_ge_enter": 33,
    "max_run_entered_target": 31,
+   "n_alignment_invalid": 0,
    "entry_class": "sustained_target",
    "entry_evidence": "monitor",
    "certified": true,
    "certified_at_step": 213,
+   "certified_at_record_step": 212,
+   "recovery_certified_at_record_step": null,
+   "events": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
    "traversal": {
     "deep_depth_mm": 2.0,
     "min_advance_mm": 1.0,
@@ -119,7 +162,8 @@
     "nearest_at_max_depth": "b96",
     "advance_ok": true,
     "topology_ok": true,
-    "control_step": 243,
+    "decision_step": 243,
+    "record_step": 242,
     "step_at_max_depth": 241,
     "d_target_at_max_depth_mm": 0.7472413142532309,
     "competitor_min_d_at_max_depth_mm": 5.066518140473713,
@@ -129,7 +173,16 @@
    "competitor_recovery": {
     "entered_competitor": false,
     "last_entered_competitor_step": null,
-    "recovered_to_target": null
+    "last_entered_competitor_record_step": null,
+    "recovered_to_target": null,
+    "events": {
+     "last_competitor_record_step": null,
+     "exit_record_step": null,
+     "resume_record_step": null,
+     "reenter_record_step": null,
+     "resumed": null,
+     "reentered": null
+    }
    },
    "sequence": {
     "order_index": 1,
@@ -150,12 +203,16 @@
    "n_entered_competitor": 29,
    "first_step": 242,
    "last_step": 405,
-   "first_control_step": 244,
-   "last_control_step": 407,
+   "first_record_step": 243,
+   "last_record_step": 406,
+   "first_decision_step": 244,
+   "last_decision_step": 407,
    "first_transition_step": 262,
    "first_entered_target_step": null,
+   "first_entered_target_record_step": null,
    "first_entered_competitor_step": 274,
    "last_entered_competitor_step": 302,
+   "last_entered_competitor_record_step": 303,
    "max_target_depth_mm": 1.589726135791188,
    "max_competitor_depth_mm": 2.664528660354944,
    "n_target_inside": 8,
@@ -163,10 +220,21 @@
    "max_run_target_inside_depth": 0,
    "max_run_depth_ge_enter": 23,
    "max_run_entered_target": 0,
+   "n_alignment_invalid": 0,
    "entry_class": "competitor_only",
    "entry_evidence": null,
    "certified": false,
    "certified_at_step": null,
+   "certified_at_record_step": null,
+   "recovery_certified_at_record_step": null,
+   "events": {
+    "last_competitor_record_step": 303,
+    "exit_record_step": 304,
+    "resume_record_step": 369,
+    "reenter_record_step": null,
+    "resumed": true,
+    "reentered": false
+   },
    "traversal": {
     "deep_depth_mm": 2.0,
     "min_advance_mm": 1.0,
@@ -177,7 +245,8 @@
     "nearest_at_max_depth": "b41",
     "advance_ok": true,
     "topology_ok": false,
-    "control_step": 290,
+    "decision_step": 290,
+    "record_step": 289,
     "step_at_max_depth": 288,
     "d_target_at_max_depth_mm": 2.6430360327689963,
     "competitor_min_d_at_max_depth_mm": 0.6325837451303946,
@@ -185,6 +254,7 @@
    },
    "exit_recovery": {
     "competitor_cleared": true,
+    "clear_record_step": 304,
     "clear_step": 303,
     "s_w_at_clear_mm": 83.274455922173,
     "max_target_depth_after_clear_mm": 0.0,
@@ -197,7 +267,16 @@
    "competitor_recovery": {
     "entered_competitor": true,
     "last_entered_competitor_step": 302,
-    "recovered_to_target": false
+    "last_entered_competitor_record_step": 303,
+    "recovered_to_target": false,
+    "events": {
+     "last_competitor_record_step": 303,
+     "exit_record_step": 304,
+     "resume_record_step": 369,
+     "reenter_record_step": null,
+     "resumed": true,
+     "reentered": false
+    }
    },
    "sequence": {
     "order_index": 2,
@@ -217,12 +296,16 @@
    "n_entered_competitor": 0,
    "first_step": null,
    "last_step": null,
-   "first_control_step": null,
-   "last_control_step": null,
+   "first_record_step": null,
+   "last_record_step": null,
+   "first_decision_step": null,
+   "last_decision_step": null,
    "first_transition_step": null,
    "first_entered_target_step": null,
+   "first_entered_target_record_step": null,
    "first_entered_competitor_step": null,
    "last_entered_competitor_step": null,
+   "last_entered_competitor_record_step": null,
    "max_target_depth_mm": null,
    "max_competitor_depth_mm": null,
    "n_target_inside": 0,
@@ -230,10 +313,14 @@
    "max_run_target_inside_depth": 0,
    "max_run_depth_ge_enter": 0,
    "max_run_entered_target": 0,
+   "n_alignment_invalid": 0,
    "entry_class": "no_observation",
    "entry_evidence": null,
    "certified": false,
    "certified_at_step": null,
+   "certified_at_record_step": null,
+   "recovery_certified_at_record_step": null,
+   "events": null,
    "traversal": null,
    "exit_recovery": null,
    "competitor_recovery": null,
@@ -259,19 +346,60 @@
    "J3": null,
    "J4": null
   },
+  "certified_at_record_step": {
+   "J1": 167,
+   "J2": 212,
+   "J3": null,
+   "J4": null
+  },
   "certified_at_step": {
    "J1": 168,
    "J2": 213,
    "J3": null,
    "J4": null
   },
+  "recovery_certified_at_record_step": {
+   "J1": null,
+   "J2": null,
+   "J3": null,
+   "J4": null
+  },
+  "alignment_complete": true,
+  "n_alignment_invalid": 0,
   "n_sustained": 2,
   "n_traversed": 0,
   "n_certified": 2,
   "n_not_certified": 2,
   "order_strictly_increasing": false,
   "previous_target_ok": false,
-  "competitor_recovery_ok": false
+  "competitor_recovery_ok": false,
+  "events": {
+   "J1": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J2": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J3": {
+    "last_competitor_record_step": 303,
+    "exit_record_step": 304,
+    "resume_record_step": 369,
+    "reenter_record_step": null,
+    "resumed": true,
+    "reentered": false
+   },
+   "J4": {}
+  }
  },
  "run": "final_b22_v9"
 }

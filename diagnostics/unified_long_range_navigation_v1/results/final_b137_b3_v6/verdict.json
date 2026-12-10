@@ -13,6 +13,7 @@
  "target_branch": "b137",
  "min_gap_mm": 0.006924641621391614,
  "stop_reason": "interrupted",
+ "failure_layer": "budget_or_infra",
  "state_counts": {
   "NORMAL": 48,
   "APPROACH": 0,
@@ -37,6 +38,8 @@
  "verification_reasons": [
   "arrival_checks_failed",
   "junction_entry_failed",
+  "entry_step_alignment_invalid",
+  "entry_step_alignment_incomplete",
   "source_changed_since_run"
  ],
  "verification_checks": {
@@ -54,6 +57,7 @@
   "V09": "PASS",
   "V10": "PASS",
   "V11": "VERSION_MISMATCH",
+  "V15": "PASS",
   "V12": "PASS",
   "V13": "PASS"
  }

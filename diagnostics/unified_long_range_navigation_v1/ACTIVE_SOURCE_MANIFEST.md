@@ -22,15 +22,15 @@
 
 | 文件 | SHA256（前 16 位） | 字节 | 说明 |
 |---|---|---|---|
-| `runner_unified.py` | `94f5141d3ecb2f2b` | 105,352 | `policy_hash` v2、`code_snapshot`、`entry_eval.json`；写入 `control_step` 统一步号；`_entry_eval()` 传入分岔弧长与 records |
-| `entry_eval.py` | `e6c51a68e5986f39` | 21,740 | 六级进入分级 + 步号按物理状态对齐 + 分支顺序/竞争支恢复证据；拓扑缺失不得默认通过 |
+| `runner_unified.py` | `2f6f17a16fd6ff73` | 105,676 | `policy_hash` v2、`code_snapshot`、`entry_eval.json`；写入 `decision_step` / `observation_id_before|after`（执行前后物步子步）；`_entry_eval()` 传入分岔弧长与 records |
+| `entry_eval.py` | `26e12e6d0389252f` | 28,230 | 六级进入分级；四元编号（decision_step / obs id before-after / aligned_record_step）逐条弧长验证；exit/resume/reenter 三事件；拓扑缺失不得通过 |
 | `interface.py` | `798647e7861f612f` | 3,916 | 无 |
-| `tools/verify_run.py` | `89a984e8f818be01` | 36,414 | V00–V15：严格认证 + 快照内部源码哈希校验（V15） |
+| `tools/verify_run.py` | `12a46590eab25bae` | 38,736 | V00–V15：严格认证；V08 纳入对齐有效性；V15 从 policy_payload 读哈希并校验 9 成员 |
 | `tools/analyze_run.py` | `7660eb417509cb70` | 11,248 | 六级状态（PASS/FAIL/INCOMPLETE/UNVERIFIED/NOT_RUN/VERSION_MISMATCH）、`--rebuild` |
 | `tools/make_regression_results.py` | `526861b705895b26` | 7,477 | 控制步计数、六级状态、统计口径与测试分类写入汇总 |
 | `tools/watch_run.py` | `13805c8631102945` | 10,648 | v3：每轮 + 信号前二次身份复核、退出语义修正、归档余量 |
 | `tools/compare_runs.py` | `1451423faa8f57f8` | 5,387 | 无 |
-| `tests/test_replay_trajectories.py` | `27ed8129515b146f` | 18,134 | P01–P08；`kind` 分类（regression） |
+| `tests/test_replay_trajectories.py` | `c36945e745e8a67b` | 23,517 | P01–P08；`kind` 分类（regression） |
 | `tests/test_unified_recovery.py` | `2c9f6a3a7548a8dc` | 32,470 | R01–R24；R19/R21/R22/R23/R24 标为 `known_defect` |
 | `tests/test_unified_offline.py` | `f1c62120de6cbccd` | 9,220 | U01–U07；`kind=contract` |
 
@@ -72,6 +72,14 @@
 | final_b22_v9 | branch_22 | 406 | FAIL | 15/17（J3 进入竞争支 b41） |
 | final_b131_v8 | REG_branch_131 | 369 | FAIL | 15/17（J3 shallow） |
 | final_b49_v8 | branch_49 | 261 | FAIL | 15/17（J1 competitor_only） |
+
+## 4.2 最终冻结版本
+
+- **物理与控制行为冻结于提交 `998b1ae`**：物理指纹 `f86a9af3…`、控制器链 6 文件、
+  `both/2.5`、v9 控制行为全部未变；
+- 2026-12-10 仅离线修改**证据层**（`entry_eval.py`、`verify_run.py` V08/V15、
+  `analyze_run.py` 的 `failure_layer`、测试与文档），不参与动作计算；
+- 六条代表运行的重认证结果见 §4.1 与 `ANALYSIS_BRANCH_CONTRASTS.md` §1。
 
 ## 5. 源码可检出性
 

@@ -1,5 +1,18 @@
 {
- "schema": "junction_entry_eval_v1",
+ "schema": "junction_entry_eval_v2",
+ "alignment": {
+  "n_obs": 302,
+  "n_aligned": 302,
+  "n_invalid": 0,
+  "n_unmatched": 0,
+  "offset_mode": null,
+  "complete": true,
+  "tol_mm": 1e-06,
+  "method": "mixed_validated",
+  "n_declared_decision": 0,
+  "n_declared_control": 0,
+  "expected_offset": -1
+ },
  "criteria": {
   "enter_depth_mm": 0.5,
   "enter_steps": 3,
@@ -8,24 +21,34 @@
   "traversal_min_advance_mm": 1.0,
   "traversal_lead_mm": 0.05,
   "strict_source": "JunctionEntryMonitor.state == entered_target",
-  "traversal_rule": "depth_target_mm >= deep_depth_mm 且同帧离目标支比任何竞争支近 >= lead_mm 且弧长越过分岔 >= traversal_min_advance_mm（快速穿越）",
+  "traversal_rule": "depth_target_mm >= deep_depth_mm 且同帧离目标支比任何竞争支近 >= lead_mm 且弧长越过分岔 >= traversal_min_advance_mm 且当步拓扑归属为目标支",
+  "topology_rule": "拓扑证据缺失（无 records 或未对齐）时不得以穿越证据认证",
   "shallow_rule": "depth_target_mm >= enter_depth_mm 但既未确认 entered_target 也未达到穿越深度",
-  "projection_lead_rule": "runner 旧判据 lead>=0.15mm x3（仅描述投影，不作进入认证）"
+  "projection_lead_rule": "runner 旧判据 lead>=0.15mm x3（仅描述投影，不作进入认证）",
+  "competitor_rule": "进入竞争支本身不算失败；必须记录其后是否退出并最终认证目标支"
  },
  "junctions": {
   "J1": {
    "junction": "J1",
    "n_obs": 65,
+   "target": "b155",
+   "arc_mm": 66.6819157380075,
    "n_approach": 55,
    "n_transition": 5,
    "n_entered_target": 5,
    "n_entered_competitor": 0,
    "first_step": 64,
    "last_step": 131,
+   "first_record_step": 65,
+   "last_record_step": 132,
+   "first_decision_step": null,
+   "last_decision_step": null,
    "first_transition_step": 122,
    "first_entered_target_step": 127,
+   "first_entered_target_record_step": 128,
    "first_entered_competitor_step": null,
    "last_entered_competitor_step": null,
+   "last_entered_competitor_record_step": null,
    "max_target_depth_mm": 2.710656277952371,
    "max_competitor_depth_mm": 0.0056136514821999535,
    "n_target_inside": 7,
@@ -33,8 +56,21 @@
    "max_run_target_inside_depth": 7,
    "max_run_depth_ge_enter": 7,
    "max_run_entered_target": 5,
+   "n_alignment_invalid": 0,
    "entry_class": "sustained_target",
    "entry_evidence": "monitor",
+   "certified": true,
+   "certified_at_step": null,
+   "certified_at_record_step": 128,
+   "recovery_certified_at_record_step": null,
+   "events": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
    "traversal": {
     "deep_depth_mm": 2.0,
     "min_advance_mm": 1.0,
@@ -44,27 +80,56 @@
     "advance_mm": 2.622651209285678,
     "nearest_at_max_depth": "b155",
     "advance_ok": true,
+    "topology_ok": true,
+    "decision_step": null,
+    "record_step": 132,
     "step_at_max_depth": 131,
     "d_target_at_max_depth_mm": 0.05441062618478924,
     "competitor_min_d_at_max_depth_mm": 2.6728913470851645,
-    "topology_ok": true,
     "traversed": true
    },
-   "exit_recovery": null
+   "exit_recovery": null,
+   "competitor_recovery": {
+    "entered_competitor": false,
+    "last_entered_competitor_step": null,
+    "last_entered_competitor_record_step": null,
+    "recovered_to_target": null,
+    "events": {
+     "last_competitor_record_step": null,
+     "exit_record_step": null,
+     "resume_record_step": null,
+     "reenter_record_step": null,
+     "resumed": null,
+     "reentered": null
+    }
+   },
+   "sequence": {
+    "order_index": 0,
+    "previous_target_ok": true,
+    "certified_order": 0
+   }
   },
   "J2": {
    "junction": "J2",
    "n_obs": 18,
+   "target": "b154",
+   "arc_mm": 71.96803623199908,
    "n_approach": 2,
    "n_transition": 11,
    "n_entered_target": 5,
    "n_entered_competitor": 0,
    "first_step": 132,
    "last_step": 149,
+   "first_record_step": 133,
+   "last_record_step": 150,
+   "first_decision_step": null,
+   "last_decision_step": null,
    "first_transition_step": 134,
    "first_entered_target_step": 145,
+   "first_entered_target_record_step": 146,
    "first_entered_competitor_step": null,
    "last_entered_competitor_step": null,
+   "last_entered_competitor_record_step": null,
    "max_target_depth_mm": 3.101605518707601,
    "max_competitor_depth_mm": 0.0,
    "n_target_inside": 10,
@@ -72,8 +137,21 @@
    "max_run_target_inside_depth": 7,
    "max_run_depth_ge_enter": 7,
    "max_run_entered_target": 5,
+   "n_alignment_invalid": 0,
    "entry_class": "sustained_target",
    "entry_evidence": "monitor",
+   "certified": true,
+   "certified_at_step": null,
+   "certified_at_record_step": 146,
+   "recovery_certified_at_record_step": null,
+   "events": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
    "traversal": {
     "deep_depth_mm": 2.0,
     "min_advance_mm": 1.0,
@@ -83,27 +161,58 @@
     "advance_mm": 2.7886742065591648,
     "nearest_at_max_depth": "b154",
     "advance_ok": true,
+    "topology_ok": true,
+    "decision_step": null,
+    "record_step": 150,
     "step_at_max_depth": 149,
     "d_target_at_max_depth_mm": 0.5362804284732824,
     "competitor_min_d_at_max_depth_mm": 3.077188104093281,
-    "topology_ok": true,
     "traversed": true
    },
-   "exit_recovery": null
+   "exit_recovery": null,
+   "competitor_recovery": {
+    "entered_competitor": false,
+    "last_entered_competitor_step": null,
+    "last_entered_competitor_record_step": null,
+    "recovered_to_target": null,
+    "events": {
+     "last_competitor_record_step": null,
+     "exit_record_step": null,
+     "resume_record_step": null,
+     "reenter_record_step": null,
+     "resumed": null,
+     "reentered": null
+    }
+   },
+   "sequence": {
+    "order_index": 1,
+    "previous_target_ok": true,
+    "near_before_junction": "b155",
+    "expected_previous_target": "b155",
+    "certified_order": 1
+   }
   },
   "J3": {
    "junction": "J3",
    "n_obs": 219,
+   "target": "b131",
+   "arc_mm": 77.94823244753584,
    "n_approach": 3,
    "n_transition": 216,
    "n_entered_target": 0,
    "n_entered_competitor": 0,
    "first_step": 150,
    "last_step": 368,
+   "first_record_step": 151,
+   "last_record_step": 369,
+   "first_decision_step": null,
+   "last_decision_step": null,
    "first_transition_step": 153,
    "first_entered_target_step": null,
+   "first_entered_target_record_step": null,
    "first_entered_competitor_step": null,
    "last_entered_competitor_step": null,
+   "last_entered_competitor_record_step": null,
    "max_target_depth_mm": 0.9985201347376504,
    "max_competitor_depth_mm": 0.0,
    "n_target_inside": 0,
@@ -111,8 +220,21 @@
    "max_run_target_inside_depth": 0,
    "max_run_depth_ge_enter": 21,
    "max_run_entered_target": 0,
+   "n_alignment_invalid": 0,
    "entry_class": "shallow_target",
    "entry_evidence": null,
+   "certified": false,
+   "certified_at_step": null,
+   "certified_at_record_step": null,
+   "recovery_certified_at_record_step": null,
+   "events": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
    "traversal": {
     "deep_depth_mm": 2.0,
     "min_advance_mm": 1.0,
@@ -122,13 +244,35 @@
     "advance_mm": 0.999986541301439,
     "nearest_at_max_depth": "b131",
     "advance_ok": false,
+    "topology_ok": true,
+    "decision_step": null,
+    "record_step": 240,
     "step_at_max_depth": 239,
     "d_target_at_max_depth_mm": 0.8034003195187819,
     "competitor_min_d_at_max_depth_mm": 1.488772599407816,
-    "topology_ok": true,
     "traversed": false
    },
-   "exit_recovery": null
+   "exit_recovery": null,
+   "competitor_recovery": {
+    "entered_competitor": false,
+    "last_entered_competitor_step": null,
+    "last_entered_competitor_record_step": null,
+    "recovered_to_target": null,
+    "events": {
+     "last_competitor_record_step": null,
+     "exit_record_step": null,
+     "resume_record_step": null,
+     "reenter_record_step": null,
+     "resumed": null,
+     "reentered": null
+    }
+   },
+   "sequence": {
+    "order_index": 2,
+    "previous_target_ok": true,
+    "near_before_junction": "b154",
+    "expected_previous_target": "b154"
+   }
   }
  },
  "summary": {
@@ -143,10 +287,56 @@
    "J2": "monitor",
    "J3": null
   },
+  "certified_at_record_step": {
+   "J1": 128,
+   "J2": 146,
+   "J3": null
+  },
+  "certified_at_step": {
+   "J1": null,
+   "J2": null,
+   "J3": null
+  },
+  "recovery_certified_at_record_step": {
+   "J1": null,
+   "J2": null,
+   "J3": null
+  },
+  "alignment_complete": true,
+  "n_alignment_invalid": 0,
   "n_sustained": 2,
   "n_traversed": 0,
   "n_certified": 2,
-  "n_not_certified": 1
+  "n_not_certified": 1,
+  "order_strictly_increasing": false,
+  "previous_target_ok": true,
+  "competitor_recovery_ok": true,
+  "events": {
+   "J1": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J2": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J3": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   }
+  }
  },
  "run": "final_b131_v8"
 }

@@ -13,6 +13,7 @@
  "target_branch": "b137",
  "min_gap_mm": -0.011699638514569205,
  "stop_reason": "wall_budget",
+ "failure_layer": "budget_or_infra",
  "state_counts": {
   "NORMAL": 122,
   "APPROACH": 0,
@@ -52,6 +53,7 @@
   "V09": "PASS",
   "V10": "PASS",
   "V11": "PASS",
+  "V15": "PASS",
   "V12": "PASS",
   "V13": "PASS"
  }

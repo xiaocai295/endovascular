@@ -13,6 +13,7 @@
  "target_branch": "b116",
  "min_gap_mm": -0.004175733230239592,
  "stop_reason": "j2_search_exhausted:J2",
+ "failure_layer": "control_decision",
  "state_counts": {
   "NORMAL": 91,
   "APPROACH": 0,

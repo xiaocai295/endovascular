@@ -13,6 +13,7 @@
  "target_branch": "b137",
  "min_gap_mm": -0.008158827755875148,
  "stop_reason": "safety_latch",
+ "failure_layer": "safety_layer",
  "state_counts": {
   "NORMAL": 101,
   "APPROACH": 0,
@@ -57,6 +58,7 @@
   "V09": "PASS",
   "V10": "PASS",
   "V11": "VERSION_MISMATCH",
+  "V15": "PASS",
   "V12": "PASS",
   "V13": "FAIL"
  }

@@ -63,9 +63,9 @@
   },
   {
    "id": "V08",
-   "name": "必要分岔进入、顺序与竞争支恢复认证",
+   "name": "必要分岔进入、顺序、竞争支恢复与观测对齐认证",
    "status": "FAIL",
-   "detail": "route=['J1', 'J2', 'J3'] bad=['J1:competitor_only(max_depth=0.2227540641769617)', 'J2:no_observation', 'J3:no_observation'] seq_bad=['certified_order_not_increasing', \"previous_target_mismatch=['J2', 'J3']\"] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=[] classes={'J1': 'competitor_only', 'J2': 'no_observation', 'J3': 'no_observation'} alignment=arc_state_monotone/offset=1"
+   "detail": "route=['J1', 'J2', 'J3'] bad=['J1:competitor_only(max_depth=0.2227540641769617)', 'J2:no_observation', 'J3:no_observation'] seq_bad=['certified_order_not_increasing', \"previous_target_mismatch=['J2', 'J3']\"] align_bad=[] competitor_recovery_bad=['J1:no_target_certification_after_last_comp'] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=[] classes={'J1': 'competitor_only', 'J2': 'no_observation', 'J3': 'no_observation'} alignment=mixed_validated/offset=None"
   },
   {
    "id": "V09",
@@ -133,20 +133,40 @@
    "J3": null
   },
   "entry_traversal_only": [],
-  "entry_certified_at_step": {
+  "entry_certified_at_record_step": {
    "J1": null,
    "J2": null,
    "J3": null
   },
+  "entry_recovery_certified_at_record_step": {
+   "J1": null,
+   "J2": null,
+   "J3": null
+  },
+  "entry_events": {
+   "J1": {
+    "last_competitor_record_step": 166,
+    "exit_record_step": 167,
+    "resume_record_step": 172,
+    "reenter_record_step": null,
+    "resumed": true,
+    "reentered": false
+   },
+   "J2": {},
+   "J3": {}
+  },
   "entry_alignment": {
-   "method": "arc_state_monotone",
    "n_obs": 190,
    "n_aligned": 190,
+   "n_invalid": 0,
    "n_unmatched": 0,
-   "offset_mode": 1,
+   "offset_mode": null,
    "complete": true,
    "tol_mm": 1e-06,
-   "n_declared": 0
+   "method": "mixed_validated",
+   "n_declared_decision": 0,
+   "n_declared_control": 0,
+   "expected_offset": -1
   },
   "entry_sequence": {
    "J1": {

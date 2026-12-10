@@ -63,9 +63,9 @@
   },
   {
    "id": "V08",
-   "name": "必要分岔进入、顺序与竞争支恢复认证",
+   "name": "必要分岔进入、顺序、竞争支恢复与观测对齐认证",
    "status": "PASS",
-   "detail": "route=['J1', 'J2', 'J3', 'J4', 'J5'] bad=[] seq_bad=[] 快速穿越(非监测器确认)=['J1:traversed(advance=2.46mm,depth=2.60mm)', 'J3:traversed(advance=2.70mm,depth=2.52mm)'] projection_vs_strict_mismatch=[] classes={'J1': 'traversed_target', 'J2': 'sustained_target', 'J3': 'traversed_target', 'J4': 'sustained_target', 'J5': 'sustained_target'} alignment=arc_state_monotone/offset=1"
+   "detail": "route=['J1', 'J2', 'J3', 'J4', 'J5'] bad=[] seq_bad=[] align_bad=[] competitor_recovery_bad=[] 快速穿越(非监测器确认)=['J1:traversed(advance=2.46mm,depth=2.60mm)', 'J3:traversed(advance=2.70mm,depth=2.52mm)'] projection_vs_strict_mismatch=[] classes={'J1': 'traversed_target', 'J2': 'sustained_target', 'J3': 'traversed_target', 'J4': 'sustained_target', 'J5': 'sustained_target'} alignment=mixed_validated/offset=None"
   },
   {
    "id": "V09",
@@ -89,7 +89,7 @@
    "id": "V15",
    "name": "源码快照完整性",
    "status": "PASS",
-   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9}"
+   "detail": "{\"file\": \"code_snapshot.tar.gz\", \"sha_ok\": true, \"member_mismatch\": [], \"missing_members\": [], \"n_members\": 9, \"required\": 9, \"schema\": \"unified_policy_v2\"}"
   },
   {
    "id": "V12",
@@ -139,22 +139,74 @@
    "J1:traversed(advance=2.46mm,depth=2.60mm)",
    "J3:traversed(advance=2.70mm,depth=2.52mm)"
   ],
-  "entry_certified_at_step": {
+  "entry_certified_at_record_step": {
    "J1": 278,
    "J2": 322,
    "J3": 403,
    "J4": 420,
    "J5": 430
   },
+  "entry_recovery_certified_at_record_step": {
+   "J1": null,
+   "J2": null,
+   "J3": null,
+   "J4": null,
+   "J5": null
+  },
+  "entry_events": {
+   "J1": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J2": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J3": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J4": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J5": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   }
+  },
   "entry_alignment": {
-   "method": "arc_state_monotone",
    "n_obs": 276,
    "n_aligned": 276,
+   "n_invalid": 0,
    "n_unmatched": 0,
-   "offset_mode": 1,
+   "offset_mode": null,
    "complete": true,
    "tol_mm": 1e-06,
-   "n_declared": 0
+   "method": "mixed_validated",
+   "n_declared_decision": 0,
+   "n_declared_control": 0,
+   "expected_offset": -1
   },
   "entry_sequence": {
    "J1": {
@@ -245,7 +297,9 @@
    "sha_ok": true,
    "member_mismatch": [],
    "missing_members": [],
-   "n_members": 9
+   "n_members": 9,
+   "required": 9,
+   "schema": "unified_policy_v2"
   },
   "heartbeat_records": 890
  },

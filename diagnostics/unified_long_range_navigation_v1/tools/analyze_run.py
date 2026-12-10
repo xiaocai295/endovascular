@@ -42,7 +42,22 @@ FAIL_STOPS_PREFIX = ("j2_search_exhausted", "j2_no_progress", "j2_exit_unverifie
 CSV_FIELDS = ["run", "task_id", "controller", "evidence_kind", "n_steps",
               "n_steps_source", "n_substeps", "final_arc_mm", "goal_distance_mm",
               "lateral_mm", "branch", "target_branch", "min_gap_mm",
-              "stop_reason", "status", "verification_status", "why"]
+              "stop_reason", "status", "failure_layer", "verification_status",
+              "why"]
+
+SAFETY_STOPS = ("safety_latch", "safety_stop", "capsule_refined")
+
+
+def _failure_layer(stop: str) -> str:
+    """失败层次：安全层（锁存/安全停止）与控制器决策分离，不混为“控制失败”。"""
+    s = str(stop or "")
+    if any(k in s for k in SAFETY_STOPS):
+        return "safety_layer"
+    if s == "goal_reached":
+        return "none"
+    if any(p in s for p in BUDGET_STOPS) or s.startswith("exception"):
+        return "budget_or_infra"
+    return "control_decision"
 
 
 def _status_from_stop(stop: str) -> str:
@@ -89,6 +104,7 @@ def analyze(run_dir: Path, run_verify: bool = True) -> dict:
             "final_arc_mm": s.get("final_arc_mm"),
             "goal_distance_mm": s.get("final_goal_distance_mm"),
             "stop_reason": s.get("stop_reason"),
+            "failure_layer": _failure_layer(s.get("stop_reason")),
             "derived_from_stop": st,
         }
     branch = (arr.get("branch") or {}).get("nearest")
@@ -148,6 +164,7 @@ def analyze(run_dir: Path, run_verify: bool = True) -> dict:
         "target_branch": target,
         "min_gap_mm": s.get("min_surface_gap_all_substeps_mm"),
         "stop_reason": s.get("stop_reason"),
+        "failure_layer": _failure_layer(s.get("stop_reason")),
         "state_counts": s.get("state_counts"),
         "checks": checks,
         "status": status,

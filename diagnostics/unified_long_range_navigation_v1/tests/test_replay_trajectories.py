@@ -345,11 +345,118 @@ def t_b75_fast_passage():
           f"route_ok={route_ok}")
 
 
+def _eval_run(run, jns=None):
+    from entry_eval import evaluate_entry_log  # noqa: PLC0415
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    s = nav["summary"]
+    rows = [json.loads(line) for line in
+            (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    route = [(jc["name"], jc["arc"]) for jc in
+             (s.get("preflight") or {}).get("junction_checks") or []]
+    lim = ((s.get("entry_guard") or {}).get("limits") or {})
+    rc = (s.get("controller_effective") or {}).get("recovery") or {}
+    return evaluate_entry_log(
+        rows, route, enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
+        enter_steps=int(lim.get("enter_steps") or 3),
+        exit_depth_mm=float(rc.get("sib_exit_depth_mm") or 0.55),
+        deep_depth_mm=float(rc.get("deep_enter_depth") or 2.0),
+        records=[r for r in nav["records"] if r["step"] >= 0])
+
+
+def t_alignment_validated():
+    """P09：观测对齐必须逐条弧长验证，字段存在不得当认证。
+
+    b116/b22 的声明 control_step 与执行后记录相差 1；若直接用 control_step
+    匹配只有 3/269、2/297 条一致。这里同时验证“正常对齐 offset=-1、
+    n_invalid=0”与“弧长被破坏后 n_invalid=n_obs、complete=False”。
+    """
+    out = []
+    ok = True
+    for name in ("final_b116_v9", "final_b22_v9"):
+        run = UNIFIED / "results" / name
+        ev = _eval_run(run)
+        al = ev["alignment"]
+        out.append(f"{name}:{al['method']}/off={al['offset_mode']}"
+                   f"/inv={al['n_invalid']}/{al['n_obs']}")
+        ok = ok and al["complete"] and al["n_invalid"] == 0 \
+            and al["offset_mode"] == -1
+        # 破坏弧长：把记录的 arc_mm 全部平移 0.5 mm，必须全部判无效
+        nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+        rows = [json.loads(line) for line in
+                (run / "entry_states.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()]
+        broken = [dict(r) for r in nav["records"] if r["step"] >= 0]
+        for r in broken:
+            r["arc_mm"] = float(r["arc_mm"]) + 0.5
+        ev2 = _eval_run_broken(run, rows, broken)
+        out.append(f"{name}:broken_inv={ev2['alignment']['n_invalid']}")
+        ok = ok and ev2["alignment"]["n_invalid"] == ev2["alignment"]["n_obs"] \
+            and ev2["alignment"]["complete"] is False
+    check("P09", "观测对齐必须经弧长验证（字段存在不算认证）", ok, " ".join(out))
+
+
+def _eval_run_broken(run, rows, records):
+    from entry_eval import evaluate_entry_log  # noqa: PLC0415
+    nav = json.loads((run / "run_nav.json").read_text(encoding="utf-8"))
+    s = nav["summary"]
+    route = [(jc["name"], jc["arc"]) for jc in
+             (s.get("preflight") or {}).get("junction_checks") or []]
+    lim = ((s.get("entry_guard") or {}).get("limits") or {})
+    rc = (s.get("controller_effective") or {}).get("recovery") or {}
+    return evaluate_entry_log(
+        rows, route, enter_depth_mm=float(lim.get("enter_depth_mm") or 0.5),
+        enter_steps=int(lim.get("enter_steps") or 3),
+        exit_depth_mm=float(rc.get("sib_exit_depth_mm") or 0.55),
+        deep_depth_mm=float(rc.get("deep_enter_depth") or 2.0),
+        records=records)
+
+
+def t_recovery_after_last_competitor():
+    """P10：恢复必须取“最后一次竞争支进入之后”的目标支认证，并区分三事件。"""
+    cases = []
+    ok = True
+    for name, jn in (("final_b116_v9", "J2"), ("final_b22_v9", "J3"),
+                     ("final_b49_v8", "J1")):
+        ev = _eval_run(UNIFIED / "results" / name)
+        j = ev["junctions"][jn]
+        e = j.get("events") or {}
+        cr = j.get("competitor_recovery") or {}
+        cases.append(f"{name}.{jn}:exit={e.get('exit_record_step')}"
+                     f",resume={e.get('resume_record_step')}"
+                     f",reenter={e.get('reenter_record_step')}"
+                     f",recov={cr.get('recovered_to_target')}")
+        ok = ok and e.get("last_competitor_record_step") is not None \
+            and e.get("exit_record_step") is not None \
+            and e.get("resumed") is True \
+            and e.get("reentered") is False \
+            and cr.get("recovered_to_target") is False
+    check("P10", "退出/恢复推进/重新进入三事件可分，恢复取最后一次竞争支之后",
+          ok, " ".join(cases))
+
+
+def t_snapshot_members():
+    """P11：新格式快照必须逐项校验 9 个必需源码（含 payload 内的哈希）。"""
+    import sys as _sys  # noqa: PLC0415
+    _sys.path.insert(0, str(UNIFIED / "tools"))
+    from verify_run import verify  # noqa: PLC0415
+    v = verify(UNIFIED / "results/final_b75_v9")
+    d = (v.get("evidence") or {}).get("code_snapshot") or {}
+    ok = (d.get("required") == 9 and d.get("n_members") == 9
+          and not d.get("missing_members") and not d.get("member_mismatch")
+          and v["status"] == "PASS")
+    check("P11", "新格式快照 9 个必需源码逐项校验", ok,
+          f"required={d.get('required')} members={d.get('n_members')} "
+          f"missing={d.get('missing_members')} mismatch={d.get('member_mismatch')} "
+          f"schema={d.get('schema')}")
+
+
 def main():
     for fn in (t_success_trajectory, t_success_target_inside_never_released,
                t_failure_trajectory, t_v9_entry_classes, t_shallow_not_counted,
                t_b49_exit_without_recovery, t_b75_fast_passage,
-               t_no_undefined_names):
+               t_alignment_validated, t_recovery_after_last_competitor,
+               t_snapshot_members, t_no_undefined_names):
         try:
             fn()
         except Exception:  # noqa: BLE001

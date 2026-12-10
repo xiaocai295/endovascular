@@ -63,9 +63,9 @@
   },
   {
    "id": "V08",
-   "name": "必要分岔进入、顺序与竞争支恢复认证",
+   "name": "必要分岔进入、顺序、竞争支恢复与观测对齐认证",
    "status": "PASS",
-   "detail": "route=['J1', 'J2', 'J3'] bad=[] seq_bad=[] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=[] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'sustained_target'} alignment=arc_state_monotone/offset=1"
+   "detail": "route=['J1', 'J2', 'J3'] bad=[] seq_bad=[] align_bad=[] competitor_recovery_bad=[] 快速穿越(非监测器确认)=[] projection_vs_strict_mismatch=[] classes={'J1': 'sustained_target', 'J2': 'sustained_target', 'J3': 'sustained_target'} alignment=mixed_validated/offset=None"
   },
   {
    "id": "V09",
@@ -130,20 +130,54 @@
    "J3": "monitor"
   },
   "entry_traversal_only": [],
-  "entry_certified_at_step": {
+  "entry_certified_at_record_step": {
    "J1": 138,
    "J2": 179,
    "J3": 365
   },
+  "entry_recovery_certified_at_record_step": {
+   "J1": null,
+   "J2": null,
+   "J3": null
+  },
+  "entry_events": {
+   "J1": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J2": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   },
+   "J3": {
+    "last_competitor_record_step": null,
+    "exit_record_step": null,
+    "resume_record_step": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null
+   }
+  },
   "entry_alignment": {
-   "method": "arc_state_monotone",
    "n_obs": 340,
    "n_aligned": 340,
+   "n_invalid": 0,
    "n_unmatched": 0,
-   "offset_mode": 1,
+   "offset_mode": null,
    "complete": true,
    "tol_mm": 1e-06,
-   "n_declared": 0
+   "method": "mixed_validated",
+   "n_declared_decision": 0,
+   "n_declared_control": 0,
+   "expected_offset": -1
   },
   "entry_sequence": {
    "J1": {

@@ -50,6 +50,27 @@
    "detail": "classes={'J1': 'traversed_target', 'J2': 'sustained_target', 'J3': 'traversed_target', 'J4': 'sustained_target', 'J5': 'sustained_target'} evidence={'J1': 'traversal', 'J2': 'monitor', 'J3': 'traversal', 'J4': 'monitor', 'J5': 'monitor'} J1_advance=2.4629754339662213 J3_advance=2.69687501542073 route_ok=True"
   },
   {
+   "id": "P09",
+   "name": "观测对齐必须经弧长验证（字段存在不算认证）",
+   "status": "PASS",
+   "kind": "regression",
+   "detail": "final_b116_v9:declared_validated/off=-1/inv=0/269 final_b116_v9:broken_inv=269 final_b22_v9:declared_validated/off=-1/inv=0/297 final_b22_v9:broken_inv=297"
+  },
+  {
+   "id": "P10",
+   "name": "退出/恢复推进/重新进入三事件可分，恢复取最后一次竞争支之后",
+   "status": "PASS",
+   "kind": "regression",
+   "detail": "final_b116_v9.J2:exit=234,resume=264,reenter=None,recov=False final_b22_v9.J3:exit=304,resume=369,reenter=None,recov=False final_b49_v8.J1:exit=167,resume=172,reenter=None,recov=False"
+  },
+  {
+   "id": "P11",
+   "name": "新格式快照 9 个必需源码逐项校验",
+   "status": "PASS",
+   "kind": "regression",
+   "detail": "required=9 members=9 missing=[] mismatch=[] schema=unified_policy_v2"
+  },
+  {
    "id": "P04",
    "name": "静态检查无未定义名字",
    "status": "PASS",
@@ -58,11 +79,11 @@
   }
  ],
  "schema": "unified_replay_regression_v2",
- "n_pass": 8,
+ "n_pass": 11,
  "n_fail": 0,
  "by_kind": {
   "regression": {
-   "pass": 8,
+   "pass": 11,
    "fail": 0
   }
  },

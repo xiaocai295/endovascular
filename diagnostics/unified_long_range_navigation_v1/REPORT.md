@@ -54,10 +54,12 @@
 - 零动作、导丝推进/回撤、正反滚转、导管推进、双器械推进/回撤、
   卸载后重推全部 `response_ok`；
 - 主干回撤能力（arc≈37.6 mm）：导丝单独回撤尖端切向位移方向错误
-  （+0.892 mm），协同回撤尖端 −0.201/−0.868 mm 正确；短回撤后重推楔死，
-  需要 ≥10 mm 持续回撤（`results/action_capability_retract_main_v1`、
-  `results/j2_local_retract_diag_v1`）。该结论直接决定 `deep_retract`
-  的最小回撤量，不改物理模型。
+  （+0.892 mm），协同回撤尖端 −0.201/−0.868 mm 正确；在该**特定主干构型**下，
+  短回撤后重推楔死、约 10 mm 持续回撤才解除
+  （`results/action_capability_retract_main_v1`、`results/j2_local_retract_diag_v1`）。
+  这是**该构型的实测现象，不是普适必要条件**：branch_75 全程仅 2.64 mm 导丝
+  回撤即成功，branch_131 回撤 14.45 mm 仍失败。该取值只影响 `deep_retract`
+  的局部参数，不改物理模型。
 
 ## 5. 前缀回归与历史对照
 
@@ -305,12 +307,16 @@ EntryLimits、Practical、恢复/j2、CLI、器件/物理剖面、物理指纹�
 
 ## 12. 统一统计（2026-12-10）
 
-16 个统一控制器长程运行（`MULTI_PATH_RESULTS.csv`、`REGRESSION_RESULTS.json`）：
+16 个统一控制器长程运行（`MULTI_PATH_RESULTS.csv`、`REGRESSION_RESULTS.json`）。
+**注意：这 16 条不是 16 次独立算法试验**——同一路径有重复运行（v6/v7/v8/v9）、
+有预算放宽后的重跑、有 B0/B1 消融对照，不能据此计算“算法成功率”。
+按**路径**统计见下：6 条路径中 2 条成功（b137、b75）。
 
 | 状态 | 数量 | 运行 |
 |---|---|---|
 | PASS | **2** | final_b137_b3_v9、final_b75_v9 |
-| FAIL（控制决策失败） | **9** | dev_branch_137_full2、final_b131_v7/v8、final_b137_b0_v7、final_b137_b3_v7、final_b49_v7/v8、**final_b116_v9、final_b22_v9** |
+| FAIL（控制决策失败） | **8** | dev_branch_137_full2、final_b131_v7/v8、final_b137_b0_v7、final_b49_v7/v8、**final_b116_v9、final_b22_v9** |
+| FAIL（安全层锁存，非控制决策） | **1** | final_b137_b3_v7（`safety_latch`，胶囊精化 −0.348 mm） |
 | INCOMPLETE（预算/中断截断） | **5** | final_b131_v6、final_b137_b0_v6、final_b137_b3_v6、final_b137_b3_v8（wall_budget）、final_b49_v6 |
 | UNVERIFIED / VERSION_MISMATCH / NOT_RUN | 0 / 0 / 0 | — |
 
@@ -348,3 +354,15 @@ EntryLimits、Practical、恢复/j2、CLI、器件/物理剖面、物理指纹�
 正式启动、预算、守护、认证、产物与口径见 `PLATFORM_USAGE.md`；
 证据工具与测试分类见 `EXPERIMENT_PROTOCOL.md` §9/§10；
 源码与依赖清单见 `ACTIVE_SOURCE_MANIFEST.md`。
+
+## 16. 最终冻结轮（2026-12-10）离线证据修复
+
+| ID | 问题 | 修复 | 验证 |
+|---|---|---|---|
+| D-23 | 新增 `control_step` 仍与执行后记录错位：b116 266/269、b22 295/297 条弧长不一致；`control_step−1` 后全部匹配 | 区分 `decision_step`（决策步）、`observation_id_before/after`（执行前后累计物步子步）、`aligned_record_step`（弧长精确匹配的记录步）；声明字段只作候选，**必须逐条验证**；时序按监测器内部计数排序（口部振荡时 record step 非单调） | P09：b116/b22 `offset=-1, invalid=0`；人为平移弧长 0.5 mm 后 `invalid=n_obs`、`complete=false` |
+| D-24 | V08 未把对齐有效性纳入认证；竞争支恢复用“首次”认证时间 | V08 增加 `align_bad`（对齐不完整/任一分岔有无效观测 → FAIL）；恢复认证改为“最后一次竞争支进入之后”的有效目标认证，并分离 `exit / resume / reenter` 三事件 | 六条运行全部 `invalid=0`；三条失败运行均 `exit/resume` 存在、`reenter` 缺失 |
+| D-25 | V15 从 `versions.json` 顶层读 `interface_sha256`/`entry_eval_sha256`，实际在 `policy_payload`，导致两项从未校验 | 先读 payload 再回退顶层；新格式（`unified_policy_v2`）必须存在快照且 9 个成员逐项哈希一致，缺失即 FAIL | P11：b75 `required=9, members=9, missing=[], mismatch=[]`；翻转 1 字节仍为 FAIL |
+| D-26 | 统计口径混用：16 条归档运行被当作成功率样本；安全锁存归为控制失败；回撤未区分全程/局部；旧文仍称 b22/116 未运行；把走廊半径外当作真实穿壁；称回撤 ≥10 mm 为普适条件 | 报告与汇总统一修正：按**路径**统计（6 条中 2 条成功）、`failure_layer` 区分 `safety_layer` 与 `control_decision`、全程/局部回撤分列、清除“未运行”旧表述、明确走廊半径≠血管腔、回撤阈值限定为该构型实测 | CSV 新增 `failure_layer`：FAIL 9 = 8 控制 + 1 安全；INCOMPLETE 5 = 预算/中断 |
+
+两组分岔对照（b22 J3 vs b75 J3；b116 J2 vs b137 J2）、最小方法设计与
+三条待验证假设见 `ANALYSIS_BRANCH_CONTRASTS.md`。
