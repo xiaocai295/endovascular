@@ -1,0 +1,425 @@
+{
+ "schema": "branch_recovery_local_analysis_v2",
+ "tag": "v2_b116_M2R_FLIP",
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v2/results/v2_b116_M2R_FLIP",
+ "mode": "M2R_FLIP",
+ "variant": "M2R_FLIP",
+ "m2r_flip": true,
+ "junction": "J2",
+ "handover_step": 209,
+ "prefix_n": 208,
+ "status": {
+  "stop_reason": "max_nav_steps",
+  "arrived": false,
+  "partial": false,
+  "n_control_steps": 368,
+  "n_substeps": 16192,
+  "guard_events": []
+ },
+ "initial_state": {
+  "step": 208,
+  "arc_mm": 78.98675686654137,
+  "tip_pos_mm": [
+   81.02849185824175,
+   98.09868463038197,
+   39.414527923712036
+  ],
+  "material_mm": 81.30640000000353
+ },
+ "first_experiment_record": {
+  "step": 209,
+  "phase": "nav",
+  "mode": "j2[J2:phase]:hold",
+  "action": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "requested_action": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "action_validated": true,
+  "executed_substeps": 44,
+  "material_delta_mm": [
+   0.0,
+   0.0
+  ],
+  "rotation_delta_rad": [
+   0.0,
+   0.0
+  ],
+  "arc_delta_mm": [
+   0.01667321291174062,
+   0.09099465119355443
+  ],
+  "tip_delta_tangential_mm": 0.01063260335911205,
+  "nonfinite": false,
+  "xtips_mm": [
+   81.30640000000353,
+   78.2522496162864
+  ],
+  "rotations_rad": [
+   3.3164895951768463,
+   0.5071199159934281
+  ],
+  "tip_pos_mm": [
+   80.95995933179648,
+   98.00987034256804,
+   39.43777679899232
+  ],
+  "tip_tangent": [
+   0.5535020984897497,
+   -0.3422609464748784,
+   0.759271276610385
+  ],
+  "cath_tip_pos_mm": [
+   80.63751185665639,
+   100.76990686677162,
+   39.21379346381605
+  ],
+  "cath_tip_tangent": [
+   -0.1408086267584396,
+   -0.9434653216118798,
+   -0.3000768527330871
+  ],
+  "arc_mm": 79.00343007945311,
+  "lateral_mm": 1.4596465590132794,
+  "cath_arc_mm": 76.88930261087924,
+  "cath_lateral_mm": 0.270531077961582,
+  "material_mm": 81.30640000000353,
+  "cath_material_mm": 78.2522496162864,
+  "rotation_rad": 3.3164895951768463,
+  "cath_rotation_rad": 0.5071199159934281,
+  "exposure_material_mm": 3.054150383717129,
+  "tip_spatial_distance_mm": 2.787820389407953,
+  "tip_angle_vs_path_deg": 56.51640681627663,
+  "tip_motion": {
+   "tip_motion_mm": 0.36095674938006816,
+   "tip_motion_dir": [
+    -0.4723943143161802,
+    -0.880412148124875,
+    -0.041449502239336695
+   ],
+   "tip_motion_angle_vs_path_deg": 93.80998148829516
+  },
+  "free_segment": {
+   "free_rest_mm": 3.054150383717129,
+   "valid": true,
+   "free_arc_mm": 2.9614019278994315,
+   "free_arc_minus_rest_mm": -0.09274845581769764,
+   "free_chord_mm": 2.6912179669111085,
+   "free_arc_over_chord": 1.1003946779154536,
+   "free_turn_total_deg": 84.35706120229794,
+   "free_max_kappa_1_per_mm": 60.04257105773574
+  },
+  "curvature_1_per_mm": 0.510777969765035,
+  "goal_distance_mm": 19.602816610392306,
+  "branch": {
+   "distances_mm": {
+    "b1": 12.5617,
+    "b156": 1.5076,
+    "b48": 1.4202,
+    "b49": 7.3998,
+    "b51": 12.343,
+    "b116": 17.5931,
+    "b155": 12.1676,
+    "b153": 0.8749,
+    "b47": 7.3998,
+    "b50": 12.343,
+    "b0": 17.5889,
+    "b32": 18.9557,
+    "b65": 19.6028
+   },
+   "nearest": "b153",
+   "margin_mm": 0.5453
+  },
+  "safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 0.01204735415480751,
+   "n_active": 814,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.20681120229945474,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null,
+   "worst_material_mm": 57.15410359689014,
+   "worst_point": [
+    77.37146189365549,
+    113.49481179317749,
+    26.718799636026386
+   ]
+  },
+  "capsule": 0.0013225641076693856,
+  "capsule_slack_mm": 0.010140497187637125,
+  "capsule_curve_stretch": 2.936819760202517,
+  "sign_audit": {
+   "n_calls": 214,
+   "n_points": 1843,
+   "n_face": 1719,
+   "n_edge": 124,
+   "n_vertex": 0,
+   "n_degenerate": 0,
+   "n_ray_checked": 0,
+   "n_ray_inside": 0,
+   "n_ray_outside": 0,
+   "n_ray_undecided": 0,
+   "n_ambiguous": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 0.10572934150695801,
+   "examples": []
+  },
+  "mapping_consistency": {
+   "max_abs_radius_diff": 0.0,
+   "n_radius_mismatch": 0,
+   "max_abs_xpl_diff_vs_python_reconstruction": 2.956314829158714,
+   "n_id_mismatch_vs_python": 1,
+   "n_active": 814,
+   "n_inactive": 2188
+  },
+  "lcp": {
+   "iterations": null,
+   "residual": null,
+   "available": false,
+   "note": "SOFA v23.06 未暴露逐次迭代数/残差（null=不可取得，不是0）"
+  },
+  "controller": {
+   "s_w": 78.98675686654137,
+   "lateral_mm": 1.3512884894085153,
+   "v_cmd_wire": 0.0,
+   "omega_cmd_wire": 0.0,
+   "v_cmd_cath": 0.0,
+   "mode": "j2[J2:phase]:hold",
+   "j2": {
+    "phase": "push",
+    "trial": 1,
+    "left": 3,
+    "steps": 1,
+    "depth": 0.4752854795480189,
+    "d_target": 1.3137600995292322,
+    "d_sib": 0.7714090922076766,
+    "inside": false,
+    "radius": 0.816245436668396,
+    "expo": 3.054150383717129,
+    "roll_cmd": 0.0
+   },
+   "omega_cmd_cath": 0.0,
+   "state": "CROSSING",
+   "rec_cum": {
+    "steps": 1,
+    "retract_mm": 0.0,
+    "roll_rad": 0.0,
+    "cath_roll_rad": 0.0,
+    "trials": 0,
+    "recoveries": 1
+   },
+   "tip_angle_vs_path_deg": 56.51640681627663,
+   "goal_distance_mm": 19.492816320498253
+  },
+  "step_wall_s": 70.07290053367615,
+  "safety_stopped": false
+ },
+ "criteria": {
+  "1_target_first_entry": {
+   "class": "sustained_target",
+   "record_step": 278,
+   "decision_step": 279,
+   "frames": 3
+  },
+  "2_competitor_topology_exit": {
+   "exit_confirmed_record_step": 239,
+   "exit_topology": {
+    "nearest": [
+     "b156",
+     "b156",
+     "b156"
+    ]
+   },
+   "last_competitor_record_step": 207
+  },
+  "3_effective_push_recovery": {
+   "record_step": 253,
+   "evidence": {
+    "record_steps": [
+     251,
+     252,
+     253
+    ],
+    "feed_mm": 0.620399999999961,
+    "ds_mm": 0.2424553184897178,
+    "transmission": 0.39080483315559805
+   }
+  },
+  "4_target_reentry": {
+   "record_step": 278,
+   "decision_step": 279,
+   "after_last_competitor": true
+  },
+  "5_continued_push": {
+   "window": 20,
+   "arc_gain_mm": 1.353782642014849
+  },
+  "6_full_target_arrival": {
+   "arrived": false,
+   "goal_distance_mm": 15.970224037442286,
+   "final_arc_mm": 84.9753492004988,
+   "start_arc_mm": 78.98675686654137,
+   "experiment_arc_gain_mm": 5.988592333957428
+  },
+  "7_safety_recovery_cost": {
+   "min_surface_gap_all_substeps_mm": -0.00893786071791644,
+   "n_substeps_below_minus_tol": 0,
+   "n_refinement_failed_substeps": 0,
+   "wire_retract_mm": 11.022000000000006,
+   "cath_retract_mm": 11.022000000000006,
+   "roll_rad": 4.963200000000001,
+   "mode_counts": {
+    "j2": 87,
+    "j2_restore": 1,
+    "prac": 72
+   }
+  }
+ },
+ "entry_eval_summary": {
+  "n_junctions": 5,
+  "classes": {
+   "J1": "sustained_target",
+   "J2": "sustained_target",
+   "J3": "shallow_target",
+   "J4": "no_observation",
+   "J5": "no_observation"
+  },
+  "evidence": {
+   "J1": "monitor",
+   "J2": "monitor",
+   "J3": null,
+   "J4": null,
+   "J5": null
+  },
+  "certified_at_record_step": {
+   "J1": 144,
+   "J2": 278,
+   "J3": null,
+   "J4": null,
+   "J5": null
+  },
+  "certified_at_step": {
+   "J1": null,
+   "J2": 279,
+   "J3": null,
+   "J4": null,
+   "J5": null
+  },
+  "recovery_certified_at_record_step": {
+   "J1": null,
+   "J2": 278,
+   "J3": null,
+   "J4": null,
+   "J5": null
+  },
+  "alignment_complete": true,
+  "n_alignment_invalid": 0,
+  "n_sustained": 2,
+  "n_traversed": 0,
+  "n_certified": 2,
+  "n_not_certified": 3,
+  "order_strictly_increasing": false,
+  "previous_target_ok": false,
+  "competitor_recovery_ok": true,
+  "events": {
+   "J1": {
+    "last_competitor_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null,
+    "reasons": []
+   },
+   "J2": {
+    "last_competitor_record_step": 207,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": 237,
+    "exit_confirmed_record_step": 239,
+    "exit_topology": {
+     "nearest": [
+      "b156",
+      "b156",
+      "b156"
+     ]
+    },
+    "relaxation": null,
+    "resume_probe": {
+     "record_step": 245,
+     "v_w": 0.7,
+     "feed_mm": 0.09239999999994097,
+     "ds_mm": -0.07257101632475838,
+     "transmission": -0.7854006095758088
+    },
+    "resume_confirmed_record_step": 253,
+    "resume_confirmed_evidence": {
+     "record_steps": [
+      251,
+      252,
+      253
+     ],
+     "feed_mm": 0.620399999999961,
+     "ds_mm": 0.2424553184897178,
+     "transmission": 0.39080483315559805
+    },
+    "reenter_record_step": 278,
+    "resumed": true,
+    "reentered": true,
+    "reasons": [],
+    "exit_confirmed_decision_step": 240,
+    "arc_gain_under_zero_action": {
+     "record_step": 272,
+     "v_w": 0.0,
+     "feed_mm": 0.0,
+     "ds_mm": 0.04140729636878859
+    },
+    "reenter_decision_step": 279,
+    "reentry_after_last_competitor": true,
+    "reentry_requires_exit_evidence": true,
+    "reentry_base_record_step": 239
+   },
+   "J3": {
+    "last_competitor_record_step": null,
+    "exit_confirm_frames": 3,
+    "depth_clear_candidate_record_step": null,
+    "exit_confirmed_record_step": null,
+    "exit_topology": null,
+    "relaxation": null,
+    "resume_probe": null,
+    "resume_confirmed_record_step": null,
+    "resume_confirmed_evidence": null,
+    "reenter_record_step": null,
+    "resumed": null,
+    "reentered": null,
+    "reasons": []
+   },
+   "J4": {},
+   "J5": {}
+  }
+ },
+ "research_events": {
+  "n": 12,
+  "m2r_candidate_begin": 1,
+  "m2r_candidate_eval": 1,
+  "m2r_candidate_noop": 0,
+  "m2r_support_begin": 0,
+  "m2r_support_end": 0,
+  "j2_success": 1
+ }
+}

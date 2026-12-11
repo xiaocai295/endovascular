@@ -1,0 +1,82 @@
+{
+ "v2_b116_M2R": {
+  "variant": "M2R",
+  "planned": 1,
+  "started": 1,
+  "completed": 1,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "max_nav_steps"
+ },
+ "v2_b116_M2R_FLIP": {
+  "variant": "M2R_FLIP",
+  "planned": 1,
+  "started": 1,
+  "completed": 1,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "max_nav_steps"
+ },
+ "v2_b116_M2R_GEOMETRY": {
+  "variant": "M2R_GEOMETRY",
+  "planned": 6,
+  "started": 6,
+  "completed": 0,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "m2r_roll_budget_exhausted:J2"
+ },
+ "v2_b116_M2R_SUPPORT": {
+  "variant": "M2R_SUPPORT",
+  "planned": 1,
+  "started": 1,
+  "completed": 1,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "max_nav_steps"
+ },
+ "v2_b22_M2R": {
+  "variant": "M2R",
+  "planned": 1,
+  "started": 1,
+  "completed": 1,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "j2_search_exhausted:J3"
+ },
+ "v2_b22_M2R_FLIP": {
+  "variant": "M2R_FLIP",
+  "planned": 1,
+  "started": 1,
+  "completed": 1,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "j2_search_exhausted:J3"
+ },
+ "v2_b22_M2R_GEOMETRY": {
+  "variant": "M2R_GEOMETRY",
+  "planned": 6,
+  "started": 6,
+  "completed": 0,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "j2_search_exhausted:J3"
+ },
+ "v2_b22_M2R_SUPPORT": {
+  "variant": "M2R_SUPPORT",
+  "planned": 1,
+  "started": 1,
+  "completed": 1,
+  "noop": 0,
+  "support_begin": 0,
+  "support_end": 0,
+  "stop_reason": "j2_search_exhausted:J3"
+ }
+}

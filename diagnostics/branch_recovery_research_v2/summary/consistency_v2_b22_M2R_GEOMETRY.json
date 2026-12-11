@@ -1,0 +1,216 @@
+{
+ "schema": "branch_recovery_consistency_v1",
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v2/results/v2_b22_M2R_GEOMETRY",
+ "variant": "M2R_GEOMETRY",
+ "m2r_flip": false,
+ "policy_hash": "6e8ea5b328f537ff374d16cac1b44f14fba124d4b9ca7b205f2c547e8ce82bde",
+ "counts": {
+  "records": 415,
+  "actions": 414,
+  "n_bad_substeps": 0,
+  "n_nonfinite": 0,
+  "n_material_mismatch": 0,
+  "n_exposure_negative": 0,
+  "n_direction_mismatch": 0,
+  "handover_step": 281,
+  "n_prefix": 280
+ },
+ "reasons": [],
+ "pass": true,
+ "handover_first_record": {
+  "step": 281,
+  "phase": "nav",
+  "mode": "j2[J3:phase]:hold",
+  "action": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "requested_action": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "action_validated": true,
+  "executed_substeps": 44,
+  "material_delta_mm": [
+   0.0,
+   0.0
+  ],
+  "rotation_delta_rad": [
+   0.0,
+   0.0
+  ],
+  "arc_delta_mm": [
+   0.27264535899851694,
+   0.41176554036869106
+  ],
+  "tip_delta_tangential_mm": 0.2175269997257443,
+  "nonfinite": false,
+  "xtips_mm": [
+   86.5573600000016,
+   83.63038017245978
+  ],
+  "rotations_rad": [
+   -1.0798516849855735,
+   0.30911991599342786
+  ],
+  "tip_pos_mm": [
+   65.73517128205292,
+   113.72031390175086,
+   35.168843120854156
+  ],
+  "tip_tangent": [
+   0.4596289754844894,
+   0.8573921151481307,
+   -0.23155985355171857
+  ],
+  "cath_tip_pos_mm": [
+   66.15869103563541,
+   112.41647779395642,
+   37.534690346491765
+  ],
+  "cath_tip_tangent": [
+   -0.31339967109841144,
+   0.2727223777833345,
+   -0.9096170352470383
+  ],
+  "arc_mm": 84.72888872525864,
+  "lateral_mm": 1.9174719856836862,
+  "cath_arc_mm": 82.94273739914826,
+  "cath_lateral_mm": 0.4052688347526839,
+  "material_mm": 86.5573600000016,
+  "cath_material_mm": 83.63038017245978,
+  "rotation_rad": -1.0798516849855735,
+  "cath_rotation_rad": 0.30911991599342786,
+  "exposure_material_mm": 2.926979827541814,
+  "tip_spatial_distance_mm": 2.7343355084408167,
+  "tip_angle_vs_path_deg": 85.53334866434105,
+  "tip_motion": {
+   "tip_motion_mm": 0.4895913305684573,
+   "tip_motion_dir": [
+    -0.4790379936660841,
+    0.5932798990199714,
+    -0.6469478820146375
+   ],
+   "tip_motion_angle_vs_path_deg": 28.94974808286283
+  },
+  "free_segment": {
+   "free_rest_mm": 2.926979827541814,
+   "valid": true,
+   "free_arc_mm": 2.858005199537764,
+   "free_arc_minus_rest_mm": -0.06897462800404996,
+   "free_chord_mm": 2.6428014466547323,
+   "free_arc_over_chord": 1.0814301631155219,
+   "free_turn_total_deg": 70.6010637304887,
+   "free_max_kappa_1_per_mm": 58.97396971869068
+  },
+  "curvature_1_per_mm": 0.17490035632931333,
+  "goal_distance_mm": 9.974706253847744,
+  "branch": {
+   "distances_mm": {
+    "b1": 14.3593,
+    "b155": 11.3095,
+    "b96": 2.124,
+    "b24": 1.8995,
+    "b22": 5.0876,
+    "b156": 14.5559,
+    "b154": 11.3095,
+    "b41": 0.3299,
+    "b23": 5.0876,
+    "b75": 10.0274,
+    "b106": 10.067
+   },
+   "nearest": "b41",
+   "margin_mm": 1.5696
+  },
+  "safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 0.01126898739999932,
+   "n_active": 867,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.16603016279154698,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null,
+   "worst_material_mm": 48.30773622930525,
+   "worst_point": [
+    76.49938122970728,
+    106.70341246709609,
+    24.99145647349817
+   ]
+  },
+  "capsule": 0.0008614555311341199,
+  "capsule_slack_mm": 0.010222256490547477,
+  "capsule_curve_stretch": 2.138291539488234,
+  "sign_audit": {
+   "n_calls": 225,
+   "n_points": 1958,
+   "n_face": 1855,
+   "n_edge": 103,
+   "n_vertex": 0,
+   "n_degenerate": 0,
+   "n_ray_checked": 0,
+   "n_ray_inside": 0,
+   "n_ray_outside": 0,
+   "n_ray_undecided": 0,
+   "n_ambiguous": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 0.10834717750549316,
+   "examples": []
+  },
+  "mapping_consistency": {
+   "max_abs_radius_diff": 0.0,
+   "n_radius_mismatch": 0,
+   "max_abs_xpl_diff_vs_python_reconstruction": 2.8563337839985934,
+   "n_id_mismatch_vs_python": 1,
+   "n_active": 867,
+   "n_inactive": 2135
+  },
+  "lcp": {
+   "iterations": null,
+   "residual": null,
+   "available": false,
+   "note": "SOFA v23.06 未暴露逐次迭代数/残差（null=不可取得，不是0）"
+  },
+  "controller": {
+   "s_w": 84.45624336626013,
+   "lateral_mm": 1.770349773807866,
+   "v_cmd_wire": 0.0,
+   "omega_cmd_wire": 0.0,
+   "v_cmd_cath": 0.0,
+   "mode": "j2[J3:phase]:hold",
+   "j2": {
+    "phase": "push",
+    "trial": 1,
+    "left": 3,
+    "steps": 1,
+    "depth": 0.78718588736625,
+    "d_target": 1.7227749756839053,
+    "d_sib": 0.23349712297268724,
+    "inside": false,
+    "radius": 0.82573176357233,
+    "expo": 2.926979827541814,
+    "roll_cmd": 0.0
+   },
+   "omega_cmd_cath": 0.0,
+   "state": "CROSSING",
+   "rec_cum": {
+    "steps": 1,
+    "retract_mm": 0.0,
+    "roll_rad": 0.0,
+    "cath_roll_rad": 0.0,
+    "trials": 0,
+    "recoveries": 1
+   },
+   "tip_angle_vs_path_deg": 85.53334866434105,
+   "goal_distance_mm": 10.105999724071053
+  },
+  "step_wall_s": 71.47041487693787,
+  "safety_stopped": false
+ }
+}

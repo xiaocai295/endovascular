@@ -1,0 +1,88 @@
+{
+ "schema": "branch_recovery_research_v2_offline",
+ "checks": [
+  {
+   "id": "T01",
+   "name": "候选记忆关闭：候选真实开始而非跳过",
+   "status": "PASS",
+   "detail": "{'attempted': 2, 'skipped_noop': 0}"
+  },
+  {
+   "id": "T02",
+   "name": "绝对相位候选覆盖 0/±30/±60/±90，flip 只改顺序",
+   "status": "PASS",
+   "detail": "{'normal': [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0], 'flip': [0.0, -30.0, 30.0, -60.0, 60.0, -90.0, 90.0]}"
+  },
+  {
+   "id": "T03",
+   "name": "试探推进真实执行 3 步",
+   "status": "PASS",
+   "detail": "{'positive_steps': 3, 'modes': ['j2[J2:phase]:m2r_push', 'j2[J2:phase]:m2r_push', 'j2[J2:phase]:m2r_push', 'j2[J2:phase]:m2r_push_done']}"
+  },
+  {
+   "id": "T04",
+   "name": "支撑回撤真实执行 8 步",
+   "status": "PASS",
+   "detail": "{'negative_v_c_steps': 8, 'm3': {'plan': {'kind': 'advance', 'delta_expo_mm': -1.5, 'v_c': 1.5, 'steps': 6}, 'i': 1, 'left': 5, 'expo0': 2.5, 'target_expo': 1.0, 'achieved': None, 'verified': False}}"
+  },
+  {
+   "id": "T05",
+   "name": "滚转增益只用本次纯滚转前后误差",
+   "status": "PASS",
+   "detail": "{'g_local': -4.619060674524085, 'expect': -4.619060674524085, 'roll_rad': 0.33, 'post_roll_err': -0.5242900225929481}"
+  },
+  {
+   "id": "T06",
+   "name": "仅弧长增加不认证目标支引导成功",
+   "status": "PASS",
+   "detail": "{'phase': 'm2r_push', 'last': {'verdict': 'transport_only', 'd_depth': 0.0, 'd_s': 1.0, 'd_target': 0.0, 'd_sib': 0.0, 'candidate': -1}}"
+  },
+  {
+   "id": "T07",
+   "name": "单分岔滚转预算动作前硬裁剪",
+   "status": "PASS",
+   "detail": "{'candidate': None, 'budget_exhausted': True, 'roll_rad': 7.99}"
+  },
+  {
+   "id": "T08",
+   "name": "同一观测不重复累计进入确认帧",
+   "status": "PASS",
+   "detail": "{'first': 1, 'second': 1}"
+  },
+  {
+   "id": "T09",
+   "name": "快速穿越累计深度不因往复振荡虚增",
+   "status": "PASS",
+   "detail": "{'traversal_mm': 0.7999999999999999, 'state': 'transition'}"
+  },
+  {
+   "id": "T10",
+   "name": "重进入必须具有完整退出证据",
+   "status": "PASS",
+   "detail": "{'recovered': False, 'reasons': ['competitor_depth_never_below_exit', 'reentry_without_confirmed_exit']}"
+  },
+  {
+   "id": "T11",
+   "name": "M2-R-support 相位被 _j2_step 正确分派",
+   "status": "PASS",
+   "detail": "{'mode': 'j2[J2:phase]:m2r_support'}"
+  },
+  {
+   "id": "T12",
+   "name": "M2-R-flip 进入策略指纹",
+   "status": "PASS",
+   "detail": "{'a': ['M2R', False], 'b': ['M2R_FLIP', True]}"
+  },
+  {
+   "id": "T13",
+   "name": "前缀观测不运行影子决策",
+   "status": "PASS",
+   "detail": "{'j2': None, 'stop': None, 'entry_log': 1}"
+  }
+ ],
+ "summary": {
+  "n": 13,
+  "pass": 13,
+  "fail": 0
+ }
+}
