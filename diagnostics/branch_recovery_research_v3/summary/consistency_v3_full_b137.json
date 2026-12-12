@@ -1,0 +1,28 @@
+{
+ "schema": "branch_recovery_consistency_v3",
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v3/results/v3_full_b137",
+ "variant": "M2R",
+ "intervention": "E1",
+ "m2r_flip": false,
+ "policy_hash": "c091c3cbad71e8541b3b647ac80959ca15a17e3fd61a76895f20ec4b3a1971ca",
+ "counts": {
+  "records": 316,
+  "actions": 315,
+  "n_bad_substeps": 0,
+  "n_nonfinite": 0,
+  "n_material_mismatch": 0,
+  "n_rotation_mismatch": 0,
+  "n_exposure_negative": 0,
+  "n_direction_mismatch": 0,
+  "n_missing_fields": 0,
+  "n_fingerprint_mismatch": 0,
+  "handover_step": 0,
+  "n_prefix": 0,
+  "handover_arc_err_mm": null,
+  "handover_xtip_err_mm": null,
+  "handover_tip_err_mm": null
+ },
+ "reasons": [],
+ "pass": true,
+ "handover_first_record": null
+}

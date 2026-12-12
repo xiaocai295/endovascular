@@ -1,0 +1,127 @@
+{
+ "schema": "branch_recovery_prefix_v1",
+ "source_run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/results/final_b116_v9",
+ "source_task_sha256": "ad2ccfc816ec263def5636e441d4bd75031f9e8251c35fbc048da99f9b1a255a",
+ "label": "b116_smoke",
+ "n_prefix": 6,
+ "handover_step": 7,
+ "actions": {
+  "1": [
+   7.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "2": [
+   7.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "3": [
+   7.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "4": [
+   7.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "5": [
+   7.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "6": [
+   7.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "before": {
+  "1": {
+   "arc_mm": 0.0014770890104935726,
+   "xtip_w": 0.1,
+   "tip_pos_mm": [
+    57.279494410523384,
+    86.30053877489947,
+    5.911281300281373
+   ],
+   "mode": "push"
+  },
+  "2": {
+   "arc_mm": 0.2913426650307305,
+   "xtip_w": 1.0240000000000005,
+   "tip_pos_mm": [
+    57.156483686970546,
+    86.32068292380168,
+    6.196988716772803
+   ],
+   "mode": "push"
+  },
+  "3": {
+   "arc_mm": 0.7352603908409754,
+   "xtip_w": 1.9479999999999964,
+   "tip_pos_mm": [
+    56.93225210782473,
+    86.2656120703865,
+    6.696252915754293
+   ],
+   "mode": "push"
+  },
+  "4": {
+   "arc_mm": 1.4152037846059395,
+   "xtip_w": 2.8719999999999923,
+   "tip_pos_mm": [
+    56.674548379592636,
+    86.40809896313814,
+    7.318335760846642
+   ],
+   "mode": "push"
+  },
+  "5": {
+   "arc_mm": 2.25099149082804,
+   "xtip_w": 3.7959999999999883,
+   "tip_pos_mm": [
+    56.39462110741805,
+    86.66387533766931,
+    8.017767636879283
+   ],
+   "mode": "push"
+  },
+  "6": {
+   "arc_mm": 3.073646404828183,
+   "xtip_w": 4.719999999999985,
+   "tip_pos_mm": [
+    56.102681894801684,
+    86.97874162898314,
+    8.75850400716703
+   ],
+   "mode": "push"
+  }
+ },
+ "handover_expected": {
+  "arc_mm": 4.018592574732958,
+  "xtip_w": 5.643999999999981,
+  "tip_pos_mm": [
+   55.804471725643445,
+   87.32436081811713,
+   9.520781377190255
+  ],
+  "mode": "push",
+  "source": "actions.csv[handover].before + record[N].tip"
+ },
+ "action_sha256": "71718dcc554f853dd5100e89abb6ec0c83574943c9accd1726636dc7e827ae32",
+ "policy": "cold_start + replay archived validated actions; controller decisions are shadowed and discarded; handover resets decision state",
+ "tolerances": {
+  "arc_mm": 0.05,
+  "xtip_mm": 0.1,
+  "tip_mm": 0.1
+ },
+ "sha256": "e4d263343893a74d969729044907f32ffd35a90e771bf075e779a5a7bfdd7511"
+}

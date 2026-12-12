@@ -1,0 +1,43 @@
+{
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v3/results/v3_b22_E1",
+ "start": 384,
+ "end": 412,
+ "junction": "J3",
+ "steps": [],
+ "n_steps": 29,
+ "arc_delta_sum_by_action": {
+  "retract": 0.0,
+  "forward": 1.9607755349408365,
+  "zero": 0.6492745463756364
+ },
+ "n_steps_by_action": {
+  "retract": 0,
+  "forward": 23,
+  "zero": 6
+ },
+ "first_negative_arc": null,
+ "max_target_depth_mm": 2.579138369533001,
+ "min_advantage_mm": 0.15963364668404878,
+ "n_nearest_competitor": 0,
+ "entry_eval": {
+  "entry_class": "sustained_target",
+  "certified_at_record_step": 392,
+  "reenter_record_step": 392,
+  "exit_confirmed_record_step": 311,
+  "sustained_progress": {
+   "entry_record_step": 392,
+   "window_steps": 20,
+   "positive_steps": 16,
+   "max_positive_run": 16,
+   "arc_gain_mm": 1.842763941119685,
+   "feed_mm": 1.4783999999990556,
+   "transmission": 1.2464582935070767,
+   "topology_ok": true,
+   "safe_all": true,
+   "last_nearest": "b24",
+   "sustained_recovery": true,
+   "reasons": []
+  }
+ },
+ "stop_reason": "max_nav_steps"
+}
