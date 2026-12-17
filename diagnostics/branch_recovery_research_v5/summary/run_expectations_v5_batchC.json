@@ -1,0 +1,52 @@
+{
+  "schema": "v5_run_expectations",
+  "created_at": "2026-12-17",
+  "frozen_version": "V5 rev1",
+  "gate": "b5_c1_b22_B 机制验证（预对齐真实执行且重进 b24）通过后才启动本批次",
+  "runs": [
+    {
+      "tag": "b5_c1_b116_A",
+      "task": "task_branch_116.json",
+      "prefix": "prefixes/b116_A_s195.json",
+      "max_nav_steps": 355, "max_wall_min": 600,
+      "primary_variable": "无（保护性对照：单次捕获不触发 F1）",
+      "reference_runs": ["V4 rev5 b4_c1_b116_A（203 捕获、234 退出、303 三帧确认、CERTIFIED）"],
+      "expected_first_action_divergence": "无",
+      "success_criteria": ["真实退出与 b48 进入保持", "0 次预对齐"],
+      "stop_conditions": ["预对齐/滚转出现即回归证据", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b22_A",
+      "task": "task_branch_22.json",
+      "prefix": "prefixes/b22_A_s265.json",
+      "max_nav_steps": 425, "max_wall_min": 720,
+      "primary_variable": "退出后方向决策（较早接管泛化；区分预防与恢复）",
+      "reference_runs": ["V4 rev5 b4_c1_b22_A（4 捕获 b41、3 退出、无滚转）"],
+      "expected_first_action_divergence": "第 2 次退出认证步（rev5 时序≈349）由重接近变为预对齐滚转",
+      "success_criteria": ["重进 b24 + 三帧确认 + 20 步持续", "或 2 轮预对齐后显式 STOP"],
+      "stop_conditions": ["v4_repeat_loop_stop 不算成功", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b49_B",
+      "task": "task_branch_49.json",
+      "prefix": "prefixes/b49_B_s140.json",
+      "max_nav_steps": 300, "max_wall_min": 600,
+      "primary_variable": "J1 重复再入后的方向决策（零目标深度下识别竞争趋势）",
+      "reference_runs": ["V4 rev5 b4_c1_b49_B（3 捕获 b155、3 退出、无滚转）"],
+      "expected_first_action_divergence": "第 2 次退出认证步（rev5 时序=220）由重接近变为预对齐滚转",
+      "success_criteria": ["进入 b156（目标支）或 2 轮预对齐后显式 STOP 并记录方向证据"],
+      "stop_conditions": ["v4_repeat_loop_stop（记录零深度方向证据，不算成功）", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b131_J",
+      "task": "task_branch_131.json",
+      "prefix": "prefixes/b131_J_s200.json",
+      "max_nav_steps": 360, "max_wall_min": 600,
+      "primary_variable": "浅停滞分级（1 短卸载不变 / 2 深卸载 / 3 显式停机）",
+      "reference_runs": ["V4 rev5 b4_c1_b131_J（两轮 jam→试探→短释放循环，深度 0.375–0.49）"],
+      "expected_first_action_divergence": "第 2 次 mouth_no_gain 步（rev5 时序=336）由短卸载变为深卸载",
+      "success_criteria": ["深卸载后突破原投影平台并持续进入", "或第 3 轮浅停滞显式 STOP（v4_shallow_stall，明确失败机制）"],
+      "stop_conditions": ["v4_shallow_stall_stop（记录投影/方向/位移证据，不算成功）", "安全/前缀/预算/墙钟"]
+    }
+  ]
+}

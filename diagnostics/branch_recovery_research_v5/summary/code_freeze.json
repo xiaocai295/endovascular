@@ -1,0 +1,19 @@
+{
+ "schema": "v5_code_freeze",
+ "revision": 1,
+ "frozen_at": "2026-12-17",
+ "git_head": "0fd3ad7be2fc8950aa45f59826d97717b1c975dc",
+ "base": "V4 rev5（controller b7dcc98a75d8f65c371e5057961a084a44eafd2732f6aadd27f09627adc8ac26）",
+ "change_from_base": "F1 重复再入证据触发退出后预对齐(1.32rad×≤2轮)；F2 mouth_no_gain 分级(1短卸载/2深卸载/3停止,有深度进展豁免)；F3 probe feed 与 release planned/executed 记账修正；F4 接管首帧观测刷新；F5 C2/C3 搜索可达性。物理动作数、预算、安全、到达判据不变。",
+ "files": {
+  "controller/v5_controller.py": "f11b5884d62817623c6e94e9052147a8c5ba8f03a45174d2e0b353cbf793abc7",
+  "controller/v5_monitor.py": "a8bb2a44d5fe65cfe0e2be8cb2482726eff3451c1464d40fcece89de381f950c",
+  "runner_v5.py": "f1eef9c5bcc7989ee9e12355ff198696c05ab19e4cbdb02be412ba0aa49c28fa",
+  "tools/check_consistency_v5.py": "bbe256eb33370a6d6f67da4d54c2c7cf53337310f065ee382d86780203a2c925",
+  "tools/analyze_v5.py": "4f11e1fdbf9714abf6022d9af528b0a8a08906ed2afd8bfdd5ce27a34eabe8be",
+  "tools/watch_v5.py": "6ac517a781310418092c9f154585b4ba1635beb232123a3b2d8daac5751cff77",
+  "tools/resource_monitor_v5.py": "b2bbfdd3db13ed2fd861992fc706599724d4b27fb92d9371afc2716c29659d49",
+  "tests/test_v5_offline.py": "2c0b28d7d2b3c4f82adfde2d5a99461d6acf4ba50f3b07042a773c2e6a4d8309"
+ },
+ "history": []
+}

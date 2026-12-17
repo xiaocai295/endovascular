@@ -1,0 +1,23 @@
+{
+ "schema": "v5_status",
+ "updated_at": "2026-12-17 (批次B收口)",
+ "frozen_version": "V5 rev1",
+ "completed": [
+  "A 离线审计与状态机可达图（RESEARCH_PLAN_V5.md §2/§3）",
+  "A 离线测试 53/53 PASS（summary/offline_tests.json）",
+  "A' 烟测 smoke1/smoke2：指纹 f86a9af…、前缀逐位零误差、一致性 PASS",
+  "B b5_c1_b22_B：INCOMPLETE（预对齐机制真实执行×2、441步预算截断进入确认窗口；最近分支433步翻转为b24）",
+  "C b5_c1_b116_B：保持（与rev5逐位一致、strict=CERTIFIED、0预对齐、一致性PASS）"
+ ],
+ "running": [],
+ "waiting": [
+  "b5_c1_b116_A（b22-B 机制验证后）",
+  "b5_c1_b22_A（b22-B 机制验证后）",
+  "b5_c1_b49_B（b22-B 机制验证后）",
+  "b5_c1_b131_J（b22-B 机制验证后）",
+  "b5_c1_b137_full / b5_c1_b75_full（局部验收通过后，620 步/720 分钟）"
+ ],
+ "failed": [],
+ "next_executable": "b22-B 触发时机单变量修订（v3.1语义：有捕获历史的每次退出即预对齐，预期确认≈409步）或按指令完成b49/b131受限诊断；已按用户要求归档并推送GitHub",
+ "resume_command": "bash /data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v5/resume_check.sh"
+}

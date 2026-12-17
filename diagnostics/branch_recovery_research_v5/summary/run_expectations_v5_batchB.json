@@ -1,0 +1,55 @@
+{
+  "schema": "v5_run_expectations",
+  "created_at": "2026-12-17",
+  "frozen_version": "V5 rev1",
+  "runs": [
+    {
+      "tag": "b5_c1_b22_B",
+      "task": "task_branch_22.json",
+      "prefix": "prefixes/b22_B_s280.json",
+      "max_nav_steps": 441,
+      "max_wall_min": 720,
+      "intervention": "C1",
+      "primary_variable": "退出后方向决策（重复再入证据触发一次 ≤1.32 rad 预对齐）",
+      "reference_runs": [
+        "V4 rev5 b3d_c1_b22_B（对照：0 滚转、4 次捕获 b41、3 次退出）",
+        "v3.1 v31_e1b_b22_B（参照：两次 +1.32 rad 后 0° 推进入 b24）"
+      ],
+      "expected_first_action_divergence": "第 2 次退出认证完成的控制步（rev5 时序≈353）由'重接近推进'变为'预对齐滚转'（omega≈2.5 rad/s，4 步）；此前所有动作与 rev5 逐位一致",
+      "success_criteria": [
+        "预对齐真实执行（v4_prealign_roll 事件 + actions.csv 非零 omega + 实测基端转角≈1.32 rad）",
+        "重新接近后进入 b24（目标支）而非 b41",
+        "3 帧在线进入确认 + 严格持续恢复认证（20 步）",
+        "或不触发捕获自然通过（明确标注）"
+      ],
+      "stop_conditions": [
+        "预对齐 2 轮后仍重复再入同一竞争支 → v4_repeat_loop_stop（不算成功，不算重试）",
+        "安全锁存/非有限状态/前缀不匹配/预算耗尽/墙钟超限"
+      ],
+      "resources": "单进程、4 线程上限、独立 outdir/STOP/心跳"
+    },
+    {
+      "tag": "b5_c1_b116_B",
+      "task": "task_branch_116.json",
+      "prefix": "prefixes/b116_B_s208.json",
+      "max_nav_steps": 369,
+      "max_wall_min": 600,
+      "intervention": "C1",
+      "primary_variable": "无（保护性对照：单次捕获无重复再入 → F1 不得触发）",
+      "reference_runs": [
+        "V4 rev5 b3b_c1_b116_B（对照：238 退出、297 三帧确认、持续认证 CERTIFIED）"
+      ],
+      "expected_first_action_divergence": "无——全程应与 rev5 同策略（退出后纯重接近，无滚转）",
+      "success_criteria": [
+        "208 捕获 b153 → 退出认证（s_w≈77.83）→ 重接近进入 b48",
+        "三帧在线确认 + 20 步持续认证",
+        "全程 0 次预对齐/滚转（v4_prealign 事件数为 0）"
+      ],
+      "stop_conditions": [
+        "出现预对齐/滚转动作即视为回归证据（记录并停分析）",
+        "安全锁存/非有限状态/前缀不匹配/预算耗尽/墙钟超限"
+      ],
+      "resources": "单进程、4 线程上限、独立 outdir/STOP/心跳"
+    }
+  ]
+}

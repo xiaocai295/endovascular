@@ -1,0 +1,58 @@
+{
+  "schema": "v5_run_expectations",
+  "created_at": "2026-12-17",
+  "frozen_version": "V5 rev1",
+  "gate": "批次 B/C 相关局部验收通过后启动；V5 rev1 无行为修改时才可复用",
+  "runs": [
+    {
+      "tag": "b5_c1_b137_full",
+      "task": "task_branch_137.json", "prefix": null,
+      "max_nav_steps": 620, "max_wall_min": 720,
+      "primary_variable": "无前缀冷启动回归（F1/F2 均不应触发）",
+      "reference_runs": ["V4 rev5 b2_c1_b137_full（436 步完整到达，J2/J3 恢复）"],
+      "success_criteria": ["原生 runner 判据完整到达", "J2 恢复行为与 rev5 一致（5 次卸载式恢复）"],
+      "stop_conditions": ["安全/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b75_full",
+      "task": "task_branch_75.json", "prefix": null,
+      "max_nav_steps": 620, "max_wall_min": 720,
+      "primary_variable": "无前缀冷启动回归（全程无接管）",
+      "reference_runs": ["V4 rev5 b2_c1_b75_full（446 步完整到达，无恢复事件）"],
+      "success_criteria": ["原生 runner 判据完整到达", "全程无 V5 接管/预对齐事件"],
+      "stop_conditions": ["安全/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b116_full",
+      "task": "task_branch_116.json", "prefix": null,
+      "max_nav_steps": 560, "max_wall_min": 720,
+      "primary_variable": "无前缀全程（局部验收通过后的泛化验证）",
+      "success_criteria": ["完整到达"],
+      "stop_conditions": ["安全/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b22_full",
+      "task": "task_branch_22.json", "prefix": null,
+      "max_nav_steps": 560, "max_wall_min": 720,
+      "primary_variable": "无前缀全程（局部验收通过后的泛化验证）",
+      "success_criteria": ["完整到达"],
+      "stop_conditions": ["安全/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b49_full",
+      "task": "task_branch_49.json", "prefix": null,
+      "max_nav_steps": 500, "max_wall_min": 720,
+      "primary_variable": "无前缀全程",
+      "success_criteria": ["完整到达"],
+      "stop_conditions": ["安全/预算/墙钟"]
+    },
+    {
+      "tag": "b5_c1_b131_full",
+      "task": "task_branch_131.json", "prefix": null,
+      "max_nav_steps": 460, "max_wall_min": 720,
+      "primary_variable": "无前缀全程",
+      "success_criteria": ["完整到达"],
+      "stop_conditions": ["安全/预算/墙钟"]
+    }
+  ]
+}

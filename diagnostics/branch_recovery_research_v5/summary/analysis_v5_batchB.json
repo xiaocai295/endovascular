@@ -1,0 +1,73 @@
+{
+ "_smoke1_v5_nopfx_c1": {
+  "intervention": "C1",
+  "task_id": "A_branch_137",
+  "stop_reason": "wall_budget",
+  "arrived": false,
+  "final_arc_mm": 0.7362116748741321,
+  "final_goal_distance_mm": 52.12395989555039,
+  "n_control_steps": 2,
+  "state_counts": {
+   "initial": 1,
+   "switch_nav": 1,
+   "NORMAL": 2
+  },
+  "strict_sustained": []
+ },
+ "_smoke2_v5_pfx_c1": {
+  "intervention": "C1",
+  "task_id": "A_branch_137",
+  "stop_reason": "wall_budget",
+  "arrived": false,
+  "final_arc_mm": 1.414277665507958,
+  "final_goal_distance_mm": 51.746996423193224,
+  "n_control_steps": 3,
+  "state_counts": {
+   "initial": 1,
+   "switch_nav": 1,
+   "prefix_replay": 2,
+   "NORMAL": 1
+  },
+  "strict_sustained": []
+ },
+ "b5_c1_b116_B": {
+  "intervention": "C1",
+  "task_id": "D_branch_116",
+  "stop_reason": "max_nav_steps",
+  "arrived": false,
+  "final_arc_mm": 87.15349878397939,
+  "final_goal_distance_mm": 15.267127238575569,
+  "n_control_steps": 369,
+  "state_counts": {
+   "initial": 1,
+   "switch_nav": 1,
+   "prefix_replay": 207,
+   "roll_probe": 1,
+   "RELEASE": 29,
+   "REAPPROACH": 59,
+   "NORMAL": 73
+  },
+  "strict_sustained": [
+   {
+    "entry_step": 297,
+    "window": 20,
+    "n_records": 20,
+    "status": "CERTIFIED",
+    "checks": {
+     "safety_all_ok": true,
+     "material_feed_mm": 3.16800000000012,
+     "material_feed_ok": true,
+     "spatial_advance_mm": 1.4284971576341121,
+     "spatial_advance_ok": true,
+     "nearest_target_ratio": 0.0,
+     "nearest_target_ok": false,
+     "depth_min_mm": 2.513393083119312,
+     "depth_min_ok": true,
+     "depth_final_mm": 3.639200936774554,
+     "depth_ok": true,
+     "no_capture_in_window": true
+    }
+   }
+  ]
+ }
+}
