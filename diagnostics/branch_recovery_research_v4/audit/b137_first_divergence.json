@@ -1,0 +1,738 @@
+{
+ "schema": "b137_first_divergence_v1",
+ "runs": {
+  "v9": {
+   "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/results/final_b137_b3_v9",
+   "label": "frozen_v9_UnifiedController",
+   "n_records": 425,
+   "last_step": 423,
+   "stop_reason": "goal_reached",
+   "final_arc_mm": 117.13421135589637,
+   "final_goal_distance_mm": 1.9991039168275546,
+   "policy_hash": "d458faa64c6d625463b82dd38c475331517affd4b2e6f73f23b3615afdae80fb"
+  },
+  "v3": {
+   "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v3/results/v3_full_b137",
+   "label": "V3_M2R_E1",
+   "n_records": 316,
+   "last_step": 314,
+   "stop_reason": "m2r_search_exhausted:J2",
+   "final_arc_mm": 76.46031318653225,
+   "final_goal_distance_mm": 31.472662727778914,
+   "policy_hash": "9040359e70274e2ad7f6a6e94a3a37d1ee6ad09ca0732f6adc5e518cc5da68c5"
+  },
+  "v31": {
+   "dir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v3_1/results/v31_e1b_b137",
+   "label": "V3.1_M2R_E1b",
+   "n_records": 286,
+   "last_step": 284,
+   "stop_reason": "m2r_search_exhausted:J2",
+   "final_arc_mm": 76.66126130950693,
+   "final_goal_distance_mm": 31.26708776237387,
+   "policy_hash": "9040359e70274e2ad7f6a6e94a3a37d1ee6ad09ca0732f6adc5e518cc5da68c5"
+  }
+ },
+ "common_steps": 284,
+ "first_action_divergence": {
+  "step": 189,
+  "actions": {
+   "v9": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v31": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "diff_vs_v9": {
+   "v3": {
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_abs_diff": 1.0
+   }
+  },
+  "rows": {
+   "v9": {
+    "step": 189,
+    "mode": "j2[J2:phase]:probe_push",
+    "action": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "s_w_obs": 79.35178642571636,
+    "arc_post": 79.28555314653224,
+    "xtip_w": 84.38200000000211,
+    "xtip_c": 80.77348497634374,
+    "tip_j2_mm": 1.5234392277265727,
+    "depth": 0.9619816714784178,
+    "d_target": 0.9139981563306226,
+    "d_sib": 1.4244423269416828,
+    "sib_depth": null,
+    "radius": 0.6867846866049054,
+    "phase": "push",
+    "trial": 1,
+    "inside": false,
+    "nearest": "b153",
+    "d_b153": 0.9306,
+    "d_b48": 1.3751,
+    "d_b156": 1.5234,
+    "safety_ok": true,
+    "min_gap": 0.004209174188560594,
+    "rotation_w": 3.0781483150144444
+   },
+   "v3": {
+    "step": 189,
+    "mode": "j2[J2:phase]:release_begin",
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "s_w_obs": 79.35178642571636,
+    "arc_post": 79.30367614012904,
+    "xtip_w": 84.2500000000021,
+    "xtip_c": 80.77348497634374,
+    "tip_j2_mm": 1.5350461501980728,
+    "depth": 0.9619816714784178,
+    "d_target": 0.9139981563306226,
+    "d_sib": 1.4244423269416828,
+    "sib_depth": null,
+    "radius": 0.6867846866049054,
+    "phase": "release",
+    "trial": 1,
+    "inside": false,
+    "nearest": "b153",
+    "d_b153": 0.9299,
+    "d_b48": 1.3939,
+    "d_b156": 1.535,
+    "safety_ok": true,
+    "min_gap": 0.00599536469882006,
+    "rotation_w": 3.0781483150144444
+   },
+   "v31": {
+    "step": 189,
+    "mode": "j2[J2:phase]:probe_push",
+    "action": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "s_w_obs": 79.35178642571636,
+    "arc_post": 79.28555314653224,
+    "xtip_w": 84.38200000000211,
+    "xtip_c": 80.77348497634374,
+    "tip_j2_mm": 1.5234392277265727,
+    "depth": 0.9619816714784178,
+    "d_target": 0.9139981563306226,
+    "d_sib": 1.4244423269416828,
+    "sib_depth": null,
+    "radius": 0.6867846866049054,
+    "phase": "push",
+    "trial": 1,
+    "inside": false,
+    "nearest": "b153",
+    "d_b153": 0.9306,
+    "d_b48": 1.3751,
+    "d_b156": 1.5234,
+    "safety_ok": true,
+    "min_gap": 0.004209174188560594,
+    "rotation_w": 3.0781483150144444
+   }
+  },
+  "classification": "v31 与 v9 在第 189-191 步动作一致（E1b 已修好 push 门控）；v3 在第 189 步就提前转入 release（三帧退出认证被用于普通 push）。"
+ },
+ "first_internal_state_divergence": {
+  "step": 247,
+  "modes": {
+   "v9": "j2_restore",
+   "v3": "j2[J2:phase]:approach2",
+   "v31": "j2[J2:phase]:m2r_push"
+  }
+ },
+ "first_physical_state_divergence": {
+  "step": 189,
+  "tip_delta_mm": {
+   "v3_mm": 0.02845209788917321,
+   "v31_mm": 0.0
+  }
+ },
+ "first_unnecessary_retract": {
+  "step": 190,
+  "run": "v3",
+  "action_run": [
+   -2.5,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "action_v9": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "run_row": {
+   "step": 190,
+   "mode": "j2[J2:phase]:release",
+   "action": [
+    -2.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "s_w_obs": 79.30367614012904,
+   "arc_post": 79.37299139202814,
+   "xtip_w": 83.9200000000024,
+   "xtip_c": 80.77348497634374,
+   "tip_j2_mm": 1.5645081983415534,
+   "depth": 0.9141806425391784,
+   "d_target": 0.9224945123341004,
+   "d_sib": 1.3938592727864845,
+   "sib_depth": 0.4752854795480189,
+   "radius": 0.6888772288157399,
+   "phase": "release",
+   "trial": 1,
+   "inside": false,
+   "nearest": "b153",
+   "d_b153": 0.9304,
+   "d_b48": 1.4405,
+   "d_b156": 1.5645,
+   "safety_ok": true,
+   "min_gap": 0.011565406777918744,
+   "rotation_w": 3.0781483150144444
+  },
+  "v9_row": {
+   "step": 190,
+   "mode": "j2[J2:phase]:probe_push",
+   "action": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "s_w_obs": 79.28555314653224,
+   "arc_post": 79.28555314653224,
+   "xtip_w": 84.51400000000211,
+   "xtip_c": 80.77348497634374,
+   "tip_j2_mm": 1.5027899099473316,
+   "depth": 0.8860580316164312,
+   "d_target": 0.9263127863196037,
+   "d_sib": 1.3750935351945053,
+   "sib_depth": null,
+   "radius": 0.6901083268012983,
+   "phase": "push",
+   "trial": 1,
+   "inside": false,
+   "nearest": "b153",
+   "d_b153": 0.9353,
+   "d_b48": 1.3403,
+   "d_b156": 1.5028,
+   "safety_ok": true,
+   "min_gap": 0.012141466270534529,
+   "rotation_w": 3.0781483150144444
+  }
+ },
+ "first_roll": {
+  "step": 238,
+  "run": "v31",
+  "action_run": [
+   0.0,
+   2.5,
+   0.0,
+   2.5
+  ],
+  "action_v9": [
+   0.7,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "target_configuration_break": {
+  "v3": {
+   "from_step": 310,
+   "to_step": 311,
+   "depth_before": 1.3662366433670514,
+   "depth_after": 0.23748150744937047,
+   "nearest_before": "b156",
+   "nearest_after": "b156"
+  }
+ },
+ "j2_key_events": {
+  "v3": [
+   {
+    "control_step": 188,
+    "event": "j2_begin",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": null,
+    "depth": 1.0278571159381125,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": null,
+    "reason": "takeover",
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 188,
+    "event": "j2_begin_unified",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": null,
+    "depth": null,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": null,
+    "reason": "takeover",
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 189,
+    "event": "release_begin",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": "push_not_clear",
+    "depth": 0.9619816714784178,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": 0.4752854795480189,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 197,
+    "event": "release_escalate",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": "competitor_still_inside",
+    "depth": 1.1316525530755657,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": 0.4752854795480189,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   }
+  ],
+  "v31": [
+   {
+    "control_step": 188,
+    "event": "j2_begin",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": null,
+    "depth": 1.0278571159381125,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": null,
+    "reason": "takeover",
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 188,
+    "event": "j2_begin_unified",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": null,
+    "depth": null,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": null,
+    "reason": "takeover",
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 192,
+    "event": "trial_eval",
+    "junction": "J2",
+    "verdict": "competitor",
+    "theta_deg": null,
+    "why": null,
+    "depth": 0.808225323956685,
+    "d_depth": -0.21963179198142746,
+    "d_arc_mm": null,
+    "sib_depth": 0.4752854795480189,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 192,
+    "event": "eval_next",
+    "junction": "J2",
+    "verdict": "competitor",
+    "theta_deg": null,
+    "why": null,
+    "depth": null,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 192,
+    "event": "m2r_candidate_begin",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": 0.0,
+    "why": null,
+    "depth": 0.808225323956685,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": 0,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 197,
+    "event": "m2r_candidate_eval",
+    "junction": "J2",
+    "verdict": "reject",
+    "theta_deg": 0.0,
+    "why": null,
+    "depth": 0.8421506296381847,
+    "d_depth": 0.03392530568149965,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": 0,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 197,
+    "event": "m2r_candidate_begin",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": 30.0,
+    "why": null,
+    "depth": 0.8421506296381847,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": 1,
+    "reason": null,
+    "status": "started",
+    "phase_class": null
+   },
+   {
+    "control_step": 198,
+    "event": "m2r_roll_blocked_not_clear",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": "competitor_still_inside",
+    "depth": null,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": 0.4752854795480189,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 198,
+    "event": "m2r_candidate_interrupted",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": 30.0,
+    "why": null,
+    "depth": null,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": 1,
+    "reason": "m2r_roll_not_clear",
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 198,
+    "event": "m2r_ownership_retained",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": "m2r_roll_not_clear",
+    "depth": null,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": null,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 198,
+    "event": "release_begin",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": "m2r_roll_not_clear",
+    "depth": 0.8182711477354805,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": 0.4752854795480189,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   },
+   {
+    "control_step": 206,
+    "event": "release_escalate",
+    "junction": "J2",
+    "verdict": null,
+    "theta_deg": null,
+    "why": "competitor_still_inside",
+    "depth": 1.1467619566531102,
+    "d_depth": null,
+    "d_arc_mm": null,
+    "sib_depth": 0.4752854795480189,
+    "captured": null,
+    "candidate": null,
+    "reason": null,
+    "status": null,
+    "phase_class": null
+   }
+  ]
+ },
+ "j2_success_mechanism": {
+  "v9": {
+   "success_step": 247,
+   "mode": "j2_restore",
+   "depth_trace_240_247": [
+    {
+     "step": 240,
+     "depth": 1.1056723848307102,
+     "d_target": 0.8878768677003261,
+     "sib_depth": null,
+     "nearest": "b153"
+    },
+    {
+     "step": 241,
+     "depth": 1.031664073599715,
+     "d_target": 0.8964432729389245,
+     "sib_depth": 0.4752854795480189,
+     "nearest": "b153"
+    },
+    {
+     "step": 242,
+     "depth": 1.0718916493315258,
+     "d_target": 0.8912209947392447,
+     "sib_depth": 0.4752854795480189,
+     "nearest": "b153"
+    },
+    {
+     "step": 243,
+     "depth": 1.3479782316074425,
+     "d_target": 0.8537965826603905,
+     "sib_depth": 0.40635641934147354,
+     "nearest": "b153"
+    },
+    {
+     "step": 244,
+     "depth": 1.4488277027939196,
+     "d_target": 0.8357424792942283,
+     "sib_depth": 0.33888627250838227,
+     "nearest": "b153"
+    },
+    {
+     "step": 245,
+     "depth": 1.7012381331920527,
+     "d_target": 0.8325940461419219,
+     "sib_depth": 0.297073190914482,
+     "nearest": "b153"
+    },
+    {
+     "step": 246,
+     "depth": 1.9038048819444733,
+     "d_target": 0.8129537000324404,
+     "sib_depth": 0.21653446357772133,
+     "nearest": "b153"
+    },
+    {
+     "step": 247,
+     "depth": 2.056188475908279,
+     "d_target": null,
+     "sib_depth": null,
+     "nearest": "b153"
+    }
+   ]
+  },
+  "v31": {
+   "stop_step": 284,
+   "mode": "stopped",
+   "depth_trace_230_244": [
+    {
+     "step": 230,
+     "depth": 1.7652469137025977,
+     "d_target": 0.8237095858574902,
+     "sib_depth": 0.2735507891574353,
+     "nearest": "b153"
+    },
+    {
+     "step": 231,
+     "depth": 1.7669146802551772,
+     "d_target": 0.8122289225510188,
+     "sib_depth": 0.2626585387777824,
+     "nearest": "b153"
+    },
+    {
+     "step": 232,
+     "depth": 1.7078158745978216,
+     "d_target": 0.7663992839588011,
+     "sib_depth": 0.2373757821158939,
+     "nearest": "b153"
+    },
+    {
+     "step": 233,
+     "depth": 1.419650346765795,
+     "d_target": 0.5829307759114086,
+     "sib_depth": 0.13695632846878214,
+     "nearest": "b153"
+    },
+    {
+     "step": 234,
+     "depth": 1.2805160629857668,
+     "d_target": 0.3394913512201432,
+     "sib_depth": 0.0,
+     "nearest": "b153"
+    },
+    {
+     "step": 235,
+     "depth": 1.076595358157027,
+     "d_target": 0.1461459263783011,
+     "sib_depth": 0.0,
+     "nearest": "b153"
+    },
+    {
+     "step": 236,
+     "depth": 1.0291680866979926,
+     "d_target": 0.6237851751403719,
+     "sib_depth": 0.0,
+     "nearest": "b156"
+    },
+    {
+     "step": 237,
+     "depth": 1.0666911834265211,
+     "d_target": 1.039464605972832,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 238,
+     "depth": 0.4413925092992602,
+     "d_target": 1.3653993097109898,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 239,
+     "depth": 0.22368751805842893,
+     "d_target": 1.4922174512556992,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 240,
+     "depth": 0.04111729113424237,
+     "d_target": 1.6064920026423388,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 241,
+     "depth": 0.0,
+     "d_target": 1.707904600128704,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 242,
+     "depth": 0.01900731175716218,
+     "d_target": 1.731361865717262,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 243,
+     "depth": 0.012908455325773576,
+     "d_target": 1.8141750149727847,
+     "sib_depth": null,
+     "nearest": "b156"
+    },
+    {
+     "step": 244,
+     "depth": 0.004687502151966903,
+     "d_target": 1.852834598220674,
+     "sib_depth": null,
+     "nearest": "b156"
+    }
+   ]
+  }
+ },
+ "evidence_gaps": [
+  "v9 归档没有 j2_trace.jsonl / research_events.jsonl，188-192 步竞争支 b48 的投影深度未记录（j2.sib_depth=null），无法直接验证当时是否满足真实捕获；只能由 193 步起的 sib_depth=0.475 与 d_sib/d_target 关系间接判断。",
+  "v9 的 trial_eval verdict 未落盘；192 步的 verdict 只能由 192 步 mode=release_begin 与 200 步 release_state 推断。",
+  "所有运行均未记录滚转前的远端方向误差逐帧序列；g_local 仅 v3/v31 部分候选有。"
+ ]
+}

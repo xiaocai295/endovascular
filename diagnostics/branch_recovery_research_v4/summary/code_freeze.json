@@ -1,0 +1,50 @@
+{
+ "schema": "v4_code_freeze",
+ "revision": 5,
+ "frozen_at": "2026-12-16 13:25:00",
+ "git_head": "ea483db35e8823e9e0df52aeed66e051fd8946ff",
+ "change_from_rev4": "捕获退出回撤独立记账（capture_wire/cath），不再消耗短周期 24mm 预算；b22-B rev4 在退出后被合计预算误拦",
+ "note": "rev5 只改账本归属与捕获界；非捕获路径与 b137/b75/b116-B 已验证路径不变（离线 T34/T41）",
+ "files": {
+  "controller/v4_controller.py": "b7dcc98a75d8f65c371e5057961a084a44eafd2732f6aadd27f09627adc8ac26",
+  "controller/v4_monitor.py": "a8bb2a44d5fe65cfe0e2be8cb2482726eff3451c1464d40fcece89de381f950c",
+  "runner_v4.py": "a17e93883e3464297793751b0bc9fdbfd4b199780d9185acdb510f11382cf60a",
+  "tools/check_consistency_v4.py": "bbe256eb33370a6d6f67da4d54c2c7cf53337310f065ee382d86780203a2c925",
+  "tools/check_gate_v4.py": "c7c0fece2d622b1a3807048ba09575b8fc094abc7b70ee22dafc25348e4ab8d5",
+  "tools/analyze_v4.py": "7d1f0b174023c492d94cdec2c73f40516d7c2265c31988b215c0b8131e054f0c",
+  "tools/candidate_summary_v4.py": "d0afeac08c830a671154d85dac09b4d4e49a3cd88c3adfcdff205a4710d4b937",
+  "tools/fingerprints_v4.py": "723a3c86941eb0e8fd4629d404fa168d3d8ce9bf16e5cb674469732a5cab350b",
+  "tools/make_prefix_v4.py": "e86e342ca0d440cd9bfb8a44d178a0f2bc61aa6d1a9e0951d985603543632fa4",
+  "tests/test_v4_offline.py": "2e2235029d85fe263f7dbf1adb50942be85463c26d244f8a840adb8f0d316e14"
+ },
+ "history": [
+  {
+   "revision": 1,
+   "frozen_at": "2026-12-13 14:16:08",
+   "controller/v4_controller.py": "c397f78d059d3f92d9de6fdf0f3b69813ccc4c8b57f452a18aa5642bbb7fc3fa",
+   "runs": ["b1f_c1_b137_s188", "b1f_c3_b137_s188"],
+   "outcome": "两组均 v4_retract_budget:J2 提前停止（G0/G7 FAIL）"
+  },
+  {
+   "revision": 2,
+   "frozen_at": "2026-12-13 19:20:00",
+   "controller/v4_controller.py": "9a66f4993308532f7a43d72a1dd9623e7ebd42c25efc481df00f4efeec28f5f3",
+   "runs": ["b1g_c1_b137_s188", "b1g_c3_b137_s188", "b2_c1_b137_full", "b2_c1_b75_full", "b3_c1_b116_B", "b3_c1_b22_B"],
+   "outcome": "b137/b75 到达；b116-B 搜索耗尽；b22-B 递归 SIGABRT"
+  },
+  {
+   "revision": 3,
+   "frozen_at": "2026-12-15 14:38:00",
+   "controller/v4_controller.py": "cbc2320f572ba1df7887e35995f20a6cfda3134228d5e4f86af43405e424a300",
+   "runs": ["b3b_c1_b116_B", "b3b_c1_b22_B"],
+   "outcome": "b116-B 恢复成功（238 退出、297 三帧确认）；b22-B 310 退出后二次捕获，341 被合计 24mm 误停（_act 口径）"
+  },
+  {
+   "revision": 4,
+   "frozen_at": "2026-12-15 21:30:00",
+   "controller/v4_controller.py": "cfde4308b83dae8bdaf17a079149fdd12565eb33ae198961e496d51f9655a717",
+   "runs": ["b3c_c1_b22_B"],
+   "outcome": "两次退出（310/353）成功，但捕获回撤计入短周期账本（16.1+15.8mm），353 步重新接近被 24mm 界误停"
+  }
+ ]
+}

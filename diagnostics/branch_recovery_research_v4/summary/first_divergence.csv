@@ -1,0 +1,8 @@
+kind,step,run,value,note
+first_action_divergence,189,v3,"{""v9"": [1.0, 0.0, 0.0, 0.0], ""v3"": [0.0, 0.0, 0.0, 0.0], ""v31"": [1.0, 0.0, 0.0, 0.0]}",v31 与 v9 189-191 逐位一致；v3 189 提前 release
+first_internal_state_divergence,247,v3/v31,"{""v9"": ""j2_restore"", ""v3"": ""j2[J2:phase]:approach2"", ""v31"": ""j2[J2:phase]:m2r_push""}",v9 j2_restore vs v31 m2r_push（模式级）
+first_physical_state_divergence,189,v3,"{""v3_mm"": 0.02845209788917321, ""v31_mm"": 0.0}",v31 与 v9 到 191 步仍为 0
+first_unnecessary_retract,190,v3,"[-2.5, 0.0, 0.0, 0.0]",v9 同帧 +1.0 推进；sib_depth=0.475
+first_roll,238,v31,"[0.0, 2.5, 0.0, 2.5]",v9 同帧仍 approach2
+target_configuration_break,,v31,null,"depth 1.281->1.029, nearest b153->b156"
+v9_target_recovery,247,v9,depth=2.056,"j2_restore, 423 步到达"

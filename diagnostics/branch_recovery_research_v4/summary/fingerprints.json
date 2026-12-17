@@ -1,0 +1,72 @@
+{
+ "schema": "v4_static_fingerprints",
+ "revision": 5,
+ "note": "rev5: 捕获退出回撤独立记账（audit/gate3_failure_rev2.md §3.8）",
+ "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+ "entries": [
+  {
+   "path": "b137",
+   "intervention": "C1",
+   "task": "task_branch_137.json",
+   "prefix": "b137_s188.json",
+   "policy_hash_v4": "e22d7d4261a99b3edaf044071a5695895e935c65c333adc1fdf011ef3ec7f5bb",
+   "algorithm_config_hash": "1802d5fe73861223bef336b9ffe063fe55e4911f24a4975570c1c6fc2117c883"
+  },
+  {
+   "path": "b137",
+   "intervention": "C2",
+   "task": "task_branch_137.json",
+   "prefix": null,
+   "policy_hash_v4": "7af372205c8f81e0a86e55d56d2103f6ba2b38f802520dfabf95c1654a5a31ce",
+   "algorithm_config_hash": "f285f2a1ce5008f57c7c3324e7f701c0182990b868717baf4bb230a9e3615ca7"
+  },
+  {
+   "path": "b137",
+   "intervention": "C3",
+   "task": "task_branch_137.json",
+   "prefix": "b137_s188.json",
+   "policy_hash_v4": "a749708385b170291452f87b17fab39704c363d4db4fff30d7e770fa399229f5",
+   "algorithm_config_hash": "330cdfc87957ec485b7c8077cd569e539bbbbd5f18ef7ecaebffc20f1003fb10"
+  },
+  {
+   "path": "b75",
+   "intervention": "C3",
+   "task": "task_branch_75.json",
+   "prefix": null,
+   "policy_hash_v4": "6425401d9516b24cc473a6f839ce6caf7013df8e562193f32c9e8a80b308494c",
+   "algorithm_config_hash": "330cdfc87957ec485b7c8077cd569e539bbbbd5f18ef7ecaebffc20f1003fb10"
+  },
+  {
+   "path": "b116",
+   "intervention": "C3",
+   "task": "task_branch_116.json",
+   "prefix": null,
+   "policy_hash_v4": "329d3811b9f3701246a6aa0f4328797116a2cd3178af03eed4f737e0f72127dd",
+   "algorithm_config_hash": "330cdfc87957ec485b7c8077cd569e539bbbbd5f18ef7ecaebffc20f1003fb10"
+  },
+  {
+   "path": "b22",
+   "intervention": "C3",
+   "task": "task_branch_22.json",
+   "prefix": null,
+   "policy_hash_v4": "636aae1b2037884a59d16e4e833acb1be888ee305fee33fe49cc6df71b6b87ca",
+   "algorithm_config_hash": "330cdfc87957ec485b7c8077cd569e539bbbbd5f18ef7ecaebffc20f1003fb10"
+  },
+  {
+   "path": "b49",
+   "intervention": "C3",
+   "task": "task_branch_49.json",
+   "prefix": null,
+   "policy_hash_v4": "235c6aab73fcecf4c8a16675dbd1aaa31f33e8ce1a4e4fd23b72a1e6568b7c71",
+   "algorithm_config_hash": "330cdfc87957ec485b7c8077cd569e539bbbbd5f18ef7ecaebffc20f1003fb10"
+  },
+  {
+   "path": "b131",
+   "intervention": "C3",
+   "task": "task_branch_131.json",
+   "prefix": null,
+   "policy_hash_v4": "954662861d19f753de36110e12d6fcc9b3290426496b049fe59e6f961066107a",
+   "algorithm_config_hash": "330cdfc87957ec485b7c8077cd569e539bbbbd5f18ef7ecaebffc20f1003fb10"
+  }
+ ]
+}

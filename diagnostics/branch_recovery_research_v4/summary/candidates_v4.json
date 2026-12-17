@@ -1,0 +1,581 @@
+{
+ "schema": "branch_recovery_candidates_v4",
+ "runs": {
+  "b1_c1_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1_c1_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1_c3_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1_c3_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1b_c1_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1b_c1_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1b_c3_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1b_c3_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1c_c1_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1c_c1_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1c_c3_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1c_c3_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1d_c1_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1d_c1_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1d_c3_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1d_c3_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1f_c1_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1f_c1_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1f_c3_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1f_c3_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1g_c1_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1g_c1_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b1g_c3_b137_s188": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b1g_c3_b137_s188",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b2_c1_b137_full": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b2_c1_b137_full",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b2_c1_b75_full": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b2_c1_b75_full",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b3_c1_b116_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b3_c1_b116_B",
+   "counts": {
+    "planned": 7,
+    "begun": 7,
+    "evaluated": 7,
+    "accepted": 0,
+    "rejected": 7,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [
+    {
+     "theta_deg": 0.0,
+     "kind": "push",
+     "begin_step": 241,
+     "delta_rad": 0.0,
+     "steps": null,
+     "src": null,
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.36426366825047296,
+     "d_target": 0.29392149563274095,
+     "verdict": "reject",
+     "eval_step": 243
+    },
+    {
+     "theta_deg": 30.0,
+     "kind": "roll",
+     "begin_step": 243,
+     "delta_rad": 0.5235987755982987,
+     "steps": 2,
+     "src": "coarse",
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.1280420943061955,
+     "d_target": 0.11375506621931653,
+     "verdict": "reject",
+     "eval_step": 248
+    },
+    {
+     "theta_deg": 60.0,
+     "kind": "roll",
+     "begin_step": 248,
+     "delta_rad": 0.5235987755982956,
+     "steps": 2,
+     "src": "coarse",
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.06628553365979428,
+     "d_target": 0.05597822151633092,
+     "verdict": "reject",
+     "eval_step": 253
+    },
+    {
+     "theta_deg": 90.0,
+     "kind": "roll",
+     "begin_step": 253,
+     "delta_rad": 0.5235987755983027,
+     "steps": 2,
+     "src": "coarse",
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.04127108597778317,
+     "d_target": 0.0755046475653991,
+     "verdict": "reject",
+     "eval_step": 258
+    },
+    {
+     "theta_deg": -30.0,
+     "kind": "roll",
+     "begin_step": 258,
+     "delta_rad": -2.0943951023931944,
+     "steps": 7,
+     "src": "coarse",
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.08930094055394022,
+     "d_target": 0.07728855152098024,
+     "verdict": "reject",
+     "eval_step": 268
+    },
+    {
+     "theta_deg": -60.0,
+     "kind": "roll",
+     "begin_step": 268,
+     "delta_rad": -0.523598775598292,
+     "steps": 2,
+     "src": "coarse",
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.01906877172676502,
+     "d_target": 0.011340913670884412,
+     "verdict": "reject",
+     "eval_step": 273
+    },
+    {
+     "theta_deg": -90.0,
+     "kind": "roll",
+     "begin_step": 273,
+     "delta_rad": -0.5235987755983089,
+     "steps": 2,
+     "src": "coarse",
+     "status": "evaluated",
+     "roll_rad": null,
+     "signed_roll": null,
+     "g_local": null,
+     "d_depth": 0.0,
+     "d_arc": -0.008530224714419887,
+     "d_target": -0.011195019314885757,
+     "verdict": "reject",
+     "eval_step": 278
+    }
+   ],
+   "denied": [],
+   "refinements": []
+  },
+  "b3_c1_b22_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b3_c1_b22_B",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b3b_c1_b116_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b3b_c1_b116_B",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b3b_c1_b22_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b3b_c1_b22_B",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b3c_c1_b22_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b3c_c1_b22_B",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b3d_c1_b22_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b3d_c1_b22_B",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b4_c1_b116_A": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b4_c1_b116_A",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b4_c1_b131_J": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b4_c1_b131_J",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b4_c1_b22_A": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b4_c1_b22_A",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  },
+  "b4_c1_b49_B": {
+   "run": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_v4/results/b4_c1_b49_B",
+   "counts": {
+    "planned": 0,
+    "begun": 0,
+    "evaluated": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "transport_only": 0,
+    "enter": 0,
+    "denied": 0,
+    "interrupted": 0,
+    "not_executed": 0,
+    "refinement_events": 0
+   },
+   "candidates": [],
+   "denied": [],
+   "refinements": []
+  }
+ }
+}

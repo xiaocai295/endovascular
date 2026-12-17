@@ -1,0 +1,447 @@
+{
+ "schema": "branch_recovery_research_v4_offline",
+ "checks": [
+  {
+   "id": "T01",
+   "name": "b137-192 竞争支仅投影深度不算捕获，且不阻断前推",
+   "status": "PASS",
+   "detail": {
+    "capture": "FALSE",
+    "why": "not_captured"
+   }
+  },
+  {
+   "id": "T02",
+   "name": "b22-384 目标支有利且未真实捕获时不回撤",
+   "status": "PASS",
+   "detail": {
+    "capture": "FALSE",
+    "why": "not_captured"
+   }
+  },
+  {
+   "id": "T03",
+   "name": "真实捕获（深度+距离优势）阻断前推与滚转",
+   "status": "PASS",
+   "detail": {
+    "capture": "TRUE",
+    "why": "competitor_captured",
+    "roll_why": "competitor_captured"
+   }
+  },
+  {
+   "id": "T04",
+   "name": "仅深度≥0.50 而距离更远不算捕获",
+   "status": "PASS",
+   "detail": {
+    "capture": "FALSE"
+   }
+  },
+  {
+   "id": "T05",
+   "name": "观测不完整 → UNKNOWN，前推/滚转均拒绝",
+   "status": "PASS",
+   "detail": {
+    "capture": "UNKNOWN",
+    "fwd": "observation_incomplete",
+    "roll": "observation_incomplete"
+   }
+  },
+  {
+   "id": "T06",
+   "name": "NaN/Inf 视为不可用（UNKNOWN），不得放行",
+   "status": "PASS",
+   "detail": {
+    "capture": "UNKNOWN",
+    "fwd": "capture_unknown"
+   }
+  },
+  {
+   "id": "T07",
+   "name": "同一物理观测只计数一次（3→不重复累加）",
+   "status": "PASS",
+   "detail": {
+    "n": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "T08",
+   "name": "非连续观测使进入确认清零",
+   "status": "PASS",
+   "detail": {
+    "n": [
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "T09",
+   "name": "连续 3 个不同观测后才认证恢复，并交回正常导航",
+   "status": "PASS",
+   "detail": {
+    "j2_done": {
+     "J1": false,
+     "J2": true,
+     "J3": false
+    },
+    "mode": "v4_restore"
+   }
+  },
+  {
+   "id": "T10",
+   "name": "b137 支口外（dT>R+tol）禁止滚转",
+   "status": "PASS",
+   "detail": {
+    "why": "not_in_selection_region",
+    "selection": "FALSE"
+   }
+  },
+  {
+   "id": "T11",
+   "name": "走廊内允许有限滚转",
+   "status": "PASS",
+   "detail": {
+    "why": "ok",
+    "selection": "TRUE"
+   }
+  },
+  {
+   "id": "T12",
+   "name": "单分岔滚转预算硬约束（动作前拒绝）",
+   "status": "PASS",
+   "detail": {
+    "why": "roll_budget"
+   }
+  },
+  {
+   "id": "T13",
+   "name": "无真实捕获时不得退到分岔点后方 >0.60 mm",
+   "status": "PASS",
+   "detail": {
+    "phase": "REAPPROACH",
+    "mode": "v4[J2:REAPPROACH]:reapproach"
+   }
+  },
+  {
+   "id": "T14",
+   "name": "材料真实回撤≥0.55 mm 即认证卸载；支口内深度>0.25 → 重新接近",
+   "status": "PASS",
+   "detail": {
+    "phase": "REAPPROACH",
+    "mode": "v4[J2:REAPPROACH]:reapproach"
+   }
+  },
+  {
+   "id": "T15",
+   "name": "真实捕获后必须完成 3 帧严格退出才结束回撤",
+   "status": "PASS",
+   "detail": {
+    "pending_after_4": true,
+    "pending_after_exit": false
+   }
+  },
+  {
+   "id": "T16",
+   "name": "退出未认证时恢复性前推不得放行（即使当前帧未捕获）",
+   "status": "PASS",
+   "detail": {
+    "why": "exit_not_certified"
+   }
+  },
+  {
+   "id": "T17",
+   "name": "b137-192 相对距离变化不得判为 competitor",
+   "status": "PASS",
+   "detail": {
+    "verdict": "reject",
+    "capture": "FALSE"
+   }
+  },
+  {
+   "id": "T18",
+   "name": "Δdepth≥0.15 且目标距离不恶化 → approach",
+   "status": "PASS",
+   "detail": {
+    "verdict": "approach",
+    "action": "accept"
+   }
+  },
+  {
+   "id": "T19",
+   "name": "仅弧长推进 → transport_only（不得当作目标支进入）",
+   "status": "PASS",
+   "detail": {
+    "verdict": "transport_only"
+   }
+  },
+  {
+   "id": "T20",
+   "name": "当前分岔观测身份不匹配 → 零动作保持",
+   "status": "PASS",
+   "detail": {
+    "mode": "v4[J2:APPROACH]:hold_observation"
+   }
+  },
+  {
+   "id": "T21",
+   "name": "未知控制相位显式停止（不得静默继续）",
+   "status": "PASS",
+   "detail": {
+    "stop": "v4_unknown_phase:WHATEVER"
+   }
+  },
+  {
+   "id": "T22",
+   "name": "安全异常直接停止",
+   "status": "PASS",
+   "detail": {
+    "stop": "v4_safety_stop:J2"
+   }
+  },
+  {
+   "id": "T23",
+   "name": "粗搜索顺序 0/30/60°，绝对相位目标",
+   "status": "PASS",
+   "detail": {
+    "seq": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      30.0,
+      0.524
+     ],
+     [
+      60.0,
+      0.524
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T24",
+   "name": "粗搜索有可信方向改善时加入 15°/7.5° 细化",
+   "status": "PASS",
+   "detail": {
+    "added": [
+     45.0,
+     15.0,
+     37.5,
+     22.5
+    ]
+   }
+  },
+  {
+   "id": "T25",
+   "name": "远端分辨率不足时禁止细化",
+   "status": "PASS",
+   "detail": {
+    "n": 0
+   }
+  },
+  {
+   "id": "T26",
+   "name": "四种干预策略指纹互不相同",
+   "status": "PASS",
+   "detail": {
+    "C0": "569b6791adcbbaed8e934271f248e831a9ef73e5c615d3ca689c442ebba98ed2",
+    "C1": "7d79f3a2a38aa326e2c10243be2b0938cbac27e5f368d8dbb3ad7a4c151d81d9",
+    "C2": "19956dfa2ed4d29f7a67a7c74896870ca93f4580d9bc6aac685c87776c6825cf",
+    "C3": "c984bb2f80247333bb9b3892620764abaefb98405b70af7fc3c45dd4fe0c615b"
+   }
+  },
+  {
+   "id": "T27",
+   "name": "跨任务算法配置指纹一致（证明同一算法）",
+   "status": "PASS",
+   "detail": {
+    "a": "e0bf0b72a2d3fbf02477b8db044c19ba231e9f92568541c199e5d16075a1df89",
+    "b": "e0bf0b72a2d3fbf02477b8db044c19ba231e9f92568541c199e5d16075a1df89"
+   }
+  },
+  {
+   "id": "T28",
+   "name": "前缀存在但缺少 handover 期望状态 → FAIL（不再 null PASS）",
+   "status": "PASS",
+   "detail": {
+    "rc": 1,
+    "reasons": [
+     "handover_expected_missing"
+    ]
+   }
+  },
+  {
+   "id": "T29",
+   "name": "无前缀运行显式 NOT_APPLICABLE 且不因前缀失败",
+   "status": "PASS",
+   "detail": {
+    "reasons": [],
+    "status": "NOT_APPLICABLE"
+   }
+  },
+  {
+   "id": "T30",
+   "name": "C0 为冻结 v9 直通（状态 NORMAL，无 V4 接管）",
+   "status": "PASS",
+   "detail": {
+    "passthrough": true
+   }
+  },
+  {
+   "id": "T31",
+   "name": "无前缀运行也绑定真实基端旋转参考",
+   "status": "PASS",
+   "detail": {
+    "phase_source": "actual",
+    "phase": 0.2999999999999998,
+    "first_phase": 0.0
+   }
+  },
+  {
+   "id": "T32",
+   "name": "前缀物理状态不匹配 → 显式停止",
+   "status": "PASS",
+   "detail": {
+    "stop": "prefix_mismatch"
+   }
+  },
+  {
+   "id": "T33",
+   "name": "前缀 pre/post 状态分别校验且无一步错位",
+   "status": "PASS",
+   "detail": {
+    "reasons": [],
+    "pre": 0.0,
+    "post": 0.0
+   }
+  },
+  {
+   "id": "T34",
+   "name": "历史前缀观测回放：189 步判受阻且不误判捕获",
+   "status": "PASS",
+   "detail": {
+    "jam": true,
+    "capture": "FALSE",
+    "why": "not_captured",
+    "depth": 1.0278571159381125
+   }
+  },
+  {
+   "id": "T35",
+   "name": "C1/C3 的滚转权限存在可验证的行为差异",
+   "status": "PASS",
+   "detail": {
+    "C1": {
+     "allowed": true,
+     "why": "ok"
+    },
+    "C3": {
+     "allowed": false,
+     "why": "not_in_selection_region"
+    }
+   }
+  },
+  {
+   "id": "T36",
+   "name": "numpy 观测写入事件归档不会丢事件",
+   "status": "PASS",
+   "detail": {
+    "event": "unit_numpy",
+    "arr": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "scalar": 1.5,
+    "control_step": -1,
+    "observation_id": null,
+    "v4_state": "APPROACH",
+    "intervention": "C3",
+    "phase_source": "unknown",
+    "base_phase_rad": 0.0
+   }
+  },
+  {
+   "id": "T37",
+   "name": "运行期间源码变化（快照不一致）→ FAIL",
+   "status": "PASS",
+   "detail": {
+    "reasons": [
+     "source_snapshot_mismatch"
+    ]
+   }
+  },
+  {
+   "id": "T38",
+   "name": "未认证捕获退出：显式停止，不发生递归",
+   "status": "PASS",
+   "detail": {
+    "stop": "v4_exit_unverified:J2"
+   }
+  },
+  {
+   "id": "T39",
+   "name": "支口判据：深度>0 或 尖端≤0.5mm 才允许试探/滚转",
+   "status": "PASS",
+   "detail": {
+    "cases": [
+     [
+      0.0,
+      1.2,
+      false
+     ],
+     [
+      0.0,
+      0.4,
+      true
+     ],
+     [
+      0.05,
+      1.2,
+      true
+     ],
+     [
+      0.0,
+      null,
+      false
+     ],
+     [
+      null,
+      0.3,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T40",
+   "name": "捕获退出 _act 用导丝界；非捕获仍受合计 24mm 约束",
+   "status": "PASS",
+   "detail": {
+    "capture_stop": null,
+    "nocap_stop": "v4_budget_exhausted:J2"
+   }
+  },
+  {
+   "id": "T41",
+   "name": "捕获回撤独立记账：不占短周期预算，退出后可继续重新接近",
+   "status": "PASS",
+   "detail": {
+    "cap_wire": 0.396,
+    "normal_wire": 0.0,
+    "normal_cath": 0.0,
+    "reapproach_stop": null
+   }
+  }
+ ],
+ "n_checks": 41,
+ "n_pass": 41,
+ "all_pass": true
+}
