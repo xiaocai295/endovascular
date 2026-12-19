@@ -1,0 +1,82 @@
+{
+  "schema": "c1_batch2_results",
+  "created_at": "2026-12-19",
+  "frozen_version": "C1 candidate rev2",
+  "runs": {
+    "c1b_b116_B": {
+      "task": "branch_116", "prefix": "b116_B_s208", "max_nav_steps": 369,
+      "stop_reason": "max_nav_steps", "exit_code": 13, "arrived": false,
+      "final_arc_mm": 87.15, "n_control_steps": 369,
+      "consistency": "PASS（前缀 208 步零误差、0 坏子步）",
+      "first_divergence_vs_v5_rev1": null,
+      "prealign_count": 0,
+      "direction_decision": {"step": 238, "request_prealign": false},
+      "recovered": {"step": 297, "junction": "J2"},
+      "native_entry_eval": {"J2": "sustained_target"},
+      "verdict": "保护对照通过：全程 369 步动作与 V5 rev1 基线逐位一致，0 次预对齐，自然恢复能力完整保持。"
+    },
+    "c1b_b131_J": {
+      "task": "branch_131", "prefix": "b131_J_s200", "max_nav_steps": 360,
+      "stop_reason": "max_nav_steps", "exit_code": 13, "arrived": false,
+      "final_arc_mm": 78.38, "n_control_steps": 360,
+      "consistency": "PASS（前缀 200 步零误差、0 坏子步）",
+      "low_transmission_probe": {"step": 221, "actual_feed_mm": 1.848, "net_arc_mm": 0.058, "excursion_mm": 0.123, "radius_mm": 0.694, "note": "比历史 jam（300）提前 79 步识别"},
+      "recovery_trace": [
+        "222 probe_begin → 224 reject（d_depth=0.0, d_target=-0.004）→ 231 短卸载完成（深度 0.375→0.262）",
+        "316 probe_begin → 318 reject（d_arc=-0.139）→ 318 升级深卸载 → 327 完成",
+        "全程目标支深度 0.2–0.44 平台，最终 360 步 depth=0.375 / dT=0.881"
+      ],
+      "vs_history_b4": {"arc@300": [77.997, 78.578], "arc@360": [78.375, 78.450], "depth_final": [0.375, 0.385]},
+      "strict_sustained": [],
+      "verdict": "诚实负结果：识别机制触发证据完整（221 与离线回放一致），但有限卸载/试探未能在 b131-J 恢复有效推进；目标支深度平台与历史 b4 同构（无推进增益，弧长持平）。未到达、未 CERTIFIED，不记为成功。"
+    },
+    "c1b_b116_A": {
+      "task": "branch_116", "prefix": "b116_A_s195", "max_nav_steps": 355,
+      "stop_reason": "max_nav_steps", "exit_code": 13, "arrived": false,
+      "final_arc_mm": 83.05, "n_control_steps": 355,
+      "consistency": "PASS（前缀 195 步零误差、0 坏子步）",
+      "first_divergence_vs_b4_history": null,
+      "prealign_count": 0,
+      "direction_decision": {"step": 234, "request_prealign": false},
+      "recovered": {"step": 303, "junction": "J2"},
+      "verdict": "保护对照通过：全程 355 步动作与 V4 历史逐位一致，0 次预对齐，自然恢复能力保持。"
+    },
+    "c1b_b49_B": {
+      "task": "branch_49", "prefix": "b49_B_s140", "max_nav_steps": 300,
+      "stop_reason": "max_nav_steps", "exit_code": 13, "arrived": false,
+      "final_arc_mm": 67.06, "n_control_steps": 300,
+      "consistency": "PASS（前缀 140 步零误差、0 坏子步）",
+      "direction_decisions": [
+        {"step": 171, "repeated": false, "adverse": false, "request_prealign": false, "note": "首次退出正 margin 不滚转（与离线回放一致）"},
+        {"step": 220, "repeated": true, "adverse": false, "request_prealign": true, "note": "重复再入证据触发预对齐（V4/V5 无此行为）"}
+      ],
+      "prealign": {
+        "round": 1, "planned_rad": 1.32, "real_base_rotation_rad": 1.32,
+        "err_before": 1.1699, "err_after": 0.6116, "g_local": -0.4229,
+        "note": "基端实测 +1.32 rad；远端方向响应有效（err 改善 0.56 rad）"
+      },
+      "third_capture": {"step": 286, "competitor": "b155"},
+      "recovered": [],
+      "final_nearest": "b155",
+      "verdict": "诚实失败：220 步按设计触发第 1 轮预对齐且方向响应有效，但重新接近后 286 步仍误入 b155；预算耗尽前第 2 轮预对齐未及执行。未进入目标支 b156，不记为成功。"
+    },
+    "c1b_b22_A": {
+      "task": "branch_22", "prefix": "b22_A_s265", "max_nav_steps": 425,
+      "stop_reason": "max_nav_steps", "exit_code": 13, "arrived": false,
+      "final_arc_mm": 86.84, "n_control_steps": 425,
+      "consistency": "FAIL（唯一原因 handover_post_tip_mismatch 0.176mm，为 b22-A 前缀已知历史 caveat，与 V4 历史记录一致；pre 校验全 0、0 坏子步、指纹一致）",
+      "first_divergence_vs_b4_history": {"step": 307, "c1": [0, 2.5, 0, 2.5], "history": [2.0, 0, 0, 0], "mode": "v4[J3:PREALIGN]:prealign"},
+      "direction_decisions": [
+        {"step": 307, "repeated": false, "adverse": true, "request_prealign": true},
+        {"step": 358, "repeated": true, "adverse": true, "request_prealign": true}
+      ],
+      "prealign_rounds": [307, 358],
+      "captures": [{"step": 276, "competitor": "b41", "source": "takeover_capture"}, {"step": 343, "competitor": "b41", "source": "reapproach_capture"}],
+      "recovered": {"step": 410, "junction": "J3", "nearest": "b24"},
+      "final_nearest": "b24",
+      "verdict": "C1 方向决策泛化成立：276 接管捕获 b41 后，307 首次认证退出即因 M<-0.05 连续 3 帧触发预对齐（历史无滚转）；两轮预对齐后 410 步重进 b24。持续窗口被 425 预算截断（INCOMPLETE）。前缀 post tip 失配 0.176mm 为历史 caveat（V4 已存在），非 C1 引入。"
+    }
+  },
+  "running": [],
+  "queued": []
+}

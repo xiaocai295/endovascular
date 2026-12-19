@@ -1,0 +1,45 @@
+{
+  "schema": "branch_recovery_research_v5_c1_freeze",
+  "frozen_at": "2026-12-17",
+  "base_commit": "d646a965536b46b4c834a1f6327ec728323ca64a",
+  "candidate_patch_sha256": "8cab720ce283c69e75756b6e84426aa3967ad875b341494806c1b3dfc9868f14",
+  "isolation_root": "/data1/wangtao/lerobot_training/endovascular_c1_d646a96",
+  "intervention": "C1",
+  "phase_b_fixes": [
+    "7.1 接管观测重复计数：V4EntryMonitor 同控制步去重；T53 改为动作前记录时序（0.55545→0.78719）",
+    "7.2 持续恢复评价：从确认观测起 21 条记录/20 动作间隔；逐事件分岔→目标支映射；缺失深度 INCOMPLETE；nearest 参与判定；并列保存原生 entry_eval",
+    "7.3 指纹统一：controller/v5_policy_hash.py 统一 algorithm_config_hash/policy_hash_v5 构造；区分 physical/run_config_hash；n_substeps=44；累计子步不入哈希",
+    "7.4 自动汇总：finalize_v5 不再调用不存在的 V4 脚本；失败传播非零返回；全部运行进入汇总",
+    "7.5 监控：watch_v5 增加首心跳超时/子步停滞/恢复循环/结果完整性检查"
+  ],
+  "post_batch1_fix": {
+    "bug": "runner_v5 的 action_interface.n_substeps 误用 summary.n_substeps（累计物理子步 19404/19052，实验结果），导致跨任务 algorithm_config_hash 不一致",
+    "fix": "n_substeps 固定为 N_SUBSTEPS=44；累计子步作为 executed_substeps 单列（不参与任何哈希）",
+    "evidence": "c1a_b22_B 与 c1a_b137_s188 重建后 algorithm_config_hash 均为 5931ab6a...（跨任务一致），b137 policy_hash 与静态工具逐位一致",
+    "rebuild": "两个已完成 run 的 v4_versions.json 已按修正规则重建（原件备份为 v4_versions.json.orig，重建原因记录在 fingerprint_rebuild 字段）"
+  },
+  "low_transmission_window_fix": "回撤或跳帧后窗口清零，且违规帧本身不进入新窗口（须完整连续 21 个无反向进给动作）",
+  "files": {
+    "controller/v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+    "controller/v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+    "controller/v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936",
+    "runner_v5.py": "fca07218d0a1a5e61ffa99321800d1844fe0f91382d272bdcaf1ac613e302f48",
+    "tools/analyze_v5.py": "723ea2319dce710c7aa939640694bb4db5e0900f69f5b76eb169200525ca0ea3",
+    "tools/finalize_v5.py": "f0bc900ca4198500a7fafd789cd27cb5fbbe7b65e1afc157bafbe04a0027ebe7",
+    "tools/fingerprints_v5.py": "6d68d65f359274771d0338ce590760ebde8f91e740f445460bb0807377627f85",
+    "tools/watch_v5.py": "f28b525e9c90aecbb213a4d25f080cf320097ec68de070aca9ff9da589516e16",
+    "tools/replay_counterfactual_v5.py": "349a36dddd948a9bc6757f625579a7ac7d27e5bd211381ba7d4a0d609059dd0a",
+    "tests/test_v5_offline.py": "0478e4f6d32b95abbb5b22ec0f3d402847d5397551f272c2e7a7ff0a9c8ebc48"
+  },
+  "offline_regression": {
+    "tests": "66/66 PASS（原 53 项 + 新增 T54-T66）",
+    "counterfactual_replay": "7/7 matches reference（137_s188/22_B_s280/116_B_s208/49_B_s140/131_J_s200/116_A_s195/22_A_s265）"
+  },
+  "fingerprints": {
+    "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+    "C1_b137_s188_policy_hash_v5": "a29bfeca16d5c911314c85ebc988a42dc51f667aac97a71db75e147e2482feee",
+    "C1_algorithm_config_hash": "5931ab6a950e22431297a886171fa8325e8652398c51397bcec9e8a21e253529",
+    "static_runtime_rule_consistency": "verified byte-identical"
+  },
+  "note": "后续任何影响控制行为的修改必须重新冻结并记录新哈希；不得修改物理/器械/安全配置。"
+}

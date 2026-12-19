@@ -1,0 +1,53 @@
+{
+  "schema": "c1_batch1_results",
+  "created_at": "2026-12-18",
+  "frozen_version": "C1 candidate rev2（d646a96 + candidate.patch + Phase-B + n_substeps 修复）",
+  "algorithm_config_hash": "5931ab6a950e22431297a886171fa8325e8652398c51397bcec9e8a21e253529",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "runs": {
+    "c1a_b22_B": {
+      "task": "branch_22", "prefix": "b22_B_s280", "max_nav_steps": 441,
+      "stop_reason": "max_nav_steps", "exit_code": 13, "arrived": false,
+      "final_arc_mm": 88.43, "n_control_steps": 441, "executed_substeps": 19404,
+      "consistency": "PASS（前缀 280 步 pre/post 全 0 误差、0 坏子步、指纹一致）",
+      "handover_depths_mm": [0.5554528647278444, 0.78718588736625],
+      "direction_decision_310": {"margins": [-0.4718, -0.3925, -0.3382], "adverse": true, "request_prealign": true},
+      "prealign": {
+        "rounds": 2, "per_round_rad": 1.32, "total_rad": 2.64,
+        "real_base_rotation": "rot_w -1.08→+0.24 rad（实测 +1.32 rad，与请求一致）",
+        "round1_response": {"err_before": -0.0783, "err_after": -0.3687, "g_local": -0.2200},
+        "trigger_steps": [310, 363]
+      },
+      "first_divergence_vs_v5_baseline": {"step": 310, "c1": [0, 2.5, 0, 2.5], "v5_baseline": [2.0, 0, 0, 0], "note": "比 V5 基线（353）提前 43 步"},
+      "recovered": {"step": 417, "junction": "J3", "depth_mm": 2.472, "d_target_mm": 0.860, "nearest": "b24", "trials": 2},
+      "native_entry_eval": {"J1": "sustained_target", "J2": "sustained_target", "J3": "sustained_target@398"},
+      "final_branch": {"nearest": "b24", "b24_mm": 0.927, "b41_mm": 4.855},
+      "strict_sustained": [{"entry_step": 417, "status": "INCOMPLETE", "why": "depth missing in sustained window（恢复后监视器切换 J4，441 步预算截断）"}],
+      "verdict": "机制验证成立：C1 方向竞争评价在首次认证退出（310）连续 3 帧 M<-0.05 时主动预对齐；真实基端旋转与请求一致；2 轮 2.64 rad 后重进 b24（严格进入 3 帧认证）。20 步持续窗口被预算截断（INCOMPLETE），非失败证据。"
+    },
+    "c1a_b137_s188": {
+      "task": "branch_137", "prefix": "b137_s188", "max_nav_steps": 450,
+      "stop_reason": "goal_reached", "exit_code": 0, "arrived": true,
+      "final_arc_mm": 117.21, "goal_distance_mm": 1.94, "n_control_steps": 433,
+      "executed_substeps": 19052,
+      "consistency": "PASS（前缀 188 步零误差、0 坏子步、指纹一致）",
+      "j2_unload_cycles": 5,
+      "progress_decisions": [
+        {"cycle": 1, "advanced": false, "retained": false, "stale": 1, "stop_at": 3},
+        {"cycle": 2, "advanced": true, "retained": true, "stale": 0, "stop_at": 5},
+        {"cycle": 3, "advanced": false, "retained": true, "stale": 1, "stop_at": 5},
+        {"cycle": 4, "advanced": false, "retained": true, "stale": 2, "stop_at": 5},
+        {"cycle": 5, "advanced": false, "retained": true, "stale": 3, "stop_at": 5}
+      ],
+      "j2_recovered": {"step": 256, "s_w": 80.8223, "depth_mm": 2.5567, "d_target_mm": 0.7671, "trials": 5, "note": "与历史 b1g 基线逐位一致"},
+      "j3_recovered": {"step": 386, "strict": "CERTIFIED", "feed_mm": 7.92, "spatial_advance_mm": 4.19, "nearest_target_ratio": 1.0, "depth_mm": [2.46, 6.30]},
+      "native_entry_eval": {"J1": "sustained_target", "J2": "sustained_target", "J3": "sustained_target", "n_certified": 3},
+      "verdict": "历史能力保护验证通过：第三次卸载未被次数条件误停止；5 次有效卸载循环完整保留；J2 恢复与历史逐位一致；同一 C1 版本 433 步完整到达 branch_137（目标距离 1.94mm），为候选方法首次真实完整长程到达。"
+    }
+  },
+  "conclusions": [
+    "b22-B：C1 方向竞争评价真实生效（310 步提前 43 步主动预对齐），且真实滚转改变选支结果（重进 b24）；严格进入三帧认证完成，持续窗口被预算截断。",
+    "b137：C1 未破坏任何历史能力，五次有效卸载受保护，同一版本完整到达。",
+    "两个 INCOMPLETE 均为诚实口径：恢复后监视器切换/预算截断导致目标支深度不可得，原生 entry_eval 已并列认证。"
+  ]
+}
