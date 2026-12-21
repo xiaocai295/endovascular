@@ -1,0 +1,8 @@
+run,task_id,stop_reason,arrived,n_control_steps,executed_substeps,complete,consistency_rc,analyze_rc,strict_sustained
+c1a_b137_s188,A_branch_137,goal_reached,True,433,19052,True,0,0,"[{""entry_step"": 256, ""junction"": ""J2"", ""target_branch"": ""b153"", ""status"": ""INCOMPLETE"", ""why"": ""depth missing in sustained window""}, {""entry_step"": 386, ""junction"": ""J3"", ""target_branch"": ""b137"", ""status"": ""CERTIFIED"", ""why"": null}]"
+c1a_b22_B,branch_22,max_nav_steps,False,441,19404,True,0,0,"[{""entry_step"": 417, ""junction"": ""J3"", ""target_branch"": ""b24"", ""status"": ""INCOMPLETE"", ""why"": ""depth missing in sustained window""}]"
+c1b_b116_A,D_branch_116,max_nav_steps,False,355,15620,True,0,0,"[{""entry_step"": 303, ""junction"": ""J2"", ""target_branch"": ""b48"", ""status"": ""INCOMPLETE"", ""why"": ""depth missing in sustained window""}]"
+c1b_b116_B,D_branch_116,max_nav_steps,False,369,16236,True,0,0,"[{""entry_step"": 297, ""junction"": ""J2"", ""target_branch"": ""b48"", ""status"": ""INCOMPLETE"", ""why"": ""depth missing in sustained window""}]"
+c1b_b131_J,REG_branch_131,max_nav_steps,False,360,15840,True,0,0,[]
+c1b_b22_A,branch_22,max_nav_steps,False,425,18700,True,1,0,"[{""entry_step"": 410, ""junction"": ""J3"", ""target_branch"": ""b24"", ""status"": ""INCOMPLETE"", ""why"": ""missing 5/21 records: [426, 427, 428, 429, 430]""}]"
+c1b_b49_B,branch_49,max_nav_steps,False,300,13200,True,0,0,[]

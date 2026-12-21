@@ -1,0 +1,49 @@
+{
+  "schema": "v5_run_expectations",
+  "created_at": "2026-12-17",
+  "frozen_version": "C1 candidate (d646a96 + candidate.patch + Phase-B fixes)",
+  "isolation_root": "/data1/wangtao/lerobot_training/endovascular_c1_d646a96",
+  "algorithm_config_hash": "5931ab6a950e22431297a886171fa8325e8652398c51397bcec9e8a21e253529",
+  "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+  "gate": "第一批：方向决策（b22-B）与历史恢复能力保护（b137）",
+  "runs": [
+    {
+      "tag": "c1a_b22_B",
+      "task": "task_branch_22.json",
+      "prefix": "prefixes/b22_B_s280.json",
+      "max_nav_steps": 441, "max_wall_min": 720,
+      "primary_variable": "C1 多尺度分支竞争方向评价：首次认证退出后若 M_t < -0.05 连续 3 帧则主动预对齐（1.32 rad）",
+      "reference_runs": [
+        "V5 rev1 b5_c1_b22_B（353 才预对齐，441 步预算截断 INCOMPLETE）",
+        "V4 rev5 b4_c1_b22_B（280 接管捕获 b41，无滚转）"
+      ],
+      "expected_first_action_divergence": "第 310 步由重接近变为预对齐滚转（离线回放 310，V5 基线为 353）",
+      "success_criteria": [
+        "前缀 280 步逐位一致；接管深度 0.55545→0.78719",
+        "退出认证后方向竞争指标持续为负并触发主动预对齐",
+        "真实基端旋转与请求 1.32 rad 一致",
+        "滚转后重新接近目标距离优势改善",
+        "重进 b24：连续 3 帧严格进入（深度 2.0）+ 后续 20 动作持续验证",
+        "相对 V4/V5/V3.1 获得实际进展"
+      ],
+      "stop_conditions": ["安全锁存立即停", "前缀失配", "v4_repeat_loop（不算成功）", "预算/墙钟"]
+    },
+    {
+      "tag": "c1a_b137_s188",
+      "task": "task_branch_137.json",
+      "prefix": "prefixes/b137_s188.json",
+      "max_nav_steps": 450, "max_wall_min": 720,
+      "primary_variable": "C1 历史有效进展保护：b137 J2 五次有效卸载循环不被次数条件误升级/误停止",
+      "reference_runs": ["V5 rev1 同前缀（219 错误停止前的历史语义）", "V4 rev5 b1g_c1_b137_s188（256 步 TARGET_RECOVERED）"],
+      "expected_first_action_divergence": "无（至 256 步保持，J2 恢复事件与历史一致）",
+      "success_criteria": [
+        "前缀 188 步逐位一致",
+        "第三次卸载不因简单次数条件停止",
+        "有实际进展证据的短卸载循环得到保留（progress_decision 记录）",
+        "J2/J3 恢复结果与历史可对比",
+        "保持历史完整到达能力"
+      ],
+      "stop_conditions": ["安全锁存立即停", "前缀失配", "误升级深卸载（回归证据）", "预算/墙钟"]
+    }
+  ]
+}

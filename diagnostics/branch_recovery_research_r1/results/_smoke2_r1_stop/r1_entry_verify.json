@@ -1,0 +1,7 @@
+{
+ "event": "r1_first_action_verified",
+ "step": 1,
+ "controller_class": "R1Controller",
+ "intervention": "R1",
+ "prefix_cleared": true
+}

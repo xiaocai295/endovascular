@@ -63,3 +63,9 @@ data/brain/raw/*.stl
 !diagnostics/unified_long_range_navigation_v1/logs/**
 !diagnostics/unified_long_range_navigation_v1/results/
 !diagnostics/unified_long_range_navigation_v1/results/**
+!diagnostics/branch_recovery_research_r1/logs/
+!diagnostics/branch_recovery_research_r1/logs/**
+!diagnostics/branch_recovery_research_r1/results/
+!diagnostics/branch_recovery_research_r1/results/**
+!diagnostics/branch_recovery_research_r1/history_c1/results/
+!diagnostics/branch_recovery_research_r1/history_c1/results/**

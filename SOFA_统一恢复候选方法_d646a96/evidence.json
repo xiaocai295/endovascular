@@ -1,0 +1,557 @@
+{
+  "137_s188": {
+    "source": "b1g_c1_b137_s188",
+    "matches_reference_output": true,
+    "interpretation": "local_restoration_replayed",
+    "first_divergence": null,
+    "last": {
+      "cs": 256,
+      "mode": "v4_restore",
+      "v5_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff": 0.0
+    },
+    "events": [
+      {
+        "event": "progress_decision",
+        "junction": "J2",
+        "cycles": 1,
+        "peak": 0.9619816714784178,
+        "advanced": false,
+        "retained": false,
+        "stale": 1,
+        "stop_at": 3,
+        "control_step": 191,
+        "observation_id": 191,
+        "v4_state": "PROBE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "progress_decision",
+        "junction": "J2",
+        "cycles": 2,
+        "peak": 1.335581745076393,
+        "advanced": true,
+        "retained": true,
+        "stale": 0,
+        "stop_at": 5,
+        "control_step": 205,
+        "observation_id": 205,
+        "v4_state": "PROBE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "progress_decision",
+        "junction": "J2",
+        "cycles": 3,
+        "peak": 1.4580598163300382,
+        "advanced": false,
+        "retained": true,
+        "stale": 1,
+        "stop_at": 5,
+        "control_step": 219,
+        "observation_id": 219,
+        "v4_state": "PROBE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "progress_decision",
+        "junction": "J2",
+        "cycles": 4,
+        "peak": 1.4580598163300382,
+        "advanced": false,
+        "retained": true,
+        "stale": 2,
+        "stop_at": 5,
+        "control_step": 233,
+        "observation_id": 233,
+        "v4_state": "PROBE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "progress_decision",
+        "junction": "J2",
+        "cycles": 5,
+        "peak": 1.4580598163300382,
+        "advanced": false,
+        "retained": true,
+        "stale": 3,
+        "stop_at": 5,
+        "control_step": 247,
+        "observation_id": 247,
+        "v4_state": "PROBE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "v4_target_recovered",
+        "junction": "J2",
+        "s_w": 80.82232095057697,
+        "depth": 2.556749116985243,
+        "d_target": 0.7671287855890911,
+        "nearest": "b153",
+        "trials": 5,
+        "ledger": {
+          "cum": {
+            "steps": 67,
+            "wire_retract_mm": 11.55,
+            "cath_retract_mm": 8.58,
+            "wire_roll_rad": 0.0,
+            "cath_roll_rad": 0.0,
+            "support_steps": 0,
+            "probe_steps": 10,
+            "release_steps": 35,
+            "capture_wire_retract_mm": 0.0,
+            "capture_cath_retract_mm": 0.0
+          },
+          "junction": {
+            "J2": {
+              "steps": 67,
+              "wire_retract_mm": 11.55,
+              "cath_retract_mm": 8.58,
+              "wire_roll_rad": 0.0,
+              "cath_roll_rad": 0.0,
+              "support_steps": 0,
+              "capture_wire_retract_mm": 0.0,
+              "capture_cath_retract_mm": 0.0
+            }
+          }
+        },
+        "capture_history": null,
+        "control_step": 256,
+        "observation_id": 256,
+        "v4_state": "TARGET_RECOVERED",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      }
+    ]
+  },
+  "22_B_s280": {
+    "source": "b5_c1_b22_B",
+    "matches_reference_output": true,
+    "interpretation": "new_action_only",
+    "first_divergence": 310,
+    "last": {
+      "cs": 310,
+      "mode": "v4[J3:PREALIGN]:prealign",
+      "v5_action": [
+        0.0,
+        2.5,
+        0.0,
+        2.5
+      ],
+      "archived_action": [
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff": 2.5,
+      "first_divergence": true
+    },
+    "events": [
+      {
+        "event": "exit_direction_decision",
+        "junction": "J3",
+        "repeated": false,
+        "adverse": true,
+        "history": [
+          [
+            308,
+            -0.47183640274167177
+          ],
+          [
+            309,
+            -0.3925403664411389
+          ],
+          [
+            310,
+            -0.33817374182068954
+          ]
+        ],
+        "request_prealign": true,
+        "control_step": 310,
+        "observation_id": 310,
+        "v4_state": "RELEASE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      }
+    ]
+  },
+  "116_B_s208": {
+    "source": "b5_c1_b116_B",
+    "matches_reference_output": true,
+    "interpretation": "local_restoration_replayed",
+    "first_divergence": null,
+    "last": {
+      "cs": 297,
+      "mode": "v4_restore",
+      "v5_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff": 0.0
+    },
+    "events": [
+      {
+        "event": "exit_direction_decision",
+        "junction": "J2",
+        "repeated": false,
+        "adverse": false,
+        "history": [
+          [
+            236,
+            0.4749725464796303
+          ],
+          [
+            237,
+            0.27560824641973164
+          ],
+          [
+            238,
+            0.1643355164823136
+          ]
+        ],
+        "request_prealign": false,
+        "control_step": 238,
+        "observation_id": 238,
+        "v4_state": "RELEASE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "v4_target_recovered",
+        "junction": "J2",
+        "s_w": 80.92318167895628,
+        "depth": 2.332739989992432,
+        "d_target": 0.8081335019225373,
+        "nearest": "b48",
+        "trials": 1,
+        "ledger": {
+          "cum": {
+            "steps": 88,
+            "wire_retract_mm": 0.0,
+            "cath_retract_mm": 0.0,
+            "wire_roll_rad": 0.0,
+            "cath_roll_rad": 0.0,
+            "support_steps": 0,
+            "probe_steps": 0,
+            "release_steps": 29,
+            "capture_wire_retract_mm": 11.022000000000006,
+            "capture_cath_retract_mm": 11.022000000000006
+          },
+          "junction": {
+            "J2": {
+              "steps": 88,
+              "wire_retract_mm": 0.0,
+              "cath_retract_mm": 0.0,
+              "wire_roll_rad": 0.0,
+              "cath_roll_rad": 0.0,
+              "support_steps": 0,
+              "capture_wire_retract_mm": 11.022000000000006,
+              "capture_cath_retract_mm": 11.022000000000006
+            }
+          }
+        },
+        "capture_history": {
+          "competitor": "b153",
+          "source": "takeover_capture",
+          "obs_id": 209,
+          "evidence": {
+            "depth_mm": 0.9517783918381533,
+            "d_mm": 0.7714090922076766,
+            "d_target_mm": 1.3137600995292322,
+            "lead_mm": 0.5423510073215556
+          },
+          "junction": "J2"
+        },
+        "control_step": 297,
+        "observation_id": 297,
+        "v4_state": "TARGET_RECOVERED",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      }
+    ]
+  },
+  "49_B_s140": {
+    "source": "b4_c1_b49_B",
+    "matches_reference_output": true,
+    "interpretation": "new_action_only",
+    "first_divergence": 220,
+    "last": {
+      "cs": 220,
+      "mode": "v4[J1:PREALIGN]:prealign",
+      "v5_action": [
+        0.0,
+        2.5,
+        0.0,
+        2.5
+      ],
+      "archived_action": [
+        0.7,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff": 2.5,
+      "first_divergence": true
+    },
+    "events": [
+      {
+        "event": "exit_direction_decision",
+        "junction": "J1",
+        "repeated": false,
+        "adverse": false,
+        "history": [
+          [
+            169,
+            0.05694063554720552
+          ],
+          [
+            170,
+            0.11800841850643284
+          ],
+          [
+            171,
+            0.21355493376672297
+          ]
+        ],
+        "request_prealign": false,
+        "control_step": 171,
+        "observation_id": 171,
+        "v4_state": "RELEASE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "exit_direction_decision",
+        "junction": "J1",
+        "repeated": true,
+        "adverse": false,
+        "history": [
+          [
+            218,
+            0.017279100269207537
+          ],
+          [
+            219,
+            0.12341356752839117
+          ],
+          [
+            220,
+            0.22551226017541226
+          ]
+        ],
+        "request_prealign": true,
+        "control_step": 220,
+        "observation_id": 220,
+        "v4_state": "RELEASE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      }
+    ]
+  },
+  "131_J_s200": {
+    "source": "b4_c1_b131_J",
+    "matches_reference_output": true,
+    "interpretation": "new_action_only",
+    "first_divergence": 221,
+    "last": {
+      "cs": 221,
+      "mode": "v4[J3:JAMMED]:jam_hold",
+      "v5_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_action": [
+        0.7,
+        0.0,
+        2.445139,
+        0.0
+      ],
+      "diff": 2.445139,
+      "first_divergence": true
+    },
+    "events": [
+      {
+        "event": "low_transmission_probe",
+        "junction": "J3",
+        "actual_feed_mm": 1.8479999999988195,
+        "net_arc_mm": 0.05775622174310513,
+        "excursion_mm": 0.1230823545281148,
+        "radius_mm": 0.6940000057220459,
+        "control_step": 221,
+        "observation_id": 221,
+        "v4_state": "APPROACH",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      }
+    ]
+  },
+  "116_A_s195": {
+    "source": "b4_c1_b116_A",
+    "matches_reference_output": true,
+    "interpretation": "local_restoration_replayed",
+    "first_divergence": null,
+    "last": {
+      "cs": 303,
+      "mode": "v4_restore",
+      "v5_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diff": 0.0
+    },
+    "events": [
+      {
+        "event": "exit_direction_decision",
+        "junction": "J2",
+        "repeated": false,
+        "adverse": false,
+        "history": [
+          [
+            232,
+            0.6450845241356135
+          ],
+          [
+            233,
+            0.43254774024496556
+          ],
+          [
+            234,
+            0.23320472030798078
+          ]
+        ],
+        "request_prealign": false,
+        "control_step": 234,
+        "observation_id": 234,
+        "v4_state": "RELEASE",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      },
+      {
+        "event": "v4_target_recovered",
+        "junction": "J2",
+        "s_w": 80.8777586472214,
+        "depth": 2.2849397164008693,
+        "d_target": 0.7057926167012899,
+        "nearest": "b48",
+        "trials": 1,
+        "ledger": {
+          "cum": {
+            "steps": 100,
+            "wire_retract_mm": 0.0,
+            "cath_retract_mm": 0.0,
+            "wire_roll_rad": 0.0,
+            "cath_roll_rad": 0.0,
+            "support_steps": 0,
+            "probe_steps": 0,
+            "release_steps": 31,
+            "capture_wire_retract_mm": 11.814000000000007,
+            "capture_cath_retract_mm": 11.484000000000005
+          },
+          "junction": {
+            "J2": {
+              "steps": 100,
+              "wire_retract_mm": 0.0,
+              "cath_retract_mm": 0.0,
+              "wire_roll_rad": 0.0,
+              "cath_roll_rad": 0.0,
+              "support_steps": 0,
+              "capture_wire_retract_mm": 11.814000000000007,
+              "capture_cath_retract_mm": 11.484000000000005
+            }
+          }
+        },
+        "capture_history": {
+          "competitor": "b153",
+          "source": "takeover_capture",
+          "obs_id": 203,
+          "evidence": {
+            "depth_mm": 0.585075794764592,
+            "d_mm": 0.1620357907472541,
+            "d_target_mm": 0.6070990719005488,
+            "lead_mm": 0.4450632811532947
+          },
+          "junction": "J2"
+        },
+        "control_step": 303,
+        "observation_id": 303,
+        "v4_state": "TARGET_RECOVERED",
+        "intervention": "C1",
+        "phase_source": "actual",
+        "base_phase_rad": 0.0
+      }
+    ]
+  },
+  "22_A_s265": {
+    "source": "b4_c1_b22_A",
+    "matches_reference_output": true,
+    "interpretation": "unresolved_parent_divergence",
+    "first_divergence": 273,
+    "last": {
+      "cs": 273,
+      "mode": "prac[J3]:creep",
+      "v5_action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_action": [
+        0.0,
+        1.5,
+        0.0,
+        1.5
+      ],
+      "diff": 1.5,
+      "first_divergence": true
+    },
+    "events": []
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "r1_watchdog_fault_tests",
+ "checks": [
+  {
+   "id": "F01",
+   "name": "无首心跳超时 → 写 STOP",
+   "status": "PASS",
+   "detail": "('stop', 'no_first_heartbeat', {'elapsed_s': 1900.0})"
+  },
+  {
+   "id": "F01b",
+   "name": "无首心跳未超时不动作",
+   "status": "PASS",
+   "detail": "None"
+  },
+  {
+   "id": "F02",
+   "name": "心跳陈旧 → heartbeat_stall",
+   "status": "PASS",
+   "detail": "('stop', 'heartbeat_stall', {'age_s': 1900.0})"
+  },
+  {
+   "id": "F03",
+   "name": "正常慢步不误停",
+   "status": "PASS",
+   "detail": "None"
+  },
+  {
+   "id": "F04",
+   "name": "progress 每 5 步更新不误停",
+   "status": "PASS",
+   "detail": "None"
+  },
+  {
+   "id": "F05",
+   "name": "延迟退出（峰后回落）不误停，只预警",
+   "status": "PASS",
+   "detail": "('warn', 'delayed_exit_falling', {'run_without_progress': 40, 'next_check': '+20_steps_or_exit_certified'})"
+  },
+  {
+   "id": "F06",
+   "name": "恢复循环重复无进展 → STOP",
+   "status": "PASS",
+   "detail": "('stop', 'recovery_loop_no_progress', {'release_begins': {'J1': 4}, 'arc_now': 78.1})"
+  },
+  {
+   "id": "F07",
+   "name": "20 步无进展 → 预警并设强制检查点",
+   "status": "PASS",
+   "detail": "('warn', 'no_progress_checkpoint', {'run_without_progress': 30, 'next_check': '+20_steps_or_controller_stop'})"
+  },
+  {
+   "id": "F08",
+   "name": "干预项错版 → wrong_version 停止",
+   "status": "PASS",
+   "detail": "('stop', 'wrong_version', {})"
+  },
+  {
+   "id": "F09",
+   "name": "控制器已停，守护不重复介入",
+   "status": "PASS",
+   "detail": "None"
+  },
+  {
+   "id": "F10",
+   "name": "关键输出缺失 → final_check 失败",
+   "status": "PASS",
+   "detail": "rc=1"
+  },
+  {
+   "id": "F11",
+   "name": "PID 身份信息可读取（含启动时间/命令行/进程组）",
+   "status": "PASS",
+   "detail": "{'pid': 1, 'start_ticks': 499, 'cmdline': '/lib/systemd/systemd --system --deserialize 41 nofb ', 'pgid': 1}"
+  }
+ ]
+}

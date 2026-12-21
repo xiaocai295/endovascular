@@ -1,0 +1,610 @@
+{
+ "schema": "r1_stats_timing",
+ "convention": "action k uses observation after action k-1; 20 actions after confirm = records k-1..k+19",
+ "events": [
+  {
+   "run": "c1a_b137_s188",
+   "junction": "J2",
+   "decision_step": 256,
+   "target": "b153",
+   "expect_feed_mm": 8.976,
+   "expect_arc_mm": 7.94,
+   "note": "",
+   "status": "INCOMPLETE",
+   "why": "missing_depth_steps=[275]",
+   "window": {
+    "records": "255..275",
+    "n_records": 21,
+    "n_intervals": 20,
+    "feed_mm": 8.97600000000034,
+    "arc_mm": 7.939515386333468,
+    "depth_min_mm": 2.3520455825185866,
+    "depth_final_mm": null,
+    "depth_sources": [
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "missing"
+    ],
+    "nearest_target_ratio": 1.0,
+    "safety_all_ok": true,
+    "n_recapture_in_window": 0,
+    "dup_observation_keys": {
+     "189:J2": 1
+    }
+   },
+   "expect_match": null,
+   "native_window": {
+    "records": "256..276",
+    "complete": true,
+    "feed_mm": 9.50400000000036,
+    "arc_mm": 8.321348273864345,
+    "diff_reason": "window off-by-one: native uses k..k+20, correct is k-1..k+19"
+   },
+   "projection_check": {
+    "ok": true,
+    "n_samples": 21,
+    "max_abs_diff_mm": 0.72237,
+    "junction_point_mm": [
+     81.67835998535156,
+     99.33516693115234,
+     39.45911407470703
+    ],
+    "target_branch_len_mm": 19.592595191476278,
+    "samples": [
+     {
+      "step": 255,
+      "reproj_depth_mm": 2.55675,
+      "monitor_depth_mm": 2.3520455825185866,
+      "abs_diff_mm": 0.2047
+     },
+     {
+      "step": 256,
+      "reproj_depth_mm": 2.58644,
+      "monitor_depth_mm": 2.556749116985243,
+      "abs_diff_mm": 0.02969
+     },
+     {
+      "step": 257,
+      "reproj_depth_mm": 2.79946,
+      "monitor_depth_mm": 2.586443842701274,
+      "abs_diff_mm": 0.21301
+     },
+     {
+      "step": 258,
+      "reproj_depth_mm": 3.29865,
+      "monitor_depth_mm": 2.799457302019852,
+      "abs_diff_mm": 0.49919
+     },
+     {
+      "...": "truncated"
+     }
+    ]
+   }
+  },
+  {
+   "run": "c1a_b137_s188",
+   "junction": "J3",
+   "decision_step": 386,
+   "target": "b137",
+   "expect_feed_mm": 7.392,
+   "expect_arc_mm": 3.763,
+   "note": "",
+   "status": "OK",
+   "window": {
+    "records": "385..405",
+    "n_records": 21,
+    "n_intervals": 20,
+    "feed_mm": 7.39200000000028,
+    "arc_mm": 3.7626770330913217,
+    "depth_min_mm": 2.2490922403315396,
+    "depth_final_mm": 5.903941929094151,
+    "depth_sources": [
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states"
+    ],
+    "nearest_target_ratio": 1.0,
+    "safety_all_ok": true,
+    "n_recapture_in_window": 0,
+    "dup_observation_keys": {
+     "189:J2": 1
+    }
+   },
+   "expect_match": true,
+   "native_window": {
+    "records": "386..406",
+    "complete": true,
+    "feed_mm": 7.9200000000003,
+    "arc_mm": 4.1895067886626975,
+    "diff_reason": "window off-by-one: native uses k..k+20, correct is k-1..k+19"
+   },
+   "projection_check": {
+    "ok": true,
+    "n_samples": 21,
+    "max_abs_diff_mm": 0.39585,
+    "junction_point_mm": [
+     71.02645874023438,
+     85.19327545166016,
+     40.613407135009766
+    ],
+    "target_branch_len_mm": 21.230595545645343,
+    "samples": [
+     {
+      "step": 385,
+      "reproj_depth_mm": 2.45983,
+      "monitor_depth_mm": 2.2490922403315396,
+      "abs_diff_mm": 0.21073
+     },
+     {
+      "step": 386,
+      "reproj_depth_mm": 2.59191,
+      "monitor_depth_mm": 2.4598268648579618,
+      "abs_diff_mm": 0.13208
+     },
+     {
+      "step": 387,
+      "reproj_depth_mm": 2.64249,
+      "monitor_depth_mm": 2.5919110127613134,
+      "abs_diff_mm": 0.05058
+     },
+     {
+      "step": 388,
+      "reproj_depth_mm": 2.71925,
+      "monitor_depth_mm": 2.642486907301958,
+      "abs_diff_mm": 0.07676
+     },
+     {
+      "...": "truncated"
+     }
+    ]
+   }
+  },
+  {
+   "run": "c1a_b22_B",
+   "junction": "J3",
+   "decision_step": 417,
+   "target": "b24",
+   "expect_feed_mm": 0.37,
+   "expect_arc_mm": 2.285,
+   "note": "",
+   "status": "INCOMPLETE",
+   "why": "missing_depth_steps=[421, 422, 423, 424, 425, 426]",
+   "window": {
+    "records": "416..436",
+    "n_records": 21,
+    "n_intervals": 20,
+    "feed_mm": 0.3695999999997639,
+    "arc_mm": 2.285459842361547,
+    "depth_min_mm": 2.25035661572415,
+    "depth_final_mm": null,
+    "depth_sources": [
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing"
+    ],
+    "nearest_target_ratio": 1.0,
+    "safety_all_ok": true,
+    "n_recapture_in_window": 0,
+    "dup_observation_keys": {
+     "281:J3": 1
+    }
+   },
+   "expect_match": null,
+   "native_window": {
+    "records": "417..437",
+    "complete": true,
+    "feed_mm": 0.46199999999970487,
+    "arc_mm": 2.258137869428026,
+    "diff_reason": "window off-by-one: native uses k..k+20, correct is k-1..k+19"
+   },
+   "projection_check": {
+    "ok": true,
+    "n_samples": 21,
+    "max_abs_diff_mm": 0.23064,
+    "junction_point_mm": [
+     65.89086151123047,
+     112.95327758789062,
+     37.14340591430664
+    ],
+    "target_branch_len_mm": 5.590532685780727,
+    "samples": [
+     {
+      "step": 416,
+      "reproj_depth_mm": 2.47198,
+      "monitor_depth_mm": 2.25035661572415,
+      "abs_diff_mm": 0.22162
+     },
+     {
+      "step": 417,
+      "reproj_depth_mm": 2.53017,
+      "monitor_depth_mm": 2.4719762126664486,
+      "abs_diff_mm": 0.05819
+     },
+     {
+      "step": 418,
+      "reproj_depth_mm": 2.53995,
+      "monitor_depth_mm": 2.5301653354735962,
+      "abs_diff_mm": 0.00978
+     },
+     {
+      "step": 419,
+      "reproj_depth_mm": 2.62112,
+      "monitor_depth_mm": 2.5399501958700457,
+      "abs_diff_mm": 0.08117
+     },
+     {
+      "...": "truncated"
+     }
+    ]
+   }
+  },
+  {
+   "run": "c1b_b116_A",
+   "junction": "J2",
+   "decision_step": 303,
+   "target": "b48",
+   "expect_feed_mm": 2.904,
+   "expect_arc_mm": 1.601,
+   "note": "",
+   "status": "INCOMPLETE",
+   "why": "missing_depth_steps=[322]",
+   "window": {
+    "records": "302..322",
+    "n_records": 21,
+    "n_intervals": 20,
+    "feed_mm": 2.90400000000011,
+    "arc_mm": 1.6012571294418763,
+    "depth_min_mm": 2.2085667890517473,
+    "depth_final_mm": null,
+    "depth_sources": [
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "missing"
+    ],
+    "nearest_target_ratio": 1.0,
+    "safety_all_ok": true,
+    "n_recapture_in_window": 0,
+    "dup_observation_keys": {
+     "196:J2": 1
+    }
+   },
+   "expect_match": null,
+   "native_window": {
+    "records": "303..323",
+    "complete": true,
+    "feed_mm": 3.16800000000012,
+    "arc_mm": 1.628241620330627,
+    "diff_reason": "window off-by-one: native uses k..k+20, correct is k-1..k+19"
+   },
+   "projection_check": {
+    "ok": true,
+    "n_samples": 21,
+    "max_abs_diff_mm": 0.18642,
+    "junction_point_mm": [
+     81.67835998535156,
+     99.33516693115234,
+     39.45911407470703
+    ],
+    "target_branch_len_mm": 7.631747489860985,
+    "samples": [
+     {
+      "step": 302,
+      "reproj_depth_mm": 2.28494,
+      "monitor_depth_mm": 2.2085667890517473,
+      "abs_diff_mm": 0.07637
+     },
+     {
+      "step": 303,
+      "reproj_depth_mm": 2.28639,
+      "monitor_depth_mm": 2.2849397164008693,
+      "abs_diff_mm": 0.00145
+     },
+     {
+      "step": 304,
+      "reproj_depth_mm": 2.41017,
+      "monitor_depth_mm": 2.286393683690366,
+      "abs_diff_mm": 0.12377
+     },
+     {
+      "step": 305,
+      "reproj_depth_mm": 2.47621,
+      "monitor_depth_mm": 2.4101669456867287,
+      "abs_diff_mm": 0.06604
+     },
+     {
+      "...": "truncated"
+     }
+    ]
+   }
+  },
+  {
+   "run": "c1b_b116_B",
+   "junction": "J2",
+   "decision_step": 297,
+   "target": "b48",
+   "expect_feed_mm": 2.904,
+   "expect_arc_mm": 1.512,
+   "note": "",
+   "status": "INCOMPLETE",
+   "why": "missing_depth_steps=[315, 316]",
+   "window": {
+    "records": "296..316",
+    "n_records": 21,
+    "n_intervals": 20,
+    "feed_mm": 2.90400000000011,
+    "arc_mm": 1.5124756439376625,
+    "depth_min_mm": 2.2497387063802075,
+    "depth_final_mm": null,
+    "depth_sources": [
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "missing",
+     "missing"
+    ],
+    "nearest_target_ratio": 1.0,
+    "safety_all_ok": true,
+    "n_recapture_in_window": 0,
+    "dup_observation_keys": {
+     "209:J2": 1
+    }
+   },
+   "expect_match": null,
+   "native_window": {
+    "records": "297..317",
+    "complete": true,
+    "feed_mm": 3.16800000000012,
+    "arc_mm": 1.4624888722459701,
+    "diff_reason": "window off-by-one: native uses k..k+20, correct is k-1..k+19"
+   },
+   "projection_check": {
+    "ok": true,
+    "n_samples": 21,
+    "max_abs_diff_mm": 0.18065,
+    "junction_point_mm": [
+     81.67835998535156,
+     99.33516693115234,
+     39.45911407470703
+    ],
+    "target_branch_len_mm": 7.631747489860985,
+    "samples": [
+     {
+      "step": 296,
+      "reproj_depth_mm": 2.33274,
+      "monitor_depth_mm": 2.2497387063802075,
+      "abs_diff_mm": 0.083
+     },
+     {
+      "step": 297,
+      "reproj_depth_mm": 2.51339,
+      "monitor_depth_mm": 2.332739989992432,
+      "abs_diff_mm": 0.18065
+     },
+     {
+      "step": 298,
+      "reproj_depth_mm": 2.5458,
+      "monitor_depth_mm": 2.513393083119312,
+      "abs_diff_mm": 0.03241
+     },
+     {
+      "step": 299,
+      "reproj_depth_mm": 2.58311,
+      "monitor_depth_mm": 2.545799625686401,
+      "abs_diff_mm": 0.03731
+     },
+     {
+      "...": "truncated"
+     }
+    ]
+   }
+  },
+  {
+   "run": "c1b_b22_A",
+   "junction": "J3",
+   "decision_step": 410,
+   "target": "b24",
+   "expect_feed_mm": 0.264,
+   "expect_arc_mm": 0.872,
+   "note": "仅16步（历史预算截断）",
+   "status": "INCOMPLETE",
+   "why": "window truncated: missing=[426, 427, 428, 429] no_action=[]; n_actions_available=16 missing_depth_steps=[415, 416, 417, 418, 419, 420]",
+   "window": {
+    "records": "409..425",
+    "n_records": 17,
+    "n_intervals": 16,
+    "feed_mm": 0.26400000000001,
+    "arc_mm": 0.8716356385026813,
+    "depth_min_mm": 2.142800113399198,
+    "depth_final_mm": null,
+    "depth_sources": [
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "entry_states",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing",
+     "missing"
+    ],
+    "nearest_target_ratio": 1.0,
+    "safety_all_ok": true,
+    "n_recapture_in_window": 0,
+    "dup_observation_keys": {
+     "266:J3": 1
+    }
+   },
+   "expect_match": null,
+   "native_window": {
+    "records": "410..430",
+    "complete": false,
+    "feed_mm": null,
+    "arc_mm": null,
+    "diff_reason": "window off-by-one: native uses k..k+20, correct is k-1..k+19"
+   },
+   "projection_check": {
+    "ok": true,
+    "n_samples": 17,
+    "max_abs_diff_mm": 0.18137,
+    "junction_point_mm": [
+     65.89086151123047,
+     112.95327758789062,
+     37.14340591430664
+    ],
+    "target_branch_len_mm": 5.590532685780727,
+    "samples": [
+     {
+      "step": 409,
+      "reproj_depth_mm": 2.32417,
+      "monitor_depth_mm": 2.142800113399198,
+      "abs_diff_mm": 0.18137
+     },
+     {
+      "step": 410,
+      "reproj_depth_mm": 2.3901,
+      "monitor_depth_mm": 2.324170320837325,
+      "abs_diff_mm": 0.06593
+     },
+     {
+      "step": 411,
+      "reproj_depth_mm": 2.53495,
+      "monitor_depth_mm": 2.390100262594902,
+      "abs_diff_mm": 0.14485
+     },
+     {
+      "step": 412,
+      "reproj_depth_mm": 2.56573,
+      "monitor_depth_mm": 2.534954633661092,
+      "abs_diff_mm": 0.03077
+     },
+     {
+      "...": "truncated"
+     }
+    ]
+   }
+  }
+ ],
+ "b22_A_handover_decompose": {
+  "handover_step": 266,
+  "prefix_path": "/data1/wangtao/lerobot_training/endovascular_c1_d646a96/diagnostics/branch_recovery_research_v5/prefixes/b22_A_s265.json",
+  "prefix_sha256": "fe31650c94be8f8546ce1dcd511db68b23ccb181daa230c0f32bb71e52bb7c85",
+  "ok": true,
+  "total_post_tip_mismatch_mm": 0.17579,
+  "pre_handover_tip_mismatch_mm": 0.0,
+  "first_action_norm_diff": null,
+  "first_action_run": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "first_action_prefix": null,
+  "first_action_historical": [
+   0.7,
+   1.5,
+   0.0,
+   1.5
+  ],
+  "run_tip_displacement_mm": 0.15859,
+  "hist_tip_displacement_mm": 0.161,
+  "same_action_physics_diff_mm": 0.17579,
+  "source_run_used": "/data1/wangtao/lerobot_training/endovascular/diagnostics/unified_long_range_navigation_v1/results/final_b22_v9",
+  "verdict": "pre-handover state identical; mismatch arises from the first post-handover action (controller decision differs from history), not from prefix physics drift"
+ }
+}

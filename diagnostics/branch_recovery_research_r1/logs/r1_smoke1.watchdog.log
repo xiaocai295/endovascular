@@ -1,0 +1,4 @@
+{"event": "tick", "pid": 1355342, "tag": "r1_smoke1", "heartbeat_age_s": 8.0, "step": 1, "arc": 0.2902994040966371, "decision": null, "intervention_ok": true}
+{"event": "tick", "pid": 1355342, "tag": "r1_smoke1", "heartbeat_age_s": 25.1, "step": 1, "arc": 0.2902994040966371, "decision": null, "intervention_ok": true}
+{"event": "tick", "pid": 1355342, "tag": "r1_smoke1", "heartbeat_age_s": 41.9, "step": 1, "arc": 0.2902994040966371, "decision": null, "intervention_ok": true}
+{"event": "proc_exit", "pid": 1355342, "tag": "r1_smoke1", "elapsed_s": 240.1}

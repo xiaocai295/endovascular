@@ -1,0 +1,372 @@
+--- a/diagnostics/branch_recovery_research_v5/controller/v5_controller.py
++++ b/diagnostics/branch_recovery_research_v5/controller/v5_controller.py
+@@ -1,4 +1,5 @@
+-"""V5 统一分岔恢复控制器（诊断研究版，最小差异修复）。
++"""Experimental simulation candidate for C1. Updated logic below supersedes the V5 baseline notes.
++V5 统一分岔恢复控制器（诊断研究版，最小差异修复）。
+ 
+ 与 V4 rev5 的差异（唯一策略变量 = 退出后方向决策）：
+ - F1 重复再入证据触发一次有限预对齐：同分岔"捕获→认证退出→再次捕获同一竞争支"
+@@ -128,6 +129,10 @@
+     "max_cum_steps": 260,
+     "dir_unknown_hold_max": 3,
+     # -- V5 新增（F1/F2；其余与 V4 rev5 一致） -----------------------------
++    # Experimental C1 simulation policy. All other interventions retain V5.
++    "exit_cos_margin": 0.05, "exit_scales": [1., 1.5, 2.],
++    "plateau_moves": 20, "plateau_feed_r": 2., "plateau_motion_r": 0.5,
++    "plateau_efficiency": 0.10, "retained_extra_cycles": 2,
+     "prealign_rad": 1.32,            # 退出后预对齐量级（v3.1 b22-B 实测 1.32 rad/轮）
+     "prealign_omega": 2.50,          # 预对齐滚转角速度 rad/s（与 roll_omega 一致）
+     "prealign_max_rounds": 2,        # 同分岔预对齐最多轮数；超出且仍重复再入 → 停止
+@@ -1047,9 +1052,12 @@
+         if self.j2 is not None:
+             self.j2["capture_pending"] = True
+             self.j2["capture"] = self.rec_state["capture"]
++            if self._v4_intervention == "C1":
++                self.j2["exit_margins"] = []
++                self.j2["mouth_seq"] = None
+             self.j2["exit_frames"] = 0
+             self.j2["exit_obs"] = -1
+-            # V5 F1：记录捕获序列（competitor + capture/exit 步），
++            # Track the current capture independently of the previous exit.
+             # 用于"退出后再次捕获同一竞争支"的重复再入证据。
+             clog = self.j2.setdefault("capture_log", [])
+             clog.append({"competitor": str(cname),
+@@ -1169,6 +1177,10 @@
+             self._set_phase("TARGET_TRANSITION")
+             j["left"] = int(self.cfg_v4["enter_budget_steps"])
+             return self._phase_transition(st, obs, gate)
++        if self._v4_intervention == "C1" and self._low_transmission(obs):
++            self._set_phase("JAMMED")
++            j["left"] = 1
++            return self._act(st, obs, 0., 0., 0., "jam_hold")
+         if self._jam_now(j["name"]):
+             self._set_phase("JAMMED")
+             j["left"] = 1
+@@ -1268,6 +1280,7 @@
+             obs.xtip_w if obs.xtip_w is not None else 0.0)
+         # 有真实捕获历史：严格退出认证后才允许结束
+         if self.rec_state.get("capture_pending"):
++            self._observe_exit_margin(st, obs)
+             certified = self._exit_certified(obs)
+             if certified and dmoved >= float(
+                     self.cfg_v4["release_retreat_mm"]):
+@@ -1382,8 +1395,8 @@
+             return self._stop_junction(
+                 obs, f"v4_exit_unverified:{j['name']}")
+         j["trial"] = int(j["trial"]) + 1
+-        # V5 F1：重复再入证据 → 退出后预对齐（唯一策略变量）。
+-        # 证据 = 本分岔"捕获→认证退出→再次捕获同一竞争支"至少发生一次。
++        # C1 additionally allows adverse geometry at a certified first exit.
++
+         if self._prealign_due(obs):
+             if int(j.get("prealign_count", 0)) >= int(
+                     self.cfg_v4["prealign_max_rounds"]):
+@@ -1409,24 +1422,114 @@
+         return self._phase_reapproach(st, obs, self.perm.forward(obs))
+ 
+     # -- V5 F1：退出后预对齐 ------------------------------------------------
++    def _exit_margin(self, st, obs, comp):
++        """Cosine advantage of target over last captured sibling. No future pose."""
++        m = self.mons.get(obs.junction)
++        if not (m and obs.complete and obs.safety_ok and comp in m.competitors):
++            return None
++        try:
++            t, c = m.grp[m.target], m.grp[comp]
++            radius = float(t.R[0])
++            p = np.asarray(st["tip_w"], float).reshape(3)
++            u = np.asarray(st["tan_w"], float).reshape(3)
++            if (not np.all(np.isfinite([*p, *u, radius])) or radius <= 0
++                    or np.linalg.norm(u) < 1e-8):
++                return None
++            u = u / np.linalg.norm(u)
++            vals = []
++            for scale in self.cfg_v4["exit_scales"]:
++                length = radius * float(scale)
++                if length > min(t.length, c.length):
++                    return None
++                score = []
++                for g in (t, c):
++                    q = np.array([np.interp(length, g.s, v) for v in g.P.T])
++                    v = q - p
++                    if not np.all(np.isfinite(v)) or np.linalg.norm(v) < 1.e-8:
++                        return None
++                    score.append(float(u @ (v / np.linalg.norm(v))))
++                vals.append(score[0] - score[1])
++            return float(np.median(vals))
++        except (TypeError, KeyError, ValueError, IndexError, AttributeError):
++            return None
++
++    def _observe_exit_margin(self, st, obs):
++        j = self.j2
++        hist = j.get("capture_log") or []
++        if self._v4_intervention != "C1" or not hist:
++            return
++        item = hist[-1]
++        if item.get("exit_step") is not None:
++            return
++        buf = j.setdefault("exit_margins", [])
++        k = int(obs.obs_id)
++        if buf and buf[-1][0] == k:
++            return
++        if buf and buf[-1][0] != k - 1:
++            buf.clear()
++        buf.append((k, self._exit_margin(st, obs, item.get("competitor"))))
++        del buf[:-3]
++
+     def _prealign_due(self, obs: Obs) -> bool:
+-        """重复再入证据：同竞争支已"捕获→认证退出→再次捕获"至少一次。
+-
+-        保护 b116-A/B（单次捕获后自然进入目标支）与 b137/b75（无捕获）：
+-        无重复再入证据时绝不触发预对齐。
+-        """
+-        j = self.j2
+-        clog = j.get("capture_log") or []
+-        if len(clog) < 2:
++        j = self.j2
++        hist = j.get("capture_log") or []
++        if not hist or not hist[-1].get("competitor"):
+             return False
+-        last = clog[-1]
+-        comp = last.get("competitor")
+-        if comp is None:
++        last = hist[-1]
++        repeated = any(e.get("competitor") == last["competitor"]
++                       and e.get("exit_step") is not None for e in hist[:-1])
++        if self._v4_intervention != "C1":
++            return repeated
++        # Never reuse a previous exit when releasing a shallow stall.
++        if last.get("exit_step") != obs.obs_id:
++            exhausted = (int(j.get("prealign_count", 0)) >= int(
++                self.cfg_v4["prealign_max_rounds"]))
++            return repeated and last.get("exit_step") is None and bool(
++                exhausted or self.rec_state.get("exit_certified"))
++        buf = j.get("exit_margins", [])
++        adverse = (len(buf) == 3 and buf[-1][0] == obs.obs_id and
++                   all(v is not None and v < -float(self.cfg_v4["exit_cos_margin"])
++                       for _, v in buf))
++        self._ev4({"event": "exit_direction_decision", "junction": j["name"],
++                   "repeated": repeated, "adverse": adverse, "history": list(buf),
++                   "request_prealign": bool(repeated or adverse)})
++        return bool(repeated or adverse)
++
++    def _low_transmission(self, obs):
++        """Only the APPROACH mode close to a target mouth may open a probe."""
++        j, c = self.j2, self.cfg_v4
++        buf = j.setdefault("approach_motion", [])
++        if not (obs.complete and obs.safety_ok and obs.tip is not None
++                and obs.xtip_w is not None and obs.s_w is not None
++                and np.isfinite(obs.tip).all()
++                and obs.target_radius and obs.target_radius > 0
++                and obs.target_depth is not None and obs.target_depth > 0
++                and obs.nearest == obs.target and obs.near_mouth() == TRUE
++                and obs.capture()[0] == FALSE):
++            buf.clear()
+             return False
+-        for e in clog[:-1]:
+-            if (e.get("competitor") == comp
+-                    and e.get("exit_step") is not None):
+-                return True
++        k = int(obs.obs_id)
++        if buf and buf[-1][0] == k:
++            return False
++        if buf and (k != buf[-1][0] + 1 or obs.xtip_w < buf[-1][1] - 1e-6):
++            buf.clear()
++        n = int(c["plateau_moves"])
++        buf.append((k, obs.xtip_w, obs.s_w, obs.target_depth, obs.tip.copy()))
++        del buf[:-(n + 1)]
++        if len(buf) != n + 1:
++            return False
++        _, x, s0, d0, p = buf[0]
++        feed = obs.xtip_w - x
++        excursion = max(float(np.linalg.norm(z[4] - p)) for z in buf)
++        if (feed >= c["plateau_feed_r"] * obs.target_radius and
++                abs(obs.s_w - s0) <= c["plateau_efficiency"] * feed and
++                max(z[3] for z in buf) - d0 < c["mouth_seq_gain_mm"] and
++                excursion <= c["plateau_motion_r"] * obs.target_radius):
++            self._ev4({"event": "low_transmission_probe", "junction": j["name"],
++                       "actual_feed_mm": feed, "net_arc_mm": obs.s_w - s0,
++                       "excursion_mm": excursion, "radius_mm": obs.target_radius})
++            buf.clear()
++            return True
+         return False
+ 
+     def _prealign_begin(self, obs: Obs) -> bool:
+@@ -1959,7 +2062,7 @@
+         self._record_candidate_response(st, obs, p)
+         # 支口附近但窗口无改善：短回撤卸载（v9 已验证机制），保持构型。
+         # V5 F2：同一分岔连续 mouth_no_gain 且相对序列起点无深度进展时，
+-        # 第 1 次短卸载不变（保护 b137），第 2 次升级深卸载，第 3 次显式停止。
++        # C1 counts consecutive stagnant trials. Retained progress earns finite grace.
+         if (obs.target_depth is not None
+                 and float(obs.target_depth) >= float(
+                     self.cfg_v4["mouth_depth_mm"])
+@@ -1977,15 +2080,40 @@
+                        "gain_mm": gain, "s_w": obs.s_w,
+                        "depth": obs.target_depth,
+                        "verdict": verdict.get("verdict")})
+-            if cycles >= int(self.cfg_v4["mouth_no_gain_max_cycles"]):
++            stop_at = int(self.cfg_v4["mouth_no_gain_max_cycles"])
++            stale, escalate = cycles, (cycles >= 2 and gain < float(
++                self.cfg_v4["mouth_seq_gain_mm"]))
++            if self._v4_intervention == "C1":
++                # A new frontier has to be earned again. Stale walks forward
++                # even after progress. No change to absolute recovery limits.
++                peak = float(j["max_depth"])
++                anchor = float(seq.get("anchor", seq["start_max"]))
++                advanced = peak - anchor >= float(self.cfg_v4["mouth_seq_gain_mm"])
++                stale = 0 if advanced else int(seq.get("stale", cycles - 1)) + 1
++                if advanced:
++                    seq["anchor"] = peak
++                seq["stale"] = stale
++                retained = (seq.get("anchor") is not None and obs.complete
++                            and obs.nearest == obs.target
++                            and obs.target_depth >= float(self.cfg_v4["capture_depth_mm"])
++                            and obs.target_d is not None and bool(obs.competitors)
++                            and all(v.get("d_mm") is not None and
++                                    v["d_mm"] - obs.target_d >= self.cfg_v4["capture_lead_mm"]
++                                    for v in obs.competitors.values()))
++                if retained:
++                    stop_at += int(self.cfg_v4["retained_extra_cycles"])
++                escalate = stale >= stop_at - 1
++                self._ev4({"event": "progress_decision", "junction": j["name"],
++                           "cycles": cycles, "peak": peak, "advanced": advanced,
++                           "retained": bool(retained), "stale": stale, "stop_at": stop_at})
++            if stale >= stop_at:
+                 self._ev4({"event": "v4_shallow_stall_stop",
+                            "junction": j["name"], "cycles": cycles,
+                            "gain_mm": gain, "s_w": obs.s_w,
+                            "depth": obs.target_depth})
+                 return self._stop_junction(
+                     obs, f"v4_shallow_stall:{j['name']}")
+-            if (cycles >= 2 and gain < float(
+-                    self.cfg_v4["mouth_seq_gain_mm"])):
++            if escalate:
+                 self._ev4({"event": "v4_mouth_no_gain_escalate",
+                            "junction": j["name"], "cycles": cycles,
+                            "gain_mm": gain, "s_w": obs.s_w,
+@@ -1997,7 +2125,8 @@
+             self._release_begin(obs, force_deep=False, reason="mouth_no_gain")
+             return self._phase_release(st, obs, self.perm.forward(obs))
+         # 深度进展成立时重置浅停滞序列（accept/approach 等已另行处理）
+-        if j.get("mouth_seq") is not None and obs.target_depth is not None:
++        if (self._v4_intervention != "C1" and j.get("mouth_seq") is not None
++                and obs.target_depth is not None):
+             if float(obs.target_depth) > float(j["mouth_seq"]["start_max"]):
+                 j["mouth_seq"] = None
+         if self.cfg_v4["reapproach_split"] and obs.in_selection_region() != TRUE:
+--- a/diagnostics/branch_recovery_research_v5/tools/replay_counterfactual_v5.py
++++ b/diagnostics/branch_recovery_research_v5/tools/replay_counterfactual_v5.py
+@@ -70,8 +70,6 @@
+     ctrl = V5Controller(ref, juncs, rp["goal_mm"], entry_monitors=mons,
+                         limits=EntryLimits(), roll_sign=1.0, cfg=LRConfig(),
+                         step_dt=0.132, junction_checks=task["junction_checks"])
+-    for n in list(ctrl.j2_names):
+-        ctrl.prac_done[n] = 2
+     if old_i is None:
+         os.environ.pop("RESEARCH_V5_INTERVENTION", None)
+     else:
+@@ -96,7 +94,7 @@
+     branch = (prev or {}).get("branch") or {}
+     return {
+         "s_w": float(row["arc_w_before"]),
+-        "lateral_w": float(row.get("lateral_mm") or 0.0),
++        "lateral_w": float((prev or {}).get("lateral_mm") or 0.0),
+         "s_c": float(row.get("arc_c_before") or float(row["arc_w_before"])),
+         "tip_w": tip,
+         "tip_c": (np.asarray(prev["cath_tip_pos_mm"], float)
+@@ -105,15 +103,17 @@
+         "xtip_c": float(row["xtip_c_before"]),
+         "safety_ok": bool((prev or {}).get("safety", {}).get("ok", True)),
+         "attribution": dict(branch.get("distances_mm") or {}),
+-        "spatial": 3.0,
++        "spatial": (prev or {}).get("tip_spatial_distance_mm"),
+         "vessel_clearance_at": lambda s, l: 1.0,
+-        "tan_w": np.array([0.0, 1.0, 0.0]),
+-        "tan_c": np.array([0.0, 1.0, 0.0]),
++        "tan_w": (np.asarray(prev["tip_tangent"], float)
++                  if prev and prev.get("tip_tangent") is not None else None),
++        "tan_c": (np.asarray(prev["cath_tip_tangent"], float)
++                  if prev and prev.get("cath_tip_tangent") is not None else None),
+         "axis": (np.asarray(prev["tip_tangent"], float)
+                  if prev and prev.get("tip_tangent") else np.array([0.0, 1.0, 0.0])),
+         "bend": np.array([1.0, 0.0, 0.0]),
+         "pure_roll_budget": 0, "clearance": {},
+-        "tip_angle_deg": 0.0, "probe_done": True,
++        "tip_angle_deg": float((prev or {}).get("tip_angle_vs_path_deg") or 0.0), "probe_done": True,
+         "control_step": int(cs), "rot_w_actual": rot,
+         "mode": row.get("mode"),
+     }
+@@ -184,7 +184,7 @@
+             report["stop_reason"] = ctrl.stop_reason
+             report["stop_step"] = cs
+             break
+-        if first_div is not None and cs >= first_div + 60:
++        if first_div is not None:
+             break
+     report["first_divergence_step"] = first_div
+     report["prefix_max_action_err"] = round(prefix_max_err, 9)
+@@ -197,6 +197,7 @@
+     import glob
+     for p in glob.glob(os.path.join(ctrl._outdir, "v4_events.jsonl")):
+         events = [json.loads(l) for l in open(p, encoding="utf-8")]
++    report["candidate_events"] = [e for e in events if e.get("event") in ("exit_direction_decision", "progress_decision", "low_transmission_probe", "v4_target_recovered")]
+     report["cf_events"] = [e for e in events if e.get("event", "").startswith(
+         ("v4_prealign", "v4_exit_certified", "v4_competitor_captured",
+          "v4_repeat_loop", "v4_after_release"))]
+@@ -208,7 +209,7 @@
+         "n_steps": len(report["steps"]),
+         "prealign_events": [e.get("event") for e in report["cf_events"]],
+         "out": str(out)}, ensure_ascii=False))
+-    return 0
++    return int("crash_step" in report or prefix_max_err > 1e-6)
+ 
+ 
+ if __name__ == "__main__":
+--- a/diagnostics/branch_recovery_research_v5/tests/test_v5_offline.py
++++ b/diagnostics/branch_recovery_research_v5/tests/test_v5_offline.py
+@@ -476,7 +476,7 @@
+     task = UNIFIED / "tasks/task_branch_137.json"
+     hs = {}
+     for c in ("C0", "C1", "C2", "C3"):
+-        hs[c] = compute(task, None, c)["policy_hash_v4"]
++        hs[c] = compute(task, None, c)["policy_hash_v5"]
+     check("T26", "四种干预策略指纹互不相同",
+           len(set(hs.values())) == 4, hs)
+ 
+@@ -509,7 +509,7 @@
+         "prefix": {"n_prefix": 1, "handover_step": 2, "sha256": "abc"}}),
+         encoding="utf-8")
+     (tmp / "v4_versions.json").write_text(json.dumps({
+-        "intervention": "C3", "policy_hash_v4": "h",
++        "intervention": "C3", "policy_hash_v5": "h",
+         "research_sources": {"a": "b"}, "frozen_chain": {"c": "d"},
+         "prefix_sha256": "abc"}), encoding="utf-8")
+     out = subprocess.run(
+@@ -536,7 +536,7 @@
+     (tmp / "v4_manifest.json").write_text(json.dumps({
+         "intervention": "C3", "prefix": None}), encoding="utf-8")
+     (tmp / "v4_versions.json").write_text(json.dumps({
+-        "intervention": "C3", "policy_hash_v4": "h",
++        "intervention": "C3", "policy_hash_v5": "h",
+         "research_sources": {"a": "b"}, "frozen_chain": {"c": "d"}}),
+         encoding="utf-8")
+     out = subprocess.run(
+@@ -628,7 +628,7 @@
+                                        "tip_pos_mm": [1.1, 2.0, 3.0]}}}}),
+         encoding="utf-8")
+     (tmp / "v4_versions.json").write_text(json.dumps({
+-        "intervention": "C3", "policy_hash_v4": "h",
++        "intervention": "C3", "policy_hash_v5": "h",
+         "research_sources": {"a": "b"}, "frozen_chain": {"c": "d"},
+         "prefix_sha256": "abc"}), encoding="utf-8")
+     out = subprocess.run(
+@@ -727,7 +727,7 @@
+     (tmp / "v4_manifest.json").write_text(json.dumps({
+         "intervention": "C3", "prefix": None}), encoding="utf-8")
+     (tmp / "v4_versions.json").write_text(json.dumps({
+-        "intervention": "C3", "policy_hash_v4": "h",
++        "intervention": "C3", "policy_hash_v5": "h",
+         "research_sources": {"a": "b"}, "frozen_chain": {"c": "d"}}),
+         encoding="utf-8")
+     (tmp / "v4_source_snapshot.json").write_text(json.dumps({

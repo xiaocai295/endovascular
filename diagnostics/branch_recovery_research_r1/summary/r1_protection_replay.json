@@ -1,0 +1,55 @@
+{
+ "schema": "r1_protection_replay",
+ "runs": {
+  "c1a_b22_B": {
+   "run": "c1a_b22_B",
+   "gate_hits": {
+    "low_transmission": 0,
+    "trend": 0,
+    "repeat": 0
+   },
+   "divergence_candidates": [],
+   "first_real_divergence": null
+  },
+  "c1b_b22_A": {
+   "run": "c1b_b22_A",
+   "gate_hits": {
+    "low_transmission": 0,
+    "trend": 0,
+    "repeat": 0
+   },
+   "divergence_candidates": [],
+   "first_real_divergence": null
+  },
+  "c1b_b116_A": {
+   "run": "c1b_b116_A",
+   "gate_hits": {
+    "low_transmission": 0,
+    "trend": 0,
+    "repeat": 0
+   },
+   "divergence_candidates": [],
+   "first_real_divergence": null
+  },
+  "c1b_b116_B": {
+   "run": "c1b_b116_B",
+   "gate_hits": {
+    "low_transmission": 0,
+    "trend": 0,
+    "repeat": 0
+   },
+   "divergence_candidates": [],
+   "first_real_divergence": null
+  },
+  "c1a_b137_s188": {
+   "run": "c1a_b137_s188",
+   "gate_hits": {
+    "low_transmission": 0,
+    "trend": 0,
+    "repeat": 0
+   },
+   "divergence_candidates": [],
+   "first_real_divergence": null
+  }
+ }
+}

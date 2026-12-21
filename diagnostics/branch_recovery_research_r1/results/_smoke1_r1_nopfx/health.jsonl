@@ -1,0 +1,2 @@
+{"kind": "start", "step": -1, "wall_s": 0.0007829666137695312, "proc": {"VmSize": "1042308 kB", "VmRSS": "631572 kB", "Threads": "1", "MemFree": "504569004 kB", "MemAvailable": "1001511296 kB", "cpu_user_s": 8.79, "cpu_sys_s": 0.38}}
+{"kind": "nav", "step": 4, "wall_s": 172.41551899909973, "proc": {"VmSize": "1042564 kB", "VmRSS": "632276 kB", "Threads": "1", "MemFree": "504541772 kB", "MemAvailable": "1001484944 kB", "cpu_user_s": 181.19, "cpu_sys_s": 0.38}}

@@ -1,0 +1,66 @@
+{
+  "schema": "v5_run_expectations",
+  "created_at": "2026-12-18",
+  "frozen_version": "C1 candidate rev2（含 n_substeps 修复，控制行为不变）",
+  "isolation_root": "/data1/wangtao/lerobot_training/endovascular_c1_d646a96",
+  "gate": "第一批已通过（b137 完整到达 + b22-B 310 主动预对齐重进 b24）",
+  "runs": [
+    {
+      "tag": "c1b_b116_B",
+      "task": "task_branch_116.json",
+      "prefix": "prefixes/b116_B_s208.json",
+      "max_nav_steps": 369, "max_wall_min": 600,
+      "primary_variable": "自然恢复能力保持（无重复再入 → 绝不预对齐）",
+      "reference_runs": ["V5 rev1 b5_c1_b116_B（238 退出、297 三帧确认、0 预对齐）"],
+      "expected_first_action_divergence": "无",
+      "success_criteria": ["238 方向有利不触发预对齐", "297 自然恢复（或等价）", "0 次预对齐", "前缀 208 步一致"],
+      "stop_conditions": ["任何预对齐/滚转出现即回归证据", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "c1b_b131_J",
+      "task": "task_branch_131.json",
+      "prefix": "prefixes/b131_J_s200.json",
+      "max_nav_steps": 360, "max_wall_min": 600,
+      "primary_variable": "C1 低效推进识别（221 提前受阻）+ 进度分级调度",
+      "reference_runs": ["V4 rev5 b4_c1_b131_J（历史 300 才 jam）"],
+      "expected_first_action_divergence": "221（jam_hold，比历史提前 79 步）",
+      "success_criteria": ["221 low_transmission_probe 证据（feed≥2r、η≤0.10、位移≤0.5r、增益<0.15）",
+                           "受阻处理后恢复有效推进（目标深度/弧长改善）",
+                           "或第 3 次无进展受控停止（诚实失败，不算成功）"],
+      "stop_conditions": ["v4_shallow_stall 且无推进（记录证据，不算成功）", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "c1b_b116_A",
+      "task": "task_branch_116.json",
+      "prefix": "prefixes/b116_A_s195.json",
+      "max_nav_steps": 355, "max_wall_min": 600,
+      "primary_variable": "另一接管点下的自然恢复保持",
+      "reference_runs": ["V4 rev5 b4_c1_b116_A（203 捕获、234 退出、303 确认）"],
+      "expected_first_action_divergence": "无",
+      "success_criteria": ["自然恢复保持", "0 次预对齐"],
+      "stop_conditions": ["预对齐出现即回归证据", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "c1b_b49_B",
+      "task": "task_branch_49.json",
+      "prefix": "prefixes/b49_B_s140.json",
+      "max_nav_steps": 300, "max_wall_min": 600,
+      "primary_variable": "零目标深度下的方向决策（220 重复再入后预对齐）",
+      "reference_runs": ["V4 rev5 b4_c1_b49_B（3 捕获 b155、3 退出、无滚转）", "候选离线回放 220 预对齐"],
+      "expected_first_action_divergence": "220（重复再入证据触发预对齐；正 margin 的首轮退出不触发）",
+      "success_criteria": ["进入 b156（目标支）或 2 轮预对齐后显式 STOP 并记录方向证据"],
+      "stop_conditions": ["v4_repeat_loop（记录零深度方向证据，不算成功）", "安全/前缀/预算/墙钟"]
+    },
+    {
+      "tag": "c1b_b22_A",
+      "task": "task_branch_22.json",
+      "prefix": "prefixes/b22_A_s265.json",
+      "max_nav_steps": 425, "max_wall_min": 720,
+      "primary_variable": "较早接管点的方向决策泛化（历史存在未解决的前缀回放分歧）",
+      "reference_runs": ["V4 rev5 b4_c1_b22_A（4 捕获 b41、3 退出、无滚转；273 常规导航回放分歧）"],
+      "expected_first_action_divergence": "273 起（历史前缀本身存在 0.176mm 失配，如实记录）",
+      "success_criteria": ["重进 b24 + 三帧确认 + 20 步持续", "或 2 轮预对齐后显式 STOP"],
+      "stop_conditions": ["前缀失配即停（历史 caveat）", "安全/预算/墙钟"]
+    }
+  ]
+}

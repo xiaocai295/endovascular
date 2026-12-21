@@ -1,0 +1,908 @@
+{
+ "schema": "branch_recovery_research_v5_finalize",
+ "root": "results",
+ "runs": {
+  "c1a_b137_s188": {
+   "run": "c1a_b137_s188",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "A_branch_137",
+   "stop_reason": "goal_reached",
+   "arrived": true,
+   "n_control_steps": 433,
+   "executed_substeps": 19052,
+   "consistency_rc": 0,
+   "analyze_rc": 0,
+   "strict_sustained": [
+    {
+     "entry_step": 256,
+     "junction": "J2",
+     "target_branch": "b153",
+     "status": "INCOMPLETE",
+     "why": "depth missing in sustained window"
+    },
+    {
+     "entry_step": 386,
+     "junction": "J3",
+     "target_branch": "b137",
+     "status": "CERTIFIED",
+     "why": null
+    }
+   ],
+   "native_entry_eval_summary": {
+    "n_junctions": 3,
+    "classes": {
+     "J1": "sustained_target",
+     "J2": "sustained_target",
+     "J3": "sustained_target"
+    },
+    "evidence": {
+     "J1": "monitor",
+     "J2": "monitor",
+     "J3": "monitor"
+    },
+    "certified_at_record_step": {
+     "J1": 138,
+     "J2": 179,
+     "J3": 372
+    },
+    "certified_at_step": {
+     "J1": 139,
+     "J2": 180,
+     "J3": 373
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": null,
+     "J3": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 3,
+    "n_traversed": 0,
+    "n_certified": 3,
+    "n_not_certified": 0,
+    "order_strictly_increasing": true,
+    "previous_target_ok": true,
+    "competitor_recovery_ok": true,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J2": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J3": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     }
+    }
+   }
+  },
+  "c1a_b22_B": {
+   "run": "c1a_b22_B",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "branch_22",
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 441,
+   "executed_substeps": 19404,
+   "consistency_rc": 0,
+   "analyze_rc": 0,
+   "strict_sustained": [
+    {
+     "entry_step": 417,
+     "junction": "J3",
+     "target_branch": "b24",
+     "status": "INCOMPLETE",
+     "why": "depth missing in sustained window"
+    }
+   ],
+   "native_entry_eval_summary": {
+    "n_junctions": 4,
+    "classes": {
+     "J1": "sustained_target",
+     "J2": "sustained_target",
+     "J3": "sustained_target",
+     "J4": "transition_only"
+    },
+    "evidence": {
+     "J1": "monitor",
+     "J2": "monitor",
+     "J3": "monitor",
+     "J4": null
+    },
+    "certified_at_record_step": {
+     "J1": 167,
+     "J2": 212,
+     "J3": 398,
+     "J4": null
+    },
+    "certified_at_step": {
+     "J1": 168,
+     "J2": 213,
+     "J3": 399,
+     "J4": null
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": null,
+     "J3": 398,
+     "J4": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 3,
+    "n_traversed": 0,
+    "n_certified": 3,
+    "n_not_certified": 1,
+    "order_strictly_increasing": false,
+    "previous_target_ok": true,
+    "competitor_recovery_ok": true,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J2": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J3": {
+      "last_competitor_record_step": 350,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": 351,
+      "exit_confirmed_record_step": 355,
+      "exit_topology": {
+       "nearest": [
+        "b24",
+        "b24",
+        "b24"
+       ]
+      },
+      "relaxation": {
+       "record_step": 420,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.24276165769812508
+      },
+      "resume_probe": {
+       "record_step": 367,
+       "v_w": 2.0,
+       "feed_mm": 0.26400000000001,
+       "ds_mm": -0.3044415525342714,
+       "transmission": -1.1531876989934087
+      },
+      "resume_confirmed_record_step": 374,
+      "resume_confirmed_evidence": {
+       "record_steps": [
+        372,
+        373,
+        374
+       ],
+       "feed_mm": 0.79200000000003,
+       "ds_mm": 0.24104113481031675,
+       "transmission": 0.30434486718473186
+      },
+      "reenter_record_step": 398,
+      "resumed": true,
+      "reentered": true,
+      "reasons": [],
+      "arc_gain_under_zero_action": {
+       "record_step": 417,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.05951385464047121
+      }
+     },
+     "J4": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     }
+    }
+   }
+  },
+  "c1b_b116_A": {
+   "run": "c1b_b116_A",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "D_branch_116",
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 355,
+   "executed_substeps": 15620,
+   "consistency_rc": 0,
+   "analyze_rc": 0,
+   "strict_sustained": [
+    {
+     "entry_step": 303,
+     "junction": "J2",
+     "target_branch": "b48",
+     "status": "INCOMPLETE",
+     "why": "depth missing in sustained window"
+    }
+   ],
+   "native_entry_eval_summary": {
+    "n_junctions": 5,
+    "classes": {
+     "J1": "sustained_target",
+     "J2": "sustained_target",
+     "J3": "shallow_target",
+     "J4": "no_observation",
+     "J5": "no_observation"
+    },
+    "evidence": {
+     "J1": "monitor",
+     "J2": "monitor",
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "certified_at_record_step": {
+     "J1": 142,
+     "J2": 288,
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "certified_at_step": {
+     "J1": 143,
+     "J2": 289,
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": 288,
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 2,
+    "n_traversed": 0,
+    "n_certified": 2,
+    "n_not_certified": 3,
+    "order_strictly_increasing": false,
+    "previous_target_ok": false,
+    "competitor_recovery_ok": true,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J2": {
+      "last_competitor_record_step": 211,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": 231,
+      "exit_confirmed_record_step": 231,
+      "exit_topology": {
+       "nearest": [
+        "b156",
+        "b156",
+        "b156"
+       ]
+      },
+      "relaxation": null,
+      "resume_probe": {
+       "record_step": 234,
+       "v_w": 0.7,
+       "feed_mm": 0.09239999999994097,
+       "ds_mm": -0.2617068624600165,
+       "transmission": -2.8323253513006894
+      },
+      "resume_confirmed_record_step": 265,
+      "resume_confirmed_evidence": {
+       "record_steps": [
+        263,
+        264,
+        265
+       ],
+       "feed_mm": 0.2771999999998229,
+       "ds_mm": 0.20522607778318047,
+       "transmission": 0.7403538159571125
+      },
+      "reenter_record_step": 288,
+      "resumed": true,
+      "reentered": true,
+      "reasons": [],
+      "arc_gain_under_zero_action": {
+       "record_step": 304,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.10981897232228732
+      }
+     },
+     "J3": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J4": {},
+     "J5": {}
+    }
+   }
+  },
+  "c1b_b116_B": {
+   "run": "c1b_b116_B",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "D_branch_116",
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 369,
+   "executed_substeps": 16236,
+   "consistency_rc": 0,
+   "analyze_rc": 0,
+   "strict_sustained": [
+    {
+     "entry_step": 297,
+     "junction": "J2",
+     "target_branch": "b48",
+     "status": "INCOMPLETE",
+     "why": "depth missing in sustained window"
+    }
+   ],
+   "native_entry_eval_summary": {
+    "n_junctions": 5,
+    "classes": {
+     "J1": "sustained_target",
+     "J2": "sustained_target",
+     "J3": "shallow_target",
+     "J4": "no_observation",
+     "J5": "no_observation"
+    },
+    "evidence": {
+     "J1": "monitor",
+     "J2": "monitor",
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "certified_at_record_step": {
+     "J1": 142,
+     "J2": 282,
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "certified_at_step": {
+     "J1": 143,
+     "J2": 283,
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": 282,
+     "J3": null,
+     "J4": null,
+     "J5": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 2,
+    "n_traversed": 0,
+    "n_certified": 2,
+    "n_not_certified": 3,
+    "order_strictly_increasing": false,
+    "previous_target_ok": false,
+    "competitor_recovery_ok": true,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J2": {
+      "last_competitor_record_step": 207,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": 235,
+      "exit_confirmed_record_step": 235,
+      "exit_topology": {
+       "nearest": [
+        "b156",
+        "b156",
+        "b156"
+       ]
+      },
+      "relaxation": {
+       "record_step": 303,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.20314233879973642
+      },
+      "resume_probe": {
+       "record_step": 238,
+       "v_w": 0.7,
+       "feed_mm": 0.09239999999994097,
+       "ds_mm": -0.2843390623897193,
+       "transmission": -3.077262579977283
+      },
+      "resume_confirmed_record_step": 255,
+      "resume_confirmed_evidence": {
+       "record_steps": [
+        253,
+        254,
+        255
+       ],
+       "feed_mm": 0.44879999999989195,
+       "ds_mm": 0.2247116416424717,
+       "transmission": 0.5006943886865548
+      },
+      "reenter_record_step": 282,
+      "resumed": true,
+      "reentered": true,
+      "reasons": [],
+      "arc_gain_under_zero_action": {
+       "record_step": 297,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.1496404313181614
+      }
+     },
+     "J3": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J4": {},
+     "J5": {}
+    }
+   }
+  },
+  "c1b_b131_J": {
+   "run": "c1b_b131_J",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "REG_branch_131",
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 360,
+   "executed_substeps": 15840,
+   "consistency_rc": 0,
+   "analyze_rc": 0,
+   "strict_sustained": [],
+   "native_entry_eval_summary": {
+    "n_junctions": 3,
+    "classes": {
+     "J1": "sustained_target",
+     "J2": "sustained_target",
+     "J3": "transition_only"
+    },
+    "evidence": {
+     "J1": "monitor",
+     "J2": "monitor",
+     "J3": null
+    },
+    "certified_at_record_step": {
+     "J1": 128,
+     "J2": 146,
+     "J3": null
+    },
+    "certified_at_step": {
+     "J1": 129,
+     "J2": 147,
+     "J3": null
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": null,
+     "J3": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 2,
+    "n_traversed": 0,
+    "n_certified": 2,
+    "n_not_certified": 1,
+    "order_strictly_increasing": false,
+    "previous_target_ok": true,
+    "competitor_recovery_ok": true,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J2": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J3": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     }
+    }
+   }
+  },
+  "c1b_b22_A": {
+   "run": "c1b_b22_A",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "branch_22",
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 425,
+   "executed_substeps": 18700,
+   "consistency_rc": 1,
+   "analyze_rc": 0,
+   "strict_sustained": [
+    {
+     "entry_step": 410,
+     "junction": "J3",
+     "target_branch": "b24",
+     "status": "INCOMPLETE",
+     "why": "missing 5/21 records: [426, 427, 428, 429, 430]"
+    }
+   ],
+   "native_entry_eval_summary": {
+    "n_junctions": 4,
+    "classes": {
+     "J1": "sustained_target",
+     "J2": "sustained_target",
+     "J3": "sustained_target",
+     "J4": "no_observation"
+    },
+    "evidence": {
+     "J1": "monitor",
+     "J2": "monitor",
+     "J3": "monitor",
+     "J4": null
+    },
+    "certified_at_record_step": {
+     "J1": 167,
+     "J2": 212,
+     "J3": 393,
+     "J4": null
+    },
+    "certified_at_step": {
+     "J1": 168,
+     "J2": 213,
+     "J3": 394,
+     "J4": null
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": null,
+     "J3": 393,
+     "J4": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 3,
+    "n_traversed": 0,
+    "n_certified": 3,
+    "n_not_certified": 1,
+    "order_strictly_increasing": false,
+    "previous_target_ok": false,
+    "competitor_recovery_ok": true,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J2": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     },
+     "J3": {
+      "last_competitor_record_step": 301,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": 302,
+      "exit_confirmed_record_step": 304,
+      "exit_topology": {
+       "nearest": [
+        "b96",
+        "b96",
+        "b96"
+       ]
+      },
+      "relaxation": {
+       "record_step": 419,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.2005721823436062
+      },
+      "resume_probe": {
+       "record_step": 311,
+       "v_w": 2.0,
+       "feed_mm": 0.26400000000001,
+       "ds_mm": -0.03569973407061866,
+       "transmission": -0.13522626541900495
+      },
+      "resume_confirmed_record_step": 318,
+      "resume_confirmed_evidence": {
+       "record_steps": [
+        316,
+        317,
+        318
+       ],
+       "feed_mm": 0.79200000000003,
+       "ds_mm": 0.24096065530136457,
+       "transmission": 0.30424325164312555
+      },
+      "reenter_record_step": 393,
+      "resumed": true,
+      "reentered": true,
+      "reasons": [],
+      "arc_gain_under_retraction": {
+       "record_step": 343,
+       "v_w": -2.5,
+       "feed_mm": -0.32999999999969987,
+       "ds_mm": 0.02372918781344424
+      },
+      "arc_gain_under_zero_action": {
+       "record_step": 410,
+       "v_w": 0.0,
+       "feed_mm": 0.0,
+       "ds_mm": 0.06758034896870413
+      }
+     },
+     "J4": {
+      "last_competitor_record_step": null,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": null,
+      "reentered": null,
+      "reasons": []
+     }
+    }
+   }
+  },
+  "c1b_b49_B": {
+   "run": "c1b_b49_B",
+   "missing_files": [],
+   "complete": true,
+   "task_id": "branch_49",
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 300,
+   "executed_substeps": 13200,
+   "consistency_rc": 0,
+   "analyze_rc": 0,
+   "strict_sustained": [],
+   "native_entry_eval_summary": {
+    "n_junctions": 3,
+    "classes": {
+     "J1": "competitor_only",
+     "J2": "no_observation",
+     "J3": "no_observation"
+    },
+    "evidence": {
+     "J1": null,
+     "J2": null,
+     "J3": null
+    },
+    "certified_at_record_step": {
+     "J1": null,
+     "J2": null,
+     "J3": null
+    },
+    "certified_at_step": {
+     "J1": null,
+     "J2": null,
+     "J3": null
+    },
+    "recovery_certified_at_record_step": {
+     "J1": null,
+     "J2": null,
+     "J3": null
+    },
+    "alignment_complete": true,
+    "n_alignment_invalid": 0,
+    "n_sustained": 0,
+    "n_traversed": 0,
+    "n_certified": 0,
+    "n_not_certified": 3,
+    "order_strictly_increasing": false,
+    "previous_target_ok": false,
+    "competitor_recovery_ok": false,
+    "events": {
+     "J1": {
+      "last_competitor_record_step": 293,
+      "exit_confirm_frames": 3,
+      "depth_clear_candidate_record_step": null,
+      "exit_confirmed_record_step": null,
+      "exit_topology": null,
+      "relaxation": null,
+      "resume_probe": null,
+      "resume_confirmed_record_step": null,
+      "resume_confirmed_evidence": null,
+      "reenter_record_step": null,
+      "resumed": false,
+      "reentered": false,
+      "reasons": [
+       "competitor_depth_never_below_exit"
+      ]
+     },
+     "J2": {},
+     "J3": {}
+    }
+   }
+  }
+ },
+ "errors": [
+  {
+   "kind": "consistency_failed",
+   "run": "c1b_b22_A",
+   "detail": "mm\": 0.0, \"pre_tip_err_mm\": 0.0, \"post_arc_err_mm\": 0.008089955353284495, \"post_xtip_err_mm\": 0.09239999999994097, \"post_tip_err_mm\": 0.17579230581057761, \"source_snapshot_match\": true, \"fingerprint_ok\": true, \"candidates\": {\"begun\": 0, \"evaluated\": 0, \"denied\": 0, \"interrupted\": 0, \"stop_events\": 0, \"started_without_eval\": 0}, \"ledger_consistent\": true}, \"reasons\": [\"handover_post_tip_mismatch\"]}"
+  }
+ ],
+ "exit": "FAIL",
+ "n_runs": 7
+}

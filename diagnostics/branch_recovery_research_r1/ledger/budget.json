@@ -1,0 +1,48 @@
+{
+ "schema": "r1_budget_v1",
+ "round_start": "2026-12-20T01:20:00",
+ "wall_deadline": 1797873508.7628253,
+ "sofa_hours_used": 0.0,
+ "formal_launches": 5,
+ "smoke_launches": 2,
+ "runs": [
+  {
+   "tag": "r1a_b49_B_c1_ext340",
+   "ended": "2026-12-20T07:19:47",
+   "pid": 1357763,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1a_b49_B_c1_ext340",
+   "runtime_s": 0.0
+  },
+  {
+   "tag": "r1b_b131_J_r1cand360",
+   "ended": "2026-12-20T07:58:50",
+   "pid": 1357790,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1b_b131_J_r1cand360",
+   "runtime_s": 0.0
+  },
+  {
+   "tag": "r1c_b22_nopfx_c1",
+   "pid": 1597413,
+   "started": "2026-12-20 12:30:26",
+   "outdir": "results/r1c_b22_nopfx_c1",
+   "ended": null,
+   "runtime_s": null
+  },
+  {
+   "tag": "r1d_b137_nopfx_c1",
+   "pid": 1597432,
+   "started": "2026-12-20 12:30:26",
+   "outdir": "results/r1d_b137_nopfx_c1",
+   "ended": null,
+   "runtime_s": null
+  },
+  {
+   "tag": "r1e_b116_nopfx_c1",
+   "pid": 1601015,
+   "started": "2026-12-20 12:30:26",
+   "outdir": "results/r1e_b116_nopfx_c1",
+   "ended": null,
+   "runtime_s": null
+  }
+ ]
+}

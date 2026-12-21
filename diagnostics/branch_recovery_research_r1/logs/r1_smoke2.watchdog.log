@@ -1,0 +1,2 @@
+{"event": "tick", "pid": 1357001, "tag": "r1_smoke2", "heartbeat_age_s": 7.9, "step": 1, "arc": 0.2902994040966371, "decision": null, "intervention_ok": true}
+{"event": "proc_exit", "pid": 1357001, "tag": "r1_smoke2", "elapsed_s": 120.1}

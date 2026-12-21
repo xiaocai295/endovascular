@@ -1,0 +1,253 @@
+{
+ "schema": "branch_recovery_consistency_v4",
+ "run_dir": "/data1/wangtao/lerobot_training/endovascular_c1_d646a96/diagnostics/branch_recovery_research_v5/results/c1a_b137_s188",
+ "intervention": "C1",
+ "policy_hash_v5": "a29bfeca16d5c911314c85ebc988a42dc51f667aac97a71db75e147e2482feee",
+ "algorithm_config_hash": "5931ab6a950e22431297a886171fa8325e8652398c51397bcec9e8a21e253529",
+ "counts": {
+  "records": 435,
+  "actions": 434,
+  "n_bad_substeps": 0,
+  "n_nonfinite": 0,
+  "n_material_mismatch": 0,
+  "n_rotation_mismatch": 0,
+  "n_exposure_negative": 0,
+  "n_direction_mismatch": 0,
+  "n_missing_fields": 0,
+  "n_prefix": 188,
+  "handover_step": 189,
+  "prefix_status": "CHECKED",
+  "pre_arc_err_mm": 0.0,
+  "pre_xtip_err_mm": 0.0,
+  "pre_tip_err_mm": 0.0,
+  "post_arc_err_mm": 0.0,
+  "post_xtip_err_mm": 0.03960000000006403,
+  "post_tip_err_mm": 0.004376439009084275,
+  "source_snapshot_match": true,
+  "fingerprint_ok": true,
+  "candidates": {
+   "begun": 0,
+   "evaluated": 5,
+   "denied": 0,
+   "interrupted": 0,
+   "stop_events": 0,
+   "started_without_eval": 0
+  },
+  "ledger_consistent": true
+ },
+ "reasons": [],
+ "pass": true,
+ "handover_first_record": {
+  "step": 189,
+  "phase": "nav",
+  "mode": "v4[J2:PROBE]:probe",
+  "action": [
+   0.7,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "requested_action": [
+   0.7,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "action_validated": true,
+  "executed_substeps": 44,
+  "material_delta_mm": [
+   0.09239999999994097,
+   0.0
+  ],
+  "rotation_delta_rad": [
+   0.0,
+   0.0
+  ],
+  "arc_delta_mm": [
+   -0.06623327918411803,
+   -0.011372241200788835
+  ],
+  "tip_delta_tangential_mm": -0.08148650279471822,
+  "nonfinite": false,
+  "xtips_mm": [
+   84.34240000000204,
+   80.77348497634374
+  ],
+  "rotations_rad": [
+   3.0781483150144444,
+   -0.2848800840065725
+  ],
+  "tip_pos_mm": [
+   81.02065062345177,
+   98.06209549026114,
+   39.97097298798987
+  ],
+  "tip_tangent": [
+   0.9267975409727758,
+   -0.0928663174285116,
+   0.3638985643473784
+  ],
+  "cath_tip_pos_mm": [
+   80.78837598104741,
+   100.95507371346852,
+   39.07614737831312
+  ],
+  "cath_tip_tangent": [
+   -0.5310598330237739,
+   -0.8329675200115555,
+   0.1553723410216901
+  ],
+  "arc_mm": 79.28555314653224,
+  "lateral_mm": 0.9760052836767381,
+  "cath_arc_mm": 76.79966197970175,
+  "cath_lateral_mm": 0.12050712572317783,
+  "material_mm": 84.34240000000204,
+  "cath_material_mm": 80.77348497634374,
+  "rotation_rad": 3.0781483150144444,
+  "cath_rotation_rad": -0.2848800840065725,
+  "exposure_material_mm": 3.568915023658306,
+  "tip_spatial_distance_mm": 3.037101806194446,
+  "tip_angle_vs_path_deg": 142.28598308133772,
+  "tip_motion": {
+   "tip_motion_mm": 0.15146232210729027,
+   "tip_motion_dir": [
+    0.9035206673994974,
+    0.1413134709587296,
+    0.4045749701941075
+   ],
+   "tip_motion_angle_vs_path_deg": 160.16743438676036
+  },
+  "free_segment": {
+   "free_rest_mm": 3.568915023658306,
+   "valid": true,
+   "free_arc_mm": 3.3996323465244913,
+   "free_arc_minus_rest_mm": -0.16928267713381473,
+   "free_chord_mm": 2.96136487843953,
+   "free_arc_over_chord": 1.1479950921535556,
+   "free_turn_total_deg": 107.17365404685361,
+   "free_max_kappa_1_per_mm": 68.0180249253954
+  },
+  "curvature_1_per_mm": 0.666676793691857,
+  "goal_distance_mm": 28.30622803610299,
+  "branch": {
+   "distances_mm": {
+    "b1": 12.7154,
+    "b156": 1.5216,
+    "b153": 0.9307,
+    "b137": 16.3065,
+    "b155": 12.2734,
+    "b48": 1.3721,
+    "b85": 16.3065,
+    "b8": 28.4334,
+    "b81": 28.489
+   },
+   "nearest": "b153",
+   "margin_mm": 0.4414
+  },
+  "safety": {
+   "ok": true,
+   "reason": null,
+   "min_surface_gap": 0.011819412990147216,
+   "n_active": 845,
+   "n_outside_wall": 0,
+   "n_below_tol": 0,
+   "n_ambiguous": 0,
+   "adjacent_spacing_max_mm": 0.14580364352109895,
+   "capsule_refined_pass": null,
+   "capsule_refined_bound_mm": null,
+   "worst_material_mm": 78.88655904183923,
+   "worst_point": [
+    81.1877554659046,
+    102.72340083518259,
+    38.57532428761797
+   ]
+  },
+  "capsule": 0.002613133234180002,
+  "capsule_slack_mm": 0.016776729956839237,
+  "capsule_curve_stretch": 2.684785689922907,
+  "sign_audit": {
+   "n_calls": 425,
+   "n_points": 2881,
+   "n_face": 2754,
+   "n_edge": 127,
+   "n_vertex": 0,
+   "n_degenerate": 0,
+   "n_ray_checked": 0,
+   "n_ray_inside": 0,
+   "n_ray_outside": 0,
+   "n_ray_undecided": 0,
+   "n_ambiguous": 0,
+   "n_flipped_vs_face_normal": 0,
+   "elapsed_s": 0.1728968620300293,
+   "examples": []
+  },
+  "mapping_consistency": {
+   "max_abs_radius_diff": 0.0,
+   "n_radius_mismatch": 0,
+   "max_abs_xpl_diff_vs_python_reconstruction": 3.556201100119722,
+   "n_id_mismatch_vs_python": 1,
+   "n_active": 845,
+   "n_inactive": 2157
+  },
+  "lcp": {
+   "iterations": null,
+   "residual": null,
+   "available": false,
+   "note": "SOFA v23.06 未暴露逐次迭代数/残差（null=不可取得，不是0）"
+  },
+  "controller": {
+   "s_w": 79.35178642571636,
+   "lateral_mm": 0.9572452490734493,
+   "v_cmd_wire": 0.7,
+   "omega_cmd_wire": 0.0,
+   "v_cmd_cath": 0.0,
+   "mode": "v4[J2:PROBE]:probe",
+   "v4": {
+    "state": "PROBE",
+    "phase_rad": 0.0,
+    "phase_cmd_rad": 0.0,
+    "phase_source": "actual",
+    "ledger": {
+     "cum": {
+      "steps": 1,
+      "wire_retract_mm": 0.0,
+      "cath_retract_mm": 0.0,
+      "wire_roll_rad": 0.0,
+      "cath_roll_rad": 0.0,
+      "support_steps": 0,
+      "probe_steps": 1,
+      "release_steps": 0,
+      "capture_wire_retract_mm": 0.0,
+      "capture_cath_retract_mm": 0.0
+     },
+     "junction": {
+      "J2": {
+       "steps": 1,
+       "wire_retract_mm": 0.0,
+       "cath_retract_mm": 0.0,
+       "wire_roll_rad": 0.0,
+       "cath_roll_rad": 0.0,
+       "support_steps": 0,
+       "capture_wire_retract_mm": 0.0,
+       "capture_cath_retract_mm": 0.0
+      }
+     }
+    },
+    "intervention": "C1"
+   },
+   "state": "PROBE",
+   "rec_cum": {
+    "steps": 0,
+    "retract_mm": 0.0,
+    "roll_rad": 0.0,
+    "cath_roll_rad": 0.0,
+    "trials": 0,
+    "recoveries": 0
+   },
+   "tip_angle_vs_path_deg": 142.28598308133772,
+   "goal_distance_mm": 28.306171084255244
+  },
+  "step_wall_s": 78.87003540992737,
+  "safety_stopped": false
+ }
+}

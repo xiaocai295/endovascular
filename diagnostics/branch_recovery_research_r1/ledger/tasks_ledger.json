@@ -1,0 +1,189 @@
+{
+ "schema": "r1_tasks_ledger_v1",
+ "entries": [
+  {
+   "key": "73e819c968a62a8ab32938c3441341e01889258b3574dbfc31b629f35744b83d",
+   "key_payload": {
+    "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+    "intervention": "C1",
+    "revision": "c1_ext_diag",
+    "sources": {
+     "c1:v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+     "c1:v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+     "c1:v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936",
+     "c1:runner_v5.py": "fca07218d0a1a5e61ffa99321800d1844fe0f91382d272bdcaf1ac613e302f48"
+    },
+    "task_sha256": "4e260b30e455214923db9a76121161690d492e80b6cbf3c39650d77cbb43e716",
+    "prefix_sha256": "23bd6c1fe6b75a05889cabe7a2caf9515e480f693db2cc1578ba2511c3d7f50d",
+    "seed": 0,
+    "max_nav_steps": 340,
+    "max_wall_min": 760
+   },
+   "status": "done",
+   "tag": "r1a_b49_B_c1_ext340",
+   "pid": 1357763,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1a_b49_B_c1_ext340",
+   "meta": {
+    "max_nav_steps": 340,
+    "max_wall_min": 760,
+    "prefix": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_c1/prefixes/b49_B_s140.json"
+   },
+   "created_at": "2026-12-20 01:18:28",
+   "updated_at": "2026-12-20 12:26:27",
+   "rc": 0,
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 340
+  },
+  {
+   "key": "a48af19ce81eb032145e4b8b36ab8f88c04f14645cd8513604754e651fa6ed8d",
+   "key_payload": {
+    "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+    "intervention": "R1",
+    "revision": "r1cand_v1",
+    "sources": {
+     "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/controller/r1_controller.py": "f8e1fb704e4325b94a241155aa7a242ca69aab31b7e349c151885792431f39ac",
+     "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/controller/r1_policy_hash.py": "6804a0aad5a96753806a779c4a79766607c4fb933f9164dc3b011d7d79c34334",
+     "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/runner_r1.py": "964dd653d28265187bf5e8d00a4937794d28f96413ce78aa6df3b1ea45ebdf5e",
+     "c1:v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+     "c1:v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+     "c1:v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936"
+    },
+    "task_sha256": "f25b4600b1a5faed02beefcdf3554568f3e373953cbb4c5ab82f894fa4fe7596",
+    "prefix_sha256": "12073980d21f986d8fbe2f0306552f2051fe2fada79e1d561ee573ca5881840f",
+    "seed": 0,
+    "max_nav_steps": 360,
+    "max_wall_min": 780
+   },
+   "status": "done",
+   "tag": "r1b_b131_J_r1cand360",
+   "pid": 1357790,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1b_b131_J_r1cand360",
+   "meta": {
+    "max_nav_steps": 360,
+    "max_wall_min": 780,
+    "prefix": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_c1/prefixes/b131_J_s200.json"
+   },
+   "created_at": "2026-12-20 01:18:28",
+   "updated_at": "2026-12-20 12:26:27",
+   "rc": 0,
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_control_steps": 360
+  },
+  {
+   "key": "7cb212c5922b6186ecaf379868a0a41bab254c2372d99fde6232f44303cf6485",
+   "key_payload": {
+    "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+    "intervention": "C1",
+    "revision": "c1_nopfx_diag",
+    "sources": {
+     "c1:v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+     "c1:v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+     "c1:v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936",
+     "c1:runner_v5.py": "fca07218d0a1a5e61ffa99321800d1844fe0f91382d272bdcaf1ac613e302f48"
+    },
+    "task_sha256": "4125dfa9bf5689b98b50092ca4bee7e8f7123262ebc0f4e2a548468e4d60033b",
+    "prefix": null,
+    "prefix_sha256": null,
+    "seed": 0,
+    "max_nav_steps": 540,
+    "max_wall_min": 1080
+   },
+   "status": "done",
+   "tag": "r1c_b22_nopfx_c1",
+   "pid": 1597413,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1c_b22_nopfx_c1",
+   "meta": {
+    "max_nav_steps": 540,
+    "max_wall_min": 1080,
+    "orig_max_nav_steps": 375,
+    "prefix": null
+   },
+   "created_at": "2026-12-20 12:26:27",
+   "updated_at": "2026-12-20 21:26:50",
+   "rc": null,
+   "stop_reason": "goal_reached",
+   "started_at": "2026-12-20 12:30:26",
+   "arrived": true,
+   "n_control_steps": 478,
+   "max_arc_mm": 92.36379572445654
+  },
+  {
+   "key": "5576e854fc0fcb2800024862d16ad531f18fea9d896004c91e587a68d4b296ee",
+   "key_payload": {
+    "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+    "intervention": "C1",
+    "revision": "c1_nopfx_diag",
+    "sources": {
+     "c1:v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+     "c1:v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+     "c1:v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936",
+     "c1:runner_v5.py": "fca07218d0a1a5e61ffa99321800d1844fe0f91382d272bdcaf1ac613e302f48"
+    },
+    "task_sha256": "897e4f6e2c80a3b65313646ec6efcf8924a84edaacafb29830c19d3249140c7d",
+    "prefix": null,
+    "prefix_sha256": null,
+    "seed": 0,
+    "max_nav_steps": 540,
+    "max_wall_min": 1080
+   },
+   "status": "done",
+   "tag": "r1d_b137_nopfx_c1",
+   "pid": 1597432,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1d_b137_nopfx_c1",
+   "meta": {
+    "max_nav_steps": 540,
+    "max_wall_min": 1080,
+    "orig_max_nav_steps": 457,
+    "prefix": null
+   },
+   "created_at": "2026-12-20 12:26:27",
+   "updated_at": "2026-12-20 21:51:52",
+   "rc": null,
+   "stop_reason": "goal_reached",
+   "started_at": "2026-12-20 12:30:26",
+   "arrived": true,
+   "n_control_steps": 436,
+   "max_arc_mm": 117.20814538558967
+  },
+  {
+   "key": "99201aaa69b205ab212974da32aadfa3e484c924476ad9e43b6c5b5bb73a1040",
+   "key_payload": {
+    "physical_config_hash": "f86a9af322f380c98f9a4543e8804ac2b98633164baf27125d2008ebc70a0c9e",
+    "intervention": "C1",
+    "revision": "c1_nopfx_diag",
+    "sources": {
+     "c1:v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+     "c1:v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+     "c1:v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936",
+     "c1:runner_v5.py": "fca07218d0a1a5e61ffa99321800d1844fe0f91382d272bdcaf1ac613e302f48"
+    },
+    "task_sha256": "ad2ccfc816ec263def5636e441d4bd75031f9e8251c35fbc048da99f9b1a255a",
+    "prefix": null,
+    "prefix_sha256": null,
+    "seed": 0,
+    "max_nav_steps": 540,
+    "max_wall_min": 1080
+   },
+   "status": "done",
+   "tag": "r1e_b116_nopfx_c1",
+   "pid": 1601015,
+   "outdir": "/data1/wangtao/lerobot_training/endovascular/diagnostics/branch_recovery_research_r1/results/r1e_b116_nopfx_c1",
+   "meta": {
+    "max_nav_steps": 540,
+    "max_wall_min": 1080,
+    "orig_max_nav_steps": 425,
+    "prefix": null
+   },
+   "created_at": "2026-12-20 12:26:27",
+   "updated_at": "2026-12-20 23:42:01",
+   "rc": null,
+   "stop_reason": "max_nav_steps",
+   "started_at": "2026-12-20 12:30:26",
+   "arrived": false,
+   "n_control_steps": 540,
+   "max_arc_mm": 92.60482203546705
+  }
+ ]
+}

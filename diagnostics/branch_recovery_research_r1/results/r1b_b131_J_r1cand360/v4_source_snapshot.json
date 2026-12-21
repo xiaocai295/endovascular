@@ -1,0 +1,11 @@
+{
+ "schema": "v4_source_snapshot",
+ "sources": {
+  "controller/r1_controller.py": "f8e1fb704e4325b94a241155aa7a242ca69aab31b7e349c151885792431f39ac",
+  "controller/r1_policy_hash.py": "6804a0aad5a96753806a779c4a79766607c4fb933f9164dc3b011d7d79c34334",
+  "runner_r1.py": "964dd653d28265187bf5e8d00a4937794d28f96413ce78aa6df3b1ea45ebdf5e",
+  "c1_dep:controller/v5_controller.py": "089d07a37ab23b259e2a0efc2732b6a0ca58e4b493bdd91334a4dd3a5472eccf",
+  "c1_dep:controller/v5_monitor.py": "a1251aa7964a926d13629b92faf8e0d7878683565ba4f99d6533a261ae37e550",
+  "c1_dep:controller/v5_policy_hash.py": "22840aae8d6ea865551cb2ef4154beb14a5be3a7f51dd4e218e972604a993936"
+ }
+}

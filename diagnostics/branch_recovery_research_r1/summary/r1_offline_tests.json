@@ -1,0 +1,228 @@
+{
+ "schema": "r1_offline_tests",
+ "checks": [
+  {
+   "id": "R1T01",
+   "name": "C1 基线有效配置不被 R1 导入改变",
+   "status": "PASS",
+   "detail": {
+    "n_cfg": 74
+   }
+  },
+  {
+   "id": "R1T02",
+   "name": "R1 版本开关：C1 基座语义 + R1 参数注入",
+   "status": "PASS",
+   "detail": {
+    "active": true,
+    "base": "C1"
+   }
+  },
+  {
+   "id": "R1T03",
+   "name": "事件标签统一改写为 R1",
+   "status": "PASS",
+   "detail": "{\"event\": \"label_probe\", \"intervention\": \"R1\", \"control_step\": -1, \"observation_id\": null, \"v4_state\": \"APPROACH\", \"phas"
+  },
+  {
+   "id": "R1T04",
+   "name": "REAPPROACH 复用低效推进判定（21 帧窗口触发）",
+   "status": "PASS",
+   "detail": {
+    "trig": true
+   }
+  },
+  {
+   "id": "R1T05",
+   "name": "回撤/跳帧/远离支口均清窗",
+   "status": "PASS",
+   "detail": {
+    "retract": false,
+    "skip": false,
+    "far": false
+   }
+  },
+  {
+   "id": "R1T06",
+   "name": "同构循环第一替代=导管支撑微调（单变量）",
+   "status": "PASS",
+   "detail": {
+    "mode": "v4[J2:R1_SUPPORT]:m4_support"
+   }
+  },
+  {
+   "id": "R1T07",
+   "name": "支撑无效后：短卸载退出→有界滚转（一次）",
+   "status": "PASS",
+   "detail": {
+    "mode": "v4[J2:RELEASE]:release",
+    "mode2": "v4[J2:PREALIGN]:prealign"
+   }
+  },
+  {
+   "id": "R1T08",
+   "name": "替代耗尽 → 专门停止（不再原样重试）",
+   "status": "PASS",
+   "detail": {
+    "stop": "r1_no_progress_cycle_repeat:J2"
+   }
+  },
+  {
+   "id": "R1T09",
+   "name": "b137 式进展循环不触发同构门控（保护）",
+   "status": "PASS",
+   "detail": {
+    "mode": "v4[J2:RELEASE]:release"
+   }
+  },
+  {
+   "id": "R1T10",
+   "name": "远离分岔趋势 → 一次有界滚转（b49 修复机制）",
+   "status": "PASS",
+   "detail": {
+    "fired_at": 8
+   }
+  },
+  {
+   "id": "R1T11",
+   "name": "逐步接近分岔不触发滚转（b22_B 保护）",
+   "status": "PASS",
+   "detail": {
+    "fired": false
+   }
+  },
+  {
+   "id": "R1T12",
+   "name": "预对齐 2 轮预算用尽后不再滚转",
+   "status": "PASS",
+   "detail": {
+    "fired": false
+   }
+  },
+  {
+   "id": "R1T13",
+   "name": "R1 捕获门控与 C1 一致（捕获即退出）",
+   "status": "PASS",
+   "detail": {
+    "capture": "TRUE",
+    "mode": "v4[J2:RELEASE]:release"
+   }
+  },
+  {
+   "id": "R1T14",
+   "name": "退出认证前禁止重新接近前推",
+   "status": "PASS",
+   "detail": {
+    "why": "exit_not_certified"
+   }
+  },
+  {
+   "id": "R1T15",
+   "name": "延迟退出：峰后回落被记录，不提前停止",
+   "status": "PASS",
+   "detail": {
+    "peak": 2.6,
+    "falling": true
+   }
+  },
+  {
+   "id": "R1T16",
+   "name": "响应账本去重 + 实测响应记录",
+   "status": "PASS",
+   "detail": {
+    "n": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "R1T17",
+   "name": "分岔切换重建 R1 状态（不串分岔）",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "id": "R1T18",
+   "name": "保护场景 C1/R1 动作一致（first divergence=None）",
+   "status": "PASS",
+   "detail": {
+    "probe": [
+     [
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       -3.0,
+       0.0
+      ]
+     ],
+     [
+      [
+       -3.0,
+       0.0
+      ],
+      [
+       -3.0,
+       0.0
+      ]
+     ]
+    ],
+    "reapp": [
+     [
+      [
+       0.7,
+       0.0
+      ],
+      [
+       3.1000000000000005,
+       0.0
+      ]
+     ],
+     [
+      [
+       0.7,
+       0.0
+      ],
+      [
+       3.1000000000000005,
+       0.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "R1T19",
+   "name": "R1 预对齐触发语义与 C1 一致",
+   "status": "PASS",
+   "detail": {
+    "c1": true,
+    "r1": true
+   }
+  },
+  {
+   "id": "R1T20",
+   "name": "支撑微调受露出量下限与支撑预算约束",
+   "status": "PASS",
+   "detail": {
+    "floor": true,
+    "budget": true
+   }
+  },
+  {
+   "id": "R1T21",
+   "name": "R1 指纹区别于 C1；算法指纹跨任务一致",
+   "status": "PASS",
+   "detail": {
+    "r1_alg": "e2116a655437",
+    "c1_alg": "35b3edc8466c"
+   }
+  }
+ ],
+ "n_checks": 21,
+ "n_pass": 21,
+ "all_pass": true
+}
