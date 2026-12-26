@@ -1,0 +1,269 @@
+{
+ "schema": "bsf_first_entry_eval_v1",
+ "run_dir": "diagnostics/branch_recovery_research_r1/results/r1c_b22_nopfx_c1",
+ "task_id": "branch_22",
+ "alignment": {
+  "n_obs": 368,
+  "n_aligned": 368,
+  "n_invalid": 0,
+  "n_unmatched": 0,
+  "offset_mode": -1,
+  "complete": true,
+  "tol_mm": 1e-06,
+  "method": "declared_validated",
+  "n_declared_decision": 368,
+  "n_declared_control": 0,
+  "expected_offset": -1
+ },
+ "cross_check": {
+  "actions_csv": {
+   "rows": 479,
+   "mismatch": 0,
+   "checked": 479,
+   "present": true
+  },
+  "safety_trace": {
+   "present": true,
+   "rows": 21033
+  },
+  "task_used": {
+   "present": true,
+   "match": true
+  },
+  "timing": {
+   "present": true
+  },
+  "versions": {
+   "c1": true,
+   "bsf": false
+  }
+ },
+ "junctions": {
+  "J1": {
+   "junction": "J1",
+   "target": "b155",
+   "arc_mm": 67.18448440829066,
+   "n_obs": 61,
+   "outcome": "strict_target",
+   "end_reason": "entered_target_x3",
+   "first_obs_step": 94,
+   "first_record_step": 95,
+   "end_obs_step": 166,
+   "end_record_step": 167,
+   "end_s_w": 68.67788445535771,
+   "end_depth_target": 1.4915436487769762,
+   "end_competitors": {
+    "b156": {
+     "d_mm": 1.6787939046581186,
+     "depth_mm": 0.0,
+     "inside": false
+    }
+   },
+   "conflicts": [],
+   "crossing_only": {
+    "row": 58,
+    "step": 167,
+    "record_step": 168,
+    "depth_mm": 2.0689460749651643,
+    "d_target_mm": 0.8276749349790335,
+    "s_w": 69.09572712642083,
+    "nearest": "b155"
+   },
+   "warnings": {
+    "capture_warnings": [],
+    "bsf_g_triggers": [],
+    "bsf_f_interventions": [],
+    "exit_events": [],
+    "entry_frames": [],
+    "prealign": []
+   },
+   "sustained_pass": {
+    "step": 166,
+    "record_step": 167
+   },
+   "final_arrival": true
+  },
+  "J2": {
+   "junction": "J2",
+   "target": "b96",
+   "arc_mm": 72.51671399930919,
+   "n_obs": 72,
+   "outcome": "strict_target",
+   "end_reason": "entered_target_x3",
+   "first_obs_step": 170,
+   "first_record_step": 171,
+   "end_obs_step": 211,
+   "end_record_step": 212,
+   "end_s_w": 73.21454379144362,
+   "end_depth_target": 0.739499216484052,
+   "end_competitors": {
+    "b154": {
+     "d_mm": 1.0516437041551059,
+     "depth_mm": 0.0,
+     "inside": false
+    }
+   },
+   "conflicts": [],
+   "crossing_only": {
+    "row": 48,
+    "step": 218,
+    "record_step": 219,
+    "depth_mm": 2.0106000090578044,
+    "d_target_mm": 0.7183799653882581,
+    "s_w": 74.42413308371141,
+    "nearest": "b96"
+   },
+   "warnings": {
+    "capture_warnings": [],
+    "bsf_g_triggers": [],
+    "bsf_f_interventions": [],
+    "exit_events": [],
+    "entry_frames": [],
+    "prealign": []
+   },
+   "sustained_pass": {
+    "step": 211,
+    "record_step": 212
+   },
+   "final_arrival": true
+  },
+  "J3": {
+   "junction": "J3",
+   "target": "b24",
+   "arc_mm": 83.51020392085024,
+   "n_obs": 177,
+   "outcome": "strict_competitor",
+   "end_reason": "entered_competitor_x3",
+   "first_obs_step": 242,
+   "first_record_step": 243,
+   "end_obs_step": 274,
+   "end_record_step": 275,
+   "end_s_w": 83.46382564441654,
+   "end_depth_target": 0.0,
+   "end_competitors": {
+    "b41": {
+     "d_mm": 0.5312968657240394,
+     "depth_mm": 0.8359153000637968,
+     "inside": true
+    }
+   },
+   "conflicts": [],
+   "crossing_only": {
+    "row": 171,
+    "step": 413,
+    "record_step": 414,
+    "depth_mm": 2.0120218117297366,
+    "d_target_mm": 0.8417197343349757,
+    "s_w": 85.66548523783737,
+    "nearest": "b24"
+   },
+   "warnings": {
+    "capture_warnings": [
+     {
+      "control_step": 272,
+      "competitor": "b41"
+     },
+     {
+      "control_step": 343,
+      "competitor": "b41"
+     }
+    ],
+    "bsf_g_triggers": [],
+    "bsf_f_interventions": [],
+    "exit_events": [
+     {
+      "control_step": 305
+     },
+     {
+      "control_step": 359
+     }
+    ],
+    "entry_frames": [
+     {
+      "control_step": 413,
+      "frame": 1
+     },
+     {
+      "control_step": 414,
+      "frame": 2
+     },
+     {
+      "control_step": 415,
+      "frame": 3
+     }
+    ],
+    "prealign": [
+     {
+      "control_step": 305,
+      "event": "v4_prealign_begin"
+     },
+     {
+      "control_step": 359,
+      "event": "v4_prealign_begin"
+     }
+    ]
+   },
+   "sustained_pass": {
+    "step": 396,
+    "record_step": 397
+   },
+   "final_arrival": true
+  },
+  "J4": {
+   "junction": "J4",
+   "target": "b22",
+   "arc_mm": 89.21585055238266,
+   "n_obs": 58,
+   "outcome": "timeout_without_selection",
+   "end_reason": "run_end:goal_reached",
+   "first_obs_step": 419,
+   "first_record_step": 420,
+   "end_obs_step": 476,
+   "end_record_step": 477,
+   "end_s_w": 92.16877893508055,
+   "end_depth_target": 2.828122197837806,
+   "end_competitors": {
+    "b23": {
+     "d_mm": 2.9463392215760544,
+     "depth_mm": 0.3041429122849673,
+     "inside": false
+    }
+   },
+   "conflicts": [],
+   "crossing_only": {
+    "row": 47,
+    "step": 466,
+    "record_step": 467,
+    "depth_mm": 2.043741460293565,
+    "d_target_mm": 0.8517488864775108,
+    "s_w": 91.25496480668772,
+    "nearest": "b22"
+   },
+   "warnings": {
+    "capture_warnings": [],
+    "bsf_g_triggers": [],
+    "bsf_f_interventions": [],
+    "exit_events": [],
+    "entry_frames": [],
+    "prealign": []
+   },
+   "sustained_pass": null,
+   "final_arrival": true
+  }
+ },
+ "summary": {
+  "n_first_approach_exposed": 4,
+  "outcomes": {
+   "strict_target": 2,
+   "strict_competitor": 1,
+   "timeout_without_selection": 1,
+   "safety_stop": 0,
+   "evidence_insufficient": 0
+  },
+  "n_not_exposed": [],
+  "crossing_only_junctions": [
+   "J3",
+   "J4"
+  ]
+ }
+}

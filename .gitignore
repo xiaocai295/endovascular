@@ -69,3 +69,6 @@ data/brain/raw/*.stl
 !diagnostics/branch_recovery_research_r1/results/**
 !diagnostics/branch_recovery_research_r1/history_c1/results/
 !diagnostics/branch_recovery_research_r1/history_c1/results/**
+
+# BSF 实验台账（服务器本地运行状态，不入库）
+diagnostics/branch_selection_feedback_v1/ledger/

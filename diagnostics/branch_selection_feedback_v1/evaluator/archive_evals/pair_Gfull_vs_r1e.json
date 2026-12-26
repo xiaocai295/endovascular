@@ -1,0 +1,163 @@
+{
+ "group": "G-full-vs-A",
+ "task": "diagnostics/unified_long_range_navigation_v1/tasks/task_branch_116.json",
+ "first_entry": {
+  "A_r1e": {
+   "J1": "strict_target",
+   "J2": "strict_competitor",
+   "J3": "strict_target",
+   "J4": "timeout_without_selection",
+   "J5": "evidence_insufficient"
+  },
+  "G_full": {
+   "J1": "strict_target",
+   "J2": "strict_competitor",
+   "J3": "strict_target",
+   "J4": "timeout_without_selection",
+   "J5": "evidence_insufficient"
+  }
+ },
+ "metrics": {
+  "A_r1e": {
+   "stop_reason": "max_nav_steps",
+   "arrived": false,
+   "n_steps": 540,
+   "max_arc_mm": 92.60482203546705,
+   "final_arc_mm": 91.96531862591233,
+   "goal_distance_mm": 12.753885365781239,
+   "min_gap_mm": -0.0025634938513244,
+   "n_ineff_feed_steps": 126,
+   "ineff_feed_mm": 25.331,
+   "n_recovery_steps": 77,
+   "retract_mm": 30.888,
+   "arrival": {},
+   "wire_only_arrived": false,
+   "dual_arrived": false
+  },
+  "G_full": {
+   "stop_reason": "v4_retract_budget:J4",
+   "arrived": false,
+   "n_steps": 535,
+   "max_arc_mm": 92.70913826252236,
+   "final_arc_mm": 92.69909696546779,
+   "goal_distance_mm": 11.893969713304292,
+   "min_gap_mm": -0.007390972538340118,
+   "n_ineff_feed_steps": 103,
+   "ineff_feed_mm": 26.466,
+   "n_recovery_steps": 94,
+   "retract_mm": 37.158,
+   "arrival": {},
+   "wire_only_arrived": false,
+   "dual_arrived": false
+  }
+ },
+ "deltas": {
+  "first_entry_changed": {},
+  "g_triggers": {
+   "J1": {
+    "a": [],
+    "b": []
+   },
+   "J2": {
+    "a": [],
+    "b": [
+     {
+      "control_step": 177,
+      "s_w": 76.32188408703036,
+      "lead_mm": 2.3062391756384812,
+      "competitor": "b153"
+     },
+     {
+      "control_step": 185,
+      "s_w": 77.30666481354072,
+      "lead_mm": 1.3214584491281158,
+      "competitor": "b153"
+     }
+    ]
+   },
+   "J3": {
+    "a": [],
+    "b": []
+   },
+   "J4": {
+    "a": [],
+    "b": [
+     {
+      "control_step": 472,
+      "s_w": 90.3372359770114,
+      "lead_mm": 2.1990346975221087,
+      "competitor": "b50"
+     }
+    ]
+   },
+   "J5": {
+    "a": [],
+    "b": []
+   }
+  },
+  "f_interventions": {
+   "J1": {
+    "a": [],
+    "b": []
+   },
+   "J2": {
+    "a": [],
+    "b": []
+   },
+   "J3": {
+    "a": [],
+    "b": []
+   },
+   "J4": {
+    "a": [],
+    "b": []
+   },
+   "J5": {
+    "a": [],
+    "b": []
+   }
+  },
+  "metrics": {
+   "arrived": {
+    "a": false,
+    "b": false
+   },
+   "n_steps": {
+    "a": 540,
+    "b": 535
+   },
+   "max_arc_mm": {
+    "a": 92.60482203546705,
+    "b": 92.70913826252236
+   },
+   "goal_distance_mm": {
+    "a": 12.753885365781239,
+    "b": 11.893969713304292
+   },
+   "min_gap_mm": {
+    "a": -0.0025634938513244,
+    "b": -0.007390972538340118
+   },
+   "n_ineff_feed_steps": {
+    "a": 126,
+    "b": 103
+   },
+   "ineff_feed_mm": {
+    "a": 25.331,
+    "b": 26.466
+   },
+   "n_recovery_steps": {
+    "a": 77,
+    "b": 94
+   },
+   "retract_mm": {
+    "a": 30.888,
+    "b": 37.158
+   },
+   "stop_reason": {
+    "a": "max_nav_steps",
+    "b": "v4_retract_budget:J4"
+   }
+  }
+ }
+}

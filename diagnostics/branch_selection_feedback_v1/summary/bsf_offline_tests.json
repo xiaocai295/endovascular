@@ -1,0 +1,300 @@
+{
+ "schema": "bsf_offline_tests_v1",
+ "checks": [
+  {
+   "id": "T01",
+   "name": "translation_invariance",
+   "status": "PASS",
+   "detail": "x0=0.5050762722761054 x1=0.5050762722761054"
+  },
+  {
+   "id": "T02",
+   "name": "rotation_invariance",
+   "status": "PASS",
+   "detail": "x0=0.5050762722761054 x2=0.5050762722761062"
+  },
+  {
+   "id": "T03",
+   "name": "swap_target_competitor",
+   "status": "PASS",
+   "detail": "x0=0.5050762722761054 x3=-0.5050762722761054"
+  },
+  {
+   "id": "T04",
+   "name": "multi_outlet_computed",
+   "status": "PASS",
+   "detail": "{'c1': {'d_target': [1.0, 0.0, 0.0], 'd_comp': [0.0, 1.0, 0.0], 'R_mm': 0.7, 'x': 0.5050762722761054, 'dot_t': 0.0, 'dot_c': 0.0, 'dot_diff': 0.0, 'bend_side': None, 'axis_side': None, 'n': [0.7071067811865475, -0.7071067811865475, 0.0]}, 'c2': {'d_target': [1.0, 0.0, 0.0], 'd_comp': [0.7071067811865476, 0.7071067811865476, 0.0], 'R_mm': 0.7, 'x': 0.6599139517937763, 'dot_t': 0.0, 'dot_c': 0.0, 'dot_diff': 0.0, 'bend_side': None, 'axis_side': None, 'n': [0.3826834323650897, -0.9238795325112868, 0.0]}}"
+  },
+  {
+   "id": "T05",
+   "name": "near_collinear_degenerate",
+   "status": "PASS",
+   "detail": "{'d_target': [1.0, 0.0, 0.0], 'd_comp': [0.9997996596196869, 0.020016009201595332, 0.0], 'R_mm': 0.7, 'x': None, 'dot_t': 0.0, 'dot_c': 0.0, 'dot_diff': 0.0, 'bend_side': None, 'axis_side': None, 'n': None}"
+  },
+  {
+   "id": "T06",
+   "name": "missing_tip_observation",
+   "status": "PASS",
+   "detail": "{'schema': 'bsf_g_features_v1', 'junction': 'J', 'arc_mm': 10.0, 'pJ': [0.0, 0.0, 0.0], 't_mother': [0.0, 0.0, 1.0], 'tip_dir': [0.0, 0.0, 1.0], 'bend': None, 'axis': None, 'competitors': {'c1': {'d_target': [1.0, 0.0, 0.0], 'd_comp': [0.0, 1.0, 0.0], 'R_mm': 0.7, 'x': None, 'dot_t': 0.0, 'dot_c': 0.0, 'dot_diff': 0.0, 'bend_side': None, 'axis_side': None, 'n': [0.7071067811865475, -0.7071067811865475, 0.0]}}}"
+  },
+  {
+   "id": "T06b",
+   "name": "missing_bend_axis_no_arm",
+   "status": "PASS",
+   "detail": "None"
+  },
+  {
+   "id": "T07",
+   "name": "x_normalized_by_R",
+   "status": "PASS",
+   "detail": "x0=0.5050762722761054 x7=0.2525381361380527"
+  },
+  {
+   "id": "T08a",
+   "name": "debounce_insufficient_frames",
+   "status": "PASS",
+   "detail": "2 frames"
+  },
+  {
+   "id": "T08b",
+   "name": "bias_worsening_arms",
+   "status": "PASS",
+   "detail": "{'competitor': 'c1', 'x': -0.6399999999999998, 'x_trend': -0.039999999999999925, 'n': [0.7071067811865475, -0.7071067811865475, 0.0], 'bend_side': -1.0, 'axis_side': 0.0, 'dot_diff': 0.0, 'frames': 3}"
+  },
+  {
+   "id": "T08c",
+   "name": "improving_trend_no_arm",
+   "status": "PASS",
+   "detail": "trend"
+  },
+  {
+   "id": "T08d",
+   "name": "bend_toward_target_no_arm",
+   "status": "PASS",
+   "detail": "bend +n, axis·n=0"
+  },
+  {
+   "id": "T08e",
+   "name": "axis_toward_competitor_arms_with_direction",
+   "status": "PASS",
+   "detail": "ev={'competitor': 'c1', 'x': -0.6399999999999998, 'x_trend': -0.039999999999999925, 'n': [0.7071067811865475, -0.7071067811865475, 0.0], 'bend_side': 0.0, 'axis_side': -0.7071067811865475, 'dot_diff': 0.0, 'frames': 3} d={'theta_rad': 1.5707963267948966, 'w_phys_sign': -1.0, 'w_cmd_sign': -1.0, 'axis': [0.0, 1.0, 0.0], 'bend': [0.0, 0.0, 1.0], 'n': [0.7071067811865475, -0.7071067811865475, 0.0]}"
+  },
+  {
+   "id": "T09",
+   "name": "f_window_valid_and_eta",
+   "status": "PASS",
+   "detail": "eta=0.020000000000014617"
+  },
+  {
+   "id": "T10a",
+   "name": "retraction_invalidates",
+   "status": "PASS",
+   "detail": "retraction_in_window"
+  },
+  {
+   "id": "T10b",
+   "name": "pure_roll_invalidates",
+   "status": "PASS",
+   "detail": "pure_roll_in_window"
+  },
+  {
+   "id": "T10c",
+   "name": "non_consecutive_invalidates",
+   "status": "PASS",
+   "detail": "non_consecutive_steps"
+  },
+  {
+   "id": "T10d",
+   "name": "projection_jump_invalidates",
+   "status": "PASS",
+   "detail": "projection_jump"
+  },
+  {
+   "id": "T10e",
+   "name": "mixed_phase_invalidates",
+   "status": "PASS",
+   "detail": "mixed_phase:['reapproach', 'release']"
+  },
+  {
+   "id": "T10f",
+   "name": "insufficient_feed_invalidates",
+   "status": "PASS",
+   "detail": "insufficient_positive_feed"
+  },
+  {
+   "id": "T11a",
+   "name": "zero_depth_inefficient_classified",
+   "status": "PASS",
+   "detail": "{'classification': 'inefficient_mother', 'action': None, 'why': 'eta=0.020', 'cath_support': False}"
+  },
+  {
+   "id": "T11b",
+   "name": "in_target_progress_not_flagged",
+   "status": "PASS",
+   "detail": "{'classification': 'in_target_progress', 'action': None, 'why': 'target_depth_gaining', 'cath_support': False}"
+  },
+  {
+   "id": "T11c",
+   "name": "biased_competitor_classified",
+   "status": "PASS",
+   "detail": "{'classification': 'biased_competitor', 'action': None, 'why': 'bias=-0.150mm', 'cath_support': False}"
+  },
+  {
+   "id": "T11d",
+   "name": "capture_known_exit",
+   "status": "PASS",
+   "detail": "{'classification': 'known_exit', 'action': None, 'why': 'capture_pending', 'cath_support': False}"
+  },
+  {
+   "id": "T11e",
+   "name": "cath_no_command_not_fault",
+   "status": "PASS",
+   "detail": "{'no_command': True}"
+  },
+  {
+   "id": "T11f",
+   "name": "eta_uses_positive_feed_only",
+   "status": "PASS",
+   "detail": "{'feed_pos_mm': 0.3499999999999943, 'arc_net_mm': 0.007000000000005002, 'tip_net_disp_mm': 0.007, 'polyline_mm': 0.007, 'max_excursion_mm': 0.007, 'eta': 0.020000000000014617}"
+  },
+  {
+   "id": "T11g",
+   "name": "cath_no_command_no_support",
+   "status": "PASS",
+   "detail": "{'no_command': True}"
+  },
+  {
+   "id": "T11h",
+   "name": "cath_ineffective_supports",
+   "status": "PASS",
+   "detail": "{'feed_pos_mm': 0.3499999999999943, 'arc_net_mm': 0.007000000000005002, 'tip_net_disp_mm': 0.0, 'polyline_mm': 0.0, 'max_excursion_mm': 0.0, 'eta': 0.020000000000014617}"
+  },
+  {
+   "id": "T12a",
+   "name": "roll_direction_sign",
+   "status": "PASS",
+   "detail": "{'theta_rad': 1.5707963267948966, 'w_phys_sign': -1.0, 'w_cmd_sign': -1.0, 'axis': [0.0, 0.0, 1.0], 'bend': [1.0, 0.0, 0.0], 'n': [0.0, 1.0, 0.0]}"
+  },
+  {
+   "id": "T12b",
+   "name": "roll_sign_inversion",
+   "status": "PASS",
+   "detail": "{'theta_rad': 1.5707963267948966, 'w_phys_sign': -1.0, 'w_cmd_sign': 1.0, 'axis': [0.0, 0.0, 1.0], 'bend': [1.0, 0.0, 0.0], 'n': [0.0, 1.0, 0.0]}"
+  },
+  {
+   "id": "T12c",
+   "name": "aligned_bend_no_roll",
+   "status": "PASS",
+   "detail": "theta≈0"
+  },
+  {
+   "id": "T12d",
+   "name": "missing_axis_no_roll",
+   "status": "PASS",
+   "detail": "axis missing"
+  },
+  {
+   "id": "T13",
+   "name": "bsf_off_bitwise_equals_c1",
+   "status": "PASS",
+   "detail": "c1=[array([[0., 0.],\n       [0., 0.]]), array([[0. , 2.4],\n       [0. , 2.4]]), array([[0. , 2.4],\n       [0. , 2.4]]), array([[0., 0.],\n       [0., 0.]]), array([[ 0. , -2.4],\n       [ 0. , -2.4]]), array([[ 0. , -2.4],\n       [ 0. , -2.4]])] bsf=[array([[0., 0.],\n       [0., 0.]]), array([[0. , 2.4],\n       [0. , 2.4]]), array([[0. , 2.4],\n       [0. , 2.4]]), array([[0., 0.],\n       [0., 0.]]), array([[ 0. , -2.4],\n       [ 0. , -2.4]]), array([[ 0. , -2.4],\n       [ 0. , -2.4]])]"
+  },
+  {
+   "id": "T14a",
+   "name": "g_trigger_event_logged",
+   "status": "PASS",
+   "detail": "[{'event': 'bsf_g_trigger', 'junction': 'J2', 's_w': 76.02812326266884, 'lead_mm': 2.5999999999999943, 'competitor': 'b153', 'x': -0.5492717355070312, 'x_trend': -0.05000000000000371, 'bend_side': -1.0, 'axis_side': -0.013339974951733813, 'tip_junction_mm': 3.0308693080579947, 'modules': 'G', 'control_step': 203, 'observation_id': 203, 'v4_state': 'NORMAL', 'intervention': 'C1', 'phase_source': 'unknown', 'base_phase_rad': 0.0}]"
+  },
+  {
+   "id": "T14b",
+   "name": "g_roll_reaches_actuator",
+   "status": "PASS",
+   "detail": "action=[[ 0.  -2.5]\n [ 0.  -2.5]]"
+  },
+  {
+   "id": "T14c",
+   "name": "g_round_hysteresis",
+   "status": "PASS",
+   "detail": "1"
+  },
+  {
+   "id": "T14d",
+   "name": "no_second_g_trigger",
+   "status": "PASS",
+   "detail": "1"
+  },
+  {
+   "id": "T14e",
+   "name": "v1e_second_g_correction_allowed",
+   "status": "PASS",
+   "detail": "triggers=2 g_round=2"
+  },
+  {
+   "id": "T14f",
+   "name": "g_max_rounds_cap",
+   "status": "PASS",
+   "detail": "triggers=2"
+  },
+  {
+   "id": "T15",
+   "name": "g_denied_under_capture",
+   "status": "PASS",
+   "detail": "triggers=0 action=[[0. 0.]\n [0. 0.]]"
+  },
+  {
+   "id": "T16a",
+   "name": "f_intervene_event",
+   "status": "PASS",
+   "detail": "[{'event': 'bsf_f_intervene', 'junction': 'J4', 'classification': 'inefficient_mother', 'why': 'eta=-0.040', 's_w': 92.06827067453351, 'interventions': 1, 'depth': 0.0, 'control_step': 510, 'observation_id': 510, 'v4_state': 'REAPPROACH', 'intervention': 'C1', 'phase_source': 'actual', 'base_phase_rad': 0.09000000000000075}]"
+  },
+  {
+   "id": "T16b",
+   "name": "f_routes_to_probe",
+   "status": "PASS",
+   "detail": "phase=REAPPROACH why=f_inefficiency"
+  },
+  {
+   "id": "T16c",
+   "name": "single_ledger_accounting",
+   "status": "PASS",
+   "detail": "ledger_steps=14 probe_steps=2"
+  },
+  {
+   "id": "T17",
+   "name": "e_ablation_module_flags",
+   "status": "PASS",
+   "detail": "modules=E"
+  },
+  {
+   "id": "T18",
+   "name": "first_entry:r1e_b116_nopfx_c1:J2",
+   "status": "PASS",
+   "detail": "want=strict_competitor got=strict_competitor"
+  },
+  {
+   "id": "T18",
+   "name": "first_entry:r1e_b116_nopfx_c1:J4",
+   "status": "PASS",
+   "detail": "want=timeout_without_selection got=timeout_without_selection"
+  },
+  {
+   "id": "T18",
+   "name": "first_entry:r1d_b137_nopfx_c1:J2",
+   "status": "PASS",
+   "detail": "want=strict_target got=strict_target"
+  },
+  {
+   "id": "T18",
+   "name": "first_entry:r1c_b22_nopfx_c1:J3",
+   "status": "PASS",
+   "detail": "want=strict_competitor got=strict_competitor"
+  },
+  {
+   "id": "T19",
+   "name": "evaluator_cross_check_actions",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "n_fail": 0
+}
